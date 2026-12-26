@@ -11,7 +11,7 @@ case $file in
 esac
 
 root=$(git -C "$(dirname "$file")" rev-parse --show-toplevel 2>/dev/null) || exit 0
-[ -f "$file" ] && [ -f "$root/.hooks/claude/lint-after-edit" ] || exit 0
+[ -f "$file" ] && [ -f "$root/.agents/hooks/lint-after-edit" ] || exit 0
 cd "$root" || exit 0
 
 if [ ! -d node_modules ]; then

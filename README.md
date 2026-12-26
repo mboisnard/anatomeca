@@ -5,14 +5,14 @@ in English. Every value says where it comes from, and every part leads to the do
 
 The site is at <https://mboisnard.github.io/anatomeca/>. What it does and will do is in the
 [specification](docs/specification.md), and the work in progress on the
-[board](https://github.com/users/mboisnard/projects).
+[board](https://github.com/users/mboisnard/projects/3).
 
 ## Run it
 
 It needs the Node version of `.nvmrc` and pnpm (`npm install --global pnpm`), then:
 
 ```
-git config core.hooksPath .hooks/git   # once per clone
+git config core.hooksPath .githooks   # once per clone
 pnpm install --frozen-lockfile
 pnpm dev                               # http://localhost:5173/anatomeca/
 node --run check                       # lint, architecture, types and tests: what the hooks and the CI run

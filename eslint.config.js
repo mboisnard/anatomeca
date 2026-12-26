@@ -1,13 +1,25 @@
 import eslintComments from '@eslint-community/eslint-plugin-eslint-comments/configs';
 import stylistic from '@stylistic/eslint-plugin';
 import vitest from '@vitest/eslint-plugin';
+import { defineConfig } from 'eslint/config';
+import compat from 'eslint-plugin-compat';
+import { importX } from 'eslint-plugin-import-x';
 import playwright from 'eslint-plugin-playwright';
 import vue from 'eslint-plugin-vue';
 import vueAccessibility from 'eslint-plugin-vuejs-accessibility';
-import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 const DEFAULT_EXPORT_FILES = ['**/*.vue', 'src/vue-files.d.ts', '**/*.config.{js,ts}', '.dependency-cruiser.js'];
+
+const NO_DEFAULT_EXPORT = {
+  selector: 'ExportDefaultDeclaration',
+  message: 'Export by name, so that a name is the same everywhere',
+};
+// Words of one kind of machine: the layers that show any machine must not know them
+const NO_MACHINE_WORD = {
+  selector: 'Identifier[name=/engine|motor|cylinder|piston|crank|camshaft|valve|gearbox|locomotive/i]',
+  message: 'This layer shows any machine: say machine, part or driveAngle, and leave this word to src/machines',
+};
 
 export default defineConfig(
   { ignores: ['dist/', 'public/', 'playwright-report/', 'test-results/'] },
@@ -16,9 +28,11 @@ export default defineConfig(
   vue.configs['flat/recommended'],
   vueAccessibility.configs['flat/recommended'],
   eslintComments.recommended,
+  compat.configs['flat/recommended'],
   stylistic.configs.customize({ indent: 2, quotes: 'single', semi: true, arrowParens: true, braceStyle: '1tbs' }),
   {
     linterOptions: { reportUnusedDisableDirectives: 'error' },
+    plugins: { 'import-x': importX },
     languageOptions: {
       parserOptions: {
         parser: tseslint.parser,
@@ -39,13 +53,20 @@ export default defineConfig(
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
       '@eslint-community/eslint-comments/require-description': 'error',
+      'import-x/no-duplicates': 'error',
+      'import-x/order': ['error', {
+        groups: ['builtin', 'external', ['parent', 'sibling', 'index']],
+        alphabetize: { order: 'asc', caseInsensitive: true },
+      }],
       'eqeqeq': 'error',
       'func-style': ['error', 'declaration'],
+      // Past these sizes a function does more than one thing: split it
+      'complexity': ['error', 10],
+      'max-depth': ['error', 3],
+      'max-lines-per-function': ['error', { max: 60, skipBlankLines: true, skipComments: true }],
+      'max-params': ['error', 4],
       'no-console': 'error',
-      'no-restricted-syntax': ['error', {
-        selector: 'ExportDefaultDeclaration',
-        message: 'Export by name, so that a name is the same everywhere',
-      }],
+      'no-restricted-syntax': ['error', NO_DEFAULT_EXPORT],
     },
   },
   {
@@ -64,6 +85,12 @@ export default defineConfig(
     },
   },
   { files: DEFAULT_EXPORT_FILES, rules: { 'no-restricted-syntax': 'off' } },
+  {
+    // A mechanism keeps the name that mechanics gives it, such as a crank
+    files: ['src/core/**', 'src/viewer/**', 'src/ui/**/*.ts'],
+    ignores: ['src/core/mechanisms/**'],
+    rules: { 'no-restricted-syntax': ['error', NO_DEFAULT_EXPORT, NO_MACHINE_WORD] },
+  },
   { files: ['test/{unit,harness}/**'], ...vitest.configs.recommended },
   { files: ['test/ui/**'], ...playwright.configs['flat/recommended'] },
 );

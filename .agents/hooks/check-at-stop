@@ -4,7 +4,7 @@
 # once, so that a failure the agent cannot fix reaches the maintainer instead of looping.
 
 root=$(git -C "$(jq -r '.cwd // "."')" rev-parse --show-toplevel 2>/dev/null) || exit 0
-[ -f "$root/.hooks/claude/check-at-stop" ] || exit 0
+[ -f "$root/.agents/hooks/check-at-stop" ] || exit 0
 cd "$root" || exit 0
 
 changes() {
