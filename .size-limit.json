@@ -1,3 +1,14 @@
 [
-  { "name": "JavaScript of a page, before the 3D viewer loads", "path": "dist/assets/app-*.js", "limit": "60 kB", "gzip": true }
+  {
+    "name": "JavaScript of a page, before the 3D viewer loads",
+    "path": "dist/assets/app-*.js",
+    "limit": "60 kB",
+    "gzip": true
+  },
+  {
+    "name": "3D viewer",
+    "path": "dist/assets/machine-view-*.js",
+    "limit": "200 kB",
+    "gzip": true
+  }
 ]

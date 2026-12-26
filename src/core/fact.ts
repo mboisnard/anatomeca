@@ -1,7 +1,7 @@
 import type { Citations } from './source.ts';
 import type { Text } from './text.ts';
 
-type Unit = 'mm' | 'g' | 'cm³' | '°' | 'kW' | 'Nm' | 'rpm' | 'teeth' | 'ratio';
+export type Unit = 'mm' | 'g' | 'cm³' | '°' | 'kW' | 'Nm' | 'teeth' | 'ratio';
 
 interface Statement {
   label: Text;

@@ -2,8 +2,9 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test as base } from '@playwright/test';
 
 /** A page that fails its test on any console error: a broken shader would otherwise only show as an odd image. */
-export const test = base.extend<{ failOnConsoleError: undefined }>({
-  failOnConsoleError: [async ({ page }, use) => {
+export const test = base.extend<{ expectedErrors: RegExp | null; failOnConsoleError: undefined }>({
+  expectedErrors: [null, { option: true }],
+  failOnConsoleError: [async ({ page, expectedErrors }, use) => {
     const errors: string[] = [];
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
@@ -12,7 +13,7 @@ export const test = base.extend<{ failOnConsoleError: undefined }>({
 
     await use(undefined);
 
-    expect(errors).toEqual([]);
+    expect(errors.filter((error) => !expectedErrors?.test(error))).toEqual([]);
   }, { auto: true }],
 });
 

@@ -1,0 +1,142 @@
+import { Box3, Group, Raycaster, Sphere, Vector2, type Mesh, type Object3D } from 'three';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import type { Machine, MachineState } from '../core/machine.ts';
+import { PartMesh } from './part-mesh.ts';
+import { Stage } from './stage.ts';
+
+export interface Display {
+  state: MachineState;
+  /** 0 when the machine is assembled, 1 when it is pulled apart. */
+  explosion: number;
+  seeThrough: boolean;
+  selected: string | null;
+}
+
+interface Setup {
+  machine: Machine;
+  modelUrl: string;
+  display: Display;
+  /** The visitor clicked a part, or nothing. */
+  onPick: (part: string | null) => void;
+}
+
+/** Past this many pixels, a press is a turn of the machine and not a click. */
+const CLICK_SLACK = 6;
+
+/** Shows any machine: it only knows the parts, their places and their materials. */
+export class MachineView {
+  readonly #machine: Machine;
+  readonly #stage: Stage;
+  readonly #parts: ReadonlyMap<string, PartMesh>;
+  readonly #assembled: Sphere;
+  readonly #apart: Sphere;
+  readonly #listening = new AbortController();
+  #shown: Display;
+
+  /** Loads the models, then draws the machine as asked. */
+  static async open(canvas: HTMLCanvasElement, setup: Setup): Promise<MachineView> {
+    const stage = new Stage(canvas);
+    try {
+      const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(setup.modelUrl);
+      return new MachineView(stage, scene, setup);
+    } catch (error) {
+      stage.dispose();
+      throw error;
+    }
+  }
+
+  private constructor(stage: Stage, models: Object3D, { machine, display, onPick }: Setup) {
+    this.#stage = stage;
+    this.#machine = machine;
+    this.#shown = display;
+    this.#parts = createParts(machine, models);
+
+    const group = new Group();
+    group.rotation.x = -machine.tilt;
+    group.add(...[...this.#parts.values()].map(({ mesh }) => mesh));
+    stage.scene.add(group);
+
+    this.#apart = this.#measure({ ...display, explosion: 1 });
+    this.#assembled = this.#measure({ ...display, explosion: 0 });
+    stage.frame(this.#sphereAt(display.explosion));
+    this.show(display);
+    this.#listenToClicks(onPick);
+  }
+
+  show(display: Display): void {
+    const { explosion, seeThrough, selected } = display;
+    const hidden = explosion === 0 && selected !== null && !this.#machine.parts[selected]?.casing;
+    this.#place(display);
+    for (const [id, part] of this.#parts) {
+      part.selected = id === selected;
+      part.seenThrough = seeThrough || hidden;
+    }
+    if (explosion !== this.#shown.explosion) this.#stage.follow(this.#sphereAt(explosion));
+    this.#shown = display;
+    this.#stage.draw();
+  }
+
+  dispose(): void {
+    this.#listening.abort();
+    for (const part of this.#parts.values()) part.dispose();
+    this.#stage.dispose();
+  }
+
+  #listenToClicks(onPick: Setup['onPick']): void {
+    const { signal } = this.#listening;
+    let start = new Vector2();
+    this.#stage.canvas.addEventListener('pointerdown', ({ clientX, clientY }) => {
+      start = new Vector2(clientX, clientY);
+    }, { signal });
+    this.#stage.canvas.addEventListener('pointerup', ({ clientX, clientY, offsetX, offsetY }) => {
+      if (start.distanceTo(new Vector2(clientX, clientY)) < CLICK_SLACK) onPick(this.#partAt(offsetX, offsetY));
+    }, { signal });
+  }
+
+  /** The part under a point of the canvas, in pixels from its corner. */
+  #partAt(x: number, y: number): string | null {
+    const { clientWidth, clientHeight } = this.#stage.canvas;
+    const ray = new Raycaster();
+    ray.setFromCamera(new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2), this.#stage.camera);
+    const hits = [...this.#parts]
+      .filter(([, part]) => part.pickable)
+      .flatMap(([id, { mesh }]) => ray.intersectObject(mesh, false).map(({ distance }) => ({ id, distance })));
+    return hits.sort((a, b) => a.distance - b.distance)[0]?.id ?? null;
+  }
+
+  #place({ state, explosion }: Display): void {
+    const pose = this.#machine.pose(state);
+    for (const [id, part] of this.#parts) part.place(pose[id], explosion);
+  }
+
+  #measure(display: Display): Sphere {
+    this.#place(display);
+    this.#stage.scene.updateMatrixWorld(true);
+    const box = new Box3();
+    for (const { mesh } of this.#parts.values()) box.expandByObject(mesh);
+    return box.getBoundingSphere(new Sphere());
+  }
+
+  #sphereAt(explosion: number): Sphere {
+    return new Sphere(
+      this.#assembled.center.clone().lerp(this.#apart.center, explosion),
+      this.#assembled.radius + (this.#apart.radius - this.#assembled.radius) * explosion,
+    );
+  }
+}
+
+function createParts(machine: Machine, models: Object3D): ReadonlyMap<string, PartMesh> {
+  models.updateMatrixWorld(true);
+  const pose = machine.pose({ driveAngle: 0 });
+  return new Map(Object.entries(machine.parts).map(([id, part]) => {
+    const model = models.getObjectByName(id);
+    if (!isMesh(model)) throw new Error(`The file of ${machine.id} has no model for ${id}`);
+    const placements = pose[id];
+    return [id, new PartMesh(part, model, Array.isArray(placements) ? placements.length : 1)];
+  }));
+}
+
+function isMesh(object: Object3D | undefined): object is Mesh {
+  return object !== undefined && 'isMesh' in object;
+}

@@ -25,8 +25,9 @@ const { language } = useLanguage();
   display: flex;
   align-items: center;
   justify-content: space-between;
+  height: var(--header-height);
   gap: var(--space-m);
-  padding: var(--space-s) var(--space-m);
+  padding: 0 var(--space-m);
   border-bottom: 1px solid var(--line);
 }
 
