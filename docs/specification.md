@@ -58,7 +58,8 @@ Each one ends with something a visitor can observe.
 
 | Budget | Limit | Checked by |
 |---|---|---|
-| JavaScript before the 3D viewer loads | 60 kB gzip | CI |
+| JavaScript that every page loads | 60 kB gzip | CI |
+| Text and data of one machine | 25 kB gzip | CI |
 | 3D viewer | 200 kB gzip | CI |
 | Models of one machine | 1.5 MB transferred | CI |
 | Triangles of one machine | 300,000 | CI |

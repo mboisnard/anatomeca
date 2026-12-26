@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '../..');
-const COPIED = ['.agents', '.browserslistrc', '.dependency-cruiser.js', '.githooks', 'eslint.config.js', 'knip.json', 'package.json', 'src', 'stylelint.config.js', 'tsconfig.json'];
+const COPIED = ['.agents', '.browserslistrc', '.dependency-cruiser.js', '.githooks', 'eslint.config.js', 'knip.json', 'package.json', 'size-limit.config.ts', 'src', 'stylelint.config.js', 'tsconfig.json'];
 
 export interface Outcome {
   code: number | null;

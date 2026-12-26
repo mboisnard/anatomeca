@@ -1,6 +1,7 @@
 import { toRadians } from '../../core/angle.ts';
 import { defineMachine } from '../../core/machine.ts';
 import { cite } from '../../sources.ts';
+import { volkswagenGolfGtiDxCard } from './card.ts';
 import { exhaustLift, facts, firing, inletLift } from './facts.ts';
 import { CYCLE } from './motion.ts';
 import { groups, parts } from './parts.ts';
@@ -8,16 +9,8 @@ import { pose } from './pose.ts';
 import { strokes } from './strokes.ts';
 
 export const volkswagenGolfGtiDx = defineMachine({
-  id: 'volkswagen-golf-gti-dx',
-  name: { fr: 'Moteur de la Golf I GTI 1.8', en: 'Golf I GTI 1.8 engine' },
-  period: '1982–1983',
-  summary: {
-    text: {
-      fr: 'Le quatre cylindres Volkswagen, code moteur DX. Assez ancien pour que presque tout y soit mécanique, assez documenté pour être montré juste.',
-      en: 'The Volkswagen four-cylinder, engine code DX. Old enough for almost everything in it to be mechanical, documented enough to be shown right.',
-    },
-    citations: [cite('vw-newsroom-golf-1-gti-vehicle', 'Golf I 1.8 GTI'), cite('vw-golf-manual', 'engine codes')],
-  },
+  ...volkswagenGolfGtiDxCard,
+  summaryCitations: [cite('vw-newsroom-golf-1-gti-vehicle', 'Golf I 1.8 GTI'), cite('vw-golf-manual', 'engine codes')],
   principle: {
     text: {
       fr: 'Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.',

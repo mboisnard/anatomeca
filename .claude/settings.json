@@ -15,7 +15,7 @@
       "Edit(/eslint.config.js)",
       "Edit(/stylelint.config.js)",
       "Edit(/knip.json)",
-      "Edit(/.size-limit.json)",
+      "Edit(/size-limit.config.ts)",
       "Edit(/tsconfig.json)",
       "Edit(/test/harness/**)"
     ],

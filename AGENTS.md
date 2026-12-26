@@ -22,7 +22,8 @@ git config core.hooksPath .githooks                        # once per clone
 
 - `src/core`: types and mechanisms, pure functions. Imports nothing.
 - `src/viewer`: the 3D view, for any machine. Imports the core only.
-- `src/machines/<machine>`: data, motion and shapes of one machine. Imports the core and the sources.
+- `src/machines/<machine>`: data, motion and shapes of one machine. Imports the core and the sources. Its `card.ts` is
+  what the home page says of it, and is on every page: the rest only loads on the page of the machine.
 - `src/machines/catalogue.ts`: the only place that names the machines. The pages, the build and the tests start from it.
 - `src/modelling`: solids for the shapes. Runs ahead of time only, `tools` turns the shapes into `public/models`.
 - `src/ui`: pages and components.

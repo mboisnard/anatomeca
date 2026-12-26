@@ -19,7 +19,7 @@
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:ui": "playwright test",
-    "size": "size-limit",
+    "size": "size-limit --config size-limit.config.ts",
     "links": "node tools/find-dead-links.ts"
   },
   "dependencies": {

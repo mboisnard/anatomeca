@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { chromium, type Page } from '@playwright/test';
 import { createServer } from 'vite';
-import { machines } from '../src/machines/catalogue.ts';
+import { catalogue } from '../src/machines/catalogue.ts';
 
 /** Takes the picture of each machine for the home page, from its own page: seen through, nothing selected. */
 const PORT = 5180;
@@ -13,7 +13,7 @@ await server.listen();
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 try {
   const page = await browser.newPage({ viewport: SIZE, reducedMotion: 'reduce' });
-  for (const { id } of machines) {
+  for (const { card: { id } } of catalogue) {
     await page.goto(`http://localhost:${PORT}/anatomeca/${id}/`);
     await page.getByRole('status').waitFor({ state: 'detached' });
     await page.getByLabel('See through').check();

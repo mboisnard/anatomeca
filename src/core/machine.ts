@@ -58,12 +58,18 @@ export interface Phases<Kind extends string = string> {
   chambers: readonly { name: Text; phaseAt: (state: MachineState) => Kind }[];
 }
 
-export interface Machine<PartId extends string = string, FactId extends string = string> {
+/** What the home page says of a machine. Every page of the site carries it: it stays a few lines long. */
+export interface MachineCard {
   id: string;
   name: Text;
-  /** The years of production. The citations of the summary prove them. */
-  period: string;
-  summary: Explanation;
+  /** The years of production, for a machine that has some. */
+  period?: string;
+  summary: Text;
+}
+
+export interface Machine<PartId extends string = string, FactId extends string = string> extends MachineCard {
+  /** What proves the summary and the period of the card. */
+  summaryCitations: Citations;
   principle: Explanation;
   /** What the model does not show, or shows without proof. */
   limits: readonly Text[];

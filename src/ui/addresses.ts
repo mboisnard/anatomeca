@@ -1,5 +1,5 @@
 import { LANGUAGES, type Language } from '../core/text.ts';
-import { machines } from '../machines/catalogue.ts';
+import { catalogue } from '../machines/catalogue.ts';
 
 /** English pages live at the root, the others under their language: `/` and `/fr/`. */
 const PREFIXES: Readonly<Record<Language, string>> = { en: '', fr: '/fr' };
@@ -19,6 +19,6 @@ export function machinePath(id: string, language: Language): string {
 
 /** Every address of the site, each built as its own HTML file. */
 export function allPaths(): string[] {
-  const pages = ['/', ...machines.map(({ id }) => machinePath(id, 'en'))];
+  const pages = ['/', ...catalogue.map(({ card }) => machinePath(card.id, 'en'))];
   return pages.flatMap((page) => LANGUAGES.map((language) => translatePath(page, language)));
 }
