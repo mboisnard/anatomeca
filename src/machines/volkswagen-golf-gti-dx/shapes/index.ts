@@ -3,6 +3,7 @@ import type { PartId } from '../parts.ts';
 import * as accessories from './accessories.ts';
 import * as bottomEnd from './bottom-end.ts';
 import * as castings from './castings.ts';
+import * as covers from './covers.ts';
 import { sparkPlug } from './ignition.ts';
 import * as timing from './timing.ts';
 import * as valvetrain from './valvetrain.ts';
@@ -18,7 +19,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'piston-pin': bottomEnd.pistonPin,
   'flywheel': bottomEnd.flywheel,
   'crankshaft-pulley': accessories.crankshaftPulley,
-  'oil-sump': castings.oilSump,
+  'oil-sump': covers.oilSump,
   'head-gasket': castings.headGasket,
   'cylinder-head': castings.cylinderHead,
   'camshaft': valvetrain.camshaft,
@@ -26,7 +27,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'valve-spring': valvetrain.valveSpring,
   'inlet-valve': valvetrain.inletValve,
   'exhaust-valve': valvetrain.exhaustValve,
-  'camshaft-cover': castings.camshaftCover,
+  'camshaft-cover': covers.camshaftCover,
   'spark-plug': sparkPlug,
   'timing-belt': timing.beltLink,
   'crankshaft-sprocket': timing.crankshaftSprocket,

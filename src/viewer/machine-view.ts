@@ -1,4 +1,4 @@
-import { Box3, Group, Raycaster, Sphere, Vector2, type Mesh, type Object3D } from 'three';
+import { Box3, Group, Raycaster, Sphere, Vector2, type Object3D } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Machine, MachineState } from '../core/machine.ts';
@@ -57,7 +57,7 @@ export class MachineView {
 
     const group = new Group();
     group.rotation.x = -machine.tilt;
-    group.add(...[...this.#parts.values()].map(({ mesh }) => mesh));
+    group.add(...[...this.#parts.values()].flatMap(({ meshes }) => meshes));
     this.#gas = machine.phases && new ChamberGas(machine.phases, stage.canvas);
     if (this.#gas) group.add(...this.#gas.meshes);
     stage.scene.add(group);
@@ -108,7 +108,8 @@ export class MachineView {
     ray.setFromCamera(new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2), this.#stage.camera);
     const hits = [...this.#parts]
       .filter(([, part]) => part.pickable)
-      .flatMap(([id, { mesh }]) => ray.intersectObject(mesh, false).map(({ distance }) => ({ id, distance })));
+      .flatMap(([id, { meshes }]) => (
+        ray.intersectObjects([...meshes], false).map(({ distance }) => ({ id, distance }))));
     return hits.sort((a, b) => a.distance - b.distance)[0]?.id ?? null;
   }
 
@@ -121,7 +122,7 @@ export class MachineView {
     this.#place(display);
     this.#stage.scene.updateMatrixWorld(true);
     const box = new Box3();
-    for (const { mesh } of this.#parts.values()) box.expandByObject(mesh);
+    for (const mesh of [...this.#parts.values()].flatMap(({ meshes }) => meshes)) box.expandByObject(mesh);
     return box.getBoundingSphere(new Sphere());
   }
 
@@ -138,12 +139,8 @@ function createParts(machine: Machine, models: Object3D, shade: Shade): Readonly
   const pose = machine.pose({ driveAngle: 0 });
   return new Map(Object.entries(machine.parts).map(([id, part]) => {
     const model = models.getObjectByName(id);
-    if (!isMesh(model)) throw new Error(`The file of ${machine.id} has no model for ${id}`);
+    if (!model) throw new Error(`The file of ${machine.id} has no model for ${id}`);
     const placements = pose[id];
     return [id, new PartMesh(part, model, Array.isArray(placements) ? placements.length : 1, shade)];
   }));
-}
-
-function isMesh(object: Object3D | undefined): object is Mesh {
-  return object !== undefined && 'isMesh' in object;
 }

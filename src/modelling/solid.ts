@@ -57,6 +57,10 @@ export function cylinderZ(radius: number, from: number, to: number, { x = 0, y =
   return Kernel.cylinder(to - from, radius, radius, ROUND).translate([x, y, from]);
 }
 
+export function coneZ([start, end]: readonly [number, number], from: number, to: number): Solid {
+  return Kernel.cylinder(to - from, start, end, ROUND).translate([0, 0, from]);
+}
+
 /** A part turned on a lathe around the vertical axis, from its half section. */
 export function turnedY(profile: readonly ProfilePoint[]): Solid {
   return Kernel.revolve(polygon(profile), ROUND).rotate([-90, 0, 0]);
@@ -86,23 +90,19 @@ export function toothedWheel(
   return plateX(outline, from, to);
 }
 
-/** A wire wound around the vertical axis, resting on y = 0. */
-export function coilY({ radius, wire, height, turns }: {
-  radius: number;
-  wire: number;
-  height: number;
-  turns: number;
-}): Solid {
-  const stepsPerTurn = 18;
-  const beads = Array.from({ length: Math.round(turns * stepsPerTurn) + 1 }, (_, i) => {
-    const angle = (i / stepsPerTurn) * 2 * Math.PI;
-    const rise = wire / 2 + (height - wire) * (i / (turns * stepsPerTurn));
-    return Kernel.cylinder(0.02, wire / 2, wire / 2, 8, true)
-      .translate([radius - wire / 2, 0, 0])
-      .rotate([0, (angle * 180) / Math.PI, 0])
-      .translate([0, rise, 0]);
-  });
-  return union(...beads.slice(1).map((bead, i) => hull(beads[i] ?? bead, bead)));
+/** A solid whose edges and corners are all rounded: the smallest one that holds a ball at each of these points. */
+export function pressed(corners: readonly Point[], radius: number): Solid {
+  const ball = Kernel.sphere(radius, 20);
+  return Kernel.hull(corners.map((corner) => ball.translate([...corner])));
+}
+
+/** A solid given by its skin: each triangle lists its corners against the clock, seen from outside. */
+export function fromTriangles(points: readonly Point[], triangles: readonly (readonly number[])[]): Solid {
+  return new Kernel(new kernel.Mesh({
+    numProp: 3,
+    vertProperties: Float32Array.from(points.flat()),
+    triVerts: Uint32Array.from(triangles.flat()),
+  }));
 }
 
 /** Distance to the skin of a casting, negative inside. */
@@ -110,7 +110,7 @@ export type Skin = (x: number, y: number, z: number) => number;
 
 /** A casting: soft skin, made of cells of the given size. Machined faces are then cut out of it. */
 export function casting(skin: Skin, [min, max]: readonly [Point, Point], cell: number): Solid {
-  return Kernel.levelSet(([x, y, z]) => -skin(x, y, z), { min: [...min], max: [...max] }, cell).simplify(0.2);
+  return Kernel.levelSet(([x, y, z]) => -skin(x, y, z), { min: [...min], max: [...max] }, cell).simplify(0.4);
 }
 
 /** Accepts an outline drawn in either direction. */

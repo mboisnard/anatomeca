@@ -1,3 +1,4 @@
+import { finish } from '../../../modelling/finish.ts';
 import {
   boxBetween,
   cylinderX,
@@ -204,13 +205,13 @@ export function alternatorHousing(): Solid {
   );
   return union(
     cylinderX(61, front, ring),
-    cylinderX(62.5, ring, ringEnd),
+    finish('steel', cylinderX(62.5, ring, ringEnd)),
     cylinderX(59, ringEnd, back),
     ear,
     topEar,
   )
     .subtract(union(inside, ...windows))
-    .add(union(...tieBolts))
+    .add(finish('steel', union(...tieBolts)))
     .subtract(union(
       cylinderX(8.6, front - 5, back + 5),
       cylinderX(5, front - 5, front + 15, { y: PIVOT }),
