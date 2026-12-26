@@ -11,7 +11,7 @@ export interface Placement {
   scale?: Vector;
 }
 
-type Material = 'cast-iron' | 'steel' | 'polished-steel' | 'aluminium' | 'brass' | 'copper' | 'rubber'
+export type Material = 'cast-iron' | 'steel' | 'polished-steel' | 'aluminium' | 'brass' | 'copper' | 'rubber'
   | 'black-plastic' | 'ceramic' | 'gasket' | 'painted-steel';
 
 export interface Part<FactId extends string = string, GroupId extends string = string> {

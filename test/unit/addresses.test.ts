@@ -1,8 +1,11 @@
 import { expect, test } from 'vitest';
+import { machines } from '../../src/machines/catalogue.ts';
 import { allPaths, languageOf, translatePath } from '../../src/ui/addresses.ts';
 
-test('the site opens in English and has its French pages under /fr/', () => {
-  expect(allPaths()).toEqual(['/', '/fr/']);
+test('every machine has its page in English at the root, and in French under /fr/', () => {
+  const machinePages = machines.flatMap(({ id }) => [`/${id}/`, `/fr/${id}/`]);
+
+  expect(allPaths()).toEqual(['/', '/fr/', ...machinePages]);
 });
 
 test.each([
