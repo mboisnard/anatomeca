@@ -30,6 +30,13 @@ export default {
       to: { path: '^src/machines/[^/]+/' },
     },
     {
+      name: 'every-page-only-carries-cards',
+      comment: 'The catalogue is on every page: it imports the cards, which import nothing, and loads the rest on demand',
+      severity: 'error',
+      from: { path: '^src/machines/(catalogue|[^/]+/card)\\.ts$' },
+      to: { path: '^src', pathNot: '^src/(core/|machines/[^/]+/card\\.ts$)', dynamic: false },
+    },
+    {
       name: 'modelling-knows-no-machine',
       comment: 'The solids serve the shapes of any machine',
       severity: 'error',

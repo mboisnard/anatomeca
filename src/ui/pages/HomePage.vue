@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
-import { machines } from '../../machines/catalogue.ts';
+import { catalogue } from '../../machines/catalogue.ts';
 import { machinePath } from '../addresses.ts';
 import SiteFooter from '../components/SiteFooter.vue';
 import SiteHeader from '../components/SiteHeader.vue';
@@ -21,13 +21,13 @@ usePageHead({ title: () => t(messages.tagline), description: () => t(messages.in
       <h1>{{ t(messages.tagline) }}</h1>
       <p class="intro">{{ t(messages.intro) }}</p>
       <ul>
-        <li v-for="machine in machines" :key="machine.id">
-          <RouterLink :to="machinePath(machine.id, language)">
-            <img :src="`${IMAGES}${machine.id}.webp`" alt="" width="1200" height="800">
+        <li v-for="{ card } in catalogue" :key="card.id">
+          <RouterLink :to="machinePath(card.id, language)">
+            <img :src="`${IMAGES}${card.id}.webp`" alt="" width="1200" height="800">
             <div>
-              <h2>{{ t(machine.name) }}</h2>
-              <p class="period">{{ machine.period }}</p>
-              <p>{{ t(machine.summary.text) }}</p>
+              <h2>{{ t(card.name) }}</h2>
+              <p v-if="card.period" class="period">{{ card.period }}</p>
+              <p>{{ t(card.summary) }}</p>
               <strong>{{ t(messages.openMachine) }}</strong>
             </div>
           </RouterLink>

@@ -2,19 +2,26 @@ import { existsSync } from 'node:fs';
 import { beforeAll, describe, expect, test } from 'vitest';
 import type { Machine, Placement } from '../../src/core/machine.ts';
 import type { Source } from '../../src/core/source.ts';
-import { machines } from '../../src/machines/catalogue.ts';
+import { catalogue } from '../../src/machines/catalogue.ts';
 import type { Solid } from '../../src/modelling/solid.ts';
 import { sources } from '../../src/sources.ts';
 import { toMatrix } from '../../src/viewer/placement.ts';
 import { toGlb } from '../../tools/glb.ts';
 import { solidsOf } from '../../tools/solids.ts';
 
+// Loaded before the tests are collected, since each machine names its own
+const machines = await Promise.all(catalogue.map(async ({ card, load }) => [card.id, card, await load()] as const));
+
 /** Every machine of the catalogue goes through these tests: a new one has nothing to add here. */
-describe.each(machines.map((machine) => [machine.id, machine] as const))('%s', (id, machine) => {
+describe.each(machines)('%s', (id, card, machine) => {
   let solids: ReadonlyMap<string, Solid>;
 
   beforeAll(async () => {
     solids = await solidsOf(machine);
+  });
+
+  test('opens from its own card', () => {
+    expect(machine).toMatchObject(card);
   });
 
   test('has a picture for the home page, made by node --run pictures', () => {

@@ -1,5 +1,13 @@
-import type { Machine } from '../core/machine.ts';
-import { volkswagenGolfGtiDx } from './volkswagen-golf-gti-dx/index.ts';
+import type { Machine, MachineCard } from '../core/machine.ts';
+import { volkswagenGolfGtiDxCard } from './volkswagen-golf-gti-dx/card.ts';
+
+interface CatalogueEntry {
+  card: MachineCard;
+  /** The whole machine is only fetched by the page that shows it. */
+  load: () => Promise<Machine>;
+}
 
 /** Every machine of the site, in the order the home page shows them. */
-export const machines: readonly Machine[] = [volkswagenGolfGtiDx];
+export const catalogue: readonly CatalogueEntry[] = [
+  { card: volkswagenGolfGtiDxCard, load: async () => (await import('./volkswagen-golf-gti-dx/index.ts')).volkswagenGolfGtiDx },
+];

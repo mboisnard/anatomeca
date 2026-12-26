@@ -1,6 +1,8 @@
+import { createHash } from 'node:crypto';
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4173;
+/** Each worktree has a port of its own: on a shared one, the tests of a branch would open the site of another. */
+const PORT = 20_000 + createHash('sha256').update(import.meta.dirname).digest().readUInt16BE() % 10_000;
 
 export default defineConfig({
   testDir: 'test/ui',
@@ -16,5 +18,5 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: { command: `vite preview --port ${PORT} --strictPort`, port: PORT, reuseExistingServer: !process.env.CI },
+  webServer: { command: `vite preview --port ${PORT} --strictPort`, port: PORT, reuseExistingServer: false },
 });
