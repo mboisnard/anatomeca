@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { toRadians } from '../../../src/core/angle.ts';
-import type { Placement, Vector } from '../../../src/core/machine.ts';
+import type { Placement } from '../../../src/core/machine.ts';
+import type { Vector } from '../../../src/core/vector.ts';
 import { facts } from '../../../src/machines/volkswagen-golf-gti-dx/facts.ts';
 import {
   alternatorAngle,
