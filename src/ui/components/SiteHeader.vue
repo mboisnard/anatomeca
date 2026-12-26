@@ -5,12 +5,17 @@ import { SITE_NAME } from '../site.ts';
 import { useLanguage } from '../use-language.ts';
 import LanguageSelector from './LanguageSelector.vue';
 
+const LOGO = `${import.meta.env.BASE_URL}favicon.svg`;
+
 const { language } = useLanguage();
 </script>
 
 <template>
   <header class="site-header">
-    <RouterLink class="name" :to="translatePath('/', language)">{{ SITE_NAME }}</RouterLink>
+    <RouterLink class="name" :to="translatePath('/', language)">
+      <img :src="LOGO" alt="" width="32" height="32">
+      {{ SITE_NAME }}
+    </RouterLink>
     <LanguageSelector />
   </header>
 </template>
@@ -26,6 +31,9 @@ const { language } = useLanguage();
 }
 
 .name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
