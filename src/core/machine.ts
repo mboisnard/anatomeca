@@ -44,8 +44,9 @@ export type Pose<PartId extends string = string> = Readonly<Partial<Record<PartI
 export interface Machine<PartId extends string = string, FactId extends string = string> {
   id: string;
   name: Text;
+  /** The years of production. The citations of the summary prove them. */
   period: string;
-  summary: Text;
+  summary: Explanation;
   principle: Explanation;
   /** What the model does not show, or shows without proof. */
   limits: readonly Text[];

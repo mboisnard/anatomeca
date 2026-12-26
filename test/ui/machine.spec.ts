@@ -97,12 +97,12 @@ test('a value leads to the document that proves it', async ({ page }) => {
 });
 
 test('a value read in an unofficial copy says that it must be confirmed', async ({ page }) => {
-  await openMachine(page, `${MACHINE}#inlet-valve`);
-  const valve = sheet(page, 'inlet-valve');
+  await openMachine(page, `${MACHINE}#piston-pin`);
+  const pin = sheet(page, 'piston-pin');
 
-  await valve.getByText('Published').first().click();
+  await pin.getByText('Published').first().click();
 
-  await expect(valve.getByText('To be confirmed').first()).toBeVisible();
+  await expect(pin.getByText('To be confirmed').first()).toBeVisible();
 });
 
 test('the home page leads to the machine', async ({ page }) => {
@@ -123,6 +123,6 @@ test.describe('without WebGL', () => {
     await page.goto(`${MACHINE}#piston`);
 
     await expect(page.getByRole('status')).toContainText('cannot be shown');
-    await expect(sheet(page, 'piston')).toContainText('push of the burning gases');
+    await expect(sheet(page, 'piston')).toContainText('push of the combustion');
   });
 });

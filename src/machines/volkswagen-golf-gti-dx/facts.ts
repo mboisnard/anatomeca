@@ -3,6 +3,8 @@ import { cite } from '../../sources.ts';
 
 const FORM_A = cite('fia-a-5096', 'p. 3');
 const FORM_N = cite('fia-n-5096', 'p. 3');
+const INLET_VALVE = cite('fia-a-5096', 'p. 4');
+const EXHAUST_VALVE = cite('fia-a-5096', 'p. 5');
 const MANUAL_BOTTOM_END = cite('vw-golf-manual', 'Repair Group 13');
 const MANUAL_HEAD = cite('vw-golf-manual', 'Repair Group 15');
 const MANUAL_IGNITION = cite('vw-golf-manual', 'Repair Group 28');
@@ -216,39 +218,39 @@ export const facts = {
     citations: [cite('fia-n-5096', 'p. 2')],
   },
   inletValveDiameter: {
-    label: { fr: 'Diamètre de la tête', en: 'Head diameter' },
-    value: 40,
+    label: { fr: 'Diamètre maximal de la tête', en: 'Largest head diameter' },
+    value: 40.1,
     unit: 'mm',
     basis: 'published',
-    citations: [MANUAL_HEAD],
+    citations: [INLET_VALVE],
   },
   inletValveLength: {
     label: { fr: 'Longueur', en: 'Length' },
     value: 98.7,
     unit: 'mm',
     basis: 'published',
-    citations: [MANUAL_HEAD],
+    citations: [INLET_VALVE],
   },
   exhaustValveDiameter: {
-    label: { fr: 'Diamètre de la tête', en: 'Head diameter' },
-    value: 33,
+    label: { fr: 'Diamètre maximal de la tête', en: 'Largest head diameter' },
+    value: 33.3,
     unit: 'mm',
     basis: 'published',
-    citations: [MANUAL_HEAD],
+    citations: [EXHAUST_VALVE],
   },
   exhaustValveLength: {
     label: { fr: 'Longueur', en: 'Length' },
     value: 98.5,
     unit: 'mm',
     basis: 'published',
-    citations: [MANUAL_HEAD],
+    citations: [EXHAUST_VALVE],
   },
   valveStemDiameter: {
     label: { fr: 'Diamètre de la queue', en: 'Stem diameter' },
-    value: 7.97,
+    value: 7.95,
     unit: 'mm',
     basis: 'published',
-    citations: [MANUAL_HEAD],
+    citations: [INLET_VALVE, EXHAUST_VALVE],
   },
   valveSpringDiameter: {
     label: { fr: 'Diamètre extérieur du grand ressort', en: 'Outer diameter of the large spring' },
@@ -265,7 +267,7 @@ export const facts = {
     citations: [cite('fia-n-5096', 'p. 4')],
   },
   valveSpringLength: {
-    label: { fr: 'Longueur du grand ressort sous 24,8\u00a0kg', en: 'Length of the large spring under 24.8 kg' },
+    label: { fr: 'Longueur maximale du grand ressort d’admission, sous 24,8\u00a0kg', en: 'Largest length of the large inlet spring, under 24.8 kg' },
     value: 32.6,
     unit: 'mm',
     basis: 'published',
@@ -293,28 +295,28 @@ export const facts = {
     citations: [FORM_N],
   },
   inletOpens: {
-    label: { fr: 'Ouverture, avant le point mort haut', en: 'Opens, before top dead centre' },
+    label: { fr: 'Ouverture avant le point mort haut, mesurée avec 1\u00a0mm de jeu', en: 'Opens before top dead centre, measured with 1 mm of clearance' },
     value: 6,
     unit: '°',
     basis: 'published',
     citations: [FORM_N],
   },
   inletCloses: {
-    label: { fr: 'Fermeture, après le point mort bas', en: 'Closes, after bottom dead centre' },
+    label: { fr: 'Fermeture après le point mort bas, mesurée avec 1\u00a0mm de jeu', en: 'Closes after bottom dead centre, measured with 1 mm of clearance' },
     value: 49,
     unit: '°',
     basis: 'published',
     citations: [FORM_N],
   },
   exhaustOpens: {
-    label: { fr: 'Ouverture, avant le point mort bas', en: 'Opens, before bottom dead centre' },
+    label: { fr: 'Ouverture avant le point mort bas, mesurée avec 1\u00a0mm de jeu', en: 'Opens before bottom dead centre, measured with 1 mm of clearance' },
     value: 45,
     unit: '°',
     basis: 'published',
     citations: [FORM_N],
   },
   exhaustCloses: {
-    label: { fr: 'Fermeture, après le point mort haut', en: 'Closes, after top dead centre' },
+    label: { fr: 'Fermeture après le point mort haut, mesurée avec 1\u00a0mm de jeu', en: 'Closes after top dead centre, measured with 1 mm of clearance' },
     value: 8,
     unit: '°',
     basis: 'published',
@@ -371,7 +373,10 @@ export const facts = {
     unit: 'teeth',
     basis: 'estimated',
     tolerance: 1,
-    reason: PARTS_CATALOGUES_ONLY,
+    reason: {
+      fr: 'Relevé dans un catalogue de pièces, pour des moteurs Volkswagen proches. Rien ne prouve encore que c’est aussi celui du DX.',
+      en: 'Read in a parts catalogue, for related Volkswagen engines. Nothing proves yet that the DX has the same.',
+    },
   },
   camshaftSprocketTeeth: {
     label: { fr: 'Dents de la roue d’arbre à cames', en: 'Teeth of the camshaft sprocket' },

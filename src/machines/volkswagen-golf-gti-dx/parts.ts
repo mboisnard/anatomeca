@@ -56,16 +56,16 @@ export const parts = {
     group: 'bottom-end',
     role: {
       text: {
-        fr: 'Ces cinq pièces boulonnées sous le bloc maintiennent le vilebrequin. Elles portent la moitié basse des coussinets, où un film d’huile évite le contact.',
+        fr: 'Ces cinq pièces boulonnées sous le bloc maintiennent le vilebrequin. Elles portent la moitié basse des coussinets, alimentés en huile.',
         en: 'These five pieces bolted under the block hold the crankshaft. They carry the lower half of the bearings, fed with oil.',
       },
-      citations: [cite('us-army-tm-9-8000', 'p. 3-22')],
+      citations: [cite('us-army-tm-9-8000', 'p. 3-22'), cite('fia-a-5096', 'p. 3')],
     },
     facts: ['mainJournalDiameter'],
     furtherReading: cite('us-army-tm-9-8000', 'p. 3-22'),
     simplification: {
-      fr: 'Les coussinets, épais de quelques millimètres, ne sont pas dessinés.',
-      en: 'The bearing shells, a few millimetres thick, are not drawn.',
+      fr: 'Les coussinets ne sont pas dessinés.',
+      en: 'The bearing shells are not drawn.',
     },
     material: 'cast-iron',
     explode: [0, -260, 0],
@@ -94,10 +94,10 @@ export const parts = {
     group: 'bottom-end',
     role: {
       text: {
-        fr: 'Il reçoit la poussée des gaz brûlés et la transmet à la bielle. Le creux de sa tête fait partie de la chambre de combustion.',
-        en: 'It takes the push of the burning gases and passes it to the connecting rod. The bowl in its crown is part of the combustion chamber.',
+        fr: 'Il reçoit la poussée de la combustion et la transmet à la bielle. Le creux de sa tête fait partie de la chambre de combustion.',
+        en: 'It takes the push of the combustion and passes it to the connecting rod. The bowl in its crown is part of the combustion chamber.',
       },
-      citations: [cite('us-army-tm-9-8000', 'p. 2-2'), cite('fia-n-5096', 'p. 2')],
+      citations: [cite('us-army-tm-9-8000', 'p. 3-8'), cite('fia-n-5096', 'p. 2')],
     },
     facts: ['pistonDiameter', 'compressionHeight', 'stroke', 'pistonMass'],
     furtherReading: cite('kolbenschmidt-pistons', 'p. 10-24'),
@@ -120,8 +120,8 @@ export const parts = {
     },
     failure: {
       text: {
-        fr: 'Les segments évacuent environ 70\u00a0% de la chaleur reçue par le piston. Sans eux, il gripperait ou fondrait en quelques minutes.',
-        en: 'The rings carry away about 70% of the heat taken by the piston. Without them it would seize or melt within minutes.',
+        fr: 'Selon Motorservice, les segments évacuent environ 70\u00a0% de la chaleur reçue par le piston. Sans eux, il gripperait ou fondrait en quelques minutes.',
+        en: 'According to Motorservice, the rings carry away about 70% of the heat taken by the piston. Without them it would seize or melt within minutes.',
       },
       citations: [cite('motorservice-rings', 'p. 6-7')],
     },
@@ -203,10 +203,10 @@ export const parts = {
     group: 'bottom-end',
     role: {
       text: {
-        fr: 'Ce bac en tôle ferme le bas du moteur et sert de réserve d’huile.',
-        en: 'This pressed steel tray closes the bottom of the engine and stores its oil.',
+        fr: 'Ce bac ferme le bas du moteur et sert de réserve d’huile.',
+        en: 'This tray closes the bottom of the engine and stores its oil.',
       },
-      citations: [cite('us-army-tm-9-8000', 'p. 3-2')],
+      citations: [cite('us-army-tm-9-8000', 'p. 3-2'), cite('fia-a-5096', 'p. 5')],
     },
     facts: [],
     furtherReading: cite('us-army-tm-9-8000', 'p. 8-1 to 8-14'),
@@ -223,7 +223,7 @@ export const parts = {
     group: 'head',
     role: {
       text: {
-        fr: 'Serré entre le bloc et la culasse, il retient la pression de la combustion. Ses trous laissent passer l’eau et l’huile d’une pièce à l’autre, sans les mélanger.',
+        fr: 'Serré entre le bloc et la culasse, il retient la pression de la combustion. Ses trous laissent passer l’eau et l’huile d’une pièce à l’autre.',
         en: 'Clamped between the block and the head, it holds the pressure of the combustion. Its holes let coolant and oil pass from one to the other.',
       },
       citations: [cite('us-army-tm-9-8000', 'p. 3-4')],
@@ -265,7 +265,7 @@ export const parts = {
         fr: 'Chacun de ses huit lobes pousse une soupape au bon moment. Il fait un tour quand le vilebrequin en fait deux.',
         en: 'Each of its eight lobes pushes a valve at the right moment. It turns once while the crankshaft turns twice.',
       },
-      citations: [cite('us-army-tm-9-8000', 'p. 3-29'), cite('us-army-tm-9-8000', 'p. 3-31')],
+      citations: [cite('us-army-tm-9-8000', 'p. 3-29'), cite('us-army-tm-9-8000', 'p. 3-31'), cite('fia-a-5096', 'p. 4-5')],
     },
     facts: ['camLift', 'camBaseDiameter', 'camJournalDiameter'],
     furtherReading: cite('fia-n-5096', 'p. 3'),
@@ -303,7 +303,7 @@ export const parts = {
         fr: 'Ils referment la soupape et la gardent fermée. Il y en a deux par soupape, l’un dans l’autre.',
         en: 'They close the valve and keep it closed. Each valve has two, one inside the other.',
       },
-      citations: [cite('us-army-tm-9-8000', 'p. 3-28'), cite('fia-n-5096', 'p. 4')],
+      citations: [cite('us-army-tm-9-8000', 'p. 2-7'), cite('us-army-tm-9-8000', 'p. 3-28'), cite('fia-n-5096', 'p. 4')],
     },
     facts: ['valveSpringDiameter', 'valveSpringWire', 'valveSpringLength'],
     furtherReading: cite('us-army-tm-9-8000', 'p. 3-28'),
@@ -322,7 +322,7 @@ export const parts = {
         fr: 'Elle s’ouvre pour laisser entrer l’air et l’essence. Plus grande que celle d’échappement, elle est refroidie par le mélange qui passe.',
         en: 'It opens to let air and fuel in. Larger than the exhaust valve, it is cooled by the mixture that flows past.',
       },
-      citations: [cite('us-army-tm-9-8000', 'p. 2-2'), cite('us-army-tm-9-8000', 'p. 3-27'), cite('vw-golf-manual', 'Repair Group 15')],
+      citations: [cite('us-army-tm-9-8000', 'p. 2-4'), cite('us-army-tm-9-8000', 'p. 3-27'), cite('fia-a-5096', 'p. 4-5')],
     },
     facts: ['inletValveDiameter', 'inletValveLength', 'valveStemDiameter', 'inletOpens', 'inletCloses'],
     furtherReading: cite('mahle-damage', 'p. 86-105'),
@@ -338,10 +338,10 @@ export const parts = {
     group: 'head',
     role: {
       text: {
-        fr: 'Elle s’ouvre pour laisser sortir les gaz brûlés. C’est l’une des pièces les plus chaudes, elle peut dépasser 700\u00a0°C.',
-        en: 'It opens to let the burnt gases out. It is one of the hottest parts and can exceed 700 °C.',
+        fr: 'Elle s’ouvre pour laisser sortir les gaz brûlés. Exposée à une chaleur intense, elle peut dépasser 700\u00a0°C.',
+        en: 'It opens to let the burnt gases out. Under intense heat, it can exceed 700 °C.',
       },
-      citations: [cite('us-army-tm-9-8000', 'p. 3-27')],
+      citations: [cite('us-army-tm-9-8000', 'p. 2-4'), cite('us-army-tm-9-8000', 'p. 3-27')],
     },
     facts: ['exhaustValveDiameter', 'exhaustValveLength', 'valveStemDiameter', 'exhaustOpens', 'exhaustCloses'],
     furtherReading: cite('mahle-damage', 'p. 86-105'),
@@ -360,10 +360,10 @@ export const parts = {
         fr: 'Il protège l’arbre à cames et retient l’huile qui le lubrifie. Le bouchon sert à remplir le moteur d’huile.',
         en: 'It protects the camshaft and keeps its oil in. The cap is where oil is poured into the engine.',
       },
-      citations: [cite('fia-a-5096', 'photos C and D')],
+      citations: [cite('fia-a-5096', 'photos C to E')],
     },
     facts: [],
-    furtherReading: cite('fia-a-5096', 'photos C and D'),
+    furtherReading: cite('fia-a-5096', 'photos C to E'),
     simplification: {
       fr: 'Dessiné d’après les photos du formulaire FIA. Sa fonction est déduite de sa place.',
       en: 'Drawn from the photos of the FIA form. Its function is deduced from its place.',
@@ -479,7 +479,7 @@ export const parts = {
     group: 'timing',
     role: {
       text: {
-        fr: 'Il appuie sur le dos de la courroie pour la garder tendue et l’empêcher de sauter une dent.',
+        fr: 'Il appuie sur le dos de la courroie pour la garder tendue et l’empêcher de glisser sur les roues dentées.',
         en: 'It presses on the back of the belt to keep it tight and stop it from slipping on the sprockets.',
       },
       citations: [cite('us-army-tm-9-8000', 'p. 3-30')],
@@ -487,8 +487,8 @@ export const parts = {
     facts: ['tensionerRadius', 'tensionerHeight'],
     furtherReading: cite('ntn-snr-timing', 'p. 7-8'),
     simplification: {
-      fr: 'Sa position est calculée pour que la courroie soit juste tendue.',
-      en: 'Its position is computed so that the belt is exactly tight.',
+      fr: 'Sa hauteur est lue sur des photos. Son écart sur le côté est calculé pour que la courroie soit juste tendue.',
+      en: 'Its height is read on photos. Its sideways offset is computed so that the belt is exactly tight.',
     },
     material: 'steel',
     explode: [-340, 0, 0],
