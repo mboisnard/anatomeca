@@ -14,7 +14,7 @@ named machine to a source the visitor can open. That proof is what this project 
    method shown. `estimated`: our judgement, with its reason and tolerance. The visitor reads which one it is without a
    click.
 4. **No document, no machine.** A machine enters the collection only when enough reliable documents describe it.
-5. **French and English are equals.** The same pages, the same depth.
+5. **French and English are equals.** The site opens in English, and each page has its French twin with the same depth.
 6. **Smooth on a phone.** The budgets below fail the build.
 
 ## What a visitor does

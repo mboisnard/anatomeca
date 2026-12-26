@@ -1,10 +1,13 @@
 import { expect, expectAccessible, test } from './page.ts';
 
-const HOME = { fr: 'L’anatomie des machines', en: 'The anatomy of machines' };
+const HOME = [
+  { address: '', language: 'en', title: 'The anatomy of machines' },
+  { address: 'fr/', language: 'fr', title: 'L’anatomie des machines' },
+];
 
-for (const [language, title] of Object.entries(HOME)) {
+for (const { address, language, title } of HOME) {
   test(`the home page in ${language} is served as its own accessible page`, async ({ page }) => {
-    const response = await page.goto(`${language}/`);
+    const response = await page.goto(address);
 
     expect(response?.status()).toBe(200);
     expect(await response?.text()).toContain(title);
@@ -14,20 +17,14 @@ for (const [language, title] of Object.entries(HOME)) {
   });
 }
 
-test('the root offers both languages', async ({ page }) => {
+test('the selector switches the page to French and back', async ({ page }) => {
   await page.goto('');
-  await expectAccessible(page);
 
   await page.getByRole('link', { name: 'Français' }).click();
-
   await expect(page).toHaveURL(/\/anatomeca\/fr\/$/);
-});
-
-test('a page switches to the same page in the other language', async ({ page }) => {
-  await page.goto('fr/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
 
   await page.getByRole('link', { name: 'English' }).click();
-
-  await expect(page).toHaveURL(/\/anatomeca\/en\/$/);
+  await expect(page).toHaveURL(/\/anatomeca\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });

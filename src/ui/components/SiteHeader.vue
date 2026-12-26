@@ -1,24 +1,17 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { RouterLink, useRoute } from 'vue-router';
-import { messages } from '../messages.ts';
+import { RouterLink } from 'vue-router';
+import { translatePath } from '../addresses.ts';
 import { SITE_NAME } from '../site.ts';
 import { useLanguage } from '../use-language.ts';
+import LanguageSelector from './LanguageSelector.vue';
 
-const route = useRoute();
-const { language, otherLanguage, t } = useLanguage();
-const samePage = computed(() => ({
-  path: route.path.replace(`/${language.value}/`, `/${otherLanguage.value}/`),
-  hash: route.hash,
-}));
+const { language } = useLanguage();
 </script>
 
 <template>
   <header class="site-header">
-    <RouterLink class="name" :to="`/${language}/`">{{ SITE_NAME }}</RouterLink>
-    <RouterLink :to="samePage" :lang="otherLanguage" :hreflang="otherLanguage">
-      {{ t(messages.switchLanguage) }}
-    </RouterLink>
+    <RouterLink class="name" :to="translatePath('/', language)">{{ SITE_NAME }}</RouterLink>
+    <LanguageSelector />
   </header>
 </template>
 

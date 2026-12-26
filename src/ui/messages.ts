@@ -17,5 +17,5 @@ export const messages = {
     fr: 'Projet indépendant, sans lien avec les constructeurs cités.',
     en: 'An independent project, not affiliated with the manufacturers it names.',
   },
-  switchLanguage: { fr: 'English', en: 'Français' },
+  language: { fr: 'Langue', en: 'Language' },
 } as const satisfies Record<string, Text>;
