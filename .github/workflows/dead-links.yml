@@ -1,0 +1,49 @@
+# Decision 0004 keeps the network out of the pull requests: the links are checked here, once a week.
+name: Dead links
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  report:
+    name: Report the documents that are gone
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up
+        uses: $/.github/actions/setup
+
+      - name: Find the dead links
+        run: node --run links > dead-links.md
+
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          LABEL: dead-link
+        run: |
+          [[ -s dead-links.md ]] || exit 0
+          { echo 'These documents no longer answer. Each needs a new address, or another proof.'; echo; cat dead-links.md; } > body.md
+          gh label create "$LABEL" --description 'A cited document is gone' --force
+          issue=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [[ -n "$issue" ]]; then
+            gh issue edit "$issue" --body-file body.md
+          else
+            gh issue create --title 'Replace the dead links' --label "$LABEL" --body-file body.md
+          fi

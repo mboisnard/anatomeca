@@ -14,6 +14,7 @@ node --run models        # the 3D files, which dev and build also make
 node --run pictures      # the picture of each machine on the home page, after its look changed
 node --run dev           # http://localhost:5173/anatomeca/
 node --run build && node --run size && node --run test:ui   # the built site, its budgets, the browser tests
+node --run links         # the cited documents that no longer answer, which a weekly job reports
 git config core.hooksPath .githooks                        # once per clone
 ```
 

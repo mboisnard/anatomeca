@@ -19,7 +19,8 @@
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:ui": "playwright test",
-    "size": "size-limit"
+    "size": "size-limit",
+    "links": "node tools/find-dead-links.ts"
   },
   "dependencies": {
     "@unhead/vue": "3.5.5",
