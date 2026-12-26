@@ -20,6 +20,11 @@ const NO_MACHINE_WORD = {
   selector: 'Identifier[name=/engine|motor|cylinder|piston|crank|camshaft|valve|gearbox|locomotive/i]',
   message: 'This layer shows any machine: say machine, part or driveAngle, and leave this word to src/machines',
 };
+// 0, 1 and 2 are left for plain formulas, such as half a stroke
+const NO_BARE_NUMBER = {
+  selector: 'Literal[raw=/^(?![012]$)[0-9.]/]',
+  message: 'A dimension comes from facts.ts, where it carries its proof',
+};
 
 export default defineConfig(
   { ignores: ['dist/', 'public/', 'playwright-report/', 'test-results/'] },
@@ -90,6 +95,10 @@ export default defineConfig(
     files: ['src/core/**', 'src/viewer/**', 'src/ui/**/*.ts'],
     ignores: ['src/core/mechanisms/**'],
     rules: { 'no-restricted-syntax': ['error', NO_DEFAULT_EXPORT, NO_MACHINE_WORD] },
+  },
+  {
+    files: ['src/machines/*/{layout,motion}.ts'],
+    rules: { 'no-restricted-syntax': ['error', NO_DEFAULT_EXPORT, NO_BARE_NUMBER] },
   },
   { files: ['test/{unit,harness}/**'], ...vitest.configs.recommended },
   { files: ['test/ui/**'], ...playwright.configs['flat/recommended'] },
