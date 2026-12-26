@@ -384,3 +384,12 @@ export const exhaustLift: FactTable = {
     [105, 0],
   ],
 };
+
+export const firing: FactTable = {
+  label: {
+    fr: 'Allumage\u00a0: cylindre et angle du vilebrequin (°), dans l’ordre 1-3-4-2 à partir de la courroie',
+    en: 'Firing: cylinder and crankshaft angle (°), in the order 1-3-4-2 from the belt end',
+  },
+  citations: [cite('vw-golf-manual', 'Repair Groups 10 and 13')],
+  points: [[1, 0], [3, 180], [4, 360], [2, 540]],
+};

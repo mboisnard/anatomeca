@@ -6,7 +6,7 @@ import { sources } from '../../src/sources.ts';
 
 const registry: Readonly<Record<string, Source>> = sources;
 const facts = Object.entries<Fact>(golf.facts);
-const tables: FactTable[] = [golf.inletLift, golf.exhaustLift];
+const tables: FactTable[] = [golf.inletLift, golf.exhaustLift, golf.firing];
 
 function citedBy(fact: Fact): string[] {
   return fact.basis === 'estimated' ? [] : fact.citations.map(({ source }) => source);

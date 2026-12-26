@@ -1,0 +1,56 @@
+import { toDegrees, toRadians, wrapAngle } from '../../core/angle.ts';
+import { curveThrough } from '../../core/mechanisms/curve.ts';
+import { sliderHeight } from '../../core/mechanisms/slider-crank.ts';
+import { exhaustLift, facts, firing, inletLift } from './facts.ts';
+
+export type ValveKind = 'inlet' | 'exhaust';
+
+const TURN = 2 * Math.PI;
+/** A four-stroke engine is back in place after two turns. */
+const CYCLE = 2 * TURN;
+
+const CRANK = { crankRadius: facts.stroke.value / 2, rodLength: facts.rodLength.value };
+const CAMSHAFT_RATIO = facts.crankshaftSprocketTeeth.value / facts.camshaftSprocketTeeth.value;
+const FIRING_ANGLES = new Map(firing.points.map(([cylinder, degrees]) => [cylinder, toRadians(degrees)]));
+
+/** A lobe peaks halfway between the opening and the closing of its valve. Angles start when the cylinder fires. */
+const VALVES = {
+  exhaust: {
+    peak: (Math.PI - toRadians(facts.exhaustOpens.value) + TURN + toRadians(facts.exhaustCloses.value)) / 2,
+    lift: curveThrough(exhaustLift.points),
+    clearance: facts.exhaustClearance.value,
+  },
+  inlet: {
+    peak: (TURN - toRadians(facts.inletOpens.value) + TURN + Math.PI + toRadians(facts.inletCloses.value)) / 2,
+    lift: curveThrough(inletLift.points),
+    clearance: facts.inletClearance.value,
+  },
+};
+
+/** How far a cylinder is in its own cycle: 0 when it fires. Cylinder 1 fires when the drive angle is 0. */
+function cylinderAngle(cylinder: number, driveAngle: number): number {
+  const firingAngle = FIRING_ANGLES.get(cylinder);
+  if (firingAngle === undefined) throw new RangeError(`No cylinder ${cylinder}`);
+  return driveAngle - firingAngle;
+}
+
+/** From the axis of the crankshaft to the pin of the piston, in millimetres. */
+export function pistonPinHeight(cylinder: number, driveAngle: number): number {
+  return sliderHeight(CRANK, cylinderAngle(cylinder, driveAngle));
+}
+
+export function camshaftAngle(driveAngle: number): number {
+  return driveAngle * CAMSHAFT_RATIO;
+}
+
+/** What the lobe pushes, in millimetres. */
+export function lobeLift(kind: ValveKind, cylinder: number, driveAngle: number): number {
+  const { lift, peak } = VALVES[kind];
+  const fromPeak = wrapAngle(cylinderAngle(cylinder, driveAngle) - peak, CYCLE);
+  return lift(Math.abs(toDegrees(camshaftAngle(fromPeak))));
+}
+
+/** How far the valve is open: the lobe first takes up the clearance. */
+export function valveLift(kind: ValveKind, cylinder: number, driveAngle: number): number {
+  return Math.max(0, lobeLift(kind, cylinder, driveAngle) - VALVES[kind].clearance);
+}
