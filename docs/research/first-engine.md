@@ -128,7 +128,7 @@ The two tables agree: 10.8 mm of lobe minus 1 mm of clearance gives the 9.8 mm p
 | Ratio | 44 : 22 = 2 : 1, as a four-stroke requires | S6 p. 2-7 for the principle | D |
 | Belt length, pitch diameters | 1152.5 mm; crank 66.7 mm; cam 133.4 mm | teeth × 9.525 (÷ π) | D from W |
 | **Intermediate shaft sprocket teeth** | – | – | **NF** |
-| V-belt | 9.5 × 950 mm, part 050 903 137, for cars without power steering or air conditioning | [Mecatechnic](https://www.mecatechnic.com/de-DE/p/riemen-fur-lichtmaschine-und-wasserpumpe-10-x-950-mm_GC35600), retailer page, opened; sold there as 10 × 950 | W, rank C |
+| V-belt | 9.5 × 950 mm, part 050 903 137, listed for the Golf I 1.8 GTI, DX, 08/82–12/83 | [Der Ersatzteile-Profi](https://www.der-ersatzteile-profi.de/artikel/keilriemen-a1046479), retailer page, opened; its details give a width of 10 mm. [Mecatechnic](https://www.mecatechnic.com/de-DE/p/riemen-fur-lichtmaschine-und-wasserpumpe-10-x-950-mm_GC35600) sells it as 10 × 950, for 8-valve engines without power steering | W, rank C |
 | Coolant pump pulley, V-belt | Ø 133 mm at the edge, 26 mm deep, DX in the list of engine codes | [Heritage Parts Centre](https://www.heritagepartscentre.com/uk/026121031f-water-pump-pulley-for-1-6-1-8-engines.html), retailer page, opened | W, rank C |
 | Crankshaft and alternator pulleys, V-belt | ≈ 133 and 70 mm at the edge | read on photos C and D of S1 p.11, at the scale of the block | Estimate |
 | Alternator axis | ≈ 199 mm above the crankshaft, 190 mm to the front | height read on photo D, offset computed from the length of the V-belt; S4 fig. V13-0790 gives the same offset | Estimate |
@@ -376,7 +376,7 @@ Blocked or dead: pipercams catalogue page (403), TheSamba worksheet (403), Volks
 3. **Does a broken belt bend valves?** The workshop manual warns against turning the camshaft with a piston at TDC only for the 1.6 (EG), not for DX. A US text for the related JH engine calls it an "interference design". Do not state either for DX.
 4. **"Big end" of 54 mm** in the English FIA text is a mistranslation: it is the main journal. Rod journals are 47.8.
 
-**Not found**: intermediate sprocket tooth count; a document of the manufacturer for the V-belt and its three pulleys; DX ignition advance curve; flywheel outer diameter and ring-gear teeth; materials of camshaft, valves and bearings; official deck height; a DX-specific source for rotation direction; EA211 rod length.
+**Not found**: intermediate sprocket tooth count; a document of the manufacturer that ties the V-belt and its three pulleys to the DX (Volkswagen Classic Parts lists several such pulleys with overall sizes, without saying which one is for the DX); DX ignition advance curve; flywheel outer diameter and ring-gear teeth; materials of camshaft, valves and bearings; official deck height; a DX-specific source for rotation direction; EA211 rod length.
 
 **Weak, rank C only**: 88 mm bore spacing; belt and sprocket tooth counts; V-belt length and coolant pump pulley; rotation direction.
 
