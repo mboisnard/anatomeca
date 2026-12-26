@@ -9,6 +9,12 @@
   /* The blue a machinist marks a part with: what is selected or can be acted on, and nothing else */
   --accent: #1c3fd0;
   --on-accent: #fff;
+
+  /* What fills a chamber, in the 3D view and in the page */
+  --tone-fresh: #58b5c0;
+  --tone-squeezed: #1d7684;
+  --tone-burning: #ff7a18;
+  --tone-spent: #8a7f74;
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
   --space-s: 0.75rem;

@@ -2,6 +2,7 @@ import { Box3, Group, Raycaster, Sphere, Vector2, type Mesh, type Object3D } fro
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Machine, MachineState } from '../core/machine.ts';
+import { ChamberGas } from './chamber-gas.ts';
 import type { Shade } from './contact-shade.ts';
 import { PartMesh } from './part-mesh.ts';
 import { Stage } from './stage.ts';
@@ -30,6 +31,7 @@ export class MachineView {
   readonly #machine: Machine;
   readonly #stage: Stage;
   readonly #parts: ReadonlyMap<string, PartMesh>;
+  readonly #gas: ChamberGas | undefined;
   readonly #assembled: Sphere;
   readonly #apart: Sphere;
   readonly #listening = new AbortController();
@@ -56,6 +58,8 @@ export class MachineView {
     const group = new Group();
     group.rotation.x = -machine.tilt;
     group.add(...[...this.#parts.values()].map(({ mesh }) => mesh));
+    this.#gas = machine.phases && new ChamberGas(machine.phases, stage.canvas);
+    if (this.#gas) group.add(...this.#gas.meshes);
     stage.scene.add(group);
 
     this.#apart = this.#measure({ ...display, explosion: 1 });
@@ -73,6 +77,7 @@ export class MachineView {
       part.selected = id === selected;
       part.seenThrough = seeThrough || hidden;
     }
+    this.#gas?.show(display.state, explosion === 0 && (seeThrough || hidden));
     if (explosion !== this.#shown.explosion) this.#stage.follow(this.#sphereAt(explosion));
     this.#shown = display;
     this.#stage.draw();
@@ -81,6 +86,7 @@ export class MachineView {
   dispose(): void {
     this.#listening.abort();
     for (const part of this.#parts.values()) part.dispose();
+    this.#gas?.dispose();
     this.#stage.dispose();
   }
 

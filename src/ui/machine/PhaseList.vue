@@ -2,6 +2,7 @@
 import type { Phases } from '../../core/machine.ts';
 import { useLanguage } from '../use-language.ts';
 import SourceReference from './SourceReference.vue';
+import ToneMark from './ToneMark.vue';
 
 const { phases } = defineProps<{ phases: Phases }>();
 
@@ -13,7 +14,7 @@ const { t } = useLanguage();
     <h3>{{ t(phases.label) }}</h3>
     <dl>
       <template v-for="(kind, id) in phases.kinds" :key="id">
-        <dt>{{ t(kind.name) }}</dt>
+        <dt><ToneMark :tone="kind.tone" /> {{ t(kind.name) }}</dt>
         <dd>{{ t(kind.text) }}</dd>
       </template>
     </dl>
