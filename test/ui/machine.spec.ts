@@ -48,6 +48,17 @@ test('a visitor turns the machine by its angle, pulls it apart and sees through 
   expect((await stillImage(page)).equals(seenThrough)).toBe(false);
 });
 
+test('the strokes follow the angle, in words', async ({ page }) => {
+  await openMachine(page);
+  const strokes = page.getByRole('list', { name: 'The four strokes' }).getByRole('listitem');
+
+  await page.getByLabel('Crankshaft angle').fill('90');
+  await expect(strokes).toHaveText([/1\s*Power/, /2\s*Exhaust/, /3\s*Compression/, /4\s*Intake/]);
+
+  await page.getByLabel('Crankshaft angle').fill('270');
+  await expect(strokes).toHaveText([/1\s*Exhaust/, /2\s*Intake/, /3\s*Power/, /4\s*Compression/]);
+});
+
 test('the machine runs and stops where it is', async ({ page }) => {
   await openMachine(page);
   const angle = page.getByLabel('Crankshaft angle');

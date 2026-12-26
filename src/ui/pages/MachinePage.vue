@@ -7,6 +7,8 @@ import FactRow from '../machine/FactRow.vue';
 import MachineControls from '../machine/MachineControls.vue';
 import MachineStage from '../machine/MachineStage.vue';
 import PartList from '../machine/PartList.vue';
+import PhaseList from '../machine/PhaseList.vue';
+import PhaseStrip from '../machine/PhaseStrip.vue';
 import SourceList from '../machine/SourceList.vue';
 import SourceReference from '../machine/SourceReference.vue';
 import { useDrive } from '../machine/use-drive.ts';
@@ -42,6 +44,7 @@ function start(): void {
   <SiteHeader />
   <main>
     <div class="stage">
+      <PhaseStrip v-if="machine.phases" :phases="machine.phases" :state="display.state" />
       <MachineStage :machine="machine" :display="display" @ready="start" @select="select" />
       <MachineControls
         v-model:running="running"
@@ -68,6 +71,7 @@ function start(): void {
       <p v-for="(citation, i) in machine.principle.citations" :key="i" class="note">
         <SourceReference :citation="citation" />
       </p>
+      <PhaseList v-if="machine.phases" :phases="machine.phases" />
 
       <h2>{{ t(messages.parts) }}</h2>
       <p class="note">{{ t(messages.partsHint) }}</p>
@@ -95,8 +99,8 @@ main {
 .stage {
   position: sticky;
   top: 0;
-  display: grid;
-  grid-template-rows: 1fr auto;
+  display: flex;
+  flex-direction: column;
   height: calc(100dvh - var(--header-height));
 }
 

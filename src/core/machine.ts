@@ -1,5 +1,5 @@
 import type { Explanation, Fact, FactTable } from './fact.ts';
-import type { Citation } from './source.ts';
+import type { Citation, Citations } from './source.ts';
 import type { Text } from './text.ts';
 
 export type Vector = readonly [x: number, y: number, z: number];
@@ -43,6 +43,21 @@ export interface MachineState {
 /** Where each part is. A part that is absent stays where it was modelled, a list places several copies. */
 export type Pose<PartId extends string = string> = Readonly<Partial<Record<PartId, Placement | readonly Placement[]>>>;
 
+/** What several chambers do in turn, such as the strokes of an engine. */
+export interface Phases<Kind extends string = string> {
+  label: Text;
+  kinds: Readonly<Record<Kind, {
+    name: Text;
+    text: Text;
+    /** The one that moves the machine. */
+    drives?: boolean;
+  }>>;
+  citations: Citations;
+  /** How the view simplifies them. */
+  note: Text;
+  chambers: readonly { name: Text; phaseAt: (state: MachineState) => Kind }[];
+}
+
 export interface Machine<PartId extends string = string, FactId extends string = string> {
   id: string;
   name: Text;
@@ -63,6 +78,7 @@ export interface Machine<PartId extends string = string, FactId extends string =
     /** The angle after which the machine looks the same, in radians. */
     cycle: number;
   };
+  phases?: Phases;
   /** How the machine leans once installed, in radians around its main axis. */
   tilt: number;
   pose: (state: MachineState) => Pose<PartId>;

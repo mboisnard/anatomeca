@@ -5,6 +5,7 @@ import { exhaustLift, facts, firing, inletLift } from './facts.ts';
 import { CYCLE } from './motion.ts';
 import { groups, parts } from './parts.ts';
 import { pose } from './pose.ts';
+import { strokes } from './strokes.ts';
 
 export const volkswagenGolfGtiDx = defineMachine({
   id: 'volkswagen-golf-gti-dx',
@@ -40,6 +41,7 @@ export const volkswagenGolfGtiDx = defineMachine({
   groups,
   parts,
   drive: { label: { fr: 'Angle du vilebrequin', en: 'Crankshaft angle' }, cycle: CYCLE },
+  phases: strokes,
   tilt: toRadians(facts.tilt.value),
   pose,
 });

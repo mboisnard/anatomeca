@@ -63,6 +63,7 @@ async function open(): Promise<void> {
 <style scoped>
 .machine-stage {
   position: relative;
+  flex: 1;
   min-height: 0;
 }
 
