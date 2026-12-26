@@ -1,5 +1,6 @@
 import type { Solid } from '../../../modelling/solid.ts';
 import type { PartId } from '../parts.ts';
+import * as accessories from './accessories.ts';
 import * as bottomEnd from './bottom-end.ts';
 import * as castings from './castings.ts';
 import { sparkPlug } from './ignition.ts';
@@ -16,7 +17,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'piston-rings': bottomEnd.pistonRings,
   'piston-pin': bottomEnd.pistonPin,
   'flywheel': bottomEnd.flywheel,
-  'crankshaft-pulley': bottomEnd.crankshaftPulley,
+  'crankshaft-pulley': accessories.crankshaftPulley,
   'oil-sump': castings.oilSump,
   'head-gasket': castings.headGasket,
   'cylinder-head': castings.cylinderHead,
@@ -33,4 +34,9 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'intermediate-shaft': timing.intermediateShaftWithSprocket,
   'tensioner': timing.beltTensioner,
   'belt-cover': timing.beltCover,
+  'v-belt': accessories.vBeltLink,
+  'alternator': accessories.alternatorHousing,
+  'alternator-rotor': accessories.alternatorRotor,
+  'coolant-pump': accessories.coolantPumpHousing,
+  'coolant-pump-impeller': accessories.coolantPumpImpeller,
 };

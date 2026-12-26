@@ -128,7 +128,10 @@ The two tables agree: 10.8 mm of lobe minus 1 mm of clearance gives the 9.8 mm p
 | Ratio | 44 : 22 = 2 : 1, as a four-stroke requires | S6 p. 2-7 for the principle | D |
 | Belt length, pitch diameters | 1152.5 mm; crank 66.7 mm; cam 133.4 mm | teeth × 9.525 (÷ π) | D from W |
 | **Intermediate shaft sprocket teeth** | – | – | **NF** |
-| V-belt pulley diameters | – | – | **NF** |
+| V-belt | 9.5 × 950 mm, part 050 903 137, for cars without power steering or air conditioning | [Mecatechnic](https://www.mecatechnic.com/de-DE/p/riemen-fur-lichtmaschine-und-wasserpumpe-10-x-950-mm_GC35600), retailer page, opened; sold there as 10 × 950 | W, rank C |
+| Coolant pump pulley, V-belt | Ø 133 mm at the edge, 26 mm deep, DX in the list of engine codes | [Heritage Parts Centre](https://www.heritagepartscentre.com/uk/026121031f-water-pump-pulley-for-1-6-1-8-engines.html), retailer page, opened | W, rank C |
+| Crankshaft and alternator pulleys, V-belt | ≈ 133 and 70 mm at the edge | read on photos C and D of S1 p.11, at the scale of the block | Estimate |
+| Alternator axis | ≈ 199 mm above the crankshaft, 190 mm to the front | height read on photo D, offset computed from the length of the V-belt; S4 fig. V13-0790 gives the same offset | Estimate |
 | Flywheel | steel, 5,050 g with ring gear; clutch disc Ø 210 mm | S1 p.3, S2 p.6 | C |
 | Flywheel radius at timing mark | ≈ 114.6 mm (12.0 mm arc for 6°) | S4 RG28 for the 12.0 mm | D |
 | Flywheel outer diameter, ring gear teeth | – | – | NF |
@@ -329,7 +332,7 @@ Every link here answered (HTTP 200) on 2026-12-26 and I opened the document, unl
 | | [SAE 820253](https://doi.org/10.4271/820253), W. Maisch (Bosch), 1982 | A | Abstract free, paper **paid**; I read only the abstract | EN | Bosch's explanation of K-, then KE-Jetronic |
 | **History** | [VW Newsroom, Golf 1 GTI 1976–1983](https://www.volkswagen-newsroom.com/en/golf-1-gti-19761983-19498) | A | Whole page | EN, free | Why the 1.8 replaced the 1.6 |
 
-No dedicated free source was found for exhaust manifolds. For **starting and charging**, use TM 9-8000 pp. 14-1 to 14-11 and 13-28.
+No dedicated free source was found for exhaust manifolds. For **starting and charging**, use TM 9-8000 pp. 14-1 to 14-11 for the starter, and pp. 13-22 to 13-29 for the alternator.
 
 ### 5.2 Cite by title, never link
 
@@ -373,9 +376,9 @@ Blocked or dead: pipercams catalogue page (403), TheSamba worksheet (403), Volks
 3. **Does a broken belt bend valves?** The workshop manual warns against turning the camshaft with a piston at TDC only for the 1.6 (EG), not for DX. A US text for the related JH engine calls it an "interference design". Do not state either for DX.
 4. **"Big end" of 54 mm** in the English FIA text is a mistranslation: it is the main journal. Rod journals are 47.8.
 
-**Not found**: intermediate sprocket tooth count; V-belt pulley diameters; DX ignition advance curve; flywheel outer diameter and ring-gear teeth; materials of camshaft, valves and bearings; official deck height; a DX-specific source for rotation direction; EA211 rod length.
+**Not found**: intermediate sprocket tooth count; a document of the manufacturer for the V-belt and its three pulleys; DX ignition advance curve; flywheel outer diameter and ring-gear teeth; materials of camshaft, valves and bearings; official deck height; a DX-specific source for rotation direction; EA211 rod length.
 
-**Weak, rank C only**: 88 mm bore spacing; belt and sprocket tooth counts; rotation direction.
+**Weak, rank C only**: 88 mm bore spacing; belt and sprocket tooth counts; V-belt length and coolant pump pulley; rotation direction.
 
 **Best way to close them**: measure a scrap DX or JH block and sprockets with calipers, and buy one legitimate workshop manual. A photographed measurement is a primary source the site can own.
 

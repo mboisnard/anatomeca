@@ -14,6 +14,7 @@ import {
 import { facts } from '../facts.ts';
 import {
   camshaftHeight,
+  coolantPump,
   cylinderPosition,
   CYLINDERS,
   deckHeight,
@@ -34,6 +35,8 @@ const HALF_LENGTH = 187;
 const HEAD_BOLTS = BAYS.flatMap((x) => [-52, 52].map((z) => ({ x, z })));
 const [, SHAFT_Y, SHAFT_Z] = intermediateShaft;
 const CELL = 4;
+/** The flat face, at the front of the block, that the coolant pump is bolted to. */
+export const COOLANT_PUMP_PAD = 107;
 
 export function block(): Solid {
   const barrels = CYLINDERS.map((cylinder) => (
@@ -51,6 +54,7 @@ export function block(): Solid {
     barSkin([100, SHAFT_Y, SHAFT_Z], [100, SHAFT_Y + 45, SHAFT_Z], 25),
     boxSkin([62, SHAFT_Y - 22, SHAFT_Z + 18], [32, 34, 16], 6),
     boxSkin([-20, 112, -66], [70, 10, 16], 5),
+    boxSkin([-150, coolantPump[1] - 3, COOLANT_PUMP_PAD - 10], [34, 34, 14], 4),
     ...ribs,
   );
   const bays = CYLINDERS.map(cylinderPosition).map((x) => (
@@ -62,6 +66,7 @@ export function block(): Solid {
     boxBetween([-300, -200, -200], [300, BLOCK_BOTTOM, 200]),
     ...CYLINDERS.map((cylinder) => cylinderY(BORE_RADIUS, 0, 300, { x: cylinderPosition(cylinder) })),
     ...bays,
+    boxBetween([-190, coolantPump[1] - 46, COOLANT_PUMP_PAD], [-100, coolantPump[1] + 44, 200]),
     // Room for the bearing caps under the crankshaft
     boxBetween([-300, -200, -51], [300, 0, 51]),
     cylinderX(facts.mainJournalDiameter.value / 2 + 0.3, -300, 300),

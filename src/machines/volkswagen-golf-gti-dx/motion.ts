@@ -44,6 +44,19 @@ export function camshaftAngle(driveAngle: number): number {
   return driveAngle * CAMSHAFT_RATIO;
 }
 
+/** How far the V-belt has moved, in millimetres. It never slips, so what it drives follows. */
+export function vBeltTravel(driveAngle: number): number {
+  return (driveAngle * facts.crankshaftPulleyDiameter.value) / 2;
+}
+
+export function alternatorAngle(driveAngle: number): number {
+  return (2 * vBeltTravel(driveAngle)) / facts.alternatorPulleyDiameter.value;
+}
+
+export function coolantPumpAngle(driveAngle: number): number {
+  return (2 * vBeltTravel(driveAngle)) / facts.coolantPumpPulleyDiameter.value;
+}
+
 /** Lift of a lobe by the angle of the camshaft, in radians, from the peak. */
 export function lobeLiftFromPeak(kind: ValveKind, fromPeak: number): number {
   return VALVES[kind].lift(Math.abs(toDegrees(fromPeak)));

@@ -87,6 +87,15 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'motorservice-coolant-pumps': {
+    title: 'Pompes à eau à entraînement mécanique',
+    publisher: 'Motorservice',
+    year: 2015,
+    language: 'fr',
+    url: 'https://www.ms-motorservice.com/MediaAssets/pompes-a-eau-a-entrainement-mecanique_56596.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
   'mahle-damage': {
     title: 'Pièces moteur : dommages, causes, solutions et prévention',
     publisher: 'MAHLE Aftermarket',

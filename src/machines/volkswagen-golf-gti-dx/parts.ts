@@ -7,6 +7,7 @@ export const groups = {
   'bottom-end': { fr: 'Le bas moteur', en: 'The bottom end' },
   'head': { fr: 'La culasse et les soupapes', en: 'The head and the valves' },
   'timing': { fr: 'La distribution', en: 'The timing drive' },
+  'accessories': { fr: 'Les accessoires', en: 'The accessories' },
 } as const satisfies Record<string, Text>;
 
 type GroupId = keyof typeof groups;
@@ -189,11 +190,11 @@ export const parts = {
       },
       citations: [cite('vw-golf-manual', 'Repair Group 13')],
     },
-    facts: [],
+    facts: ['crankshaftPulleyDiameter', 'vBeltPlane'],
     furtherReading: cite('vw-golf-manual', 'Repair Group 13'),
     simplification: {
-      fr: 'Son diamètre est estimé. La courroie trapézoïdale n’est pas encore dessinée.',
-      en: 'Its diameter is estimated. The V-belt is not drawn yet.',
+      fr: 'Son profil est lu sur des photos. Son repère de calage n’est pas dessiné.',
+      en: 'Its outline is read on photos. Its timing mark is not drawn.',
     },
     material: 'painted-steel',
     explode: [-340, -150, 0],
@@ -513,6 +514,134 @@ export const parts = {
     material: 'black-plastic',
     casing: true,
     explode: [-600, 0, 0],
+  },
+  'v-belt': {
+    name: { fr: 'Courroie trapézoïdale', en: 'V-belt' },
+    group: 'accessories',
+    role: {
+      text: {
+        fr: 'Elle transmet la rotation du vilebrequin à l’alternateur et à la pompe à eau. Elle n’a pas de dents\u00a0: elle entraîne les poulies par ses flancs, serrés dans leur gorge.',
+        en: 'It passes the rotation of the crankshaft to the alternator and the coolant pump. It has no teeth: it drives the pulleys by its sides, wedged in their groove.',
+      },
+      citations: [
+        cite('vw-golf-manual', 'Repair Group 13'),
+        cite('fia-n-5096', 'p. 6'),
+        cite('motorservice-coolant-pumps', 'p. 18'),
+      ],
+    },
+    failure: {
+      text: {
+        fr: 'Un couinement signale qu’elle patine. Trop tendue, elle surcharge les paliers de la pompe et de l’alternateur.',
+        en: 'A squeal is a sign that it slips. Too tight, it overloads the bearings of the pump and of the alternator.',
+      },
+      citations: [cite('motorservice-coolant-pumps', 'p. 18')],
+    },
+    facts: ['vBeltLength', 'vBeltWidth', 'vBeltPlane'],
+    furtherReading: cite('motorservice-coolant-pumps', 'p. 18'),
+    simplification: {
+      fr: 'Son épaisseur est estimée. Les stries de son dos sont ajoutées pour que l’on voie la courroie avancer.',
+      en: 'Its thickness is estimated. The grooves across its back are added so that its motion can be seen.',
+    },
+    material: 'rubber',
+    explode: [-720, 0, 0],
+  },
+  'alternator': {
+    name: { fr: 'Alternateur', en: 'Alternator' },
+    group: 'accessories',
+    role: {
+      text: {
+        fr: 'Il transforme une part de la rotation du moteur en électricité, pour recharger la batterie et alimenter la voiture. Le courant naît dans son anneau fixe, le stator.',
+        en: 'It turns part of the rotation of the engine into electricity, to recharge the battery and supply the car. The current is produced in its fixed ring, the stator.',
+      },
+      citations: [
+        cite('us-army-tm-9-8000', 'p. 13-1'),
+        cite('us-army-tm-9-8000', 'p. 13-22'),
+        cite('fia-n-5096', 'p. 6'),
+      ],
+    },
+    facts: ['alternatorHeight'],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 13-22 to 13-29'),
+    simplification: {
+      fr: 'Son contour est lu sur des photos. Son écart vers l’avant est calculé pour que la courroie soit juste tendue. Les bobinages, les diodes et la patte qui règle la tension ne sont pas dessinés.',
+      en: 'Its outline is read on photos. Its offset to the front is computed so that the belt is exactly tight. The windings, the diodes and the bracket that sets the tension are not drawn.',
+    },
+    material: 'aluminium',
+    casing: true,
+    explode: [0, 60, 480],
+  },
+  'alternator-rotor': {
+    name: { fr: 'Rotor d’alternateur et sa poulie', en: 'Alternator rotor and its pulley' },
+    group: 'accessories',
+    role: {
+      text: {
+        fr: 'Cet électroaimant tourne dans le stator et y fait naître le courant. Le ventilateur, derrière la poulie, fait passer l’air qui refroidit l’alternateur.',
+        en: 'This electromagnet turns inside the stator and produces the current there. The fan, behind the pulley, moves the air that cools the alternator.',
+      },
+      citations: [
+        cite('us-army-tm-9-8000', 'p. 13-22'),
+        cite('us-army-tm-9-8000', 'p. 13-26'),
+        cite('us-army-tm-9-8000', 'p. 13-29'),
+        cite('fia-a-5096', 'photos D and E'),
+      ],
+    },
+    facts: ['alternatorPulleyDiameter'],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 13-22 to 13-29'),
+    simplification: {
+      fr: 'L’intérieur suit le modèle courant que décrit le manuel, pas celui de ce moteur. Le nombre de pales est estimé.',
+      en: 'The inside follows the common design that the manual describes, not that of this engine. The number of blades is estimated.',
+    },
+    material: 'steel',
+    explode: [-190, 60, 480],
+  },
+  'coolant-pump': {
+    name: { fr: 'Pompe à eau', en: 'Coolant pump' },
+    group: 'accessories',
+    role: {
+      text: {
+        fr: 'Elle fait circuler le liquide de refroidissement entre le moteur et le radiateur. Ici, la courroie trapézoïdale l’entraîne, et non la courroie de distribution.',
+        en: 'It moves the coolant between the engine and the radiator. Here the V-belt drives it, not the timing belt.',
+      },
+      citations: [
+        cite('us-army-tm-9-8000', 'p. 9-1'),
+        cite('us-army-tm-9-8000', 'p. 9-4'),
+        cite('vw-golf-manual', 'Repair Group 13'),
+      ],
+    },
+    failure: {
+      text: {
+        fr: 'Une courroie trop tendue surcharge ses paliers et les abîme avant l’heure.',
+        en: 'A belt that is too tight overloads its bearings and damages them early.',
+      },
+      citations: [cite('motorservice-coolant-pumps', 'p. 22')],
+    },
+    facts: ['coolantPumpOffset', 'coolantPumpDrop'],
+    furtherReading: cite('motorservice-coolant-pumps', 'p. 5-12'),
+    simplification: {
+      fr: 'Son contour est lu sur des photos. Le thermostat, les durites et les joints ne sont pas dessinés.',
+      en: 'Its outline is read on photos. The thermostat, the hoses and the seals are not drawn.',
+    },
+    material: 'aluminium',
+    casing: true,
+    explode: [0, -60, 480],
+  },
+  'coolant-pump-impeller': {
+    name: { fr: 'Turbine de pompe à eau et sa poulie', en: 'Coolant pump impeller and its pulley' },
+    group: 'accessories',
+    role: {
+      text: {
+        fr: 'La poulie, l’arbre et la turbine tournent ensemble. Les pales de la turbine chassent le liquide vers l’extérieur, et le poussent ainsi dans le moteur.',
+        en: 'The pulley, the shaft and the impeller turn together. The blades of the impeller throw the coolant outward, and so push it into the engine.',
+      },
+      citations: [cite('us-army-tm-9-8000', 'p. 9-4'), cite('motorservice-coolant-pumps', 'p. 7')],
+    },
+    facts: ['coolantPumpPulleyDiameter'],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 9-4'),
+    simplification: {
+      fr: 'La forme de la turbine et le nombre de ses pales sont estimés.',
+      en: 'The shape of the impeller and the number of its blades are estimated.',
+    },
+    material: 'steel',
+    explode: [-190, -60, 480],
   },
 } as const satisfies Record<string, Part<FactId, GroupId>>;
 

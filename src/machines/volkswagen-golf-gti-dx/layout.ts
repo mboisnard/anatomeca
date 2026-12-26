@@ -1,6 +1,6 @@
 import { toRadians } from '../../core/angle.ts';
 import type { Placement, Vector } from '../../core/machine.ts';
-import { beltPath, type BeltPath, type Pulley } from '../../core/mechanisms/belt.ts';
+import { tightenBelt, type Pulley } from '../../core/mechanisms/belt.ts';
 import { facts, firing } from './facts.ts';
 
 /**
@@ -69,19 +69,28 @@ export function toothAngle(pulley: number): number {
   return Math.atan2(z - centerZ, y - centerY);
 }
 
-const beltLength = facts.beltTeeth.value * facts.beltPitch.value;
-
-/** Like the mechanic, pushes the tensioner until the belt is exactly taut. */
-function tightenBelt(): { tensionerOffset: number; belt: BeltPath } {
-  let [slack, tight] = [-sprocketRadius.camshaft, sprocketRadius.camshaft];
-  while (tight - slack > Number.EPSILON * beltLength) {
-    const middle = (slack + tight) / 2;
-    if (beltPath(pulleys(middle)).length < beltLength) slack = middle;
-    else tight = middle;
-  }
-  return { tensionerOffset: tight, belt: beltPath(pulleys(tight)) };
-}
-
-const tightened = tightenBelt();
+const tightened = tightenBelt({
+  pulleysAt: pulleys,
+  length: facts.beltTeeth.value * facts.beltPitch.value,
+  slack: -sprocketRadius.camshaft,
+  tight: sprocketRadius.camshaft,
+});
 export const timingBelt = tightened.belt;
-export const tensioner: Vector = [beltPlane, facts.tensionerHeight.value, tightened.tensionerOffset];
+export const tensioner: Vector = [beltPlane, facts.tensionerHeight.value, tightened.offset];
+
+export const vBeltPlane = cylinderPosition(1) - facts.vBeltPlane.value;
+export const coolantPump: Vector = [vBeltPlane, -facts.coolantPumpDrop.value, facts.coolantPumpOffset.value];
+
+/** Seen from the belt end too. The alternator swings to the front to tighten the V-belt. */
+const tightenedV = tightenBelt({
+  pulleysAt: (alternatorOffset) => [
+    { center: [0, 0], radius: facts.crankshaftPulleyDiameter.value / 2 },
+    { center: [alternatorOffset, facts.alternatorHeight.value], radius: facts.alternatorPulleyDiameter.value / 2 },
+    { center: [coolantPump[2], coolantPump[1]], radius: facts.coolantPumpPulleyDiameter.value / 2 },
+  ],
+  length: facts.vBeltLength.value,
+  slack: 0,
+  tight: facts.vBeltLength.value / 2,
+});
+export const vBelt = tightenedV.belt;
+export const alternator: Vector = [vBeltPlane, facts.alternatorHeight.value, tightenedV.offset];

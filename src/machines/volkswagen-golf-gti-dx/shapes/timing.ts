@@ -10,7 +10,7 @@ import {
   type Solid,
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
-import { beltPlane, camshaftHeight, intermediateShaft, sprocketRadius, tensioner } from '../layout.ts';
+import { beltPlane, camshaftHeight, coolantPump, intermediateShaft, sprocketRadius, tensioner } from '../layout.ts';
 
 const HALF_BELT = facts.beltWidth.value / 2;
 const TOOTH = 3;
@@ -79,6 +79,9 @@ export function beltTensioner(): Solid {
   return union(roller, cylinderX(12, -16, -12), cylinderX(8.9, -16, 22));
 }
 
+/** The nose of the coolant pump passes in a hollow of the cover, between the belt and the pulley. */
+const PUMP_NOSE = 16;
+
 /** The plastic cover, open towards the engine. */
 export function beltCover(): Solid {
   function around(margin: number, from: number, to: number): Solid {
@@ -96,7 +99,11 @@ export function beltCover(): Solid {
     );
   }
   const [outside, inside] = [beltPlane - 20, beltPlane + 16];
+  function hollow(clearance: number): Solid {
+    return cylinderX(PUMP_NOSE + clearance, outside - 1, inside + 2, { y: coolantPump[1], z: coolantPump[2] });
+  }
   return around(10, outside, inside)
-    .subtract(around(7.5, outside + 2.5, inside + 1))
+    .subtract(hollow(3))
+    .subtract(around(7.5, outside + 2.5, inside + 1).subtract(hollow(5)))
     .subtract(cylinderX(24, outside - 1, inside));
 }
