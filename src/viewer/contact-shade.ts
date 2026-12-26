@@ -1,8 +1,12 @@
-import { Vector2, type PerspectiveCamera, type Scene, type Texture, type WebGLRenderer } from 'three';
+import { DataTexture, Vector2, type PerspectiveCamera, type Scene, type Texture, type WebGLRenderer } from 'three';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 
 /** What is seen through is drawn on this layer: it must not darken what stands behind it. */
 export const FADED_LAYER = 1;
+
+/** One white pixel: every hollow is as open as the rest. */
+const NO_SHADE = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+NO_SHADE.needsUpdate = true;
 
 /** How much ambient light reaches each pixel, for the materials to read. */
 export interface Shade {
@@ -23,11 +27,10 @@ export class ContactShade {
     this.uniforms = { shadeMap: { value: this.#pass.gtaoMap }, shadeSize: { value: new Vector2(1, 1) } };
   }
 
-  /** @param width of the image in pixels */
-  resize(width: number, height: number, pixelRatio: number): void {
+  /** @param width of the canvas in the page, in pixels */
+  resize(width: number, height: number): void {
     // Shade is soft: one value per CSS pixel is enough, whatever the screen
     this.#pass.setSize(width, height);
-    this.uniforms.shadeSize.value.set(width * pixelRatio, height * pixelRatio);
   }
 
   /** @param radius how far a face darkens its neighbours, in millimetres */
@@ -36,7 +39,11 @@ export class ContactShade {
     this.#pass.updatePdMaterial({ radius: 6, samples: 12 });
   }
 
-  measure(renderer: WebGLRenderer): void {
+  /** @param wanted false leaves the image without shade, which costs nothing */
+  measure(renderer: WebGLRenderer, wanted: boolean): void {
+    renderer.getDrawingBufferSize(this.uniforms.shadeSize.value);
+    this.uniforms.shadeMap.value = wanted ? this.#pass.gtaoMap : NO_SHADE;
+    if (!wanted) return;
     this.#camera.layers.disable(FADED_LAYER);
     this.#pass.setSize(this.#pass.width, this.#pass.height);
     this.#pass.render(renderer, null as never, null as never, 0, false);
