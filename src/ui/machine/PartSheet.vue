@@ -1,16 +1,23 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import type { Machine } from '../../core/machine.ts';
 import { messages } from '../messages.ts';
+import { errorReportUrl, pageUrl } from '../site.ts';
 import { useLanguage } from '../use-language.ts';
 import FactRow from './FactRow.vue';
 import SourceReference from './SourceReference.vue';
 
 const { machine, id } = defineProps<{ machine: Machine; id: string }>();
 
-const { t } = useLanguage();
+const { language, t } = useLanguage();
+const route = useRoute();
 const part = computed(() => machine.parts[id]);
 const facts = computed(() => part.value?.facts.flatMap((factId) => machine.facts[factId] ?? []) ?? []);
+const reportUrl = computed(() => errorReportUrl({
+  address: `${pageUrl(route.path, language.value)}#${id}`,
+  subject: `${machine.name.en}, ${part.value?.name.en ?? id}`,
+}));
 </script>
 
 <template>
@@ -33,6 +40,7 @@ const facts = computed(() => part.value?.facts.flatMap((factId) => machine.facts
         <SourceReference :citation="citation" />
       </li>
     </ul>
+    <p class="report"><a :href="reportUrl">{{ t(messages.reportError) }}</a></p>
   </div>
 </template>
 
@@ -55,6 +63,10 @@ ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.report {
+  margin-top: var(--space-m);
 }
 
 dl {
