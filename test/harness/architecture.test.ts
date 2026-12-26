@@ -25,8 +25,11 @@ test.each([
   ['viewer-knows-no-machine-and-no-vue', 'src/viewer/broken.ts', 'import \'vue\';'],
   ['viewer-knows-no-machine-and-no-vue', 'src/viewer/broken.ts', 'import \'../ui/site.ts\';'],
   ['a-machine-is-data', 'src/machines/one/broken.ts', 'import \'../../ui/site.ts\';'],
+  ['only-the-catalogue-names-a-machine', 'src/ui/broken.ts', 'import \'../machines/one/index.ts\';'],
+  ['modelling-knows-no-machine', 'src/modelling/broken.ts', 'import \'../sources.ts\';'],
   ['shapes-stay-out-of-the-browser', 'src/ui/broken.ts', 'import \'../modelling/solid.ts\';'],
 ])('%s refuses %s with %s', (rule, file, code) => {
+  repository.write('src/machines/one/index.ts', 'export const one = 1;\n');
   repository.write(file, `${code}\n`);
 
   const { code: status, message } = checkArchitecture();

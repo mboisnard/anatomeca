@@ -10,7 +10,7 @@ import type { Solid } from '../src/modelling/solid.ts';
 const CREASE = Math.PI / 6;
 
 /** One node per part, named after it, in a compressed binary file. */
-export async function toGlb(solids: readonly (readonly [part: string, solid: Solid])[]): Promise<Uint8Array> {
+export async function toGlb(solids: ReadonlyMap<string, Solid>): Promise<Uint8Array> {
   const document = new Document();
   const buffer = document.createBuffer();
   const scene = document.createScene();

@@ -18,6 +18,7 @@ const MANY_BRANCHES = `export function branchy(n: number): number {\n${
 test.each([
   ['a word of one machine in the core', 'src/core/a.ts', 'export const crankAngle = 1;\n', 'any machine'],
   ['a word of one machine in the viewer', 'src/viewer/a.ts', 'export const pistonColor = 1;\n', 'any machine'],
+  ['a word of one machine in a component', 'src/ui/A.vue', '<script setup lang="ts">\nconst pistonColor = 1;\n</script>\n\n<template>\n  <p>{{ pistonColor }}</p>\n</template>\n', 'any machine'],
   ['an untyped value', 'src/core/b.ts', 'export const loose: any = 1;\n', 'no-explicit-any'],
   ['a dimension without its proof', 'src/machines/any/layout.ts', 'export const boreRadius = 40.5;\n', 'carries its proof'],
   ['a function that does too much', 'src/core/c.ts', LONG_FUNCTION, 'max-lines-per-function'],

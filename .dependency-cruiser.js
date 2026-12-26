@@ -23,6 +23,20 @@ export default {
       to: { path: '^src/(ui|viewer)/|^src/machines/([^/]+)/', pathNot: '^src/machines/$1/' },
     },
     {
+      name: 'only-the-catalogue-names-a-machine',
+      comment: 'The site, the tools and the common tests go through the catalogue, so that a new machine is one folder',
+      severity: 'error',
+      from: { path: '^(src|tools|test)/', pathNot: '^(src/machines|test/machines/[^/]+)/' },
+      to: { path: '^src/machines/[^/]+/' },
+    },
+    {
+      name: 'modelling-knows-no-machine',
+      comment: 'The solids serve the shapes of any machine',
+      severity: 'error',
+      from: { path: '^src/modelling/' },
+      to: { path: '^src', pathNot: '^src/(core|modelling)/' },
+    },
+    {
       name: 'shapes-stay-out-of-the-browser',
       comment: 'The models are built ahead of time: a page loads the file, never the modelling kernel',
       severity: 'error',

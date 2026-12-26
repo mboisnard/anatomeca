@@ -92,7 +92,7 @@ export default defineConfig(
   { files: DEFAULT_EXPORT_FILES, rules: { 'no-restricted-syntax': 'off' } },
   {
     // A mechanism keeps the name that mechanics gives it, such as a crank
-    files: ['src/core/**', 'src/viewer/**', 'src/ui/**/*.ts'],
+    files: ['src/core/**', 'src/viewer/**', 'src/ui/**'],
     ignores: ['src/core/mechanisms/**'],
     rules: { 'no-restricted-syntax': ['error', NO_DEFAULT_EXPORT, NO_MACHINE_WORD] },
   },
@@ -100,6 +100,6 @@ export default defineConfig(
     files: ['src/machines/*/{layout,motion,pose}.ts'],
     rules: { 'no-restricted-syntax': ['error', NO_DEFAULT_EXPORT, NO_BARE_NUMBER] },
   },
-  { files: ['test/{unit,harness}/**'], ...vitest.configs.recommended },
+  { files: ['test/{unit,machines,harness}/**'], ...vitest.configs.recommended },
   { files: ['test/ui/**'], ...playwright.configs['flat/recommended'] },
 );

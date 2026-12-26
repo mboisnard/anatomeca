@@ -1,0 +1,83 @@
+import { existsSync } from 'node:fs';
+import { beforeAll, describe, expect, test } from 'vitest';
+import type { Machine, Placement } from '../../src/core/machine.ts';
+import type { Source } from '../../src/core/source.ts';
+import { machines } from '../../src/machines/catalogue.ts';
+import type { Solid } from '../../src/modelling/solid.ts';
+import { sources } from '../../src/sources.ts';
+import { toMatrix } from '../../src/viewer/placement.ts';
+import { toGlb } from '../../tools/glb.ts';
+import { solidsOf } from '../../tools/solids.ts';
+
+/** Every machine of the catalogue goes through these tests: a new one has nothing to add here. */
+describe.each(machines.map((machine) => [machine.id, machine] as const))('%s', (id, machine) => {
+  let solids: ReadonlyMap<string, Solid>;
+
+  beforeAll(async () => {
+    solids = await solidsOf(machine);
+  });
+
+  test('has a picture for the home page, made by node --run pictures', () => {
+    expect(existsSync(`public/images/${id}.webp`)).toBe(true);
+  });
+
+  test('presents facts and groups that exist', () => {
+    const parts = Object.values(machine.parts);
+
+    expect(Object.keys(machine.facts)).toEqual(expect.arrayContaining(parts.flatMap(({ facts }) => facts)));
+    expect(Object.keys(machine.facts)).toEqual(expect.arrayContaining([...machine.highlights]));
+    expect(Object.keys(machine.groups)).toEqual(expect.arrayContaining(parts.map(({ group }) => group)));
+  });
+
+  test('rests no published value on enthusiast sites alone', () => {
+    const registry: Readonly<Record<string, Source>> = sources;
+    const weak = Object.entries(machine.facts).filter(([, fact]) => fact.basis === 'published'
+      && fact.citations.every(({ source }) => registry[source]?.reliability === 'C'));
+
+    expect(weak.map(([fact]) => fact)).toEqual([]);
+  });
+
+  test('has one closed solid for each part', () => {
+    const broken = [...solids].filter(([, solid]) => solid.status() !== 'NoError' || solid.isEmpty());
+
+    expect(broken.map(([part]) => part)).toEqual([]);
+    expect([...solids.keys()].sort()).toEqual(Object.keys(machine.parts).sort());
+  });
+
+  test('stays within the budget of a phone', async () => {
+    const triangles = [...solids].map(([part, solid]) => solid.numTri() * placementsOf(machine, part, 0).length);
+    const file = await toGlb(solids);
+
+    expect(triangles.reduce((sum, count) => sum + count, 0)).toBeLessThan(300_000);
+    expect(file.byteLength).toBeLessThan(1_500_000);
+  });
+
+  test.each([0, 1, 2, 3, 4, 5, 6, 7])('runs no part into another, at %s eighths of the cycle', (eighths) => {
+    expect(collisionsAt(machine, solids, (eighths / 8) * machine.drive.cycle)).toEqual([]);
+  });
+});
+
+function placementsOf(machine: Machine, part: string, driveAngle: number): readonly Placement[] {
+  const placed = machine.pose({ driveAngle })[part] ?? {};
+  return Array.isArray(placed) ? placed as readonly Placement[] : [placed as Placement];
+}
+
+/** Round shapes made of flat faces overlap by a few cubic millimetres. */
+const FACETS = 20;
+
+function collisionsAt(machine: Machine, solids: ReadonlyMap<string, Solid>, driveAngle: number): string[] {
+  const placed = [...solids]
+    .filter(([part]) => !machine.parts[part]?.interlocks)
+    .flatMap(([part, solid]) => placementsOf(machine, part, driveAngle)
+      .map((placement) => ({ part, solid: solid.transform(toMatrix(placement).elements) })));
+
+  return placed.flatMap(({ part, solid }, i) => placed.slice(i + 1)
+    .filter((other) => boxesMeet(solid, other.solid) && solid.intersect(other.solid).volume() > FACETS)
+    .map((other) => `${part} and ${other.part}`));
+}
+
+function boxesMeet(a: Solid, b: Solid): boolean {
+  const [first, second] = [a.boundingBox(), b.boundingBox()];
+  return first.min.every((_, axis) => (
+    (first.max[axis] ?? 0) >= (second.min[axis] ?? 0) && (second.max[axis] ?? 0) >= (first.min[axis] ?? 0)));
+}

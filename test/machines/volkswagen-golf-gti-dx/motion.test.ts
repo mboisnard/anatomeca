@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest';
-import { toRadians } from '../../src/core/angle.ts';
-import { facts } from '../../src/machines/volkswagen-golf-gti-dx/facts.ts';
+import { toRadians } from '../../../src/core/angle.ts';
+import { facts } from '../../../src/machines/volkswagen-golf-gti-dx/facts.ts';
 import {
   camshaftAngle,
   lobeLift,
   pistonPinHeight,
   valveLift,
   type ValveKind,
-} from '../../src/machines/volkswagen-golf-gti-dx/motion.ts';
+} from '../../../src/machines/volkswagen-golf-gti-dx/motion.ts';
 
 const CYLINDERS = [1, 2, 3, 4];
 const TOP = facts.stroke.value / 2 + facts.rodLength.value;
