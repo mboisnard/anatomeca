@@ -1,0 +1,36 @@
+import type { Solid } from '../../../modelling/solid.ts';
+import type { PartId } from '../parts.ts';
+import * as bottomEnd from './bottom-end.ts';
+import * as castings from './castings.ts';
+import { sparkPlug } from './ignition.ts';
+import * as timing from './timing.ts';
+import * as valvetrain from './valvetrain.ts';
+
+/** How each part is made. A part without a shape, or a shape without a part, does not compile. */
+export const shapes: Readonly<Record<PartId, () => Solid>> = {
+  'block': castings.block,
+  'crankshaft': bottomEnd.crankshaft,
+  'main-bearing-caps': bottomEnd.mainBearingCaps,
+  'connecting-rod': bottomEnd.connectingRod,
+  'piston': bottomEnd.piston,
+  'piston-rings': bottomEnd.pistonRings,
+  'piston-pin': bottomEnd.pistonPin,
+  'flywheel': bottomEnd.flywheel,
+  'crankshaft-pulley': bottomEnd.crankshaftPulley,
+  'oil-sump': castings.oilSump,
+  'head-gasket': castings.headGasket,
+  'cylinder-head': castings.cylinderHead,
+  'camshaft': valvetrain.camshaft,
+  'tappet': valvetrain.tappet,
+  'valve-spring': valvetrain.valveSpring,
+  'inlet-valve': valvetrain.inletValve,
+  'exhaust-valve': valvetrain.exhaustValve,
+  'camshaft-cover': castings.camshaftCover,
+  'spark-plug': sparkPlug,
+  'timing-belt': timing.beltLink,
+  'crankshaft-sprocket': timing.crankshaftSprocket,
+  'camshaft-sprocket': timing.camshaftSprocket,
+  'intermediate-shaft': timing.intermediateShaftWithSprocket,
+  'tensioner': timing.beltTensioner,
+  'belt-cover': timing.beltCover,
+};

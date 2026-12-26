@@ -1,6 +1,6 @@
 node_modules
 dist
-# Built from src/machines/*/geometry by `pnpm models`
+# Built from src/machines/*/shapes by `node --run models`
 public/models
 playwright-report
 test-results

@@ -97,7 +97,7 @@ export default defineConfig(
     rules: { 'no-restricted-syntax': ['error', NO_DEFAULT_EXPORT, NO_MACHINE_WORD] },
   },
   {
-    files: ['src/machines/*/{layout,motion}.ts'],
+    files: ['src/machines/*/{layout,motion,pose}.ts'],
     rules: { 'no-restricted-syntax': ['error', NO_DEFAULT_EXPORT, NO_BARE_NUMBER] },
   },
   { files: ['test/{unit,harness}/**'], ...vitest.configs.recommended },

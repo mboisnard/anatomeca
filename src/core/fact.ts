@@ -1,7 +1,7 @@
 import type { Citations } from './source.ts';
 import type { Text } from './text.ts';
 
-type Unit = 'mm' | 'cm³' | '°' | 'kW' | 'Nm' | 'rpm' | 'teeth' | 'ratio';
+type Unit = 'mm' | 'g' | 'cm³' | '°' | 'kW' | 'Nm' | 'rpm' | 'teeth' | 'ratio';
 
 interface Statement {
   label: Text;
@@ -36,4 +36,9 @@ export interface FactTable {
   label: Text;
   citations: Citations;
   points: readonly (readonly [x: number, y: number])[];
+}
+
+export interface Explanation {
+  text: Text;
+  citations: Citations;
 }

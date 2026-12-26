@@ -1,0 +1,42 @@
+import { toRadians } from '../../core/angle.ts';
+import { defineMachine } from '../../core/machine.ts';
+import { cite } from '../../sources.ts';
+import { exhaustLift, facts, firing, inletLift } from './facts.ts';
+import { CYCLE } from './motion.ts';
+import { groups, parts } from './parts.ts';
+import { pose } from './pose.ts';
+
+export const volkswagenGolfGtiDx = defineMachine({
+  id: 'volkswagen-golf-gti-dx',
+  name: { fr: 'Moteur de la Golf I GTI 1.8', en: 'Golf I GTI 1.8 engine' },
+  period: '1982–1984',
+  summary: {
+    fr: 'Le quatre cylindres Volkswagen, code moteur DX. Assez ancien pour que presque tout y soit mécanique, assez documenté pour être montré juste.',
+    en: 'The Volkswagen four-cylinder, engine code DX. Old enough for almost everything in it to be mechanical, documented enough to be shown right.',
+  },
+  principle: {
+    text: {
+      fr: 'Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.',
+      en: 'Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.',
+    },
+    citations: [cite('us-army-tm-9-8000', 'p. 2-2 to 2-5')],
+  },
+  limits: [
+    {
+      fr: 'L’injection, l’échappement, l’allumeur, la pompe à eau, la pompe à huile et l’alternateur ne sont pas encore dessinés.',
+      en: 'The injection, the exhaust, the distributor, the coolant pump, the oil pump and the alternator are not drawn yet.',
+    },
+    {
+      fr: 'Le contour des pièces est lu sur des photos. Seules les cotes de la fiche sont documentées.',
+      en: 'The outline of the parts is read on photos. Only the dimensions of the data sheet are documented.',
+    },
+  ],
+  facts,
+  tables: [firing, inletLift, exhaustLift],
+  highlights: ['displacement', 'power', 'torque', 'bore', 'stroke', 'compressionRatio'],
+  groups,
+  parts,
+  drive: { label: { fr: 'Angle du vilebrequin', en: 'Crankshaft angle' }, cycle: CYCLE },
+  tilt: toRadians(facts.tilt.value),
+  pose,
+});

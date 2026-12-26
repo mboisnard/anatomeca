@@ -18,6 +18,15 @@ const PARTS_CATALOGUES_ONLY = {
   en: 'Read in online parts catalogues only, no document of the manufacturer found.',
 };
 
+const READ_ON_PHOTOS = {
+  fr: 'Aucun document ne donne cette cote. Elle est lue sur les photos du formulaire FIA, à l’échelle du bloc.',
+  en: 'No document gives this dimension. It is read on the photos of the FIA form, at the scale of the block.',
+};
+const FITTED = {
+  fr: 'Aucun document ne donne cette cote. Elle est choisie pour que les pièces voisines s’assemblent sans se toucher.',
+  en: 'No document gives this dimension. It is chosen so that the parts around it fit without touching.',
+};
+
 export const facts = {
   bore: {
     label: { fr: 'Alésage (diamètre d’un cylindre)', en: 'Bore (diameter of a cylinder)' },
@@ -157,6 +166,41 @@ export const facts = {
     },
     citations: [FORM_A],
   },
+  blockHeight: {
+    label: { fr: 'Hauteur minimale du bloc', en: 'Minimum height of the block' },
+    value: 277.8,
+    unit: 'mm',
+    basis: 'published',
+    citations: [cite('fia-n-5096', 'p. 2')],
+  },
+  rodMass: {
+    label: { fr: 'Masse minimale d’une bielle', en: 'Minimum mass of a rod' },
+    value: 572,
+    unit: 'g',
+    basis: 'published',
+    citations: [FORM_A],
+  },
+  crankshaftMass: {
+    label: { fr: 'Masse minimale du vilebrequin nu', en: 'Minimum mass of the bare crankshaft' },
+    value: 12_950,
+    unit: 'g',
+    basis: 'published',
+    citations: [FORM_A],
+  },
+  flywheelMass: {
+    label: { fr: 'Masse minimale, avec la couronne de démarrage', en: 'Minimum mass, with the starter ring' },
+    value: 5050,
+    unit: 'g',
+    basis: 'published',
+    citations: [FORM_A],
+  },
+  pistonMass: {
+    label: { fr: 'Masse minimale d’un piston', en: 'Minimum mass of a piston' },
+    value: 414,
+    unit: 'g',
+    basis: 'published',
+    citations: [cite('fia-n-5096', 'p. 2')],
+  },
   gasketThickness: {
     label: { fr: 'Épaisseur du joint de culasse serré', en: 'Thickness of the tightened head gasket' },
     value: 1.6,
@@ -216,6 +260,13 @@ export const facts = {
   valveSpringWire: {
     label: { fr: 'Diamètre de son fil', en: 'Diameter of its wire' },
     value: 3.8,
+    unit: 'mm',
+    basis: 'published',
+    citations: [cite('fia-n-5096', 'p. 4')],
+  },
+  valveSpringLength: {
+    label: { fr: 'Longueur du grand ressort sous 24,8\u00a0kg', en: 'Length of the large spring under 24.8 kg' },
+    value: 32.6,
     unit: 'mm',
     basis: 'published',
     citations: [cite('fia-n-5096', 'p. 4')],
@@ -344,7 +395,113 @@ export const facts = {
       en: 'Number not found. Chosen so that the distributor turns at half the speed of the crankshaft.',
     },
   },
+  inletValveOffset: {
+    label: { fr: 'Du centre du cylindre à la soupape d’admission', en: 'From the centre of the cylinder to the inlet valve' },
+    value: 18,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 2,
+    reason: FITTED,
+  },
+  exhaustValveOffset: {
+    label: { fr: 'Du centre du cylindre à la soupape d’échappement', en: 'From the centre of the cylinder to the exhaust valve' },
+    value: 21,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 2,
+    reason: FITTED,
+  },
+  tappetHeight: {
+    label: { fr: 'Du dos de la came au sommet de la queue de soupape', en: 'From the back of the cam to the tip of the valve stem' },
+    value: 6.5,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 1.5,
+    reason: FITTED,
+  },
+  beltPlane: {
+    label: { fr: 'Du premier cylindre au milieu de la courroie', en: 'From the first cylinder to the middle of the belt' },
+    value: 78,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 5,
+    reason: READ_ON_PHOTOS,
+  },
+  intermediateShaftHeight: {
+    label: { fr: 'Hauteur de l’arbre intermédiaire au-dessus du vilebrequin', en: 'Height of the intermediate shaft above the crankshaft' },
+    value: 75,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 10,
+    reason: READ_ON_PHOTOS,
+  },
+  intermediateShaftOffset: {
+    label: { fr: 'Écart de l’arbre intermédiaire vers l’avant', en: 'Offset of the intermediate shaft to the front' },
+    value: 98,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 10,
+    reason: READ_ON_PHOTOS,
+  },
+  tensionerHeight: {
+    label: { fr: 'Hauteur du galet tendeur au-dessus du vilebrequin', en: 'Height of the tensioner above the crankshaft' },
+    value: 170,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 20,
+    reason: READ_ON_PHOTOS,
+  },
+  tensionerRadius: {
+    label: { fr: 'Rayon du galet tendeur', en: 'Radius of the tensioner' },
+    value: 27,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 4,
+    reason: READ_ON_PHOTOS,
+  },
+  flywheelDiameter: {
+    label: { fr: 'Diamètre du volant moteur', en: 'Flywheel diameter' },
+    value: 246,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 10,
+    reason: READ_ON_PHOTOS,
+  },
+  springRetainerDepth: {
+    label: { fr: 'Du sommet de la queue de soupape au haut du ressort', en: 'From the tip of the valve stem to the top of the spring' },
+    value: 9,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 1.5,
+    reason: FITTED,
+  },
+  sparkPlugTilt: {
+    label: { fr: 'Inclinaison de la bougie vers l’avant', en: 'Lean of the spark plug to the front' },
+    value: 52,
+    unit: '°',
+    basis: 'estimated',
+    tolerance: 8,
+    reason: READ_ON_PHOTOS,
+  },
+  sparkPlugHeight: {
+    label: { fr: 'Hauteur des électrodes au-dessus du plan de joint', en: 'Height of the electrodes above the gasket' },
+    value: 7,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 2,
+    reason: FITTED,
+  },
+  sparkPlugOffset: {
+    label: { fr: 'Écart des électrodes vers l’avant', en: 'Offset of the electrodes to the front' },
+    value: 17,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 3,
+    reason: FITTED,
+  },
 } as const satisfies Record<string, Fact>;
+
+export type FactId = keyof typeof facts;
 
 export const inletLift: FactTable = {
   label: {
