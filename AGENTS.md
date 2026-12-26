@@ -10,6 +10,7 @@ pages for GitHub Pages. What it must do is in `docs/specification.md`, why it is
 pnpm install --frozen-lockfile
 node --run check         # lint, architecture, types, tests: what the hooks and the CI run
 node --run lint:fix      # fixes what the linters can
+node --run models        # the 3D files, which dev and build also make
 node --run dev           # http://localhost:5173/anatomeca/
 node --run build && node --run size && node --run test:ui   # the built site, its budgets, the browser tests
 git config core.hooksPath .githooks                        # once per clone
@@ -19,7 +20,8 @@ git config core.hooksPath .githooks                        # once per clone
 
 - `src/core`: types and mechanisms, pure functions. Imports nothing.
 - `src/viewer`: the 3D view, for any machine. Imports the core only.
-- `src/machines/<machine>`: data, geometry and motion of one machine. Imports the core and the sources.
+- `src/machines/<machine>`: data, motion and shapes of one machine. Imports the core and the sources.
+- `src/modelling`: solids for the shapes. Runs ahead of time only, `tools` turns the shapes into `public/models`.
 - `src/ui`: pages and components.
 
 `.dependency-cruiser.js` refuses every other import. Code outside `src/machines` says `machine`, `part`, `driveAngle`,
