@@ -1,0 +1,32 @@
+---
+name: add-machine
+description: Adds a new machine to the site, from the choice of its exact variant to its page. Use it for any issue that brings an engine, a gearbox, a turbine or another mechanism.
+---
+
+# Add a machine
+
+One folder in `src/machines/<machine>`, one line in `src/machines/catalogue.ts`. The build, both pages, the sitemap and
+the common tests follow by themselves. When something else must change, the architecture is at fault: say it in the pull
+request.
+
+1. **Read** its section in `docs/research/next-machines.md`: the variant to model, the documents found, what is missing.
+2. **Pick one exact variant**, with its code and years. "A V8" cannot be sourced. When the documents do not allow to
+   place the moving parts, stop and tell the maintainer: a machine half invented is not published.
+3. **Split the work** in one issue and one pull request each, with the skill `/implement-issue`:
+   1. `facts.ts` and the sources, following `add-source`
+   2. `motion.ts` and its tests, following `model-a-part`
+   3. `layout.ts`, `shapes/`, `parts.ts`, `pose.ts`, `index.ts`, the line of the catalogue, then `node --run pictures`
+4. **Test what its documents allow to prove** in `test/machines/<machine>`: a declared weight, a second table of the same
+   motion, a displacement. `test/machines/every-machine.test.ts` already does the rest.
+5. **Start a fresh `fact-checker`** on the whole folder before the page goes live.
+
+Copy the shape of `volkswagen-golf-gti-dx`, not its content. Name the folder `<maker>-<model>-<variant>`: it is the
+address of the page, so it never changes afterwards.
+
+## When the machine does not fit
+
+- **One angle is not enough**, as for the engaged gear of a gearbox: `MachineState` in `src/core/machine.ts` is an object
+  so that a field can be added. Add the field, its control in `src/ui/machine/MachineControls.vue`, and nothing more.
+- **Nothing goes back and forth**, as in a turbine: what must be shown is a flow. That is a new layer of the view: write
+  a decision in `docs/decisions` and ask the maintainer first.
+- **Very large or very small**: the view frames any size, but look at the shadows and at the depth.

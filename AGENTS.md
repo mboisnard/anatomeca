@@ -36,7 +36,8 @@ never `engine`, `cylinder` or `crank`: the lint refuses these words.
 `AGENTS.md` and `.agents` hold everything an agent needs, whatever the tool. A tool's own folder, such as `.claude`,
 only links to them and wires its hooks.
 
-- `.agents/skills`: how to carry out a kind of work. Read the skill before the work, even when no tool loaded it.
+- `.agents/skills`: how to carry out a kind of work. Read the skill before the work, even when no tool loaded it:
+  `implement-issue` for a ticket, `add-machine`, `model-a-part` and `add-source` for what a machine is made of.
 - `.agents/agents`: fresh eyes for what no tool can check.
 - `.agents/hooks`: lint after each edit, `check` before the end of a turn. `.githooks` does it again for people.
 - `test/harness`: breaks each rule on purpose, to prove that it holds.
