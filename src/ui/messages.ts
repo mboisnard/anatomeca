@@ -25,6 +25,7 @@ export const messages = {
     fr: 'La vue 3D ne peut pas s’afficher ici. Toutes les pièces restent expliquées sur cette page.',
     en: 'The 3D view cannot be shown here. Every part is still explained on this page.',
   },
+  now: { fr: 'En ce moment', en: 'Right now' },
   run: { fr: 'Faire tourner', en: 'Run' },
   stop: { fr: 'Arrêter', en: 'Stop' },
   explosion: { fr: 'Éclater', en: 'Pull apart' },
@@ -62,6 +63,7 @@ export const UNITS: Readonly<Record<Unit, Text>> = {
   '°': { fr: '°', en: '°' },
   'kW': { fr: 'kW', en: 'kW' },
   'Nm': { fr: 'Nm', en: 'Nm' },
+  'rpm': { fr: 'tr/min', en: 'rpm' },
   'teeth': { fr: 'dents', en: 'teeth' },
   'ratio': { fr: 'pour 1', en: 'to 1' },
 };

@@ -10,8 +10,9 @@ the common tests follow by themselves. When something else must change, the arch
 request.
 
 1. **Read** its section in `docs/research/next-machines.md`: the variant to model, the documents found, what is missing.
-2. **Pick one exact variant**, with its code and years. "A V8" cannot be sourced. When the documents do not allow to
-   place the moving parts, stop and tell the maintainer: a machine half invented is not published.
+2. **Pick one exact variant**, with its code and years. "A V8" cannot be sourced. A principle that a manual describes is
+   fine too, as the universal joint: the page then says that its dimensions are estimated. When the documents do not
+   allow to place the moving parts, stop and tell the maintainer: a machine half invented is not published.
 3. **Split the work** in one issue and one pull request each, with the skill `/implement-issue`:
    1. `facts.ts` and the sources, following `add-source`
    2. `motion.ts` and its tests, following `model-a-part`

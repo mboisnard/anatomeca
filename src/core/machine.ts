@@ -1,8 +1,7 @@
-import type { Explanation, Fact, FactTable } from './fact.ts';
+import type { Explanation, Fact, FactTable, Unit } from './fact.ts';
 import type { Citation, Citations } from './source.ts';
 import type { Text } from './text.ts';
-
-export type Vector = readonly [x: number, y: number, z: number];
+import type { Vector } from './vector.ts';
 
 /** Millimetres and radians. */
 export interface Placement {
@@ -58,6 +57,13 @@ export interface Phases<Kind extends string = string> {
   chambers: readonly { name: Text; phaseAt: (state: MachineState) => Kind }[];
 }
 
+/** A quantity that changes while the machine turns, shown as a number. */
+interface Gauge {
+  name: Text;
+  unit: Unit;
+  valueAt: (state: MachineState) => number;
+}
+
 /** What the home page says of a machine. Every page of the site carries it: it stays a few lines long. */
 export interface MachineCard {
   id: string;
@@ -85,6 +91,7 @@ export interface Machine<PartId extends string = string, FactId extends string =
     cycle: number;
   };
   phases?: Phases;
+  gauges?: readonly Gauge[];
   /** How the machine leans once installed, in radians around its main axis. */
   tilt: number;
   pose: (state: MachineState) => Pose<PartId>;

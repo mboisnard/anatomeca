@@ -1,6 +1,7 @@
 import { toRadians } from '../../core/angle.ts';
-import type { Placement, Vector } from '../../core/machine.ts';
+import type { Placement } from '../../core/machine.ts';
 import { tightenBelt, type Pulley } from '../../core/mechanisms/belt.ts';
+import type { Vector } from '../../core/vector.ts';
 import { facts, firing } from './facts.ts';
 
 /**

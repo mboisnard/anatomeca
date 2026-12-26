@@ -114,6 +114,15 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'michaud-chailly-joints': {
+    title: 'Joints de cardans et soufflets, principes généraux',
+    publisher: 'Michaud Chailly',
+    year: null,
+    language: 'fr',
+    url: 'https://www.michaud-chailly.fr/custom/images/rtf/principe-generaux-joint-cardan-type_t7-ltyp1.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
   'ngk-plugs': {
     title: 'Bougies Iridium IX',
     publisher: 'NGK Spark Plugs France',
