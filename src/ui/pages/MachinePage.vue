@@ -8,9 +8,9 @@ import MachineControls from '../machine/MachineControls.vue';
 import MachineStage from '../machine/MachineStage.vue';
 import PartList from '../machine/PartList.vue';
 import PhaseList from '../machine/PhaseList.vue';
-import PhaseStrip from '../machine/PhaseStrip.vue';
 import SourceList from '../machine/SourceList.vue';
 import SourceReference from '../machine/SourceReference.vue';
+import StateStrip from '../machine/StateStrip.vue';
 import { useDrive } from '../machine/use-drive.ts';
 import { useSelectedPart } from '../machine/use-selected-part.ts';
 import { messages } from '../messages.ts';
@@ -44,15 +44,14 @@ function start(): void {
   <SiteHeader />
   <main>
     <div class="stage">
-      <PhaseStrip v-if="machine.phases" :phases="machine.phases" :state="display.state" />
+      <StateStrip :machine="machine" :state="display.state" />
       <MachineStage :machine="machine" :display="display" @ready="start" @select="select" />
       <MachineControls
         v-model:running="running"
         v-model:drive-angle="driveAngle"
         v-model:explosion="explosion"
         v-model:see-through="seeThrough"
-        :drive-label="machine.drive.label"
-        :cycle="machine.drive.cycle"
+        :machine="machine"
       />
     </div>
     <article>

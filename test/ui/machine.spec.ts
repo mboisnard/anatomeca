@@ -34,6 +34,15 @@ test('the machine page is accessible, with a part open', async ({ page }) => {
   await expectAccessible(page);
 });
 
+test('a gauge follows the angle', async ({ page }) => {
+  await openMachine(page, 'fr/universal-joint-shaft/');
+  const gauges = page.getByRole('list', { name: 'En ce moment' }).getByRole('listitem');
+
+  await expect(gauges).toHaveText([/entrée\s*1\s000\str/, /transmission\s*1\s155\str/, /sortie\s*1\s000\str/]);
+  await page.getByLabel('Angle de l’arbre d’entrée').fill('90');
+  await expect(gauges).toHaveText([/entrée\s*1\s000\str/, /transmission\s*866\str/, /sortie\s*1\s000\str/]);
+});
+
 test('a visitor turns the machine by its angle, pulls it apart and sees through it', async ({ page }) => {
   await openMachine(page);
   const assembled = await stillImage(page);
@@ -50,7 +59,7 @@ test('a visitor turns the machine by its angle, pulls it apart and sees through 
 
 test('the strokes follow the angle, in words', async ({ page }) => {
   await openMachine(page);
-  const strokes = page.getByRole('list', { name: 'The four strokes' }).getByRole('listitem');
+  const strokes = page.getByRole('list', { name: 'Right now' }).getByRole('listitem');
 
   await page.getByLabel('Crankshaft angle').fill('90');
   await expect(strokes).toHaveText([/1\s*Power/, /2\s*Exhaust/, /3\s*Compression/, /4\s*Intake/]);
@@ -130,7 +139,7 @@ test('a visitor reports an error on the part they read', async ({ page }) => {
 test('the home page leads to the machine', async ({ page }) => {
   await page.goto('');
 
-  await page.getByRole('link', { name: 'Open in 3D' }).click();
+  await page.getByRole('link', { name: 'Golf I GTI' }).click();
 
   await expect(page).toHaveURL(new RegExp(MACHINE));
 });

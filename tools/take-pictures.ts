@@ -16,7 +16,7 @@ try {
   for (const { card: { id } } of catalogue) {
     await page.goto(`http://localhost:${PORT}/anatomeca/${id}/`);
     await page.getByRole('status').waitFor({ state: 'detached' });
-    await page.getByLabel('See through').check();
+    for (const toggle of await page.getByLabel('See through').all()) await toggle.check();
     await page.addStyleTag({ content: VIEW_ALONE });
     await page.waitForTimeout(1000);
     writeFileSync(`public/images/${id}.webp`, await toWebp(page, await page.screenshot()));

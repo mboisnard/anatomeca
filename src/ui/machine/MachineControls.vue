@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue';
-import type { Text } from '../../core/text.ts';
+import type { Machine } from '../../core/machine.ts';
 import { messages } from '../messages.ts';
 import { useLanguage } from '../use-language.ts';
 
-const { driveLabel, cycle } = defineProps<{ driveLabel: Text; cycle: number }>();
+const { machine } = defineProps<{ machine: Machine }>();
 const running = defineModel<boolean>('running', { required: true });
 const driveAngle = defineModel<number>('driveAngle', { required: true });
 const explosion = defineModel<number>('explosion', { required: true });
@@ -12,7 +12,8 @@ const seeThrough = defineModel<boolean>('seeThrough', { required: true });
 
 const { t } = useLanguage();
 const id = useId();
-const lastDegree = computed(() => Math.round((cycle * 180) / Math.PI));
+const lastDegree = computed(() => Math.round((machine.drive.cycle * 180) / Math.PI));
+const hasCasing = computed(() => Object.values(machine.parts).some(({ casing }) => casing));
 const degrees = computed({
   get: () => Math.round((driveAngle.value * 180) / Math.PI),
   set: (value) => {
@@ -26,7 +27,7 @@ const degrees = computed({
   <div class="machine-controls">
     <button type="button" @click="running = !running">{{ t(running ? messages.stop : messages.run) }}</button>
     <label :for="`${id}-angle`">
-      <span>{{ t(driveLabel) }} <strong aria-hidden="true">{{ degrees }}°</strong></span>
+      <span>{{ t(machine.drive.label) }} <strong aria-hidden="true">{{ degrees }}°</strong></span>
       <input
         :id="`${id}-angle`"
         v-model.number="degrees"
@@ -46,7 +47,7 @@ const degrees = computed({
         step="0.01"
       >
     </label>
-    <label class="toggle" :for="`${id}-see-through`">
+    <label v-if="hasCasing" class="toggle" :for="`${id}-see-through`">
       <input :id="`${id}-see-through`" v-model="seeThrough" type="checkbox">
       {{ t(messages.seeThrough) }}
     </label>
@@ -111,6 +112,10 @@ input[type='range'] {
   button,
   .toggle {
     order: -1;
+  }
+
+  button:not(:has(~ .toggle)) {
+    grid-column: 1 / -1;
   }
 }
 </style>
