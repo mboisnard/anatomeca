@@ -12,6 +12,7 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { ContactShade, type Shade } from './contact-shade.ts';
+import { Effort } from './effort.ts';
 import { createStudio } from './studio.ts';
 
 const FIELD_OF_VIEW = 32;
@@ -22,8 +23,15 @@ const KEY_STEP = Math.PI / 24;
 const FIRST_LOOK = new Vector3(-0.72, 0.42, 1);
 /** Past this, a phone draws more pixels than the eye sees. */
 const MAX_PIXEL_RATIO = 2;
+const LIGHT_PIXEL_RATIO = 0.75;
+/** Once nothing has moved for this long, in milliseconds, the image gets its full quality back. */
+const SETTLED = 250;
 /** How far a face darkens its neighbours, compared to the size of the machine. */
 const SHADE_REACH = 0.09;
+
+function fullPixelRatio(): number {
+  return Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
+}
 
 /** The light, the camera and the canvas. It draws once when asked, and never by itself. */
 export class Stage {
@@ -36,12 +44,14 @@ export class Stage {
   readonly #light = new DirectionalLight(0xfff6ea, 1.7);
   readonly #resizing: ResizeObserver;
   #framed = new Sphere(new Vector3(), 1);
+  readonly #effort = new Effort();
   #frame = 0;
+  #settling: ReturnType<typeof setTimeout> | undefined;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     this.#renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-    this.#renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
+    this.#renderer.setPixelRatio(fullPixelRatio());
     this.#renderer.toneMapping = NeutralToneMapping;
     this.#renderer.shadowMap.enabled = true;
     this.#renderer.shadowMap.type = PCFShadowMap;
@@ -67,12 +77,26 @@ export class Stage {
   /** Asks for one image, however many times it is called before the next frame. */
   readonly draw = (): void => {
     if (this.#frame) return;
-    this.#frame = requestAnimationFrame(() => {
+    this.#frame = requestAnimationFrame((now) => {
       this.#frame = 0;
-      this.#shade.measure(this.#renderer);
-      this.#renderer.render(this.scene, this.camera);
+      const light = this.#effort.lighten(now);
+      this.#render(light);
+      clearTimeout(this.#settling);
+      if (light) {
+        this.#settling = setTimeout(() => {
+          this.#render(false);
+        }, SETTLED);
+      }
     });
   };
+
+  /** @param light fewer pixels and no contact shade, for a device that cannot follow */
+  #render(light: boolean): void {
+    const pixelRatio = light ? LIGHT_PIXEL_RATIO : fullPixelRatio();
+    if (pixelRatio !== this.#renderer.getPixelRatio()) this.#renderer.setPixelRatio(pixelRatio);
+    this.#shade.measure(this.#renderer, !light);
+    this.#renderer.render(this.scene, this.camera);
+  }
 
   /** Looks at this sphere for the first time. */
   frame(sphere: Sphere): void {
@@ -106,6 +130,7 @@ export class Stage {
 
   dispose(): void {
     cancelAnimationFrame(this.#frame);
+    clearTimeout(this.#settling);
     this.#resizing.disconnect();
     this.#controls.dispose();
     this.canvas.removeEventListener('keydown', this.#moveWithKeys);
@@ -151,7 +176,7 @@ export class Stage {
     this.camera.aspect = clientWidth / clientHeight;
     this.camera.updateProjectionMatrix();
     this.#renderer.setSize(clientWidth, clientHeight, false);
-    this.#shade.resize(clientWidth, clientHeight, this.#renderer.getPixelRatio());
+    this.#shade.resize(clientWidth, clientHeight);
     this.#zoom(this.#distanceTo(1) / before);
   }
 
