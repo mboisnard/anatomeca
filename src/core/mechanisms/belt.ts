@@ -49,6 +49,29 @@ export function beltPath(pulleys: readonly Pulley[]): BeltPath {
   return { length, at, contacts: starts.filter((_, i) => i % 2 === 0) };
 }
 
+interface Tightening {
+  /** The pulleys once one of them is moved by an offset. */
+  pulleysAt: (offset: number) => readonly Pulley[];
+  length: number;
+  /** An offset where the belt is still loose, and one where it would have to stretch. */
+  slack: number;
+  tight: number;
+}
+
+/** Under what the eye or a mechanic can tell, in the unit of the pulleys. */
+const TAUT = 1e-9;
+
+/** Like the mechanic, moves a pulley until a belt of a given length is exactly taut. */
+export function tightenBelt({ pulleysAt, length, slack, tight }: Tightening): { offset: number; belt: BeltPath } {
+  let [loose, taut] = [slack, tight];
+  while (Math.abs(taut - loose) > TAUT) {
+    const middle = (loose + taut) / 2;
+    if (beltPath(pulleysAt(middle)).length < length) loose = middle;
+    else taut = middle;
+  }
+  return { offset: taut, belt: beltPath(pulleysAt(taut)) };
+}
+
 function neighbour<T>(list: readonly T[], index: number): T {
   return list.at(index % list.length) as T;
 }

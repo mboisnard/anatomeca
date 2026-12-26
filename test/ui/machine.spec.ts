@@ -79,9 +79,9 @@ test('a click on a part opens its sheet, and the address leads back to it', asyn
 
   await page.locator('canvas').click({ position: { x: (box?.width ?? 0) / 2, y: (box?.height ?? 0) / 2 } });
 
-  await expect(page).toHaveURL(/#block$/);
-  await expect(sheet(page, 'block')).toHaveAttribute('open');
-  await expect(sheet(page, 'block')).toBeInViewport();
+  await expect(page).toHaveURL(/#alternator$/);
+  await expect(sheet(page, 'alternator')).toHaveAttribute('open');
+  await expect(sheet(page, 'alternator')).toBeInViewport();
 });
 
 test('a part opens and closes with the keyboard, one at a time', async ({ page }) => {

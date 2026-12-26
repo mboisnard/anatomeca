@@ -28,6 +28,10 @@ const FITTED = {
   fr: 'Aucun document ne donne cette cote. Elle est choisie pour que les pièces voisines s’assemblent sans se toucher.',
   en: 'No document gives this dimension. It is chosen so that the parts around it fit without touching.',
 };
+const V_BELT_CATALOGUES = {
+  fr: 'Relevé dans des catalogues de pièces en ligne seulement, pour une Golf sans direction assistée ni climatisation. Aucun document du constructeur trouvé.',
+  en: 'Read in online parts catalogues only, for a Golf without power steering or air conditioning. No document of the manufacturer found.',
+};
 
 export const facts = {
   bore: {
@@ -463,6 +467,87 @@ export const facts = {
     basis: 'estimated',
     tolerance: 4,
     reason: READ_ON_PHOTOS,
+  },
+  crankshaftPulleyDiameter: {
+    label: { fr: 'Diamètre de la poulie, là où court la courroie', en: 'Pulley diameter, where the belt runs' },
+    value: 127,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 10,
+    reason: {
+      fr: 'Aucun document ne donne cette cote. Sur les photos du formulaire FIA, cette poulie a la taille de celle de la pompe à eau, à la précision de la lecture.',
+      en: 'No document gives this dimension. On the photos of the FIA form, this pulley is as large as that of the coolant pump, as far as they can be read.',
+    },
+  },
+  coolantPumpPulleyDiameter: {
+    label: { fr: 'Diamètre de la poulie, là où court la courroie', en: 'Pulley diameter, where the belt runs' },
+    value: 127,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 5,
+    reason: {
+      fr: 'Un catalogue de pièces donne 133\u00a0mm au bord de la poulie. La courroie court un peu plus bas, à une profondeur estimée à 3\u00a0mm.',
+      en: 'A parts catalogue gives 133 mm at the edge of the pulley. The belt runs a little lower, at a depth estimated at 3 mm.',
+    },
+  },
+  alternatorPulleyDiameter: {
+    label: { fr: 'Diamètre de la poulie, là où court la courroie', en: 'Pulley diameter, where the belt runs' },
+    value: 63.5,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 6,
+    reason: {
+      fr: 'Aucun document ne donne cette cote. Les photos du formulaire FIA la situent vers 64\u00a0mm. La moitié exacte de la poulie de vilebrequin est retenue, pour que l’animation se répète sans saut.',
+      en: 'No document gives this dimension. The photos of the FIA form put it near 64 mm. Exactly half of the crankshaft pulley is kept, so that the animation repeats without a jump.',
+    },
+  },
+  vBeltLength: {
+    label: { fr: 'Longueur de la courroie', en: 'Length of the belt' },
+    value: 950,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 15,
+    reason: V_BELT_CATALOGUES,
+  },
+  vBeltWidth: {
+    label: { fr: 'Largeur de la courroie', en: 'Width of the belt' },
+    value: 9.5,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 0.5,
+    reason: V_BELT_CATALOGUES,
+  },
+  vBeltPlane: {
+    label: { fr: 'Du premier cylindre au milieu de la courroie', en: 'From the first cylinder to the middle of the belt' },
+    value: 115,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 6,
+    reason: READ_ON_PHOTOS,
+  },
+  alternatorHeight: {
+    label: { fr: 'Hauteur de son axe au-dessus du vilebrequin', en: 'Height of its axis above the crankshaft' },
+    value: 199,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 10,
+    reason: READ_ON_PHOTOS,
+  },
+  coolantPumpDrop: {
+    label: { fr: 'De l’axe du vilebrequin à celui de la pompe, vers le bas', en: 'From the crankshaft axis down to that of the pump' },
+    value: 5,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 10,
+    reason: READ_ON_PHOTOS,
+  },
+  coolantPumpOffset: {
+    label: { fr: 'Écart de son axe vers l’avant', en: 'Offset of its axis to the front' },
+    value: 145,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 10,
+    reason: FITTED,
   },
   flywheelDiameter: {
     label: { fr: 'Diamètre du volant moteur', en: 'Flywheel diameter' },

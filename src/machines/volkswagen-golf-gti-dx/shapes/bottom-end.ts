@@ -3,7 +3,6 @@ import {
   coneX,
   cylinderX,
   cylinderY,
-  cylinderZ,
   hull,
   toothedWheel,
   turnedX,
@@ -188,25 +187,4 @@ export function mainBearingCaps(): Solid {
     const bolts = [-1, 1].map((side) => cylinderY(8.5, -38, -20, { x, z: side * 40 }));
     return union(cap, ...bolts).subtract(cylinderX(MAIN_RADIUS + 0.2, x - 20, x + 20));
   }));
-}
-
-/** Drives the V-belt that turns the alternator and the coolant pump. */
-export function crankshaftPulley(): Solid {
-  const end = NOSE_END + 12;
-  return union(
-    turnedX([
-      [15.2, end - 14],
-      [30, end - 14],
-      [34, end - 22],
-      [64, end - 22],
-      [66, end - 20],
-      [54, end - 11],
-      [66, end - 2],
-      [64, end],
-      [30, end],
-      [15.2, end],
-    ]),
-    cylinderX(13, end - 24, end - 12),
-    cylinderZ(1, -1, 1, { x: end - 6 }),
-  );
 }

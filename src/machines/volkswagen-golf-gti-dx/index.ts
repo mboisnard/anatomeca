@@ -20,8 +20,8 @@ export const volkswagenGolfGtiDx = defineMachine({
   },
   limits: [
     {
-      fr: 'L’injection, l’échappement, l’allumeur, la pompe à eau, la pompe à huile et l’alternateur ne sont pas encore dessinés.',
-      en: 'The injection, the exhaust, the distributor, the coolant pump, the oil pump and the alternator are not drawn yet.',
+      fr: 'L’injection, l’échappement, l’allumeur et la pompe à huile ne sont pas encore dessinés.',
+      en: 'The injection, the exhaust, the distributor and the oil pump are not drawn yet.',
     },
     {
       fr: 'Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur marquée « Estimé » n’est pas prouvée pour ce moteur, et dit pourquoi.',

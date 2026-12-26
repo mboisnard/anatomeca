@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { toRadians } from '../../src/core/angle.ts';
-import { beltPath } from '../../src/core/mechanisms/belt.ts';
+import { beltPath, tightenBelt } from '../../src/core/mechanisms/belt.ts';
 import { lobeOutline } from '../../src/core/mechanisms/cam.ts';
 import { curveThrough } from '../../src/core/mechanisms/curve.ts';
 import { rodAngle, sliderHeight } from '../../src/core/mechanisms/slider-crank.ts';
@@ -69,5 +69,17 @@ describe('belt', () => {
       expect(jump).toBeGreaterThan(step * 0.99);
       expect(jump).toBeLessThan(step * 1.0001);
     }
+  });
+
+  test('is tightened by moving a pulley, until it has its own length', () => {
+    const { offset, belt } = tightenBelt({
+      pulleysAt: (distance) => [{ center: [0, 0], radius: 10 }, { center: [0, distance], radius: 10 }],
+      length: 200 + 20 * Math.PI,
+      slack: 0,
+      tight: 1000,
+    });
+
+    expect(offset).toBeCloseTo(100, 6);
+    expect(belt.length).toBeCloseTo(200 + 20 * Math.PI, 6);
   });
 });
