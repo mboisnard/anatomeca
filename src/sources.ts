@@ -121,7 +121,7 @@ export const sources = {
     language: 'fr',
     url: 'https://www.michaud-chailly.fr/custom/images/rtf/principe-generaux-joint-cardan-type_t7-ltyp1.pdf',
     access: 'free',
-    reliability: 'A',
+    reliability: 'B',
   },
   'ngk-plugs': {
     title: 'Bougies Iridium IX',

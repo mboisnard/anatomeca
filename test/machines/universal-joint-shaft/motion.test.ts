@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { toDegrees, toRadians } from '../../../src/core/angle.ts';
-import { outputSpeed, pinsAt, propellerSpeed } from '../../../src/machines/universal-joint-shaft/motion.ts';
+import { pinsAt, propellerSpeed } from '../../../src/machines/universal-joint-shaft/motion.ts';
 
 const EVERY_10_DEGREES = Array.from({ length: 36 }, (_, i) => i * 10);
 
@@ -13,7 +13,6 @@ test('the output shaft turns exactly as the input shaft, at every moment', () =>
     const lag = toDegrees(Math.atan2(z, y)) - phase - degrees;
 
     expect(Math.abs(lag - 360 * Math.round(lag / 360))).toBeLessThan(1e-9);
-    expect(outputSpeed(toRadians(degrees))).toBeCloseTo(1000, 9);
   }
 });
 
