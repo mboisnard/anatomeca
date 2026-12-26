@@ -25,6 +25,11 @@ const FINISHES: Readonly<Record<Material, Finish>> = {
   'painted-steel': { color: 0x1c1d1f, metalness: 0, roughness: 0.34, grain: { size: 1.6, height: 0.012, wear: 0.4 } },
 };
 
+/** The file of a machine names the materials of its solids. */
+export function isMaterial(name: string): name is Material {
+  return name in FINISHES;
+}
+
 /** One material per part, so that a part can light up or fade alone. */
 export function createMaterial(material: Material, toMillimetres: Matrix4, shade: Shade): MeshStandardMaterial {
   const { grain, ...finish } = FINISHES[material];

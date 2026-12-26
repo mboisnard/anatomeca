@@ -1,6 +1,5 @@
 import { lobeOutline } from '../../../core/mechanisms/cam.ts';
 import {
-  coilY,
   cylinderX,
   cylinderY,
   plateX,
@@ -8,6 +7,7 @@ import {
   union,
   type Solid,
 } from '../../../modelling/solid.ts';
+import { coilY } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
 import { beltPlane, CYLINDERS, valvePosition } from '../layout.ts';
 import { lobeAngle, lobeLiftFromPeak, VALVE_KINDS } from '../motion.ts';
