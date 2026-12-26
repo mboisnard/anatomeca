@@ -1,22 +1,24 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { Machine, MachineState } from '../../core/machine.ts';
+import type { Machine, MachineState, Tone } from '../../core/machine.ts';
 import type { Text } from '../../core/text.ts';
 import { messages, UNITS } from '../messages.ts';
 import { useLanguage } from '../use-language.ts';
+import ToneMark from './ToneMark.vue';
 
 const { machine, state } = defineProps<{ machine: Machine; state: MachineState }>();
 
 interface Cell {
   name: Text;
   value: string;
+  tone?: Tone | undefined;
   drives?: boolean | undefined;
 }
 
 const { language, t } = useLanguage();
 const phases = computed((): Cell[] => (machine.phases?.chambers ?? []).map(({ name, phaseAt }) => {
   const phase = machine.phases?.kinds[phaseAt(state)];
-  return { name, value: phase ? t(phase.name) : '', drives: phase?.drives };
+  return { name, value: phase ? t(phase.name) : '', tone: phase?.tone, drives: phase?.drives };
 }));
 const gauges = computed((): Cell[] => (machine.gauges ?? []).map(({ name, unit, valueAt }) => {
   const value = Math.round(valueAt(state)).toLocaleString(language.value);
@@ -27,9 +29,9 @@ const cells = computed(() => [...phases.value, ...gauges.value]);
 
 <template>
   <ol v-if="cells.length" class="state-strip" :aria-label="t(messages.now)">
-    <li v-for="{ name, value, drives } in cells" :key="name.en" :class="{ drives }">
+    <li v-for="{ name, value, tone, drives } in cells" :key="name.en" :class="{ drives }">
       <span>{{ t(name) }}</span>
-      <strong>{{ value }}</strong>
+      <strong><ToneMark v-if="tone" :tone="tone" /> {{ value }}</strong>
     </li>
   </ol>
 </template>

@@ -42,19 +42,29 @@ export interface MachineState {
 /** Where each part is. A part that is absent stays where it was modelled, a list places several copies. */
 export type Pose<PartId extends string = string> = Readonly<Partial<Record<PartId, Placement | readonly Placement[]>>>;
 
+/** The state of what fills a chamber. Each tone has one colour, in the 3D view and in the page. */
+export const TONES = ['fresh', 'squeezed', 'burning', 'spent'] as const;
+export type Tone = (typeof TONES)[number];
+
 /** What several chambers do in turn, such as the strokes of an engine. */
 export interface Phases<Kind extends string = string> {
   label: Text;
   kinds: Readonly<Record<Kind, {
     name: Text;
     text: Text;
+    tone: Tone;
     /** The one that moves the machine. */
     drives?: boolean;
   }>>;
   citations: Citations;
   /** How the view simplifies them. */
   note: Text;
-  chambers: readonly { name: Text; phaseAt: (state: MachineState) => Kind }[];
+  chambers: readonly {
+    name: Text;
+    phaseAt: (state: MachineState) => Kind;
+    /** Stretches a cylinder of radius 1 and height 1, standing on y = 0, until it fills the chamber. */
+    fillAt: (state: MachineState) => Placement;
+  }[];
 }
 
 /** A quantity that changes while the machine turns, shown as a number. */
