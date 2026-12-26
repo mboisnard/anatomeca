@@ -41,8 +41,8 @@ export const messages = {
   limits: { fr: 'Ce que le modèle ne montre pas', en: 'What the model does not show' },
   sources: { fr: 'Les documents', en: 'The documents' },
   sourcesHint: {
-    fr: 'Tout ce qui est affirmé sur cette page vient de ces documents.',
-    en: 'Everything this page states comes from these documents.',
+    fr: 'Les explications et les valeurs marquées « Publié » viennent de ces documents.',
+    en: 'The explanations and the values marked Published come from these documents.',
   },
   source: { fr: 'Source', en: 'Source' },
   paid: { fr: 'payant', en: 'paid' },

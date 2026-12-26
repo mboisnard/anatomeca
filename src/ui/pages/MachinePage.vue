@@ -18,7 +18,7 @@ import { usePageHead } from '../use-page-head.ts';
 const { machine } = defineProps<{ machine: Machine }>();
 
 const { t } = useLanguage();
-usePageHead({ title: () => t(machine.name), description: () => t(machine.summary) });
+usePageHead({ title: () => t(machine.name), description: () => t(machine.summary.text) });
 
 const { driveAngle, running } = useDrive(machine.drive.cycle);
 const { selected, select } = useSelectedPart(() => machine);
@@ -55,7 +55,10 @@ function start(): void {
     <article>
       <h1>{{ t(machine.name) }}</h1>
       <p class="period">{{ machine.period }}</p>
-      <p>{{ t(machine.summary) }}</p>
+      <p>{{ t(machine.summary.text) }}</p>
+      <p v-for="(citation, i) in machine.summary.citations" :key="i" class="note">
+        <SourceReference :citation="citation" />
+      </p>
       <dl>
         <FactRow v-for="fact in highlights" :key="fact.label.en" :fact="fact" />
       </dl>

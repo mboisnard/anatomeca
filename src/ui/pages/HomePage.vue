@@ -27,7 +27,7 @@ usePageHead({ title: () => t(messages.tagline), description: () => t(messages.in
             <div>
               <h2>{{ t(machine.name) }}</h2>
               <p class="period">{{ machine.period }}</p>
-              <p>{{ t(machine.summary) }}</p>
+              <p>{{ t(machine.summary.text) }}</p>
               <strong>{{ t(messages.openMachine) }}</strong>
             </div>
           </RouterLink>

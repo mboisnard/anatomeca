@@ -9,10 +9,13 @@ import { pose } from './pose.ts';
 export const volkswagenGolfGtiDx = defineMachine({
   id: 'volkswagen-golf-gti-dx',
   name: { fr: 'Moteur de la Golf I GTI 1.8', en: 'Golf I GTI 1.8 engine' },
-  period: '1982–1984',
+  period: '1982–1983',
   summary: {
-    fr: 'Le quatre cylindres Volkswagen, code moteur DX. Assez ancien pour que presque tout y soit mécanique, assez documenté pour être montré juste.',
-    en: 'The Volkswagen four-cylinder, engine code DX. Old enough for almost everything in it to be mechanical, documented enough to be shown right.',
+    text: {
+      fr: 'Le quatre cylindres Volkswagen, code moteur DX. Assez ancien pour que presque tout y soit mécanique, assez documenté pour être montré juste.',
+      en: 'The Volkswagen four-cylinder, engine code DX. Old enough for almost everything in it to be mechanical, documented enough to be shown right.',
+    },
+    citations: [cite('vw-newsroom-golf-1-gti-vehicle', 'Golf I 1.8 GTI'), cite('vw-golf-manual', 'engine codes')],
   },
   principle: {
     text: {
@@ -27,8 +30,8 @@ export const volkswagenGolfGtiDx = defineMachine({
       en: 'The injection, the exhaust, the distributor, the coolant pump, the oil pump and the alternator are not drawn yet.',
     },
     {
-      fr: 'Le contour des pièces est lu sur des photos. Seules les cotes de la fiche sont documentées.',
-      en: 'The outline of the parts is read on photos. Only the dimensions of the data sheet are documented.',
+      fr: 'Le contour des pièces est lu sur des photos. Seules les valeurs marquées « Publié » viennent d’un document.',
+      en: 'The outline of the parts is read on photos. Only the values marked Published come from a document.',
     },
   ],
   facts,
