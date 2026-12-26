@@ -30,8 +30,8 @@ export const volkswagenGolfGtiDx = defineMachine({
       en: 'The injection, the exhaust, the distributor, the coolant pump, the oil pump and the alternator are not drawn yet.',
     },
     {
-      fr: 'Le contour de la plupart des pièces est lu sur des photos. Une valeur marquée « Estimé » n’est pas prouvée pour ce moteur, et dit pourquoi.',
-      en: 'The outline of most parts is read on photos. A value marked Estimated is not proven for this engine, and says why.',
+      fr: 'Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur marquée « Estimé » n’est pas prouvée pour ce moteur, et dit pourquoi.',
+      en: 'The outline of the large outer parts is read on photos. That of many other parts is estimated. A value marked Estimated is not proven for this engine, and says why.',
     },
   ],
   facts,
