@@ -46,7 +46,7 @@ export const facts = {
     reason: NO_DIMENSION,
   },
   crossSpan: {
-    label: { fr: 'Longueur d’un axe du croisillon', en: 'Length of one pin of the cross' },
+    label: { fr: 'Distance entre les bouts de deux cuvettes opposées', en: 'Distance across two opposite bearing cups' },
     value: 92,
     unit: 'mm',
     basis: 'estimated',

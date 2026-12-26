@@ -18,8 +18,8 @@ export const universalJointShaft = defineMachine({
   },
   limits: [
     {
-      fr: 'Dans la langue courante, « changer un cardan » désigne souvent l’arbre d’une roue avant. Ses joints sont d’un autre type, dits homocinétiques. Ils ne sont pas encore montrés ici.',
-      en: 'The front wheels of a car use another type of joint, called constant-velocity. It is not shown here yet.',
+      fr: 'Dans la langue courante, « changer un cardan » désigne souvent l’arbre d’une roue avant motrice. Ses joints sont d’un autre type, dits homocinétiques. Ils ne sont pas encore montrés ici.',
+      en: 'When the front wheels of a car are driven, their shafts use another type of joint, called constant-velocity. It is not shown here yet.',
     },
     {
       fr: 'Le manuel décrit le principe, pas une voiture précise. Les dimensions des pièces sont donc estimées.',
