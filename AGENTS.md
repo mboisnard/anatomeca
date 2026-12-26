@@ -11,6 +11,7 @@ pnpm install --frozen-lockfile
 node --run check         # lint, architecture, types, tests: what the hooks and the CI run
 node --run lint:fix      # fixes what the linters can
 node --run models        # the 3D files, which dev and build also make
+node --run pictures      # the picture of each machine on the home page, after its look changed
 node --run dev           # http://localhost:5173/anatomeca/
 node --run build && node --run size && node --run test:ui   # the built site, its budgets, the browser tests
 git config core.hooksPath .githooks                        # once per clone
@@ -21,8 +22,11 @@ git config core.hooksPath .githooks                        # once per clone
 - `src/core`: types and mechanisms, pure functions. Imports nothing.
 - `src/viewer`: the 3D view, for any machine. Imports the core only.
 - `src/machines/<machine>`: data, motion and shapes of one machine. Imports the core and the sources.
+- `src/machines/catalogue.ts`: the only place that names the machines. The pages, the build and the tests start from it.
 - `src/modelling`: solids for the shapes. Runs ahead of time only, `tools` turns the shapes into `public/models`.
 - `src/ui`: pages and components.
+- `test/machines/every-machine.test.ts` covers every machine of the catalogue. `test/machines/<machine>` only holds what
+  its own documents allow to prove, such as a declared weight.
 
 `.dependency-cruiser.js` refuses every other import. Code outside `src/machines` says `machine`, `part`, `driveAngle`,
 never `engine`, `cylinder` or `crank`: the lint refuses these words.
@@ -52,7 +56,7 @@ only links to them and wires its hooks.
 - Three.js loads by dynamic import once the page is mounted: the pages are also rendered at build time, without a
   browser.
 - Every link starts from the base `/anatomeca/`: use `RouterLink`, or `import.meta.env.BASE_URL` for a file.
-- A new page is added to `src/ui/addresses.ts`, or it answers 404 once deployed.
+- A new kind of page is added to `src/ui/addresses.ts`, or it answers 404 once deployed. A machine has its page already.
 
 ## Git and pull requests
 

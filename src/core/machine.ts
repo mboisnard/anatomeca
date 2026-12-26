@@ -28,6 +28,8 @@ export interface Part<FactId extends string = string, GroupId extends string = s
   material: Material;
   /** Hides moving parts: it can be made transparent. */
   casing?: boolean;
+  /** Its teeth sink into its neighbours: the collision test leaves it out. */
+  interlocks?: boolean;
   /** Where the part goes once the machine is pulled apart, in millimetres. */
   explode: Vector;
 }
@@ -58,7 +60,7 @@ export interface Machine<PartId extends string = string, FactId extends string =
   parts: Readonly<Record<PartId, Part<FactId>>>;
   drive: {
     label: Text;
-    /** The angle after which everything is back in place, in radians. */
+    /** The angle after which the machine looks the same, in radians. */
     cycle: number;
   };
   /** How the machine leans once installed, in radians around its main axis. */

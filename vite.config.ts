@@ -16,7 +16,7 @@ export default defineConfig({
     onFinished: () => { writeFileSync('dist/sitemap.xml', sitemap()); },
   },
   test: {
-    include: ['test/{unit,harness}/**/*.test.ts'],
+    include: ['test/{unit,machines,harness}/**/*.test.ts'],
     testTimeout: 30_000,
   },
 });

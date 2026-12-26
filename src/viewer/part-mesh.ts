@@ -1,6 +1,7 @@
-import { InstancedMesh, Matrix4, Quaternion, Vector3, type Mesh, type MeshStandardMaterial } from 'three';
+import { InstancedMesh, Matrix4, Vector3, type Mesh, type MeshStandardMaterial } from 'three';
 import type { Part, Placement } from '../core/machine.ts';
 import { createMaterial } from './materials.ts';
+import { toMatrix } from './placement.ts';
 
 const SELECTED = 0x1c3fd0;
 const TRANSPARENT = 0.13;
@@ -26,10 +27,11 @@ export class PartMesh {
 
   /** @param explosion 0 when the machine is assembled, 1 when it is pulled apart */
   place(placements: Placement | readonly Placement[] = AT_REST, explosion: number): void {
-    const offset = new Vector3(...this.#part.explode).multiplyScalar(explosion);
+    const { x, y, z } = new Vector3(...this.#part.explode).multiplyScalar(explosion);
+    const moved = new Matrix4().makeTranslation(x, y, z);
     const copies = isList(placements) ? placements : [placements];
     copies.forEach((placement, i) => {
-      this.mesh.setMatrixAt(i, toMatrix(placement, offset).multiply(this.#toMillimetres));
+      this.mesh.setMatrixAt(i, toMatrix(placement).multiply(this.#toMillimetres).premultiply(moved));
     });
     this.mesh.instanceMatrix.needsUpdate = true;
     // Three.js would keep the bounds of the first position, and miss the clicks on the others
@@ -68,10 +70,4 @@ export class PartMesh {
 
 function isList(placements: Placement | readonly Placement[]): placements is readonly Placement[] {
   return Array.isArray(placements);
-}
-
-function toMatrix({ position = [0, 0, 0], rotation, scale = [1, 1, 1] }: Placement, offset: Vector3): Matrix4 {
-  const turn = new Quaternion();
-  if (rotation) turn.setFromAxisAngle(new Vector3(...rotation.axis), rotation.angle);
-  return new Matrix4().compose(new Vector3(...position).add(offset), turn, new Vector3(...scale));
 }

@@ -415,6 +415,7 @@ export const parts = {
       en: 'The exact shape of the teeth is estimated.',
     },
     material: 'rubber',
+    interlocks: true,
     explode: [-340, 0, 0],
   },
   'crankshaft-sprocket': {
