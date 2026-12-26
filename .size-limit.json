@@ -1,0 +1,3 @@
+[
+  { "name": "JavaScript of a page, before the 3D viewer loads", "path": "dist/assets/app-*.js", "limit": "60 kB", "gzip": true }
+]

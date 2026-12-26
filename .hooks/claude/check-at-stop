@@ -1,0 +1,30 @@
+#!/bin/sh
+#
+# Claude Code hook on Stop: an agent cannot end its turn on code that `check` refuses. It hands a given state back
+# once, so that a failure the agent cannot fix reaches the maintainer instead of looping.
+
+root=$(git -C "$(jq -r '.cwd // "."')" rev-parse --show-toplevel 2>/dev/null) || exit 0
+[ -f "$root/.hooks/claude/check-at-stop" ] || exit 0
+cd "$root" || exit 0
+
+changes() {
+    git diff HEAD -- . ':!*.md'
+    git ls-files --others --exclude-standard -- . ':!*.md' | while IFS= read -r file; do cat -- "$file"; done
+}
+
+[ -n "$(changes | head -c 1)" ] || exit 0
+
+state=$(changes | git hash-object --stdin)
+seen=$(git rev-parse --git-path claude/checked-state)
+[ "$(cat "$seen" 2>/dev/null)" != "$state" ] || exit 0
+mkdir -p "$(dirname "$seen")"
+printf '%s' "$state" > "$seen"
+
+if [ ! -d node_modules ]; then
+    echo "No node_modules in $root: run pnpm install, then node --run check" >&2
+    exit 2
+fi
+
+report=$(node --run check 2>&1) && exit 0
+printf 'node --run check fails. Fix the code, never the rule nor the test that guards it:\n%s\n' "$(printf '%s\n' "$report" | tail -n 60)" >&2
+exit 2

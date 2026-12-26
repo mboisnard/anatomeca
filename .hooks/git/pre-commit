@@ -1,0 +1,14 @@
+#!/bin/sh
+#
+# Enabled once per clone: git config core.hooksPath .hooks/git
+
+set -e
+
+if git diff --cached --name-only --diff-filter=AM | grep -qx package.json && git diff --cached --quiet -- pnpm-lock.yaml &&
+    git diff --cached -U0 -- package.json | grep -qE '^[+-] {4}"[@a-z0-9./-]+": "[0-9]'; then
+    echo 'pre-commit: a dependency changed but pnpm-lock.yaml is not staged. Run pnpm install, then stage both' >&2
+    exit 1
+fi
+
+node --run lint
+node --run lint:architecture

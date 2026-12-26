@@ -1,0 +1,23 @@
+name: Error on the site, erreur sur le site
+description: A value, an explanation or a motion is wrong. Une valeur, une explication ou un mouvement est faux.
+labels:
+  - content-error
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page or the part. L’adresse de la page ou de la pièce.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, ce qui est faux
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: What it should say, and the document that proves it. Ce qu’il faudrait dire, et le document qui le prouve.
+      description: Without a document, we treat it as a question. Sans document, nous le traitons comme une question.

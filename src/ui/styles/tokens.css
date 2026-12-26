@@ -1,0 +1,21 @@
+/* Every color, space and size of the interface: Stylelint refuses a raw color anywhere else */
+:root {
+  --paper: #dfe3e6;
+  --surface: #f3f5f6;
+  --ink: #16202a;
+  --ink-soft: #475463;
+  --line: #b9c1c8;
+
+  /* The blue a machinist marks a part with: what is selected or can be acted on, and nothing else */
+  --accent: #1c3fd0;
+  --on-accent: #fff;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1.25rem;
+  --space-l: 2rem;
+  --space-xl: 3.5rem;
+  --text-small: 0.875rem;
+  --text-large: 1.25rem;
+  --radius: 6px;
+}

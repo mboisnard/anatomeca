@@ -1,0 +1,14 @@
+node_modules
+dist
+# Built from src/machines/*/geometry by `pnpm models`
+public/models
+playwright-report
+test-results
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.idea
+.vscode
+.claude/settings.local.json
+.DS_Store

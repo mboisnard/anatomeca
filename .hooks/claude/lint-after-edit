@@ -1,0 +1,26 @@
+#!/bin/sh
+#
+# Claude Code hook after Write and Edit: fixes what the linters can fix in the file, and hands back the rest.
+
+file=$(jq -r '.tool_input.file_path // empty')
+case $file in
+    *.ts | *.js) linter=eslint ;;
+    *.vue) linter='eslint stylelint' ;;
+    *.css) linter=stylelint ;;
+    *) exit 0 ;;
+esac
+
+root=$(git -C "$(dirname "$file")" rev-parse --show-toplevel 2>/dev/null) || exit 0
+[ -f "$file" ] && [ -f "$root/.hooks/claude/lint-after-edit" ] || exit 0
+cd "$root" || exit 0
+
+if [ ! -d node_modules ]; then
+    echo "No node_modules in $root: run pnpm install, or nothing checks this edit" >&2
+    exit 2
+fi
+
+for command in $linter; do
+    findings=$("node_modules/.bin/$command" --fix --max-warnings 0 "$file" 2>&1) && continue
+    printf '%s refuses this edit. Fix the code, never the rule:\n%s\n' "$command" "$(printf '%s\n' "$findings" | head -n 40)" >&2
+    exit 2
+done

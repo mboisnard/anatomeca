@@ -1,0 +1,12 @@
+# Supply chain: a release waits 7 days before it can be installed, as Renovate waits for its pull requests
+minimumReleaseAge: 10080
+
+# A dependency runs its install script only when listed true here
+allowBuilds:
+  esbuild: true
+
+savePrefix: ''
+
+# No dependency links the agent skills it ships into the project's skill folder
+skills:
+  dirs: []

@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(gh pr merge *)",
+      "Bash(git push --no-verify *)",
+      "Bash(git commit --no-verify *)"
+    ],
+    "ask": [
+      "Edit(/.hooks/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.dependency-cruiser.js)",
+      "Edit(/eslint.config.js)",
+      "Edit(/stylelint.config.js)",
+      "Edit(/.size-limit.json)",
+      "Edit(/.github/workflows/**)"
+    ],
+    "additionalDirectories": ["../anatomeca-worktrees"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.hooks/claude/lint-after-edit",
+            "timeout": 60,
+            "statusMessage": "Linting..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.hooks/claude/check-at-stop",
+            "timeout": 300,
+            "statusMessage": "Checking lint, architecture, types and tests..."
+          }
+        ]
+      }
+    ]
+  }
+}

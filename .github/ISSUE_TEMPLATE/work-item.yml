@@ -1,0 +1,28 @@
+name: Work item
+description: Planned work with an outcome that can be checked
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What someone observes once it is done, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What exists today, why it is not enough, and the documents that matter.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Outcomes, each one checkable by someone who did not write the code.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope

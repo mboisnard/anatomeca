@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    "schedule:weekends",
+    ":timezone(Europe/Paris)",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "labels": ["dependencies"],
+  "commitMessagePrefix": "[VERSION-UPDATE]",
+  "packageRules": [
+    {
+      "description": "Supply chain: a release waits 7 days, security fixes do not",
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "vue-tsc and typescript-eslint do not support TypeScript 7 yet: remove once both do",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1.0"
+    }
+  ]
+}

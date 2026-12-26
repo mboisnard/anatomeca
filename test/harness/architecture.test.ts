@@ -1,0 +1,42 @@
+import { afterEach, beforeEach, expect, test } from 'vitest';
+import { Repository, type Outcome } from './repository.ts';
+
+let repository: Repository;
+
+beforeEach(() => {
+  repository = new Repository();
+});
+
+afterEach(() => {
+  repository.remove();
+});
+
+function checkArchitecture(): Outcome {
+  return repository.run('node_modules/.bin/depcruise', ['src']);
+}
+
+test('the project respects its own layers', () => {
+  expect(checkArchitecture()).toMatchObject({ code: 0 });
+});
+
+test.each([
+  ['core-is-pure', 'src/core/broken.ts', 'import \'vue\';'],
+  ['core-is-pure', 'src/core/broken.ts', 'import \'../ui/site.ts\';'],
+  ['viewer-knows-no-machine-and-no-vue', 'src/viewer/broken.ts', 'import \'vue\';'],
+  ['viewer-knows-no-machine-and-no-vue', 'src/viewer/broken.ts', 'import \'../ui/site.ts\';'],
+  ['a-machine-is-data', 'src/machines/one/broken.ts', 'import \'../../ui/site.ts\';'],
+])('%s refuses %s with %s', (rule, file, code) => {
+  repository.write(file, `${code}\n`);
+
+  const { code: status, message } = checkArchitecture();
+
+  expect(status).not.toBe(0);
+  expect(message).toContain(rule);
+});
+
+test('a machine cannot import another machine', () => {
+  repository.write('src/machines/one/parts.ts', 'export const parts = [];\n');
+  repository.write('src/machines/two/parts.ts', 'import \'../one/parts.ts\';\n');
+
+  expect(checkArchitecture().message).toContain('a-machine-is-data');
+});
