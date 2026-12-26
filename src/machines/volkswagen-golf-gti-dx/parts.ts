@@ -265,7 +265,7 @@ export const parts = {
         fr: 'Chacun de ses huit lobes pousse une soupape au bon moment. Il fait un tour quand le vilebrequin en fait deux.',
         en: 'Each of its eight lobes pushes a valve at the right moment. It turns once while the crankshaft turns twice.',
       },
-      citations: [cite('us-army-tm-9-8000', 'p. 3-29'), cite('us-army-tm-9-8000', 'p. 3-31'), cite('fia-a-5096', 'p. 4-5')],
+      citations: [cite('us-army-tm-9-8000', 'p. 3-29'), cite('us-army-tm-9-8000', 'p. 3-31'), cite('fia-a-5096', 'p. 2, 4-5')],
     },
     facts: ['camLift', 'camBaseDiameter', 'camJournalDiameter'],
     furtherReading: cite('fia-n-5096', 'p. 3'),
