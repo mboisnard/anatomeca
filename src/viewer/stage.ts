@@ -11,7 +11,8 @@ import {
   WebGLRenderer,
 } from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { ContactShade, type Shade } from './contact-shade.ts';
+import { createStudio } from './studio.ts';
 
 const FIELD_OF_VIEW = 32;
 /** A machine never fills its own sphere, so the camera comes a bit closer. */
@@ -21,6 +22,8 @@ const KEY_STEP = Math.PI / 24;
 const FIRST_LOOK = new Vector3(-0.72, 0.42, 1);
 /** Past this, a phone draws more pixels than the eye sees. */
 const MAX_PIXEL_RATIO = 2;
+/** How far a face darkens its neighbours, compared to the size of the machine. */
+const SHADE_REACH = 0.09;
 
 /** The light, the camera and the canvas. It draws once when asked, and never by itself. */
 export class Stage {
@@ -29,7 +32,8 @@ export class Stage {
   readonly canvas: HTMLCanvasElement;
   readonly #renderer: WebGLRenderer;
   readonly #controls: OrbitControls;
-  readonly #light = new DirectionalLight(0xffffff, 2.2);
+  readonly #shade = new ContactShade(this.scene, this.camera);
+  readonly #light = new DirectionalLight(0xfff6ea, 1.7);
   readonly #resizing: ResizeObserver;
   #framed = new Sphere(new Vector3(), 1);
   #frame = 0;
@@ -44,8 +48,9 @@ export class Stage {
     this.#light.castShadow = true;
     this.#light.shadow.mapSize.set(2048, 2048);
     this.#light.shadow.normalBias = 1;
+    this.#light.shadow.radius = 5;
     this.scene.add(this.#light, this.#light.target);
-    this.#lightRoom();
+    this.#lightStudio();
 
     this.#controls = new OrbitControls(this.camera, canvas);
     this.#controls.enablePan = false;
@@ -64,6 +69,7 @@ export class Stage {
     if (this.#frame) return;
     this.#frame = requestAnimationFrame(() => {
       this.#frame = 0;
+      this.#shade.measure(this.#renderer);
       this.#renderer.render(this.scene, this.camera);
     });
   };
@@ -89,7 +95,13 @@ export class Stage {
     this.#controls.maxDistance = sphere.radius * 9;
     this.#controls.update();
     this.#aimLight(sphere);
+    this.#shade.reach = this.#framed.radius * SHADE_REACH;
     this.draw();
+  }
+
+  /** What the materials need to darken the hollows. */
+  get shade(): Shade {
+    return this.#shade.uniforms;
   }
 
   dispose(): void {
@@ -99,15 +111,15 @@ export class Stage {
     this.canvas.removeEventListener('keydown', this.#moveWithKeys);
     this.scene.environment?.dispose();
     this.#light.dispose();
+    this.#shade.dispose();
     this.#renderer.dispose();
   }
 
-  #lightRoom(): void {
+  #lightStudio(): void {
     const generator = new PMREMGenerator(this.#renderer);
-    const room = new RoomEnvironment();
-    this.scene.environment = generator.fromScene(room, 0.03).texture;
-    this.scene.environmentIntensity = 0.75;
-    room.dispose();
+    const studio = createStudio();
+    this.scene.environment = generator.fromScene(studio, 0.02).texture;
+    this.scene.environmentIntensity = 1.2;
     generator.dispose();
   }
 
@@ -139,6 +151,7 @@ export class Stage {
     this.camera.aspect = clientWidth / clientHeight;
     this.camera.updateProjectionMatrix();
     this.#renderer.setSize(clientWidth, clientHeight, false);
+    this.#shade.resize(clientWidth, clientHeight, this.#renderer.getPixelRatio());
     this.#zoom(this.#distanceTo(1) / before);
   }
 

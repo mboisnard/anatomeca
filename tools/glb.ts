@@ -3,8 +3,9 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { meshopt } from '@gltf-transform/functions';
 import { MeshoptEncoder } from 'meshoptimizer';
 import { BufferAttribute, BufferGeometry } from 'three';
-import { mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Solid } from '../src/modelling/solid.ts';
+import { creasedNormals } from './normals.ts';
 
 /** Two faces that meet at a wider angle keep a sharp edge between them. */
 const CREASE = Math.PI / 6;
@@ -42,10 +43,12 @@ function toArrays(solid: Solid): Arrays {
   const { numProp, vertProperties, triVerts } = solid.getMesh();
   if (numProp !== 3) throw new Error('A solid has positions only');
 
-  const flat = new BufferGeometry()
+  const corners = new BufferGeometry()
     .setAttribute('position', new BufferAttribute(vertProperties, 3))
-    .setIndex(new BufferAttribute(triVerts, 1));
-  const { attributes, index } = mergeVertices(toCreasedNormals(flat, CREASE), 1e-3);
+    .setIndex(new BufferAttribute(triVerts, 1))
+    .toNonIndexed()
+    .setAttribute('normal', new BufferAttribute(creasedNormals(vertProperties, triVerts, CREASE), 3));
+  const { attributes, index } = mergeVertices(corners, 1e-3);
   return {
     position: Float32Array.from(attributes.position?.array ?? []),
     normal: Float32Array.from(attributes.normal?.array ?? []),

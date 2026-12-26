@@ -1,27 +1,34 @@
-import { MeshStandardMaterial } from 'three';
+import { MeshStandardMaterial, type Matrix4 } from 'three';
 import type { Material } from '../core/machine.ts';
+import type { Shade } from './contact-shade.ts';
+import { addSurface, type Grain } from './surface.ts';
 
 interface Finish {
   color: number;
   metalness: number;
   roughness: number;
+  grain: Grain;
 }
 
 const FINISHES: Readonly<Record<Material, Finish>> = {
-  'cast-iron': { color: 0x4b545c, metalness: 0.35, roughness: 0.72 },
-  'steel': { color: 0x9aa3ab, metalness: 0.85, roughness: 0.42 },
-  'polished-steel': { color: 0xc9cfd4, metalness: 0.95, roughness: 0.24 },
-  'aluminium': { color: 0xa3aaaf, metalness: 0.65, roughness: 0.52 },
-  'brass': { color: 0xc3a04f, metalness: 0.85, roughness: 0.35 },
-  'copper': { color: 0xb87048, metalness: 0.85, roughness: 0.35 },
-  'rubber': { color: 0x22262a, metalness: 0, roughness: 0.85 },
-  'black-plastic': { color: 0x2b3036, metalness: 0, roughness: 0.55 },
-  'ceramic': { color: 0xeef0ee, metalness: 0, roughness: 0.3 },
-  'gasket': { color: 0x8a5a3c, metalness: 0.1, roughness: 0.8 },
-  'painted-steel': { color: 0x353c43, metalness: 0.3, roughness: 0.5 },
+  'cast-iron': { color: 0x3f4244, metalness: 0.55, roughness: 0.62, grain: { size: 0.9, height: 0.16, wear: 0.7 } },
+  'steel': { color: 0x9c9e9f, metalness: 1, roughness: 0.36, grain: { size: 0.5, height: 0.008, wear: 0.22 } },
+  'polished-steel': { color: 0xbfc1c2, metalness: 1, roughness: 0.18, grain: { size: 0.4, height: 0.002, wear: 0.15 } },
+  'aluminium': { color: 0x9da0a2, metalness: 0.9, roughness: 0.52, grain: { size: 0.8, height: 0.09, wear: 0.32 } },
+  'machined-aluminium': { color: 0xa9acae, metalness: 1, roughness: 0.32, grain: { size: 0.4, height: 0.004, wear: 0.16 } },
+  'brass': { color: 0xc09a4a, metalness: 1, roughness: 0.3, grain: { size: 0.5, height: 0.006, wear: 0.5 } },
+  'copper': { color: 0xb8704a, metalness: 1, roughness: 0.3, grain: { size: 0.5, height: 0.006, wear: 0.5 } },
+  'rubber': { color: 0x1b1c1d, metalness: 0, roughness: 0.82, grain: { size: 0.5, height: 0.03, wear: 0.35 } },
+  'black-plastic': { color: 0x1d1e20, metalness: 0, roughness: 0.48, grain: { size: 0.7, height: 0.03, wear: 0.25 } },
+  'ceramic': { color: 0xeceae4, metalness: 0, roughness: 0.16, grain: { size: 2, height: 0.004, wear: 0.15 } },
+  'gasket': { color: 0x6f4d38, metalness: 0.1, roughness: 0.8, grain: { size: 0.5, height: 0.05, wear: 0.6 } },
+  'painted-steel': { color: 0x1c1d1f, metalness: 0, roughness: 0.34, grain: { size: 1.6, height: 0.012, wear: 0.4 } },
 };
 
 /** One material per part, so that a part can light up or fade alone. */
-export function createMaterial(material: Material): MeshStandardMaterial {
-  return new MeshStandardMaterial(FINISHES[material]);
+export function createMaterial(material: Material, toMillimetres: Matrix4, shade: Shade): MeshStandardMaterial {
+  const { grain, ...finish } = FINISHES[material];
+  const surface = new MeshStandardMaterial(finish);
+  addSurface(surface, grain, toMillimetres, shade);
+  return surface;
 }

@@ -105,7 +105,7 @@ export const parts = {
       fr: 'Le volume du creux est celui du formulaire FIA, sa forme est estimée.',
       en: 'The volume of the bowl is that of the FIA form, its shape is estimated.',
     },
-    material: 'aluminium',
+    material: 'machined-aluminium',
     explode: [0, 0, 0],
   },
   'piston-rings': {

@@ -2,6 +2,7 @@ import { Box3, Group, Raycaster, Sphere, Vector2, type Mesh, type Object3D } fro
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Machine, MachineState } from '../core/machine.ts';
+import type { Shade } from './contact-shade.ts';
 import { PartMesh } from './part-mesh.ts';
 import { Stage } from './stage.ts';
 
@@ -50,7 +51,7 @@ export class MachineView {
     this.#stage = stage;
     this.#machine = machine;
     this.#shown = display;
-    this.#parts = createParts(machine, models);
+    this.#parts = createParts(machine, models, stage.shade);
 
     const group = new Group();
     group.rotation.x = -machine.tilt;
@@ -126,14 +127,14 @@ export class MachineView {
   }
 }
 
-function createParts(machine: Machine, models: Object3D): ReadonlyMap<string, PartMesh> {
+function createParts(machine: Machine, models: Object3D, shade: Shade): ReadonlyMap<string, PartMesh> {
   models.updateMatrixWorld(true);
   const pose = machine.pose({ driveAngle: 0 });
   return new Map(Object.entries(machine.parts).map(([id, part]) => {
     const model = models.getObjectByName(id);
     if (!isMesh(model)) throw new Error(`The file of ${machine.id} has no model for ${id}`);
     const placements = pose[id];
-    return [id, new PartMesh(part, model, Array.isArray(placements) ? placements.length : 1)];
+    return [id, new PartMesh(part, model, Array.isArray(placements) ? placements.length : 1, shade)];
   }));
 }
 

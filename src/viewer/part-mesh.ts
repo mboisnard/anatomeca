@@ -1,5 +1,6 @@
 import { InstancedMesh, Matrix4, Vector3, type Mesh, type MeshStandardMaterial } from 'three';
 import type { Part, Placement } from '../core/machine.ts';
+import { FADED_LAYER, type Shade } from './contact-shade.ts';
 import { createMaterial } from './materials.ts';
 import { toMatrix } from './placement.ts';
 
@@ -15,10 +16,10 @@ export class PartMesh {
   /** The file stores small whole numbers: this brings them back to millimetres. */
   readonly #toMillimetres: Matrix4;
 
-  constructor(part: Part, model: Mesh, copies: number) {
+  constructor(part: Part, model: Mesh, copies: number, shade: Shade) {
     this.#part = part;
     this.#toMillimetres = model.matrixWorld.clone();
-    this.#material = createMaterial(part.material);
+    this.#material = createMaterial(part.material, this.#toMillimetres, shade);
     this.mesh = new InstancedMesh(model.geometry, this.#material, copies);
     this.mesh.frustumCulled = false;
     this.mesh.castShadow = true;
@@ -53,6 +54,7 @@ export class PartMesh {
     this.#material.depthWrite = !faded;
     this.#material.needsUpdate = true;
     this.mesh.castShadow = !faded;
+    this.mesh.layers.set(faded ? FADED_LAYER : 0);
     this.mesh.renderOrder = faded ? 1 : 0;
   }
 
