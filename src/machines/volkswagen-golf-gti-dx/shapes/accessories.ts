@@ -66,11 +66,14 @@ export function crankshaftPulley(): Solid {
     [36, -RIM],
     ...groovedRim(facts.crankshaftPulleyDiameter.value),
     [40, RIM],
-    [36, 11],
-    [15.2, 11],
+    [36, 4],
+    [22, 4],
+    [22, 9],
+    [15.2, 9],
   ]);
   const bolts = around(4).map((angle) => cylinderX(5, -7, 0, { y: 23 }).rotate([angle, 0, 0]));
-  return union(wheel, cylinderX(13, -13, -1), ...bolts).translate([vBeltPlane, 0, 0]);
+  const noseBolt = union(cylinderX(18, -6, -2.4), cylinderX(13, -13, -5));
+  return union(wheel, noseBolt, ...bolts).translate([vBeltPlane, 0, 0]);
 }
 
 function around(count: number): number[] {

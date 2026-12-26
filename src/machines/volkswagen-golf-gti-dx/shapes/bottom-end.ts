@@ -26,7 +26,7 @@ const JOURNAL_HALF_WIDTH = 15;
 const WEB = 14;
 /** Where the flywheel is bolted. */
 const CRANK_END = 2 * SPACING + 26;
-const NOSE_END = -2 * SPACING - 72;
+const NOSE_END = -2 * SPACING - 58;
 
 export function crankshaft(): Solid {
   const mains = [-2, -1, 0, 1, 2].map((bay) => (

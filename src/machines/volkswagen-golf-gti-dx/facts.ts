@@ -29,8 +29,8 @@ const FITTED = {
   en: 'No document gives this dimension. It is chosen so that the parts around it fit without touching.',
 };
 const V_BELT_CATALOGUES = {
-  fr: 'Relevé dans des catalogues de pièces en ligne seulement, pour une Golf sans direction assistée ni climatisation. Aucun document du constructeur trouvé.',
-  en: 'Read in online parts catalogues only, for a Golf without power steering or air conditioning. No document of the manufacturer found.',
+  fr: 'Relevé dans des catalogues de pièces en ligne seulement, pour une Golf sans direction assistée ni climatisation. Aucune notice du constructeur consultée ne donne cette cote.',
+  en: 'Read in online parts catalogues only, for a Golf without power steering or air conditioning. No document of the manufacturer that we consulted gives this dimension.',
 };
 
 export const facts = {
@@ -519,10 +519,10 @@ export const facts = {
   },
   vBeltPlane: {
     label: { fr: 'Du premier cylindre au milieu de la courroie', en: 'From the first cylinder to the middle of the belt' },
-    value: 115,
+    value: 100,
     unit: 'mm',
     basis: 'estimated',
-    tolerance: 6,
+    tolerance: 8,
     reason: READ_ON_PHOTOS,
   },
   alternatorHeight: {

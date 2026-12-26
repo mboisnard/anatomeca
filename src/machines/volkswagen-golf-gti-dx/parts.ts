@@ -587,8 +587,8 @@ export const parts = {
     facts: ['alternatorPulleyDiameter'],
     furtherReading: cite('us-army-tm-9-8000', 'p. 13-22 to 13-29'),
     simplification: {
-      fr: 'L’intérieur suit le modèle courant que décrit le manuel, pas celui de ce moteur. Le nombre de pales est estimé.',
-      en: 'The inside follows the common design that the manual describes, not that of this engine. The number of blades is estimated.',
+      fr: 'L’intérieur suit le modèle courant que décrit le manuel. Aucun document ne montre celui de ce moteur. Le nombre de pales est estimé.',
+      en: 'The inside follows the common design that the manual describes. No document shows that of this engine. The number of blades is estimated.',
     },
     material: 'steel',
     explode: [-190, 60, 480],

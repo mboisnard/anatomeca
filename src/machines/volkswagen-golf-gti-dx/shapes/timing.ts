@@ -48,7 +48,7 @@ function spokedSprocket(teeth: number, radius: number): Solid {
     .subtract(cylinderX(22, -30, 30)));
   return union(
     sprocket(teeth, radius, 14).subtract(union(...windows, ...recess)),
-    cylinderX(15, -HALF_BELT - 7, -HALF_BELT + 2),
+    cylinderX(15, -HALF_BELT - 2.5, -HALF_BELT + 2),
   );
 }
 
@@ -67,8 +67,8 @@ export function intermediateShaftWithSprocket(): Solid {
 export function beltTensioner(): Solid {
   const radius = facts.tensionerRadius.value - 2;
   const roller = turnedX([
-    [9, -13],
-    [radius - 6, -13],
+    [9, -12],
+    [radius - 6, -12],
     [radius - 4, -11],
     [radius, -11],
     [radius, 11],
@@ -76,7 +76,7 @@ export function beltTensioner(): Solid {
     [radius - 6, 13],
     [9, 13],
   ]);
-  return union(roller, cylinderX(12, -16, -12), cylinderX(8.9, -16, 22));
+  return union(roller, cylinderX(8.9, -12.4, 22));
 }
 
 /** The nose of the coolant pump passes in a hollow of the cover, between the belt and the pulley. */
@@ -98,12 +98,12 @@ export function beltCover(): Solid {
       ),
     );
   }
-  const [outside, inside] = [beltPlane - 20, beltPlane + 16];
+  const [outside, inside] = [beltPlane - 14.5, beltPlane + 16];
   function hollow(clearance: number): Solid {
     return cylinderX(PUMP_NOSE + clearance, outside - 1, inside + 2, { y: coolantPump[1], z: coolantPump[2] });
   }
   return around(10, outside, inside)
     .subtract(hollow(3))
-    .subtract(around(7.5, outside + 2.5, inside + 1).subtract(hollow(5)))
+    .subtract(around(7.5, outside + 2, inside + 1).subtract(hollow(5)))
     .subtract(cylinderX(24, outside - 1, inside));
 }
