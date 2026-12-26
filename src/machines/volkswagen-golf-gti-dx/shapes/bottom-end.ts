@@ -14,7 +14,7 @@ import {
 import { facts } from '../facts.ts';
 import { cylinderPosition, CYLINDERS } from '../layout.ts';
 
-/** Outlines come from photos: only the dimensions read from `facts` are documented. */
+/** Outlines are estimated, then tuned until each part has its declared weight: only `facts` is documented. */
 const CRANK_RADIUS = facts.stroke.value / 2;
 const MAIN_RADIUS = facts.mainJournalDiameter.value / 2;
 const ROD_JOURNAL_RADIUS = facts.rodJournalDiameter.value / 2;
