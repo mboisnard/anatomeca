@@ -19,6 +19,7 @@ test.each([
   ['a word of one machine in the core', 'src/core/a.ts', 'export const crankAngle = 1;\n', 'any machine'],
   ['a word of one machine in the viewer', 'src/viewer/a.ts', 'export const pistonColor = 1;\n', 'any machine'],
   ['an untyped value', 'src/core/b.ts', 'export const loose: any = 1;\n', 'no-explicit-any'],
+  ['a dimension without its proof', 'src/machines/any/layout.ts', 'export const boreRadius = 40.5;\n', 'carries its proof'],
   ['a function that does too much', 'src/core/c.ts', LONG_FUNCTION, 'max-lines-per-function'],
   ['a function with too many branches', 'src/core/d.ts', MANY_BRANCHES, 'complexity'],
   ['a default export', 'src/core/e.ts', 'export default 1;\n', 'Export by name'],
