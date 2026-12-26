@@ -36,6 +36,7 @@ export const messages = {
     en: 'Touch a part in the 3D view, or choose it here.',
   },
   failure: { fr: 'Quand elle lâche', en: 'When it fails' },
+  reportError: { fr: 'Signaler une erreur sur cette pièce', en: 'Report an error on this part' },
   goFurther: { fr: 'Pour aller plus loin', en: 'To go further' },
   simplification: { fr: 'Ce que le dessin simplifie', en: 'What the drawing simplifies' },
   limits: { fr: 'Ce que le modèle ne montre pas', en: 'What the model does not show' },

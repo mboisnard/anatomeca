@@ -105,6 +105,17 @@ test('a value read in an unofficial copy says that it must be confirmed', async 
   await expect(pin.getByText('To be confirmed').first()).toBeVisible();
 });
 
+test('a visitor reports an error on the part they read', async ({ page }) => {
+  await openMachine(page, `fr/${MACHINE}#piston`);
+
+  const href = await sheet(page, 'piston').getByRole('link', { name: 'Signaler une erreur' }).getAttribute('href');
+  const { pathname, searchParams } = new URL(href ?? '');
+
+  expect(pathname).toBe('/mboisnard/anatomeca/issues/new');
+  expect(searchParams.get('title')).toBe('Error: Golf I GTI 1.8 engine, Piston');
+  expect(searchParams.get('page')).toBe('https://mboisnard.github.io/anatomeca/fr/volkswagen-golf-gti-dx/#piston');
+});
+
 test('the home page leads to the machine', async ({ page }) => {
   await page.goto('');
 
