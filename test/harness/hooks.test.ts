@@ -12,11 +12,11 @@ afterEach(() => {
 });
 
 function stop(): Outcome {
-  return repository.run('.hooks/claude/check-at-stop', [], JSON.stringify({ cwd: repository.path }));
+  return repository.run('.agents/hooks/check-at-stop', [], JSON.stringify({ cwd: repository.path }));
 }
 
 function editOf(file: string): Outcome {
-  return repository.run('.hooks/claude/lint-after-edit', [], JSON.stringify({ tool_input: { file_path: file } }));
+  return repository.run('.agents/hooks/lint-after-edit', [], JSON.stringify({ tool_input: { file_path: file } }));
 }
 
 /** `check` runs the tests, this one included: the hook is what is tested here, not the commands behind it. */
@@ -53,7 +53,18 @@ test('an edit is fixed when a linter can, and handed back when it cannot', () =>
 });
 
 test('nobody pushes to master', () => {
-  const push = repository.run('.hooks/git/pre-push', [], 'refs/heads/x abc refs/heads/master def\n');
+  const push = repository.run('.githooks/pre-push', [], 'refs/heads/x abc refs/heads/master def\n');
 
   expect(push).toEqual({ code: 1, message: expect.stringContaining('pull request') as string });
+});
+
+test.each([
+  ['[ENGINE] Turn the crankshaft by hand (#13)', 0],
+  ['fixup! [ENGINE] Turn the crankshaft by hand (#13)', 0],
+  ['Turn the crankshaft by hand', 1],
+  ['[ENGINE] Turn the crankshaft by hand', 1],
+])('the commit subject "%s" exits with %i', (subject, code) => {
+  const file = repository.write('message.txt', `${subject}\n\nA body\n`);
+
+  expect(repository.run('.githooks/commit-msg', [file])).toMatchObject({ code });
 });

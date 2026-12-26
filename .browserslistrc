@@ -1,0 +1,2 @@
+# The browsers eslint-plugin-compat checks against: the default build target of Vite
+baseline widely available

@@ -10,4 +10,4 @@ Closes #
      Delete the section otherwise. -->
 
 ## Verification
-<!-- The commands run, what they showed, and the verdicts of the judge and the fact checker. -->
+<!-- The commands run, what they showed, and the verdict of the fact checker. -->

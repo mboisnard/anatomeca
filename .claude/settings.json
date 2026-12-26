@@ -6,15 +6,22 @@
       "Bash(git commit --no-verify *)"
     ],
     "ask": [
-      "Edit(/.hooks/**)",
+      "Edit(/.agents/hooks/**)",
+      "Edit(/.githooks/**)",
       "Edit(/.claude/settings.json)",
+      "Edit(/.github/workflows/**)",
+      "Edit(/.github/rulesets/**)",
       "Edit(/.dependency-cruiser.js)",
       "Edit(/eslint.config.js)",
       "Edit(/stylelint.config.js)",
+      "Edit(/knip.json)",
       "Edit(/.size-limit.json)",
-      "Edit(/.github/workflows/**)"
+      "Edit(/tsconfig.json)",
+      "Edit(/test/harness/**)"
     ],
-    "additionalDirectories": ["../anatomeca-worktrees"]
+    "additionalDirectories": [
+      "../anatomeca-worktrees"
+    ]
   },
   "hooks": {
     "PostToolUse": [
@@ -23,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.hooks/claude/lint-after-edit",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.agents/hooks/lint-after-edit",
             "timeout": 60,
             "statusMessage": "Linting..."
           }
@@ -35,7 +42,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.hooks/claude/check-at-stop",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.agents/hooks/check-at-stop",
             "timeout": 300,
             "statusMessage": "Checking lint, architecture, types and tests..."
           }

@@ -1,0 +1,12 @@
+#!/bin/sh
+#
+# Enabled once per clone: git config core.hooksPath .githooks
+
+subject=$(head -n 1 "$1")
+case $subject in
+    fixup!* | squash!*) exit 0 ;;
+esac
+
+printf '%s\n' "$subject" | grep -qE '^\[[A-Z][A-Z-]*\] [A-Z].{3,80} \(#[0-9]+\)$' && exit 0
+echo "commit-msg: write the subject as \"[TOPIC] Imperative subject (#issue)\", not \"$subject\"" >&2
+exit 1

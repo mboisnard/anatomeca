@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Enabled once per clone: git config core.hooksPath .hooks/git
+# Enabled once per clone: git config core.hooksPath .githooks
 
 while read -r _ _ remote_ref _; do
     if [ "$remote_ref" = refs/heads/master ]; then
