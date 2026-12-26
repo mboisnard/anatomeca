@@ -50,7 +50,7 @@ only links to them and wires its hooks.
 - Three.js loads by dynamic import once the page is mounted: the pages are also rendered at build time, without a
   browser.
 - Every link starts from the base `/anatomeca/`: use `RouterLink`, or `import.meta.env.BASE_URL` for a file.
-- A new page is added to `src/ui/page-paths.ts`, or it answers 404 once deployed.
+- A new page is added to `src/ui/addresses.ts`, or it answers 404 once deployed.
 
 ## Git and pull requests
 
