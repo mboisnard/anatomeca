@@ -1,7 +1,8 @@
 # AGENTS.md
 
 Anatomeca shows real machines in 3D, each value traced to its source. Vue 3 and Three.js, built by Vite into static
-pages for GitHub Pages. What it must do is in `docs/specification.md`, why it is built this way in `docs/decisions`.
+pages for GitHub Pages. What it must do is in `docs/specification.md`, why it is built this way in
+`docs/decisions`, and what the documents say of each machine in `docs/research`.
 
 ## Commands
 
