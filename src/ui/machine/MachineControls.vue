@@ -104,7 +104,8 @@ input[type='range'] {
 
 @media (width < 48rem) {
   .machine-controls {
-    grid-template-columns: 1fr 1fr;
+    /* The wider one holds the angle on one line, or the bar would jump while the machine runs */
+    grid-template-columns: 3fr 2fr;
   }
 
   button,
