@@ -137,6 +137,15 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'renault-jh-manual': {
+    title: 'Manuel de réparation, Boîte de vitesses mécanique, type JH1, JH3 et JR5 (77 11 299 960)',
+    publisher: 'Renault',
+    year: 2001,
+    language: 'fr',
+    url: null,
+    access: 'paid',
+    reliability: 'A',
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

@@ -64,8 +64,14 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026. "Opened" means th
 | Final drive | 15 / 56 | 3.733 | C1 |
 | Speedometer drive | 21 / 20 | | C1 |
 | Oil capacity (JH) | 2.8 l | | C1 |
-| Centre distance, gear module, helix angle | | | NF |
+| Centre distance primary to secondary | 66 mm ± 1, measured on the section | | estimate |
+| Centre distance secondary to differential | 116 mm ± 1.5, measured on the section | | estimate |
+| Gear module, helix angle | | | NF |
 | Differential side gear and pinion teeth | | | NF |
+
+**What places the parts.** The French edition of the manual (77 11 299 960, March 2001) has a section of the whole JH box, p. 21-1. It carries no dimension, but four of its bearings are in the [NTN-SNR gearbox catalogue 2014](https://www.ntn-snr.com/sites/default/files/2017-03/Gearbox%20Catalogue%202014_MULTILANGUAGES.pdf), p. 48, rank A, free: 100 × 130 × 15.3 and 40 × 68 × 15 (differential), 25 × 59 × 17.5 (end of the shafts), 34 × 51 × 17.5 (secondary shaft, rollers). Six of their diameters give the same scale within 5%, so the section can be measured. The two centre distances above come from there. The order of the parts is also on p. 21-12: every free wheel is on the secondary shaft, except that of the fifth gear, which is on the primary shaft, outside the bearings.
+
+**Reverse.** The 39 teeth are cut around the sleeve of the third and fourth gears. An idler slides along its own shaft to join them to the 11 teeth of the primary shaft. It has no synchroniser. Renault, *Boîtes de vitesses mécaniques, types JB0 to JB5, JC5* (77 11 190 277, February 1997), p. 21-81, says of the older box that the idler always turns with the primary shaft and that reverse only goes in once that shaft has stopped. Not confirmed for the JH.
 
 Modelling warning: the tooth sums differ (48, 63, 65, 59, 72), and all pairs share one centre distance, so the pairs do not have the same module or helix. Do not draw all teeth at the same size. Other Twingo indexes differ (JH1-003: 5th 39/32, final drive 15/58; JH1-007: 4th 34/35, 5th 39/32, final drive 15/61), so always name the index.
 
@@ -624,7 +630,7 @@ The Volkswagen engine is no. 1.
 2. **Twingo D7F**: no A or B source beyond displacement.
 3. **THM400**: tooth counts and the forward-gear chart rest on one C source; first held and reverse rows are from memory.
 4. **Drive shafts**: no dimensions, ball count or angles from an opened A source.
-5. **JH1**: no centre distance, module, helix angle or differential teeth; reverse mechanism not checked.
+5. **JH1**: centre distances only measured on a drawing; no module, helix angle or differential teeth. The angle between the three shafts is only visible on views in perspective.
 6. **K4s**: cylinder and wheel sizes from C sources; main rod, eccentric throw, lap and lead missing; combination lever orientation to confirm.
 7. **WLA**: shared crankpin not confirmed in an A source.
 8. **R975**: cam lobe count is an inference; link with the Wright Whirlwind is from memory.
