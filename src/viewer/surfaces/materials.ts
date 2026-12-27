@@ -1,7 +1,6 @@
-import { MeshStandardMaterial, type Matrix4 } from 'three';
+import { MeshStandardMaterial } from 'three';
 import type { Material } from '../../core/machine.ts';
-import type { Shade } from './contact-shade.ts';
-import { addSurface, type Grain } from './surface.ts';
+import { addSurface, type Grain, type Surface } from './surface.ts';
 
 interface Finish {
   color: number;
@@ -31,9 +30,9 @@ export function isMaterial(name: string): name is Material {
 }
 
 /** One material per part, so that a part can light up or fade alone. */
-export function createMaterial(material: Material, toMillimetres: Matrix4, shade: Shade): MeshStandardMaterial {
+export function createMaterial(material: Material, setting: Omit<Surface, 'grain'>): MeshStandardMaterial {
   const { grain, ...finish } = FINISHES[material];
   const surface = new MeshStandardMaterial(finish);
-  addSurface(surface, grain, toMillimetres, shade);
+  addSurface(surface, { ...setting, grain });
   return surface;
 }

@@ -23,7 +23,12 @@
   "slow": "Grand ralenti",
   "fast": "Rapide",
   "explosion": "Éclater",
-  "seeThrough": "Voir à travers",
+  "look": "Vue",
+  "looks": {
+    "whole": "Entière",
+    "glass": "Transparente",
+    "cut": "En coupe"
+  },
   "howItWorks": "Comment ça marche",
   "summary": "Présentation",
   "parts": "Les pièces",

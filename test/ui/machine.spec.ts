@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { MACHINE, openMachine, sheet } from './machine-page.ts';
+import { clickAt, clickInTheMiddle, MACHINE, openMachine, sheet } from './machine-page.ts';
 import { expect, expectAccessible, test } from './page.ts';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -47,6 +47,26 @@ test('a visitor turns the machine by its angle, pulls it apart and sees through 
 
   await page.getByLabel('Pull apart').fill('1');
   expect((await stillImage(page)).equals(seenThrough)).toBe(false);
+});
+
+test('a visitor cuts the machine open, and goes through where the metal was', async ({ page }) => {
+  await openMachine(page);
+  const whole = await stillImage(page);
+
+  await page.getByLabel('Cut open').check();
+  expect((await stillImage(page)).equals(whole)).toBe(false);
+
+  // The alternator stood there: the bore behind it now answers
+  await clickInTheMiddle(page);
+  await expect(page).toHaveURL(/#block$/);
+});
+
+test('a visitor goes from a chosen part to another one, in the 3D view', async ({ page }) => {
+  await openMachine(page, `${MACHINE}#crankshaft`);
+  await stillImage(page);
+
+  await clickAt(page, 0.5, 0.3);
+  await expect(page).toHaveURL(/#(?!crankshaft$)[a-z-]+$/);
 });
 
 test('the machine runs and stops where it is', async ({ page }) => {

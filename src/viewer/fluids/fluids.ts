@@ -6,7 +6,7 @@ import { FlashLight } from './flash-light.ts';
 import { FlowStream } from './flow-stream.ts';
 import { readTones } from './tones.ts';
 
-/** What runs through the machine and is not a part: it only shows once the casings are seen through. */
+/** What runs through the machine and is not a part: it only shows once the casings are open. */
 export class Fluids {
   readonly objects: readonly Object3D[];
   readonly #shown: readonly { show: (state: MachineState, visible: boolean) => void; dispose: () => void }[];
