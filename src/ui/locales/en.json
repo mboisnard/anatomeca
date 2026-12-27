@@ -23,7 +23,12 @@
   "slow": "Very slow",
   "fast": "Fast",
   "explosion": "Pull apart",
-  "seeThrough": "See through",
+  "look": "View",
+  "looks": {
+    "whole": "Whole",
+    "glass": "See through",
+    "cut": "Cut open"
+  },
   "howItWorks": "How it works",
   "summary": "Presentation",
   "parts": "The parts",

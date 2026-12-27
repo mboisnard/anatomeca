@@ -2,6 +2,7 @@ import { toRadians } from '../../core/angle.ts';
 import { defineMachine } from '../../core/machine.ts';
 import { cite } from '../../sources.ts';
 import { volkswagenGolfGtiDxCard } from './card.ts';
+import { cut } from './cut.ts';
 import { exhaustLift, facts, firing, inletLift } from './facts.ts';
 import { flows, sparks } from './gases.ts';
 import { CYCLE } from './motion.ts';
@@ -23,6 +24,7 @@ export const volkswagenGolfGtiDx = defineMachine({
   phases: strokes,
   flows,
   flashes: sparks,
+  cut,
   story,
   tilt: toRadians(facts.tilt.value),
   pose,

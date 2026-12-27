@@ -55,6 +55,17 @@ export interface MachineCard {
   period?: string;
 }
 
+/** Opens the machine as a museum does: a saw cut through what surrounds the mechanism, which stays whole. */
+export interface Cut<PartId extends string = string> {
+  /** A point of the cut, and the direction of what is taken away. */
+  at: Vector;
+  towards: Vector;
+  /** Where to look at it from: the visitor may be on the other side. */
+  from: Vector;
+  /** What is sawn. A part that lies beyond the cut goes away with it. */
+  parts: readonly PartId[];
+}
+
 export interface Machine<PartId extends string = string, FactId extends string = string> extends MachineCard {
   /** What proves the summary and the period of the card. */
   summaryCitations: Citations;
@@ -74,6 +85,8 @@ export interface Machine<PartId extends string = string, FactId extends string =
   /** What runs through the machine, such as its gases. */
   flows?: readonly Flow[];
   flashes?: readonly Flash[];
+  /** For a machine that has something to open. */
+  cut?: Cut<PartId>;
   /** The scenario that explains the machine, step by step. */
   story: Story<PartId>;
   /** How the machine leans once installed, in radians around its main axis. */

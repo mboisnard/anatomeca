@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import type { Machine } from '../../../core/machine.ts';
+import type { Casings } from '../../../viewer/visibility.ts';
 import { useLanguage } from '../../language/use-language.ts';
 import SpeedSlider from '../SpeedSlider.vue';
 
@@ -9,12 +10,16 @@ const running = defineModel<boolean>('running', { required: true });
 const speed = defineModel<number>('speed', { required: true });
 const driveAngle = defineModel<number>('driveAngle', { required: true });
 const explosion = defineModel<number>('explosion', { required: true });
-const seeThrough = defineModel<boolean>('seeThrough', { required: true });
+const casings = defineModel<Casings>('casings', { required: true });
 
 const { texts } = useLanguage();
 const id = useId();
 const lastDegree = computed(() => Math.round((machine.drive.cycle * 180) / Math.PI));
-const hasCasing = computed(() => Object.values(machine.parts).some(({ casing }) => casing));
+const looks = computed((): Casings[] => [
+  'whole',
+  ...Object.values(machine.parts).some(({ casing }) => casing) ? ['glass' as const] : [],
+  ...machine.cut ? ['cut' as const] : [],
+]);
 const degrees = computed({
   get: () => Math.round((driveAngle.value * 180) / Math.PI),
   set: (value) => {
@@ -48,10 +53,19 @@ const degrees = computed({
         step="0.01"
       >
     </label>
-    <label v-if="hasCasing" class="toggle" :for="`${id}-see-through`">
-      <input :id="`${id}-see-through`" v-model="seeThrough" type="checkbox">
-      {{ texts.seeThrough }}
-    </label>
+    <fieldset v-if="looks.length > 1">
+      <legend>{{ texts.look }}</legend>
+      <label v-for="look in looks" :key="look" :for="`${id}-${look}`">
+        <input
+          :id="`${id}-${look}`"
+          v-model="casings"
+          type="radio"
+          :name="`${id}-look`"
+          :value="look"
+        >
+        {{ texts.looks[look] }}
+      </label>
+    </fieldset>
   </div>
 </template>
 
@@ -98,24 +112,46 @@ input[type='range'] {
   margin: 0;
 }
 
-.toggle {
+fieldset {
+  display: flex;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: var(--space-2xs);
+}
+
+fieldset label {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
+  white-space: nowrap;
+}
+
+input[type='radio'] {
+  margin: 0;
 }
 
 @media (width < 48rem) {
   .machine-controls {
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: auto 3fr 2fr;
   }
 
-  button,
-  .toggle {
+  button {
+    min-width: 5rem;
+  }
+
+  fieldset {
+    grid-column: 1 / -1;
     order: -1;
   }
 
-  button:not(:has(~ .toggle)) {
-    grid-column: 1 / -1;
+  legend {
+    display: none;
   }
 }
 </style>

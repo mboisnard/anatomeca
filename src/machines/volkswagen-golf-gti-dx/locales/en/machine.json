@@ -3,7 +3,8 @@
   "limits": [
     "The injectors, the exhaust pipe, the starter and the oil pump are not drawn yet.",
     "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value without a mark is published. One marked “estimated” is not proven for this engine: the sources of its part say why.",
-    "The path of the air and the gases in the pipes and the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves."
+    "The path of the air and the gases in the pipes and the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves.",
+    "The cut view opens the parts as they are drawn here. The passages of the coolant and of the oil are simplified, so their outline proves nothing."
   ],
   "drive": "Crankshaft angle",
   "groups": {

@@ -1,4 +1,4 @@
-import { Box3, Group, Raycaster, Sphere, Vector2, Vector3, type Object3D } from 'three';
+import { Box3, Group, Plane, Raycaster, Sphere, Vector2, Vector3, type Object3D } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Machine } from '../core/machine.ts';
@@ -8,7 +8,7 @@ import { Fluids } from './fluids/fluids.ts';
 import { PartMesh } from './part-mesh.ts';
 import { Stage } from './stage.ts';
 import type { Shade } from './surfaces/contact-shade.ts';
-import { isFaded, isPickable, type Focus } from './visibility.ts';
+import { isCut, isFaded, isPickable, type Focus } from './visibility.ts';
 
 export interface Display extends Focus {
   state: MachineState;
@@ -67,6 +67,7 @@ export class MachineView {
     this.#fluids = new Fluids(machine, stage.canvas);
     if (this.#fluids.objects.length) group.add(...this.#fluids.objects);
     stage.scene.add(group);
+    group.updateMatrixWorld(true);
     this.#group = group;
 
     this.#apart = this.#measure({ ...display, explosion: 1 });
@@ -79,15 +80,18 @@ export class MachineView {
   }
 
   show(display: Display): void {
-    const { explosion, seeThrough, selected, step } = display;
+    const { explosion, casings, selected, step } = display;
     const before = this.#shown;
     this.#shown = display;
     this.#place(display);
-    for (const [id, part] of this.#parts) part.faded = isFaded(this.#machine, id, display);
-    this.#fluids.show(display.state, selected === null && (step !== undefined || (seeThrough && explosion === 0)));
+    for (const [id, part] of this.#parts) {
+      part.faded = isFaded(this.#machine, id, display);
+      part.cut = isCut(this.#machine, id, display) ? this.#cutOf(id, explosion) : null;
+    }
+    const open = step !== undefined || (casings !== 'whole' && explosion === 0);
+    this.#fluids.show(display.state, open && selected === null);
     if (explosion !== before.explosion) this.#follow(selected);
-    if (step !== before.step) this.#lookAt(step);
-    else if (!step && selected !== before.selected) this.#stage.viewpoint.approach(this.#sphereOf(selected));
+    this.#turnTo(display, before);
     this.#stage.draw();
   }
 
@@ -96,6 +100,14 @@ export class MachineView {
     for (const part of this.#parts.values()) part.dispose();
     this.#fluids.dispose();
     this.#stage.dispose();
+  }
+
+  /** Moves the camera only for what the visitor has just asked to see. */
+  #turnTo({ casings, selected, step }: Display, before: Display): void {
+    if (step !== before.step) this.#lookAt(step);
+    else if (step) return;
+    else if (casings === 'cut' && casings !== before.casings) this.#faceTheCut();
+    else if (selected !== before.selected) this.#stage.viewpoint.approach(this.#sphereOf(selected));
   }
 
   #listenToClicks(onPick: Setup['onPick']): void {
@@ -113,17 +125,36 @@ export class MachineView {
   #partAt(x: number, y: number): string | null {
     const { clientWidth, clientHeight } = this.#stage.canvas;
     const ray = new Raycaster();
+    // The layers only sort the parts for the contact shade
+    ray.layers.enableAll();
     ray.setFromCamera(new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2), this.#stage.viewpoint.camera);
     const hits = [...this.#parts]
       .filter(([id]) => isPickable(this.#machine, id, this.#shown))
-      .flatMap(([id, { meshes }]) => (
-        ray.intersectObjects([...meshes], false).map(({ distance }) => ({ id, distance }))));
+      .flatMap(([id, part]) => ray.intersectObjects([...part.meshes], false)
+        .filter(({ point }) => part.holds(point))
+        .map(({ distance }) => ({ id, distance })));
     return hits.sort((a, b) => a.distance - b.distance)[0]?.id ?? null;
   }
 
   #place({ state, explosion }: Display): void {
     const pose = this.#machine.pose(state);
     for (const [id, part] of this.#parts) part.place(pose[id], explosion);
+  }
+
+  /** The cut goes with the part when the machine is pulled apart. */
+  #cutOf(id: string, explosion: number): Plane | null {
+    const { cut, parts } = this.#machine;
+    const part = parts[id];
+    if (!cut || !part) return null;
+    const point = new Vector3(...cut.at).add(new Vector3(...part.explode).multiplyScalar(explosion));
+    return new Plane()
+      .setFromNormalAndCoplanarPoint(new Vector3(...cut.towards).normalize().negate(), point)
+      .applyMatrix4(this.#group.matrixWorld);
+  }
+
+  #faceTheCut(): void {
+    const from = new Vector3(...this.#machine.cut?.from ?? [0, 0, 1]).applyQuaternion(this.#group.quaternion);
+    this.#stage.viewpoint.glideTo(this.#sphereOf(this.#shown.selected), from);
   }
 
   #lookAt(step: Step | undefined): void {
@@ -174,10 +205,11 @@ function sphereAround(objects: readonly Object3D[]): Sphere {
 function createParts(machine: Machine, models: Object3D, shade: Shade): ReadonlyMap<string, PartMesh> {
   models.updateMatrixWorld(true);
   const pose = machine.pose({ driveAngle: 0 });
-  return new Map(Object.entries(machine.parts).map(([id, part]) => {
+  return new Map(Object.entries(machine.parts).map(([id, part], i) => {
     const model = models.getObjectByName(id);
     if (!model) throw new Error(`The file of ${machine.id} has no model for ${id}`);
     const placements = pose[id];
-    return [id, new PartMesh(part, model, Array.isArray(placements) ? placements.length : 1, shade)];
+    const copies = Array.isArray(placements) ? placements.length : 1;
+    return [id, new PartMesh(part, model, { copies, hatch: i % 2 ? 1 : -1, shade })];
   }));
 }

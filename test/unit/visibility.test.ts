@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import { catalogue } from '../../src/machines/catalogue.ts';
-import { isFaded, isPickable, type Focus } from '../../src/viewer/visibility.ts';
+import { isCut, isFaded, isPickable, type Focus } from '../../src/viewer/visibility.ts';
 
 const machines = await Promise.all(catalogue.map(async ({ card, load }) => [card.id, await load()] as const));
-const NOTHING: Focus = { seeThrough: false, selected: null };
+const NOTHING: Focus = { casings: 'whole', selected: null };
 
 describe.each(machines)('%s', (_, machine) => {
   const parts = Object.keys(machine.parts);
@@ -35,8 +35,23 @@ describe.each(machines)('%s', (_, machine) => {
   test('only opens its casings when the visitor sees through it', () => {
     const inside = parts.filter((id) => !casings.includes(id));
 
-    expect(solid({ ...NOTHING, seeThrough: true })).toEqual(inside);
-    expect(pickable({ ...NOTHING, seeThrough: true })).toEqual(inside);
+    expect(solid({ ...NOTHING, casings: 'glass' })).toEqual(inside);
+    expect(pickable({ ...NOTHING, casings: 'glass' })).toEqual(inside);
+  });
+
+  test('is only sawn when the visitor asks, and never within a step', () => {
+    const sawn = machine.cut?.parts ?? [];
+    const cutOpen: Focus = { ...NOTHING, casings: 'cut' };
+
+    function open(focus: Focus): string[] {
+      return parts.filter((id) => isCut(machine, id, focus));
+    }
+
+    expect(open(NOTHING)).toEqual([]);
+    expect(open(cutOpen)).toEqual(parts.filter((id) => sawn.includes(id)));
+    expect(solid(cutOpen)).toEqual(parts);
+    for (const selected of parts) expect(open({ ...cutOpen, selected })).toEqual(sawn.filter((id) => id === selected));
+    for (const step of machine.story) expect(open({ ...cutOpen, step })).toEqual([]);
   });
 
   test('keeps to the parts of a step', () => {

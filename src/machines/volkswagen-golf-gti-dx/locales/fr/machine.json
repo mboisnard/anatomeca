@@ -3,7 +3,8 @@
   "limits": [
     "Les injecteurs, le tuyau d’échappement, le démarreur et la pompe à huile ne sont pas encore dessinés.",
     "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur sans mention est publiée. Une valeur marquée « estimé » n’est pas prouvée pour ce moteur : les sources de sa pièce disent pourquoi.",
-    "Le trajet de l’air et des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes."
+    "Le trajet de l’air et des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes.",
+    "La vue en coupe ouvre les pièces telles qu’elles sont dessinées ici. Les passages de l’eau et de l’huile sont simplifiés : leur contour ne prouve rien."
   ],
   "drive": "Angle du vilebrequin",
   "groups": {

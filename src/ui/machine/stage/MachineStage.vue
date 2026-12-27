@@ -3,6 +3,7 @@ import { computed, ref, useTemplateRef, watch } from 'vue';
 import type { Machine } from '../../../core/machine.ts';
 import type { Step } from '../../../core/story.ts';
 import type { MachineTexts } from '../../../core/text.ts';
+import type { Casings } from '../../../viewer/visibility.ts';
 import { useLanguage } from '../../language/use-language.ts';
 import StoryPanel from '../story/StoryPanel.vue';
 import { useStory } from '../story/use-story.ts';
@@ -21,13 +22,13 @@ const stage = useTemplateRef<HTMLElement>('stage');
 const { driveAngle, running, speed, play, release } = useDrive(machine.drive.cycle, useOnScreen(stage));
 const { index, step, answered, mistaken, pointed, open, close, touch } = useStory(() => machine);
 const explosion = ref(0);
-const seeThrough = ref(false);
+const casings = ref<Casings>('whole');
 const viewReady = ref(false);
 const selectedTexts = computed(() => (selected ? texts.parts[selected] : undefined));
 const display = computed(() => ({
   state: { driveAngle: driveAngle.value },
   explosion: explosion.value,
-  seeThrough: seeThrough.value,
+  casings: casings.value,
   selected: step.value ? pointed.value : selected,
   step: step.value,
 }));
@@ -103,7 +104,7 @@ defineExpose({ scrollIntoView });
         v-model:speed="speed"
         v-model:drive-angle="driveAngle"
         v-model:explosion="explosion"
-        v-model:see-through="seeThrough"
+        v-model:casings="casings"
         :machine="machine"
         :label="texts.drive"
       />

@@ -19,6 +19,8 @@ request.
    3. `layout.ts`, `shapes/`, `parts.ts`, `pose.ts`, `card.ts`, `index.ts`, `locales/`, the line of the catalogue,
       then `node --run pictures`
    4. `story.ts` and its texts: the scenario that explains the machine. The compiler asks for it.
+   5. `cut.ts`, for a machine with something to open: where the saw passes, and through which parts. Shafts, pistons and
+      valves stay whole, as on a technical drawing. What would hide the mechanism is sawn too.
 4. **Test what its documents allow to prove** in `test/machines/<machine>`: a declared weight, a second table of the same
    motion, a displacement. `test/machines/every-machine.test.ts` already does the rest.
 5. **Start a fresh `fact-checker`** on the whole folder before the page goes live.
