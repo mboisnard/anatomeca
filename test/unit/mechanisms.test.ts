@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import { toDegrees, toRadians } from '../../src/core/angle.ts';
-import { beltPath, tightenBelt } from '../../src/core/mechanisms/belt.ts';
+import { beltLinks, beltPath, firstTeeth, pitchRadius, tightenBelt } from '../../src/core/mechanisms/belt.ts';
 import { lobeOutline } from '../../src/core/mechanisms/cam.ts';
 import { crossedHelices } from '../../src/core/mechanisms/crossed-gears.ts';
 import { curveThrough } from '../../src/core/mechanisms/curve.ts';
-import { rodAngle, sliderHeight } from '../../src/core/mechanisms/slider-crank.ts';
+import { chamberHeight, rodAngle, rodPlacement, sliderHeight } from '../../src/core/mechanisms/slider-crank.ts';
 
 describe('slider and crank', () => {
   test('the rod keeps its length at any angle', () => {
@@ -16,6 +16,25 @@ describe('slider and crank', () => {
       expect(Math.hypot(crank.crankRadius * Math.sin(angle), rise)).toBeCloseTo(144, 9);
       expect(rise).toBeCloseTo(144 * Math.cos(rodAngle(crank, angle)), 9);
     }
+  });
+
+  /** A triangle of sides 3, 4 and 5. */
+  test('the rod is placed on the pin of the crank, and its far end on the line of the slider', () => {
+    const { position: [x, y, z] = [], rotation } = rodPlacement({ crankRadius: 3, rodLength: 5 }, Math.PI / 2, 7);
+    const lean = rotation?.angle ?? NaN;
+
+    expect([x, y, z]).toEqual([7, expect.closeTo(0, 9), 3]);
+    expect([(y ?? NaN) + 5 * Math.cos(lean), (z ?? NaN) + 5 * Math.sin(lean)]).toEqual([
+      expect.closeTo(4, 9),
+      expect.closeTo(0, 9),
+    ]);
+  });
+
+  test('a travel of 90 mm squeezed ten times leaves 10 mm at the top, and 100 mm at the bottom', () => {
+    const crank = { crankRadius: 45, rodLength: 150 };
+
+    expect(chamberHeight(crank, 10, 0)).toBeCloseTo(10, 9);
+    expect(chamberHeight(crank, 10, Math.PI)).toBeCloseTo(100, 9);
   });
 });
 
@@ -70,6 +89,36 @@ describe('belt', () => {
       expect(jump).toBeGreaterThan(step * 0.99);
       expect(jump).toBeLessThan(step * 1.0001);
     }
+  });
+
+  describe('with teeth', () => {
+    const pulleys = [{ center: [0, 0], radius: 10 }, { center: [0, 100], radius: 10 }] as const;
+    const path = beltPath(pulleys);
+    const pitch = path.length / 24;
+
+    test('runs on a wheel at the radius where its teeth fit around', () => {
+      expect(pitchRadius(20, Math.PI)).toBeCloseTo(10, 9);
+    });
+
+    test('has a tooth where it reaches each pulley, when half of it is a whole number of teeth', () => {
+      expect(firstTeeth(path, pulleys, pitch).map(toDegrees)).toEqual([
+        expect.closeTo(90, 6),
+        expect.closeTo(-90, 6),
+      ]);
+    });
+
+    test('puts each piece where the next one was, once it has moved by one tooth', () => {
+      const belt = { path, plane: 5, links: 24 };
+      const [before, after] = [beltLinks(belt, 0), beltLinks(belt, pitch)];
+
+      expect(before).toHaveLength(24);
+      expect(before[0]?.position?.map((value) => value + 0)).toEqual([5, expect.closeTo(0, 9), expect.closeTo(10, 9)]);
+      const gaps = after.slice(0, -1).map(({ position: [, y = NaN, z = NaN] = [] }, i) => {
+        const [, nextY = NaN, nextZ = NaN] = before[i + 1]?.position ?? [];
+        return Math.hypot(nextY - y, nextZ - z);
+      });
+      expect(Math.max(...gaps)).toBeLessThan(1e-6);
+    });
   });
 
   test('is tightened by moving a pulley, until it has its own length', () => {

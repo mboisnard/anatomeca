@@ -1,8 +1,8 @@
-import { lobeOutline } from '../../../core/mechanisms/cam.ts';
+import { camLobe } from '../../../modelling/cam-lobe.ts';
+import { poppetValve } from '../../../modelling/poppet-valve.ts';
 import {
   cylinderX,
   cylinderY,
-  plateX,
   turnedY,
   union,
   type Solid,
@@ -10,7 +10,7 @@ import {
 import { coilY } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
 import { beltPlane, CYLINDERS, valvePosition } from '../layout.ts';
-import { lobeAngle, lobeLiftFromPeak, VALVE_KINDS } from '../motion.ts';
+import { lobeAngle, LOBES, VALVE_KINDS } from '../motion.ts';
 
 const BASE_RADIUS = facts.camBaseDiameter.value / 2;
 const JOURNAL_RADIUS = facts.camJournalDiameter.value / 2;
@@ -22,13 +22,8 @@ const CAMSHAFT_HALF_LENGTH = 178;
 export function camshaft(): Solid {
   const lobes = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.map((kind) => {
     const x = valvePosition(kind, cylinder);
-    const angle = lobeAngle(kind, cylinder);
-    const outline = lobeOutline((fromPeak) => lobeLiftFromPeak(kind, fromPeak), BASE_RADIUS, 120);
-    // From the peak along +x of the drawing, to an angle that goes from the top towards the front
-    return plateX(outline.map(([along, across]) => [
-      along * Math.sin(angle) + across * Math.cos(angle),
-      along * Math.cos(angle) - across * Math.sin(angle),
-    ]), x - LOBE_HALF_WIDTH, x + LOBE_HALF_WIDTH);
+    const shape = { lift: LOBES[kind].lift, baseRadius: BASE_RADIUS, angle: lobeAngle(kind, cylinder) };
+    return camLobe(shape, x - LOBE_HALF_WIDTH, x + LOBE_HALF_WIDTH);
   }));
   const journals = [-170, -facts.boreSpacing.value, 0, facts.boreSpacing.value, 170].map((x) => (
     cylinderX(JOURNAL_RADIUS, x - 7, x + 7)));
@@ -36,35 +31,20 @@ export function camshaft(): Solid {
   return union(cylinderX(11.5, -CAMSHAFT_HALF_LENGTH - 10, CAMSHAFT_HALF_LENGTH), nose, ...lobes, ...journals);
 }
 
-/** The tip of the stem is at the origin, the head hangs below. */
-function valve(headDiameter: number, length: number): Solid {
-  const head = headDiameter / 2;
-  const cone = 1.6;
-  return turnedY([
-    [0, -length],
-    [head - 0.8, -length],
-    [head, -length + 0.8],
-    [head, -length + cone],
-    [head - 3, -length + cone + 3],
-    [head * 0.5, -length + 8],
-    [STEM_RADIUS + 1.5, -length + 15],
-    [STEM_RADIUS, -length + 24],
-    [STEM_RADIUS, -7.5],
-    [STEM_RADIUS - 0.8, -7],
-    [STEM_RADIUS - 0.8, -5.5],
-    [STEM_RADIUS, -5],
-    [STEM_RADIUS, -0.6],
-    [STEM_RADIUS - 0.6, 0],
-    [0, 0],
-  ]);
-}
-
 export function inletValve(): Solid {
-  return valve(facts.inletValveDiameter.value, facts.inletValveLength.value);
+  return poppetValve({
+    headDiameter: facts.inletValveDiameter.value,
+    stemDiameter: facts.valveStemDiameter.value,
+    length: facts.inletValveLength.value,
+  });
 }
 
 export function exhaustValve(): Solid {
-  return valve(facts.exhaustValveDiameter.value, facts.exhaustValveLength.value);
+  return poppetValve({
+    headDiameter: facts.exhaustValveDiameter.value,
+    stemDiameter: facts.valveStemDiameter.value,
+    length: facts.exhaustValveLength.value,
+  });
 }
 
 /** Rests on y = 0. The cup that holds the spring on the stem moves with the tappet. */

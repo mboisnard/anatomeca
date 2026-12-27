@@ -1,6 +1,6 @@
 import { toRadians } from '../../core/angle.ts';
 import type { Placement } from '../../core/machine.ts';
-import { tightenBelt, type Pulley } from '../../core/mechanisms/belt.ts';
+import { firstTeeth, pitchRadius, tightenBelt, type Pulley } from '../../core/mechanisms/belt.ts';
 import { crossedHelices } from '../../core/mechanisms/crossed-gears.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facts, firing } from './facts.ts';
@@ -85,14 +85,10 @@ export const distributorDrive = {
 export const oilFilter: Vector = [facts.oilFilterPosition.value, 0, facts.oilFilterOffset.value];
 
 export const sprocketRadius = {
-  crankshaft: pitchRadius(facts.crankshaftSprocketTeeth.value),
-  camshaft: pitchRadius(facts.camshaftSprocketTeeth.value),
-  intermediate: pitchRadius(facts.intermediateSprocketTeeth.value),
+  crankshaft: pitchRadius(facts.crankshaftSprocketTeeth.value, facts.beltPitch.value),
+  camshaft: pitchRadius(facts.camshaftSprocketTeeth.value, facts.beltPitch.value),
+  intermediate: pitchRadius(facts.intermediateSprocketTeeth.value, facts.beltPitch.value),
 };
-
-function pitchRadius(teeth: number): number {
-  return (teeth * facts.beltPitch.value) / (2 * Math.PI);
-}
 
 /** The pulleys seen from the belt end, z to the right: the belt meets them in this order. */
 function pulleys(tensionerOffset: number): Pulley[] {
@@ -104,15 +100,6 @@ function pulleys(tensionerOffset: number): Pulley[] {
   ];
 }
 
-/** Angle, from the top towards the front, of a tooth of the belt on a pulley when cylinder 1 fires. */
-function toothAngle(pulley: number): number {
-  const { value: pitch } = facts.beltPitch;
-  const tooth = Math.ceil((timingBelt.contacts[pulley] ?? 0) / pitch) * pitch;
-  const [z, y] = timingBelt.at(tooth).position;
-  const [centerZ, centerY] = pulleys(tensioner[2])[pulley]?.center ?? [0, 0];
-  return Math.atan2(z - centerZ, y - centerY);
-}
-
 const tightened = tightenBelt({
   pulleysAt: pulleys,
   length: facts.beltTeeth.value * facts.beltPitch.value,
@@ -122,13 +109,14 @@ const tightened = tightenBelt({
 export const timingBelt = tightened.belt;
 export const tensioner: Vector = [beltPlane, facts.tensionerHeight.value, tightened.offset];
 
-/** The belt meets the pulleys in this order. */
-const [CRANKSHAFT_PULLEY, , CAMSHAFT_PULLEY, INTERMEDIATE_PULLEY] = [0, 1, 2, 1 + 2] as const;
-export const toothAngles = {
-  crankshaft: toothAngle(CRANKSHAFT_PULLEY),
-  camshaft: toothAngle(CAMSHAFT_PULLEY),
-  intermediate: toothAngle(INTERMEDIATE_PULLEY),
-};
+/** When cylinder 1 fires, in the order in which the belt meets the pulleys. */
+const [onCrankshaft = 0, , onCamshaft = 0, onIntermediate = 0] = firstTeeth(
+  timingBelt,
+  pulleys(tensioner[2]),
+  facts.beltPitch.value,
+);
+/** Angle of a tooth of the belt on each sprocket, from the top towards the front. */
+export const toothAngles = { crankshaft: onCrankshaft, camshaft: onCamshaft, intermediate: onIntermediate };
 
 export const vBeltPlane = cylinderPosition(1) - facts.vBeltPlane.value;
 export const coolantPump: Vector = [vBeltPlane, -facts.coolantPumpDrop.value, facts.coolantPumpOffset.value];
