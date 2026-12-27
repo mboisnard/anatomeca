@@ -14,15 +14,20 @@ export interface Gear {
   radius: number;
   /** How much the teeth lean from the axis, in radians. They turn like a right-hand screw when it is positive. */
   helix?: number;
+  /**
+   * How far the teeth are moved outwards, in modules. A small pinion needs it, or the cutter would eat the foot of its
+   * teeth. The other wheel takes the opposite, so that they stay at the same distance.
+   */
+  shift?: number;
 }
 
 /** A wheel with involute teeth, on the main axis. Halfway between its ends, a tooth points up. */
-export function gear({ teeth, radius, helix = 0 }: Gear, from: number, to: number): Solid {
+export function gear({ teeth, radius, helix = 0, shift = 0 }: Gear, from: number, to: number): Solid {
   const module = (2 * radius * Math.cos(helix)) / teeth;
-  const [root, tip] = [radius - DEDENDUM * module, radius + ADDENDUM * module];
+  const [root, tip] = [radius + (shift - DEDENDUM) * module, radius + (shift + ADDENDUM) * module];
   const pressure = Math.atan(Math.tan(PRESSURE_ANGLE) / Math.cos(helix));
   const base = radius * Math.cos(pressure);
-  const halfTooth = Math.PI / (2 * teeth) - BACKLASH / (2 * radius);
+  const halfTooth = (Math.PI / 2 + 2 * shift * Math.tan(PRESSURE_ANGLE)) / teeth - BACKLASH / (2 * radius);
 
   /** Half the angle that the tooth takes at this distance from the axis. */
   function halfAngle(distance: number): number {

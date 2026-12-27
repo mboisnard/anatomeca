@@ -72,6 +72,10 @@ export function coneZ([start, end]: readonly [number, number], from: number, to:
   return Kernel.cylinder(to - from, start, end, sidesOf(Math.max(start, end))).translate([0, 0, from]);
 }
 
+export function sphere(radius: number): Solid {
+  return Kernel.sphere(radius, sidesOf(radius));
+}
+
 /** A part turned on a lathe around the vertical axis, from its half section. */
 export function turnedY(profile: readonly ProfilePoint[]): Solid {
   return Kernel.revolve(polygon(profile), sidesOf(widest(profile))).rotate([-90, 0, 0]);
