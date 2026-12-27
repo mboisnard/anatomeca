@@ -42,30 +42,37 @@ export function sparkPlugPlacement(cylinder: number): Required<Pick<Placement, '
 export const beltPlane = cylinderPosition(1) - facts.beltPlane.value;
 export const intermediateShaft: Vector = [0, facts.intermediateShaftHeight.value, facts.intermediateShaftOffset.value];
 
-/** Where the gear of the distributor meets that of the intermediate shaft. */
+const SIDE_LEAN = toRadians(facts.distributorLean.value);
+const FORWARD_LEAN = toRadians(facts.distributorForwardLean.value);
+const BETWEEN_AXES = (facts.distributorOffset.value - facts.intermediateShaftOffset.value) / Math.cos(FORWARD_LEAN);
+/** The middle of the gear of the distributor, square to its axis from the intermediate shaft. */
 export const distributor: Vector = [
   facts.distributorPosition.value,
-  facts.intermediateShaftHeight.value,
+  facts.intermediateShaftHeight.value - BETWEEN_AXES * Math.sin(FORWARD_LEAN),
   facts.distributorOffset.value,
 ];
-/** The distributor leans towards the flywheel. This is its axis, from its gear to its cap. */
-export const distributorAxis: Vector = [
-  Math.sin(toRadians(facts.distributorLean.value)),
-  Math.cos(toRadians(facts.distributorLean.value)),
-  0,
-];
-/** On the axis of the distributor, at this distance from its gear. */
-export function alongDistributor(distance: number): Vector {
-  const [x, y, z] = distributor;
-  const [sine, cosine] = distributorAxis;
-  return [x + distance * sine, y + distance * cosine, z];
+/** The distributor leans towards the flywheel, then around the intermediate shaft, towards the front. */
+function leanAsDistributor([x, y, z]: Vector): Vector {
+  const height = y * Math.cos(SIDE_LEAN) - x * Math.sin(SIDE_LEAN);
+  return [
+    x * Math.cos(SIDE_LEAN) + y * Math.sin(SIDE_LEAN),
+    height * Math.cos(FORWARD_LEAN) - z * Math.sin(FORWARD_LEAN),
+    height * Math.sin(FORWARD_LEAN) + z * Math.cos(FORWARD_LEAN),
+  ];
+}
+/** From its gear to its cap. */
+export const distributorAxis: Vector = leanAsDistributor([0, 1, 0]);
+/** A point given from the gear of the distributor, as if it stood upright. */
+export function onDistributor(point: Vector): Vector {
+  const [x, y, z] = leanAsDistributor(point);
+  return [distributor[0] + x, distributor[1] + y, distributor[2] + z];
 }
 
 const { value: gearTeeth } = facts.distributorGearTeeth;
 const { value: distributorGearRadius } = facts.distributorGearRadius;
-const shaftGearRadius = distributor[2] - intermediateShaft[2] - distributorGearRadius;
+const shaftGearRadius = BETWEEN_AXES - distributorGearRadius;
 const [shaftHelix, distributorHelix] = crossedHelices({
-  angle: Math.PI / 2 - toRadians(facts.distributorLean.value),
+  angle: Math.PI / 2 - SIDE_LEAN,
   radii: [shaftGearRadius, distributorGearRadius],
   teeth: [gearTeeth, gearTeeth],
 });

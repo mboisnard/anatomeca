@@ -16,7 +16,6 @@ import {
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import {
-  alongDistributor,
   camshaftHeight,
   coolantPump,
   cylinderPosition,
@@ -26,13 +25,15 @@ import {
   headFace,
   intermediateShaft,
   oilFilter,
+  onDistributor,
   sparkPlugPlacement,
   springSeatHeight,
   valvePosition,
 } from '../layout.ts';
 import { VALVE_KINDS, type ValveKind } from '../motion.ts';
 import { HEAD_BACK, portCenter } from '../passages.ts';
-import { leaned } from './ignition.ts';
+import { leaned, SHANK } from './ignition.ts';
+import { SHAFT_JOURNAL } from './timing.ts';
 
 /** Outlines come from the photos of the FIA form: only the dimensions read from `facts` are documented. */
 const BORE_RADIUS = facts.bore.value / 2;
@@ -72,7 +73,7 @@ export function block(): Solid {
     boxSkin([0, BLOCK_BOTTOM + 6, 0], [ROUGH, 7, 104], 3),
     boxSkin([ROUGH, 62, 0], [6, 122, 106], 4),
     barSkin([-160, SHAFT_Y, SHAFT_Z], [165, SHAFT_Y, SHAFT_Z], 27),
-    barSkin(alongDistributor(-5), alongDistributor(60), 23),
+    barSkin(onDistributor([0, -5, 0]), onDistributor([0, 60, 0]), 25),
     // Where the flange of the oil filter is bolted
     boxSkin([oilFilter[0], 122, PLATE.face - 20], [26, 24, 20], 8),
     boxSkin([PLATE.x, PLATE.y, PLATE.face - 20], [36, 34, 20], 8),
@@ -97,8 +98,9 @@ export function block(): Solid {
     ...CYLINDERS.map((cylinder) => cylinderY(BORE_RADIUS, 0, 300, { x: cylinderPosition(cylinder) })),
     boxBetween([-190, coolantPump[1] - 46, COOLANT_PUMP_PAD], [-100, coolantPump[1] + 44, 200]),
     cylinderX(facts.mainJournalDiameter.value / 2 + 0.3, -300, 300),
-    cylinderX(20.5, -300, 181, { y: SHAFT_Y, z: SHAFT_Z }),
-    leaned(union(cylinderY(16, -20, 107), boxBetween([-28, 55, -25], [56, 107, 69]))).translate([...distributor]),
+    cylinderX(SHAFT_JOURNAL + 0.4, -300, 160, { y: SHAFT_Y, z: SHAFT_Z }),
+    leaned(union(cylinderY(SHANK + 0.4, -20, 107), boxBetween([-30, 55, -30], [56, 118, 69])))
+      .translate([...distributor]),
     ...HEAD_BOLTS.map(({ x, z }) => cylinderY(5.5, deckHeight - 60, 300, { x, z })),
     ...CORE_PLUGS.map((x) => cylinderZ(16, -200, -68, { x, y: 160 })),
     ...REAR_BOSSES.flatMap(([x, y]) => [cylinderZ(14, -200, -101, { x, y }), cylinderZ(5.5, -200, -88, { x, y })]),

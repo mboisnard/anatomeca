@@ -235,7 +235,7 @@
     "intermediate-shaft": {
       "name": "Intermediate shaft",
       "role": "Driven by the belt, it turns the distributor, which in turn drives the oil pump.",
-      "simplification": "Its position is read on photos. The teeth that turn the distributor are helical, as the workshop manual says, but their number is estimated. The oil pump is not drawn yet."
+      "simplification": "Its place, its bearings and the place of its gear are measured on drawings by Volkswagen of the related 1.5 litre engine. The teeth that turn the distributor are helical, as the workshop manual says, but their number is estimated. The oil pump is not drawn yet."
     },
     "tensioner": {
       "name": "Belt tensioner",
@@ -356,6 +356,7 @@
     "sparkPlugOffset": "Offset of the electrodes to the front",
     "distributorPosition": "From the middle of the engine to the gear of the distributor",
     "distributorLean": "Lean of the distributor towards the flywheel",
+    "distributorForwardLean": "Lean of the distributor towards the front",
     "distributorOffset": "Offset of the distributor to the front",
     "distributorGearTeeth": "Teeth of each of the two wheels that turn the distributor",
     "distributorGearRadius": "Radius of the wheel of the distributor",
@@ -387,6 +388,8 @@
     "intermediateSprocketTeeth": "Number not found. Chosen so that the distributor turns at half the speed of the crankshaft.",
     "fitted": "No document gives this dimension. It is chosen so that the parts around it fit without touching.",
     "readOnPhotos": "No document gives this dimension. It is read on the photos of the FIA form, at the scale of the block.",
+    "measuredOnSection": "No document gives this dimension for this engine. It is measured on two section drawings by Volkswagen of the related 1.5 litre engine, scaled by its bore and its stroke.",
+    "tensionerHeight": "Seen on a picture by Volkswagen of this drive on the petrol engines of 1979: the bend of the belt, at the scale of the distance between the crankshaft and the camshaft.",
     "crankshaftPulleyDiameter": "No document gives this dimension. On the photos of the FIA form, this pulley is as large as that of the coolant pump, as far as they can be read.",
     "coolantPumpPulleyDiameter": "A parts catalogue gives 133 mm at the edge of the pulley. The belt runs a little lower, at a depth estimated at 3 mm.",
     "alternatorPulleyDiameter": "No document gives this dimension. The photos of the FIA form put it near 64 mm. Exactly half of the crankshaft pulley is kept, so that the animation repeats without a jump.",
