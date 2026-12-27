@@ -1,14 +1,25 @@
 import type { Vector } from '../../core/vector.ts';
-import { headFace, valvePosition } from './layout.ts';
+import { facts } from './facts.ts';
+import { cylinderPosition, CYLINDERS, headFace } from './layout.ts';
+import type { ValveKind } from './motion.ts';
 
 /**
- * Where the air and the gases pass, for the shapes and for what flows inside them. Read on photos C, D and E of the FIA
- * form.
+ * Where the air and the gases pass, for the shapes and for what flows inside them. Read on photos C to F, I and J of
+ * the FIA form.
  */
 
-/** The milled face at the back of the head, that both manifolds are bolted to, and the middle of its ports. */
+/** The milled face at the back of the head, that both manifolds are bolted to. */
 export const HEAD_BACK = -81;
-export const PORT_HEIGHT = headFace + 38;
+
+/** The middle of a port on that face. The ports of the exhaust are lower, so that one manifold fits under the other. */
+export function portCenter(kind: ValveKind, cylinder: number): { x: number; y: number } {
+  const [rise, offset] = kind === 'inlet'
+    ? [facts.inletPortRise.value, facts.inletPortOffset.value]
+    : [facts.exhaustPortRise.value, -facts.exhaustPortOffset.value];
+  // The same mirrored order as the valves
+  const side = cylinder <= CYLINDERS.length / 2 ? 1 : -1;
+  return { x: cylinderPosition(cylinder) + side * offset, y: headFace + rise };
+}
 
 /** The chamber that feeds the four pipes lies along the engine, above and behind the camshaft cover. */
 export const PLENUM = { y: 442, z: -106, radius: 38, from: -160, to: 48 };
@@ -20,14 +31,37 @@ const BEND = [
   { y: 418, z: -146, along: 0.06 },
   { y: 366, z: -164, along: 0.3 },
   { y: 312, z: -160, along: 0.66 },
-  { y: PORT_HEIGHT + 16, z: -134, along: 0.94 },
-  { y: PORT_HEIGHT, z: HEAD_BACK - 6, along: 1 },
+  { y: headFace + facts.inletPortRise.value + 14, z: -134, along: 0.94 },
+  { y: headFace + facts.inletPortRise.value, z: HEAD_BACK - 6, along: 1 },
 ] as const;
 
 /** From the chamber to the head. */
 export function intakePipe(cylinder: number): Vector[] {
   const from = OUTLETS.get(cylinder);
   if (from === undefined) throw new RangeError(`No cylinder ${cylinder}`);
-  const to = valvePosition('inlet', cylinder);
+  const to = portCenter('inlet', cylinder).x;
   return BEND.map(({ y, z, along }): Vector => [from + (to - from) * along, y, z]);
+}
+
+/**
+ * Where the exhaust manifold ends: the middle of its outlet, and how far this face leans from facing down to facing
+ * back, in degrees. Measured on photos J of pages 12 and 27 together, as the arms.
+ */
+export const OUTLET = { y: headFace + facts.exhaustPortRise.value - 37, z: HEAD_BACK - 144, lean: 34, bore: 27 };
+/** From a port to the outlet: how far from the middle of the engine, above the port, and behind the head. */
+const ARMS = {
+  outer: [[152, -4, -11], [150, -10, -22], [143, -13, -36], [127, -12, -56], [100, -6, -86], [64, -7, -114]],
+  inner: [[63, -8, -16], [54, -10, -41], [40, -8, -69], [30, -8, -98]],
+} as const;
+
+/** The way of the burnt gases from the head to the chamber above the outlet. */
+export function exhaustArm(cylinder: number): Vector[] {
+  const { x, y } = portCenter('exhaust', cylinder);
+  const arm = cylinder === CYLINDERS[0] || cylinder === CYLINDERS.at(-1) ? ARMS.outer : ARMS.inner;
+  const side = Math.sign(x);
+  return [
+    [x, y, HEAD_BACK],
+    ...arm.map(([across, up, back]): Vector => [side * across, y + up, HEAD_BACK + back]),
+    [side * OUTLET.bore, OUTLET.y + 22, OUTLET.z + 15],
+  ];
 }

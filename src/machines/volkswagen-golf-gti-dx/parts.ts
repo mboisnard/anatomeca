@@ -2,7 +2,7 @@ import type { Part } from '../../core/machine.ts';
 import { cite } from '../../sources.ts';
 import type { FactId } from './facts.ts';
 
-export const groups = ['bottom-end', 'head', 'intake', 'ignition', 'timing', 'accessories'] as const;
+export const groups = ['bottom-end', 'head', 'intake', 'exhaust', 'ignition', 'timing', 'accessories'] as const;
 
 type GroupId = (typeof groups)[number];
 
@@ -169,6 +169,15 @@ export const parts = {
     material: 'aluminium',
     casing: true,
     explode: [0, 330, -560],
+  },
+  'exhaust-manifold': {
+    group: 'exhaust',
+    roleCitations: [cite('us-army-tm-9-8000', 'p. 7-1'), cite('fia-a-5096', 'p. 5, 12 and 27')],
+    facts: ['exhaustManifoldPortWidth', 'exhaustManifoldPortHeight', 'exhaustOutletDiameter'],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 7-1'),
+    material: 'cast-iron',
+    casing: true,
+    explode: [0, -60, -560],
   },
   'throttle-body': {
     group: 'intake',

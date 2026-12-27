@@ -1,7 +1,7 @@
 {
   "principle": "Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.",
   "limits": [
-    "The injectors, the exhaust, the starter and the oil pump are not drawn yet.",
+    "The injectors, the exhaust pipe, the starter and the oil pump are not drawn yet.",
     "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value without a mark is published. One marked “estimated” is not proven for this engine: the sources of its part say why.",
     "The path of the air and the gases in the pipes and the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves."
   ],
@@ -10,6 +10,7 @@
     "bottom-end": "The bottom end",
     "head": "The head and the valves",
     "intake": "The intake",
+    "exhaust": "The exhaust",
     "timing": "The timing drive",
     "accessories": "The accessories",
     "ignition": "The ignition"
@@ -65,7 +66,7 @@
     },
     "exhaust": {
       "title": "4. It breathes out",
-      "text": "The [exhaust valve](exhaust-valve) opens and the [piston](piston) comes back up. It pushes the burnt gases out through the other port. The inlet valve then opens, and it all starts again."
+      "text": "The [exhaust valve](exhaust-valve) opens and the [piston](piston) comes back up. It pushes the burnt gases out through the other port, into the [exhaust manifold](exhaust-manifold). The inlet valve then opens, and it all starts again."
     },
     "valves": {
       "title": "Who opens the valves?",
@@ -182,7 +183,12 @@
     "intake-manifold": {
       "name": "Intake manifold",
       "role": "It shares the air between the four cylinders, as equally as possible. Here it only carries air: the petrol is sprayed further on, in the cylinder head, just before each inlet valve.",
-      "simplification": "Its outline is read on photos. The opening of each pipe and the place of its screws come from the drawing of the FIA form. The strut, the hoses and the injectors are not drawn."
+      "simplification": "Its outline is read on photos. The opening of each pipe and the place of its screws come from the drawing of the FIA form. The strut, the hoses, their two fittings and the injectors are not drawn."
+    },
+    "exhaust-manifold": {
+      "name": "Exhaust manifold",
+      "role": "It collects the burnt gases of the four cylinders and leads them to the exhaust pipe. Smooth walls and gentle bends help the pistons push the gases out.",
+      "simplification": "Its outline is measured on two photos of the FIA form, its ports and the diameter of its two outlets are published. How the four passages meet inside is not visible: one chamber above the two outlets is an estimate. The heat shield, the strut and the exhaust pipe are not drawn."
     },
     "throttle-body": {
       "name": "Throttle body",
@@ -360,6 +366,13 @@
     "inletPortHeight": "Height of an inlet port, to within 2 mm",
     "exhaustPortWidth": "Width of an exhaust port, on the head side, to within 2 mm",
     "exhaustPortHeight": "Height of an exhaust port, on the head side, to within 2 mm",
+    "exhaustManifoldPortWidth": "Width of an opening of the manifold, to within 2 mm",
+    "exhaustManifoldPortHeight": "Height of an opening of the manifold, to within 2 mm",
+    "exhaustOutletDiameter": "Diameter of each of the two outlets",
+    "inletPortRise": "Height of the middle of an inlet port above the gasket face",
+    "exhaustPortRise": "Height of the middle of an exhaust port above the gasket face",
+    "inletPortOffset": "Distance from an inlet port to the middle of its cylinder, along the engine",
+    "exhaustPortOffset": "Distance from an exhaust port to the middle of its cylinder, along the engine",
     "primaryThrottleDiameter": "Diameter of the small throttle plate",
     "secondaryThrottleDiameter": "Diameter of the large throttle plate"
   },
