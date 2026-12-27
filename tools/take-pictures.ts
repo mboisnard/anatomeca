@@ -3,10 +3,14 @@ import { chromium, type Page } from '@playwright/test';
 import { createServer } from 'vite';
 import { catalogue } from '../src/machines/catalogue.ts';
 
-/** Takes the picture of each machine for the home page, from its own page: seen through, nothing selected. */
+/** Takes the picture of each machine for the home page, from its own page: alone, cut open when it can be. */
 const PORT = 5180;
 const SIZE = { width: 1200, height: 800 };
-const VIEW_ALONE = '.machine-stage { position: fixed !important; inset: 0; z-index: 1; background: var(--paper); }';
+const VIEW_ALONE = `
+  body * { visibility: hidden; }
+  .machine-canvas { position: fixed !important; inset: 0; }
+  .machine-canvas canvas { visibility: visible; }
+`;
 
 const server = await createServer({ server: { port: PORT, strictPort: true } });
 await server.listen();
@@ -15,8 +19,10 @@ try {
   const page = await browser.newPage({ viewport: SIZE, reducedMotion: 'reduce' });
   for (const { card: { id } } of catalogue) {
     await page.goto(`http://localhost:${PORT}/anatomeca/${id}/`);
+    // The controls come with the view. Without this wait, a slow page would be taken as it loads
+    await page.getByRole('button', { name: 'Run' }).waitFor();
     await page.getByRole('status').waitFor({ state: 'detached' });
-    for (const toggle of await page.getByLabel('See through').all()) await toggle.check();
+    for (const look of await page.getByLabel('Cut open').all()) await look.check();
     await page.addStyleTag({ content: VIEW_ALONE });
     await page.waitForTimeout(1000);
     writeFileSync(`public/images/${id}.webp`, await toWebp(page, await page.screenshot()));
