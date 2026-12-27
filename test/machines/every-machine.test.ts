@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { beforeAll, describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 import type { Machine, Placement } from '../../src/core/machine.ts';
 import type { Source } from '../../src/core/source.ts';
 import { catalogue } from '../../src/machines/catalogue.ts';
@@ -14,11 +14,12 @@ const machines = await Promise.all(catalogue.map(async ({ card, load }) => [card
 
 /** Every machine of the catalogue goes through these tests: a new one has nothing to add here. */
 describe.each(machines)('%s', (id, card, machine) => {
-  let solids: ReadonlyMap<string, Solid>;
-
-  beforeAll(async () => {
-    solids = await solidsOf(machine);
-  });
+  let built: Promise<ReadonlyMap<string, Solid>> | undefined;
+  /** Built once, by the first test that needs them: it takes seconds, and the others can do without. */
+  function solidsOnce(): Promise<ReadonlyMap<string, Solid>> {
+    built ??= solidsOf(machine);
+    return built;
+  }
 
   test('opens from its own card', () => {
     expect(machine).toMatchObject(card);
@@ -55,7 +56,8 @@ describe.each(machines)('%s', (id, card, machine) => {
     expect(weak.map(([fact]) => fact)).toEqual([]);
   });
 
-  test('has one closed solid for each part', () => {
+  test('has one closed solid for each part', async () => {
+    const solids = await solidsOnce();
     const broken = [...solids].filter(([, solid]) => solid.status() !== 'NoError' || solid.isEmpty());
 
     expect(broken.map(([part]) => part)).toEqual([]);
@@ -63,6 +65,7 @@ describe.each(machines)('%s', (id, card, machine) => {
   });
 
   test('stays within the budget of a phone', async () => {
+    const solids = await solidsOnce();
     const triangles = [...solids].map(([part, solid]) => solid.numTri() * placementsOf(machine, part, 0).length);
     const file = await toGlb(solids);
 
@@ -70,8 +73,8 @@ describe.each(machines)('%s', (id, card, machine) => {
     expect(file.byteLength).toBeLessThan(1_500_000);
   });
 
-  test.each([0, 1, 2, 3, 4, 5, 6, 7])('runs no part into another, at %s eighths of the cycle', (eighths) => {
-    expect(collisionsAt(machine, solids, (eighths / 8) * machine.drive.cycle)).toEqual([]);
+  test.each([0, 1, 2, 3, 4, 5, 6, 7])('runs no part into another, at %s eighths of the cycle', async (eighths) => {
+    expect(collisionsAt(machine, await solidsOnce(), (eighths / 8) * machine.drive.cycle)).toEqual([]);
   });
 });
 
