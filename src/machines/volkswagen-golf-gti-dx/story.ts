@@ -25,6 +25,14 @@ export const story: Story<PartId> = [
     citations: [cite('us-army-tm-9-8000', 'p. 2-1')],
   },
   {
+    // The manifold is not among the parts: it has to be seen through
+    id: 'air',
+    span: degrees(0, 720),
+    parts: ['throttle-body', 'inlet-valve', 'piston'],
+    look: { center: [0, 345, -90], radius: 215, from: [0.35, 0.4, -1] },
+    citations: [cite('us-army-tm-9-8000', 'p. 4-9 and 4-42'), cite('fia-a-5096', 'p. 4')],
+  },
+  {
     id: 'intake',
     span: degrees(360, 540),
     parts: INSIDE,

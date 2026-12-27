@@ -24,6 +24,15 @@ export function barSkin(from: Point, to: Point, radius: number): Skin {
   };
 }
 
+/** A bent pipe through the given points, whose radius goes evenly from one end to the other. */
+export function pipeSkin(through: readonly Point[], [start, end]: readonly [number, number]): Skin {
+  const pieces = through.slice(1).map((to, i) => {
+    const middle = (i + 0.5) / (through.length - 1);
+    return barSkin(through[i] ?? to, to, start + (end - start) * middle);
+  });
+  return (x, y, z) => Math.min(...pieces.map((piece) => piece(x, y, z)));
+}
+
 /** The skins melted together, with fillets of about this radius. */
 export function blend(fillet: number, ...skins: readonly Skin[]): Skin {
   return (x, y, z) => skins.reduce((distance, skin) => {

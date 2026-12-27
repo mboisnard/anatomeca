@@ -2,6 +2,8 @@ import type { Locator, Page } from '@playwright/test';
 import { expect } from './page.ts';
 
 export const MACHINE = 'volkswagen-golf-gti-dx/';
+/** The part that a click in the middle of the view reaches. A new part can move the view, and change it. */
+export const MIDDLE_PART = { id: 'alternator-rotor', name: 'Alternator rotor and its pulley' };
 
 export async function openMachine(page: Page, address = MACHINE): Promise<void> {
   await page.goto(address);

@@ -1,14 +1,15 @@
 {
   "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
   "limits": [
-    "L’injection, l’échappement, le démarreur et la pompe à huile ne sont pas encore dessinés.",
+    "Les injecteurs, l’échappement, le démarreur et la pompe à huile ne sont pas encore dessinés.",
     "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur marquée « Estimé » n’est pas prouvée pour ce moteur, et dit pourquoi.",
-    "Le trajet des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes."
+    "Le trajet de l’air et des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes."
   ],
   "drive": "Angle du vilebrequin",
   "groups": {
     "bottom-end": "Le bas moteur",
     "head": "La culasse et les soupapes",
+    "intake": "L’admission",
     "timing": "La distribution",
     "accessories": "Les accessoires",
     "ignition": "L’allumage"
@@ -39,6 +40,10 @@
     "inside": {
       "title": "Ce qui bouge à l’intérieur",
       "text": "Sans les grandes pièces de fonderie, voici ce qui reste. Quatre pistons montent et descendent, et des bielles en font la rotation du vilebrequin. Suivez le premier cylindre, du côté de la courroie."
+    },
+    "air": {
+      "title": "L’air arrive",
+      "text": "Il entre par les papillons, en haut, et quatre conduits le partagent entre les cylindres. Il n’y a pas encore d’essence\u00a0: elle est pulvérisée tout au bout, juste avant la soupape d’admission."
     },
     "intake": {
       "title": "1. Il aspire",
@@ -173,6 +178,16 @@
       "name": "Couvre-culasse",
       "role": "Il protège l’arbre à cames et retient l’huile qui le lubrifie. Le bouchon sert à remplir le moteur d’huile.",
       "simplification": "Dessiné d’après les photos du formulaire FIA. Sa fonction est déduite de sa place."
+    },
+    "intake-manifold": {
+      "name": "Collecteur d’admission",
+      "role": "Il partage l’air entre les quatre cylindres, le plus également possible. Ici il ne transporte que de l’air\u00a0: l’essence est pulvérisée plus loin, dans la culasse, juste avant chaque soupape d’admission.",
+      "simplification": "Son contour est lu sur des photos. L’ouverture de chaque conduit et la place de ses vis viennent du plan de la fiche FIA. La jambe de force, les durites et les injecteurs ne sont pas dessinés."
+    },
+    "throttle-body": {
+      "name": "Boîtier de papillons",
+      "role": "Il règle l’air qui entre, donc la puissance. L’accélérateur fait basculer ses papillons\u00a0: couchés en travers, ils ferment le passage, dans l’axe, ils l’ouvrent.",
+      "simplification": "Les papillons sont dessinés presque fermés, comme au ralenti. Leurs diamètres sont publiés, la forme du boîtier, des leviers et la place des deux passages sont lues sur des photos."
     },
     "spark-plug": {
       "name": "Bougie",
@@ -336,7 +351,13 @@
     "distributorFirstTerminal": "Direction de la borne du cylindre 1, de l’avant vers le volant moteur",
     "oilFilterDiameter": "Diamètre du filtre à huile",
     "oilFilterPosition": "Du milieu du moteur à l’axe du filtre à huile",
-    "oilFilterOffset": "Écart du filtre à huile vers l’avant"
+    "oilFilterOffset": "Écart du filtre à huile vers l’avant",
+    "inletPortWidth": "Largeur d’un conduit d’admission, à 2 mm près",
+    "inletPortHeight": "Hauteur d’un conduit d’admission, à 2 mm près",
+    "exhaustPortWidth": "Largeur d’un conduit d’échappement, côté culasse, à 2 mm près",
+    "exhaustPortHeight": "Hauteur d’un conduit d’échappement, côté culasse, à 2 mm près",
+    "primaryThrottleDiameter": "Diamètre du petit papillon",
+    "secondaryThrottleDiameter": "Diamètre du grand papillon"
   },
   "proofs": {
     "boreSpacing": "Valeur répétée par des sites de passionnés, aucun document du constructeur trouvé.",

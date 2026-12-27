@@ -2,7 +2,7 @@ import type { Part } from '../../core/machine.ts';
 import { cite } from '../../sources.ts';
 import type { FactId } from './facts.ts';
 
-export const groups = ['bottom-end', 'head', 'ignition', 'timing', 'accessories'] as const;
+export const groups = ['bottom-end', 'head', 'intake', 'ignition', 'timing', 'accessories'] as const;
 
 type GroupId = (typeof groups)[number];
 
@@ -102,7 +102,7 @@ export const parts = {
   'cylinder-head': {
     group: 'head',
     roleCitations: [cite('us-army-tm-9-8000', 'p. 3-2'), cite('us-army-tm-9-8000', 'p. 3-4')],
-    facts: ['headHeight', 'compressionRatio'],
+    facts: ['headHeight', 'compressionRatio', 'exhaustPortWidth', 'exhaustPortHeight'],
     furtherReading: cite('us-army-tm-9-8000', 'p. 3-4'),
     material: 'aluminium',
     casing: true,
@@ -156,6 +156,27 @@ export const parts = {
     material: 'black-plastic',
     casing: true,
     explode: [0, 560, 0],
+  },
+  'intake-manifold': {
+    group: 'intake',
+    roleCitations: [
+      cite('us-army-tm-9-8000', 'p. 4-9'),
+      cite('us-army-tm-9-8000', 'p. 4-42'),
+      cite('fia-a-5096', 'p. 4, 11 and 14'),
+    ],
+    facts: ['inletPortWidth', 'inletPortHeight'],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 4-9'),
+    material: 'aluminium',
+    casing: true,
+    explode: [0, 330, -560],
+  },
+  'throttle-body': {
+    group: 'intake',
+    roleCitations: [cite('us-army-tm-9-8000', 'p. 4-15'), cite('fia-a-5096', 'p. 4')],
+    facts: ['primaryThrottleDiameter', 'secondaryThrottleDiameter'],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 4-15'),
+    material: 'aluminium',
+    explode: [160, 330, -560],
   },
   'spark-plug': {
     group: 'ignition',

@@ -30,7 +30,8 @@ import {
   springSeatHeight,
   valvePosition,
 } from '../layout.ts';
-import { VALVE_KINDS } from '../motion.ts';
+import { VALVE_KINDS, type ValveKind } from '../motion.ts';
+import { HEAD_BACK, PORT_HEIGHT } from '../passages.ts';
 import { leaned } from './ignition.ts';
 
 /** Outlines come from the photos of the FIA form: only the dimensions read from `facts` are documented. */
@@ -164,6 +165,16 @@ function chamber(cylinder: number): Solid {
   );
 }
 
+/** The opening on the manifold side: a rectangle whose corners are so round that its short sides are half circles. */
+export function port(kind: ValveKind, cylinder: number, from: number, to: number): Solid {
+  const [width, height] = kind === 'inlet'
+    ? [facts.inletPortWidth.value, facts.inletPortHeight.value]
+    : [facts.exhaustPortWidth.value, facts.exhaustPortHeight.value];
+  const x = valvePosition(kind, cylinder);
+  const straight = (height - width) / 2;
+  return hull(...[-straight, straight].map((up) => cylinderZ(width / 2, from, to, { x, y: PORT_HEIGHT + up })));
+}
+
 /** The thread of the spark plug, and the well that lets the wrench in. */
 function plugHole(cylinder: number): Solid {
   const { position, rotation } = sparkPlugPlacement(cylinder);
@@ -196,7 +207,7 @@ export function cylinderHead(): Solid {
       cylinderY(seat + 0.5, headFace - 1, headFace + 13, { x }),
       hull(
         cylinderY(seat - 4, headFace + 24, headFace + 32, { x }),
-        cylinderZ(14, -110, -80, { x, y: headFace + 38 }),
+        port(kind, cylinder, HEAD_BACK - 30, HEAD_BACK + 1),
       ),
     ];
   }));
@@ -204,7 +215,7 @@ export function cylinderHead(): Solid {
   const milled = finish('machined-aluminium', union(
     boxBetween([-300, 0, -200], [300, headFace, 200]),
     boxBetween([-300, camshaftHeight, -200], [300, 500, 200]),
-    boxBetween([-300, 0, -200], [300, 500, -81]),
+    boxBetween([-300, 0, -200], [300, 500, HEAD_BACK]),
     ...squareEnds(),
     ...CYLINDERS.flatMap((cylinder) => [chamber(cylinder), plugHole(cylinder)]),
     ...valves,

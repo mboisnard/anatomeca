@@ -1,4 +1,4 @@
-import { clickInTheMiddle, openMachine, sheet } from './machine-page.ts';
+import { clickInTheMiddle, MIDDLE_PART, openMachine, sheet } from './machine-page.ts';
 import { expect, test } from './page.ts';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -8,7 +8,7 @@ test('a click on a part opens its sheet, and the address leads back to it', asyn
 
   await clickInTheMiddle(page);
 
-  await expect(page).toHaveURL(/#alternator$/);
-  await expect(sheet(page, 'alternator')).toHaveAttribute('open');
-  await expect(sheet(page, 'alternator')).toBeInViewport();
+  await expect(page).toHaveURL(new RegExp(`#${MIDDLE_PART.id}$`));
+  await expect(sheet(page, MIDDLE_PART.id)).toHaveAttribute('open');
+  await expect(sheet(page, MIDDLE_PART.id)).toBeInViewport();
 });

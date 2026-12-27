@@ -8,7 +8,7 @@ import type { ToneColors } from './tones.ts';
 
 /** Radius 1 and height 1, standing on y = 0: the machine says how to stretch it. */
 const OUTLINE = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([radius, height]) => new Vector2(radius, height));
-const OPACITY: Readonly<Record<Tone, number>> = { fresh: 0.35, squeezed: 0.5, burning: 0.85, spent: 0.35 };
+const OPACITY: Readonly<Record<Tone, number>> = { air: 0.2, fresh: 0.35, squeezed: 0.5, burning: 0.85, spent: 0.35 };
 
 /** What fills each chamber, in the colour of its phase. It only shows through the casings. */
 export class ChamberGas {

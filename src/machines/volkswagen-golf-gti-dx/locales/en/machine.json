@@ -1,14 +1,15 @@
 {
   "principle": "Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.",
   "limits": [
-    "The injection, the exhaust, the starter and the oil pump are not drawn yet.",
+    "The injectors, the exhaust, the starter and the oil pump are not drawn yet.",
     "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value marked Estimated is not proven for this engine, and says why.",
-    "The path of the gases in the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves."
+    "The path of the air and the gases in the pipes and the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves."
   ],
   "drive": "Crankshaft angle",
   "groups": {
     "bottom-end": "The bottom end",
     "head": "The head and the valves",
+    "intake": "The intake",
     "timing": "The timing drive",
     "accessories": "The accessories",
     "ignition": "The ignition"
@@ -39,6 +40,10 @@
     "inside": {
       "title": "What moves inside",
       "text": "Take away the castings and this is what is left. Four pistons go up and down, and connecting rods turn that into the rotation of the crankshaft. Follow the first cylinder, on the belt side."
+    },
+    "air": {
+      "title": "The air arrives",
+      "text": "It comes in through the throttle plates, at the top, and four pipes share it between the cylinders. There is no petrol yet: it is sprayed at the very end, just before the inlet valve."
     },
     "intake": {
       "title": "1. It breathes in",
@@ -173,6 +178,16 @@
       "name": "Camshaft cover",
       "role": "It protects the camshaft and keeps its oil in. The cap is where oil is poured into the engine.",
       "simplification": "Drawn from the photos of the FIA form. Its function is deduced from its place."
+    },
+    "intake-manifold": {
+      "name": "Intake manifold",
+      "role": "It shares the air between the four cylinders, as equally as possible. Here it only carries air: the petrol is sprayed further on, in the cylinder head, just before each inlet valve.",
+      "simplification": "Its outline is read on photos. The opening of each pipe and the place of its screws come from the drawing of the FIA form. The strut, the hoses and the injectors are not drawn."
+    },
+    "throttle-body": {
+      "name": "Throttle body",
+      "role": "It controls the air that comes in, and so the power. The accelerator tilts its plates: across the passage they close it, in line with it they open it.",
+      "simplification": "The plates are drawn almost closed, as at idle. Their diameters are published. The shape of the body and of the levers, and the place of the two passages, are read on photos."
     },
     "spark-plug": {
       "name": "Spark plug",
@@ -336,7 +351,13 @@
     "distributorFirstTerminal": "Direction of the terminal of cylinder 1, from the front towards the flywheel",
     "oilFilterDiameter": "Diameter of the oil filter",
     "oilFilterPosition": "From the middle of the engine to the axis of the oil filter",
-    "oilFilterOffset": "Offset of the oil filter to the front"
+    "oilFilterOffset": "Offset of the oil filter to the front",
+    "inletPortWidth": "Width of an inlet port, to within 2 mm",
+    "inletPortHeight": "Height of an inlet port, to within 2 mm",
+    "exhaustPortWidth": "Width of an exhaust port, on the head side, to within 2 mm",
+    "exhaustPortHeight": "Height of an exhaust port, on the head side, to within 2 mm",
+    "primaryThrottleDiameter": "Diameter of the small throttle plate",
+    "secondaryThrottleDiameter": "Diameter of the large throttle plate"
   },
   "proofs": {
     "boreSpacing": "A value repeated by enthusiast sites, no document of the manufacturer found.",

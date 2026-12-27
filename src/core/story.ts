@@ -27,7 +27,7 @@ export interface Step<PartId extends string = string> {
 export type Story<PartId extends string = string> = readonly [Step<PartId>, ...Step<PartId>[]];
 
 /** What fills a chamber or runs through a pipe. Each tone has one colour, in the 3D view and in the page. */
-export type Tone = 'fresh' | 'squeezed' | 'burning' | 'spent';
+export type Tone = 'air' | 'fresh' | 'squeezed' | 'burning' | 'spent';
 
 /** A fluid on its way: a gas, a coolant, an oil. */
 export interface Flow {
