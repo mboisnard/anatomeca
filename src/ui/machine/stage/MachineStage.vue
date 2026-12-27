@@ -19,7 +19,7 @@ const emit = defineEmits<{ select: [part: string | null]; readMore: [part: strin
 const { texts: site } = useLanguage();
 const stage = useTemplateRef<HTMLElement>('stage');
 const { driveAngle, running, speed, play, release } = useDrive(machine.drive.cycle, useOnScreen(stage));
-const { index, step, answered, pointed, open, close } = useStory(() => machine);
+const { index, step, answered, mistaken, pointed, open, close, touch } = useStory(() => machine);
 const explosion = ref(0);
 const seeThrough = ref(false);
 const viewReady = ref(false);
@@ -45,13 +45,26 @@ watch([step, viewReady], ([shown, ready], [before]) => {
 function begin({ id, span }: Step): void {
   explosion.value = 0;
   running.value = false;
-  if (texts.story[id]?.question === undefined && !prefersStill()) play(span);
-  else driveAngle.value = span[prefersStill() ? 1 : 0] % machine.drive.cycle;
+  const [from, to] = span;
+  if (texts.story[id]?.question !== undefined) driveAngle.value = from % machine.drive.cycle;
+  else if (prefersStill()) driveAngle.value = to % machine.drive.cycle;
+  else play(span);
 }
 
 /** A machine is alive when the page opens, unless the visitor asked their system for less motion. */
 function prefersStill(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** Within the scenario, a touch stays in its step. */
+function pick(part: string | null): void {
+  if (!step.value) {
+    emit('select', part);
+    return;
+  }
+  const waited = !answered.value;
+  touch(part);
+  if (waited && answered.value) play(step.value.span);
 }
 
 function scrollIntoView(): void {
@@ -62,17 +75,19 @@ defineExpose({ scrollIntoView });
 
 <template>
   <div ref="stage" class="machine-stage">
-    <MachineCanvas :machine="machine" :display="display" @ready="viewReady = true" @select="emit('select', $event)" />
+    <MachineCanvas :machine="machine" :display="display" @ready="viewReady = true" @select="pick" />
     <StoryPanel
       v-if="step"
       v-model:speed="speed"
       v-model:answered="answered"
       v-model:pointed="pointed"
       :story="machine.story"
-      :texts="texts.story"
+      :texts="texts"
       :index="index"
+      :mistaken="mistaken"
       @open="open"
       @play="play(step.span)"
+      @touch="pick"
       @close="close"
     />
     <template v-else>

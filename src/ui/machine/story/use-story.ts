@@ -12,21 +12,27 @@ interface OpenStory {
   step: ComputedRef<Step | undefined>;
   /** A step that asks a question waits for the visitor before it shows the answer. */
   answered: Ref<boolean>;
-  /** The part that the visitor asked to see alone, from its name in the text. */
+  /** The last part touched that was not the answer. */
+  mistaken: Ref<string | null>;
+  /** The part that the visitor asked to see alone, from its name in the text or in the view. */
   pointed: Ref<string | null>;
   open: (index: number) => void;
   close: () => void;
+  /** The visitor touches a part, or beside the machine. Answers, if the step waits for that. */
+  touch: (part: string | null) => void;
 }
 
 export function useStory(machine: () => Machine): OpenStory {
   const [route, router] = [useRoute(), useRouter()];
   const answered = ref(false);
+  const mistaken = ref<string | null>(null);
   const pointed = ref<string | null>(null);
   const index = computed(() => machine().story.findIndex(({ id }) => route.hash === PREFIX + id));
   const step = computed(() => machine().story[index.value]);
 
   watch(index, () => {
     answered.value = false;
+    mistaken.value = null;
     pointed.value = null;
   }, { flush: 'sync' });
 
@@ -39,5 +45,12 @@ export function useStory(machine: () => Machine): OpenStory {
     void router.replace({ hash: '' });
   }
 
-  return { index, step, answered, pointed, open, close };
+  function touch(part: string | null): void {
+    const answers = step.value?.answers;
+    if (!answers || answered.value) pointed.value = part;
+    else if (part !== null && answers.includes(part)) answered.value = true;
+    else mistaken.value = part;
+  }
+
+  return { index, step, answered, mistaken, pointed, open, close, touch };
 }

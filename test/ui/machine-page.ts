@@ -14,7 +14,12 @@ export function sheet(page: Page, part: string): Locator {
   return page.locator(`details#${part}`);
 }
 
-export async function clickInTheMiddle(page: Page): Promise<void> {
+export function clickInTheMiddle(page: Page): Promise<void> {
+  return clickAt(page, 0.5, 0.5);
+}
+
+/** From 0 to 1, from the left and from the top of the view. */
+export async function clickAt(page: Page, x: number, y: number): Promise<void> {
   const box = await page.locator('canvas').boundingBox();
-  await page.locator('canvas').click({ position: { x: (box?.width ?? 0) / 2, y: (box?.height ?? 0) / 2 } });
+  await page.locator('canvas').click({ position: { x: (box?.width ?? 0) * x, y: (box?.height ?? 0) * y } });
 }

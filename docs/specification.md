@@ -27,7 +27,7 @@ named machine to a source the visitor can open. That proof is what this project 
   values. One closed section holds the rest: how the values were found, what the drawing simplifies, and each document
   with what it proves.
 - **Follow the scenario** of the machine: a few steps with one idea each, in slow motion, close to what they explain.
-  A click on the name of a part shows it alone.
+  A click on the name of a part shows it alone. Some questions are answered by touching the right part.
 - **Check** everything in the last sections of the page: each document, each estimate, what the model leaves out.
 - **Report an error** from any part.
 - **Share** the address of a part or a step.

@@ -13,17 +13,16 @@ function toggle(part: string): void {
 }
 </script>
 
+<!-- Links and not buttons: a button never shares its line with the full stop that follows it. -->
 <template>
   <p>
     <template v-for="(piece, i) in words" :key="i">
-      <button
+      <a
         v-if="piece.part"
-        type="button"
-        :aria-pressed="piece.part === pointed"
-        @click="toggle(piece.part)"
-      >
-        {{ piece.text }}
-      </button>
+        :href="`#${piece.part}`"
+        :aria-current="piece.part === pointed"
+        @click.prevent="toggle(piece.part)"
+      >{{ piece.text }}</a>
       <template v-else>{{ piece.text }}</template>
     </template>
   </p>
@@ -34,22 +33,14 @@ p {
   margin: 0;
 }
 
-button {
-  display: inline;
-  padding: 0;
-  border: 0;
-  background: none;
+a {
   color: inherit;
-  font: inherit;
-  text-align: inherit;
-  text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
-  cursor: pointer;
 }
 
-button[aria-pressed='true'] {
+a[aria-current='true'] {
   background: var(--accent);
   color: var(--on-accent);
 }

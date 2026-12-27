@@ -6,17 +6,23 @@ import { useLanguage } from '../../language/use-language.ts';
 import DocumentList from '../DocumentList.vue';
 import FoldedSection from '../FoldedSection.vue';
 import SpeedSlider from '../SpeedSlider.vue';
+import StoryQuestion from './StoryQuestion.vue';
 import StoryText from './StoryText.vue';
 
-const { story, texts, index } = defineProps<{ story: Story; texts: MachineTexts['story']; index: number }>();
-const emit = defineEmits<{ open: [index: number]; play: []; close: [] }>();
+const { story, texts, index, mistaken } = defineProps<{
+  story: Story;
+  texts: MachineTexts;
+  index: number;
+  mistaken: string | null;
+}>();
+const emit = defineEmits<{ open: [index: number]; play: []; close: []; touch: [part: string] }>();
 const speed = defineModel<number>('speed', { required: true });
 const answered = defineModel<boolean>('answered', { required: true });
 const pointed = defineModel<string | null>('pointed', { required: true });
 
 const { texts: site } = useLanguage();
 const step = computed(() => story[index]);
-const text = computed(() => (step.value ? texts[step.value.id] : undefined));
+const text = computed(() => (step.value ? texts.story[step.value.id] : undefined));
 const asks = computed(() => text.value?.question !== undefined && !answered.value);
 const isLast = computed(() => index === story.length - 1);
 
@@ -49,7 +55,13 @@ function goOn(): void {
       <button type="button" class="plain" :aria-label="site.close" @click="emit('close')">×</button>
     </header>
     <div class="words" aria-live="polite">
-      <p v-if="asks" class="question">{{ text.question }}</p>
+      <StoryQuestion
+        v-if="asks"
+        :step="step"
+        :texts="texts"
+        :mistaken="mistaken"
+        @touch="emit('touch', $event)"
+      />
       <template v-else>
         <StoryText v-model:pointed="pointed" :text="text.text" />
         <FoldedSection :title="site.source">
@@ -102,14 +114,6 @@ strong {
   max-width: 46rem;
   padding: var(--space-xs) 0;
   overflow-y: auto;
-}
-
-p {
-  margin: 0;
-}
-
-.question {
-  font-weight: 600;
 }
 
 footer {

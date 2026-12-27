@@ -64,7 +64,7 @@ function neededBy({ groups, parts, facts, phases, story }: Machine): string[] {
     'principle',
     'drive',
     ...groups.map((group) => `groups.${group}`),
-    ...story.flatMap(({ id }) => [`story.${id}.title`, `story.${id}.text`]),
+    ...story.flatMap(({ id, answers }) => ['title', 'text', ...answers ? ['question'] : []].map((key) => `story.${id}.${key}`)),
     ...Object.entries(parts).flatMap(([id, { failureCitations }]) => (
       ['name', 'role', 'simplification', ...failureCitations ? ['failure'] : []].map((key) => `parts.${id}.${key}`))),
     ...Object.keys(facts).map((id) => `facts.${id}`),
@@ -75,8 +75,8 @@ function neededBy({ groups, parts, facts, phases, story }: Machine): string[] {
 }
 
 test.each(machines.map((machine) => [machine.id, machine] as const))('%s explains all it shows, and nothing else', (id, machine) => {
-  const written = keysOf(read(filesOf(REFERENCE)[`${id}/machine`] ?? '')).filter((key) => !/^limits\.|^story\..+\.question$/.test(key));
   const needed = neededBy(machine);
+  const written = keysOf(read(filesOf(REFERENCE)[`${id}/machine`] ?? '')).filter((key) => !key.startsWith('limits.') && (needed.includes(key) || !/^story\..+\.question$/.test(key)));
 
   expect({ missing: difference(needed, written), unknown: difference(written, needed) })
     .toEqual({ missing: [], unknown: [] });

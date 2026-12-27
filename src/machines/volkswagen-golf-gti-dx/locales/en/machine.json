@@ -60,7 +60,7 @@
     },
     "power": {
       "title": "3. It pushes",
-      "question": "The mixture burns with both valves shut. What can move?",
+      "question": "The mixture burns with both valves shut. What can it push?",
       "text": "Only the [piston](piston). The burning gases drive it down, and its [rod](connecting-rod) turns the [crankshaft](crankshaft). Of the four strokes, it is the only one that gives power."
     },
     "exhaust": {

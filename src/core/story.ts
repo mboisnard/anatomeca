@@ -18,6 +18,8 @@ export interface Step<PartId extends string = string> {
   span: readonly [from: number, to: number];
   /** What the step is about: every other part fades. */
   parts: readonly PartId[];
+  /** The question of the step is answered by touching one of these parts, all among `parts`. */
+  answers?: readonly PartId[];
   /** The whole machine when absent. */
   look?: Look;
   citations: Citations;

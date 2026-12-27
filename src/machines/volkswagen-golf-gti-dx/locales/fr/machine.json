@@ -60,7 +60,7 @@
     },
     "power": {
       "title": "3. Il pousse",
-      "question": "Le mélange brûle, les deux soupapes fermées. Qu’est-ce qui peut bouger\u00a0?",
+      "question": "Le mélange brûle, les deux soupapes fermées. Que peut-il pousser\u00a0?",
       "text": "Seulement le [piston](piston). Les gaz en feu le chassent vers le bas, et sa [bielle](connecting-rod) fait tourner le [vilebrequin](crankshaft). Des quatre temps, c’est le seul qui fournit de la puissance."
     },
     "exhaust": {
