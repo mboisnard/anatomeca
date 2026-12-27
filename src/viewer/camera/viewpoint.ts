@@ -60,6 +60,11 @@ export class Viewpoint {
     this.#controls.update();
   }
 
+  /** Goes to look at a sphere from the side where the visitor already is. */
+  approach(sphere: Sphere): void {
+    this.glideTo(sphere, this.camera.position.clone().sub(this.#controls.target));
+  }
+
   /** Goes to look at a sphere, from a side of it or from the first one. The visitor can take over at any time. */
   glideTo(sphere: Sphere, direction = FIRST_LOOK): void {
     this.#stopGliding();

@@ -4,8 +4,7 @@ import { toMatrix } from './placement.ts';
 import { FADED_LAYER, type Shade } from './surfaces/contact-shade.ts';
 import { createMaterial, isMaterial } from './surfaces/materials.ts';
 
-const SELECTED = 0x1c3fd0;
-const TRANSPARENT = 0.13;
+const TRANSPARENT = 0.08;
 const AT_REST: Placement = {};
 
 type PieceMesh = InstancedMesh<Mesh['geometry'], MeshStandardMaterial>;
@@ -53,14 +52,7 @@ export class PartMesh {
     }
   }
 
-  set selected(selected: boolean) {
-    for (const { material } of this.meshes) {
-      material.emissive.setHex(selected ? SELECTED : 0);
-      material.emissiveIntensity = 0.55;
-    }
-  }
-
-  /** Nearly transparent, for what hides the others. */
+  /** Nearly transparent, for what would hide the others. */
   set faded(faded: boolean) {
     if (faded === this.#faded) return;
     this.#faded = faded;
@@ -73,11 +65,6 @@ export class PartMesh {
       mesh.layers.set(faded ? FADED_LAYER : 0);
       mesh.renderOrder = faded ? 1 : 0;
     }
-  }
-
-  /** A faded part lets the clicks through to what it shows. */
-  get pickable(): boolean {
-    return !this.#faded;
   }
 
   dispose(): void {

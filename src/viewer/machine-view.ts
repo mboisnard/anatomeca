@@ -8,15 +8,12 @@ import { Fluids } from './fluids/fluids.ts';
 import { PartMesh } from './part-mesh.ts';
 import { Stage } from './stage.ts';
 import type { Shade } from './surfaces/contact-shade.ts';
+import { isFaded, isPickable, type Focus } from './visibility.ts';
 
-export interface Display {
+export interface Display extends Focus {
   state: MachineState;
   /** 0 when the machine is assembled, 1 when it is pulled apart. */
   explosion: number;
-  seeThrough: boolean;
-  selected: string | null;
-  /** The step of the scenario on screen. It decides what is seen through and where the camera is. */
-  step?: Step | undefined;
 }
 
 interface Setup {
@@ -30,6 +27,8 @@ interface Setup {
 
 /** Past this many pixels, a press is a turn of the machine and not a click. */
 const CLICK_SLACK = 6;
+/** Room left around a chosen part, and the least that stays in the picture compared to the whole machine. */
+const AROUND_PART = { margin: 1.35, least: 0.25 };
 
 /** Shows any machine: it only knows the parts, their places and their materials. */
 export class MachineView {
@@ -58,8 +57,8 @@ export class MachineView {
   private constructor(stage: Stage, models: Object3D, { machine, display, onPick }: Setup) {
     this.#stage = stage;
     this.#machine = machine;
-    // Without its step, so that the camera goes to it even when the page opens there
-    this.#shown = { ...display, step: undefined };
+    // Looking at nothing yet, so that the camera goes to the step or the part that the page opens on
+    this.#shown = { ...display, step: undefined, selected: null };
     this.#parts = createParts(machine, models, stage.shade);
 
     const group = new Group();
@@ -80,16 +79,15 @@ export class MachineView {
   }
 
   show(display: Display): void {
-    const { explosion, selected, step } = display;
-    this.#place(display);
-    for (const [id, part] of this.#parts) {
-      part.selected = id === selected;
-      part.faded = this.#isFaded(id, display);
-    }
-    this.#fluids.show(display.state, step !== undefined || (explosion === 0 && this.#isOpen(display)));
-    if (explosion !== this.#shown.explosion) this.#follow(this.#sphereAt(explosion));
-    if (step !== this.#shown.step) this.#lookAt(step);
+    const { explosion, seeThrough, selected, step } = display;
+    const before = this.#shown;
     this.#shown = display;
+    this.#place(display);
+    for (const [id, part] of this.#parts) part.faded = isFaded(this.#machine, id, display);
+    this.#fluids.show(display.state, step !== undefined || (seeThrough && selected === null && explosion === 0));
+    if (explosion !== before.explosion) this.#follow(selected);
+    if (step !== before.step) this.#lookAt(step);
+    else if (selected !== before.selected) this.#stage.viewpoint.approach(this.#sphereOf(selected));
     this.#stage.draw();
   }
 
@@ -117,7 +115,7 @@ export class MachineView {
     const ray = new Raycaster();
     ray.setFromCamera(new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2), this.#stage.viewpoint.camera);
     const hits = [...this.#parts]
-      .filter(([, part]) => part.pickable)
+      .filter(([id]) => isPickable(this.#machine, id, this.#shown))
       .flatMap(([id, { meshes }]) => (
         ray.intersectObjects([...meshes], false).map(({ distance }) => ({ id, distance }))));
     return hits.sort((a, b) => a.distance - b.distance)[0]?.id ?? null;
@@ -128,16 +126,6 @@ export class MachineView {
     for (const [id, part] of this.#parts) part.place(pose[id], explosion);
   }
 
-  /** The casings let the inside show, because the visitor asked for it or chose a part that they hide. */
-  #isOpen({ explosion, seeThrough, selected }: Display): boolean {
-    return seeThrough || (explosion === 0 && selected !== null && !this.#machine.parts[selected]?.casing);
-  }
-
-  #isFaded(id: string, display: Display): boolean {
-    if (display.step) return !display.step.parts.includes(id);
-    return this.#machine.parts[id]?.casing === true && this.#isOpen(display);
-  }
-
   #lookAt(step: Step | undefined): void {
     if (step?.look) {
       const { center, radius, from } = step.look;
@@ -146,20 +134,27 @@ export class MachineView {
         new Sphere(new Vector3(...center).applyQuaternion(upright), radius),
         new Vector3(...from).applyQuaternion(upright),
       );
-    } else this.#stage.viewpoint.glideTo(this.#sphereAt(this.#shown.explosion));
+    } else this.#stage.viewpoint.glideTo(this.#sphereOf(this.#shown.selected));
   }
 
-  #follow(sphere: Sphere): void {
-    this.#stage.light(sphere);
-    this.#stage.viewpoint.follow(sphere);
+  #follow(selected: string | null): void {
+    this.#stage.light(this.#sphereAt(this.#shown.explosion));
+    this.#stage.viewpoint.follow(this.#sphereOf(selected));
+  }
+
+  /** What to frame: a part where it stands now, with a little of what is around it, or the whole machine. */
+  #sphereOf(selected: string | null): Sphere {
+    const whole = this.#sphereAt(this.#shown.explosion);
+    const part = selected === null ? undefined : this.#parts.get(selected);
+    if (!part) return whole;
+    const { center, radius } = sphereAround(part.meshes);
+    return new Sphere(center, Math.max(radius * AROUND_PART.margin, whole.radius * AROUND_PART.least));
   }
 
   #measure(display: Display): Sphere {
     this.#place(display);
     this.#stage.scene.updateMatrixWorld(true);
-    const box = new Box3();
-    for (const mesh of [...this.#parts.values()].flatMap(({ meshes }) => meshes)) box.expandByObject(mesh);
-    return box.getBoundingSphere(new Sphere());
+    return sphereAround([...this.#parts.values()].flatMap(({ meshes }) => meshes));
   }
 
   #sphereAt(explosion: number): Sphere {
@@ -168,6 +163,12 @@ export class MachineView {
       this.#assembled.radius + (this.#apart.radius - this.#assembled.radius) * explosion,
     );
   }
+}
+
+function sphereAround(objects: readonly Object3D[]): Sphere {
+  const box = new Box3();
+  for (const object of objects) box.expandByObject(object);
+  return box.getBoundingSphere(new Sphere());
 }
 
 function createParts(machine: Machine, models: Object3D, shade: Shade): ReadonlyMap<string, PartMesh> {

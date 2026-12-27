@@ -11,4 +11,8 @@ test('a click on a part opens its sheet, and the address leads back to it', asyn
   await expect(page).toHaveURL(new RegExp(`#${MIDDLE_PART.id}$`));
   await expect(sheet(page, MIDDLE_PART.id)).toHaveAttribute('open');
   await expect(sheet(page, MIDDLE_PART.id)).toBeInViewport();
+
+  // Next to the machine, a click gives it back whole
+  await page.locator('canvas').click({ position: { x: 5, y: 300 } });
+  await expect(page).not.toHaveURL(/#/);
 });
