@@ -1,6 +1,6 @@
 # First engine for the site: Volkswagen EA827 1.8, code DX (Golf I GTI)
 
-Research date: 2026-12-26.
+Research date: 2026-12-26. Oil, coolant and EA211 completed on 2026-12-27.
 
 ## 0. How to read this report
 
@@ -27,8 +27,15 @@ Research date: 2026-12-26.
 | S5 | A | Volkswagen Newsroom, *Engine versions Golf 1 GTI* and *Vehicle data Golf 1 GTI* | [engines](https://www.volkswagen-newsroom.com/en/engine-versions-golf-1-gti-profile-19500), [vehicle](https://www.volkswagen-newsroom.com/en/vehicle-data-golf-1-gti-profile-19499) |
 | S6 | A | US Army TM 9-8000, *Principles of Automotive Vehicles*, 25 Oct 1985, with Change 1 | [archive.org](https://archive.org/details/tm-9-8000-principles-of-automotive-vehicles-1985) |
 | S7 | A | Audi SSP 920253, *The Audi 1.4l TFSI Engine* (EA211), hosted by the US road-safety agency NHTSA | [PDF](https://static.nhtsa.gov/odi/tsbs/2015/MC-10124696-9999.pdf) |
+| S8 | A | *Data Base for Light-Weight Automotive Diesel Power Plants, Volume II: Discussion and Results*, B. Wiedemann, R. Schmidt, Volkswagenwerk AG for the US Department of Transportation, December 1979, DOT-TSC-NHTSA-79-62-II. Printed page = PDF page − 26. **Related engine, not the DX**: the 1.5 L diesel, whose "design base" is "the 1.5-liter gasoline engine" (p. 179) | [archive.org](https://archive.org/details/databaseforlight00wied_0) |
+| S9 | A | *Passenger Car Spark Ignition Data Base, Volume II: Discussion and Results*, H. Oetting, Volkswagenwerk AG for the same department, December 1979, DOT-TSC-NHTSA-79-16 (II). **Related engine, not the DX**: the 1.6 L petrol engine of the Rabbit, the US Golf | [archive.org](https://archive.org/details/passengercarspar00oett_0) |
+| S10 | A | Volkswagen Classic Parts, picture boards of the Golf Mk1 1982–84: exploded drawings with the engine codes of each part | Boards [115-011](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=068115105AN&illustration=115-011&normalizedIllustration=115011&episType=007), [115-021](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=056115561G&illustration=115-021&normalizedIllustration=115021&episType=007), [121-005](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=068121058C&illustration=121-005&normalizedIllustration=121005&episType=007), [121-001](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=056121113A&illustration=121-001&normalizedIllustration=121001&episType=007), [109-005](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=049109111C&illustration=109-005&normalizedIllustration=109005&episType=007), [133-001](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=049133379A&illustration=133-001&normalizedIllustration=133001&episType=007), [133-003](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=049133379A&illustration=133-003&normalizedIllustration=133003&episType=007), [911-000](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=055911063A&illustration=911-000&normalizedIllustration=911000&episType=007) |
+| S11 | A | Volkswagen of America, *Jetta Hybrid Quick Reference Specification Book*, 2013 and 2014 (EA211, code CNLA), hosted by NHTSA | [2013](https://static.nhtsa.gov/odi/tsbs/2012/SB-10062540-7690.pdf), [2014](https://static.nhtsa.gov/odi/tsbs/2014/MC-10074000-2280.pdf) |
+| S12 | A by origin | Volkswagen of America, SSP 820333, *The 1.4L EA211 Gasoline Engine* (code CNLA), February 2014 | **No link.** Read on a third-party site; the document forbids reposting without permission |
 
 > **Warning about S4.** I read the workshop manual through an unofficial online reproduction. It must not be linked from the site. Values that rest **only** on S4 (journal tolerances, torques, pressures, clearances, thermostat, ignition) should be re-checked against a legitimately obtained copy (VW erWin, or a purchased Bentley/Haynes manual) before publication. Values also present in S1–S3 are safe to cite from the FIA forms.
+
+> **Reading S10.** Trust the engine codes on the row of each part. The "model specification" text of a part page describes the whole board, not the part. The boards need JavaScript. They show shape and order, not to scale.
 
 ---
 
@@ -83,7 +90,7 @@ The deciding argument is documentation. The FIA forms give the geometry a 3D mod
 | Crankshaft | forged steel, one piece, 12,950 g min. | S1 p.3 | C |
 | Overall block height, minimum | 277.8 mm (whole block, **not** crank to deck) | S2 p.2, S3 | C |
 | **Deck height** (crank axis to gasket face) | **≈ 219.7 to 221 mm** | 43.2 + 144 + 33.3 = 220.5 with the crown flush; see conflict 1 in §7 | D |
-| **Bore spacing** | **88 mm** | [Wikipedia](https://en.wikipedia.org/wiki/Volkswagen_EA827_engine), [Curbside Classic](https://www.curbsideclassic.com/automotive-histories/engine-history-audis-ea827-engine-the-inline-four-that-could/) | **W, rank C only** |
+| **Bore spacing** | **88 mm** | S8 p. 237: "The distance between cylinders is 88 mm throughout the entire engine family", written of the Volkswagen diesels; S8 p. 195 gives 88 mm for the 1.5 L block too. [Wikipedia](https://en.wikipedia.org/wiki/Volkswagen_EA827_engine) and [Curbside Classic](https://www.curbsideclassic.com/automotive-histories/engine-history-audis-ea827-engine-the-inline-four-that-could/) extend it to the EA827 | C, related engine |
 | Head gasket, tightened | 1.6 ± 0.1 mm | S2 p.3, S3 | C |
 
 ### 2.2 Head and valvetrain
@@ -127,7 +134,7 @@ The two tables agree: 10.8 mm of lobe minus 1 mm of clearance gives the 9.8 mm p
 | Camshaft sprocket | 44 teeth | [SWAG 30040001 at Spareto](https://spareto.com/products/swag-gear-camshaft/30040001) | W, rank C |
 | Ratio | 44 : 22 = 2 : 1, as a four-stroke requires | S6 p. 2-7 for the principle | D |
 | Belt length, pitch diameters | 1152.5 mm; crank 66.7 mm; cam 133.4 mm | teeth × 9.525 (÷ π) | D from W |
-| **Intermediate shaft sprocket teeth** | – | – | **NF** |
+| **Intermediate shaft sprocket** | same part as the camshaft sprocket, 049 109 111 C, DX in both lists; so the same tooth count, 44 | S10 boards 115-011 (item 9) and 109-005 (item 4); the count itself is W | C for the part, W for the count |
 | V-belt | 9.5 × 950 mm, part 050 903 137, listed for the Golf I 1.8 GTI, DX, 08/82–12/83 | [Der Ersatzteile-Profi](https://www.der-ersatzteile-profi.de/artikel/keilriemen-a1046479), retailer page, opened; its details give a width of 10 mm. [Mecatechnic](https://www.mecatechnic.com/de-DE/p/riemen-fur-lichtmaschine-und-wasserpumpe-10-x-950-mm_GC35600) sells it as 10 × 950, for 8-valve engines without power steering | W, rank C |
 | Coolant pump pulley, V-belt | Ø 133 mm at the edge, 26 mm deep, DX in the list of engine codes | [Heritage Parts Centre](https://www.heritagepartscentre.com/uk/026121031f-water-pump-pulley-for-1-6-1-8-engines.html), retailer page, opened | W, rank C |
 | Crankshaft and alternator pulleys, V-belt | ≈ 133 and 70 mm at the edge | read on photos C and D of S1 p.11, at the scale of the block | Estimate |
@@ -168,7 +175,7 @@ Check values: 30° → 7.42 mm; 60° → 26.54; **90° → 49.83**, already past
 
 **What the intermediate shaft drives** (S4 RG13, RG17, RG28; C, S4 only): the timing belt turns the shaft. A helical gear on the shaft turns the distributor. A tongue at the bottom of the distributor turns the oil pump. On this engine the fuel pump is electric (S2 p.5), so the shaft drives no fuel pump. That it drives a mechanical fuel pump on carburettor versions is **M**.
 
-The distributor must turn at half crankshaft speed, since it serves four cylinders in 720°. The speed of the intermediate shaft itself follows from tooth counts I did not find; [motor-car.net](https://motor-car.net/vw-engines/item/20085-vw-ea827-1-8) says half crankshaft speed (W, rank C).
+The distributor must turn at half crankshaft speed, since it serves four cylinders in 720°. The intermediate shaft has the same sprocket as the camshaft (S10 boards 115-011 and 109-005) and the same belt turns both. So it also turns at **half crankshaft speed** (D). S9 p. 112 agrees for the 1.6 L petrol engine: the oil pump turns at "the speed of the distributor shaft, i.e. to half the speed of the crankshaft".
 
 ---
 
@@ -234,6 +241,32 @@ Valve order from the belt end (S4 fig. V15-0624): **Ex-In, Ex-In, In-Ex, In-Ex**
 
 Test value: at least 2.0 bar at 2,000 rpm and 80 °C (S4).
 
+**The path of the oil.** S8 describes it for the related 1.5 L diesel; nothing equivalent was found for the DX by name. Publish it as "the circuit of this engine family", and name the 1.5 L.
+
+| Step | What the document says | Source | Conf. |
+|---|---|---|---|
+| Drive | "The gear-type oil pump is driven by a worm gear on the intermediate shaft." The diesel has a thrust cover "in the position occupied by the distributor on the spark ignition engine". On the DX the distributor sits there and its tongue turns the pump (S4) | S8 p. 211 | C, related |
+| Pump speed | "half the speed of the crankshaft" | S9 p. 112, 1.6 L petrol | C, related |
+| Sump to gallery | "drawn from the oil pan via the oil pump cover, which doubles as a suction tube", then "forced through the oil filter and into the main oil gallery" | S8 p. 211 | C, related |
+| Gallery to crankshaft | "The main bearing supports and the main oil gallery in the cylinder crankcase are connected via bores" | S8 p. 211 | C, related |
+| Main to rod journals | Holes drilled in the crankshaft: the principle of force-feed lubrication, for engines in general | S6 § 8-19, p. 8-13 | C, general |
+| Feed to the head | One bore goes through the head gasket, then lateral bores reach the camshaft bearings | S8 p. 211 | C, related |
+| Cams, tappets, valves | "splash lubricated from the camshaft bearings" | S8 p. 211 | C, related |
+| Return | "through three large bores in the cylinder head and block" | S8 p. 211 | C, related |
+| Pressure | Rises quickly, then stays constant "because of the control valve". The study assumes 6.2 bar over the whole speed range | S9 pp. 112–113, 1.6 L petrol | C, related |
+
+The 6.2 bar falls inside the 5.7–6.7 bar of S4 for the relief valve.
+
+**Shape and place**
+
+- **Cross section** of the 1.5 L, S8 p. 185, fig. 5.1-6: intermediate shaft, vertical pump shaft, pump low in the sump with its suction tube, main gallery, and the filter hanging at an angle outside the block. Longitudinal section: p. 186, fig. 5.1-7. These are the best drawings found. The scale can be taken from the 80 mm stroke and 76.5 mm bore written on p. 186. A measurement on them is an estimate for the DX.
+- **Pump**, S10 board 115-011: housing, shaft with tongue and gear, second gear, cover with suction tube and relief valve, strainer, baffle. The board shows two pumps (13 and 13A) and does not say which one the DX has. Pump 068 115 105 AN is listed for **diesel** engines only: do not use its size for the DX.
+- **Filter**, S10 board 115-021: 056 115 561 G for the DX, 124 × 78 mm, on a bracket. A seal of the bracket with the oil-cooler thermostat is listed for EG, DX and JJ.
+- **Sump**, S10 [103-002](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=051103601&illustration=103-002&normalizedIllustration=103002&episType=007): 051 103 601 for DX, JJ, EW, HN, 408 × 268 × 123 mm.
+- The DX itself: S1 p. 11, photo D shows the filter on its bracket, near the distributor.
+
+**Not found for the DX**: diameter and exact place of the drillings; which of the two pumps it has; a pressure in a document that can be linked.
+
 ### 4.5 Cooling (S6 ch. 9, pp. 9-1 to 9-9)
 
 | English / French | Function | Material | Attached to / driven by | When it fails |
@@ -245,6 +278,31 @@ Test value: at least 2.0 bar at 2,000 rpm and 80 °C (S4).
 | Expansion tank and cap / vase d'expansion et bouchon | Absorbs expansion; cap holds 1.2–1.5 bar (S4) | – | Circuit high point | Boiling, coolant loss (M) |
 
 Capacity 6.5 L (S2 p.5).
+
+**The path of the coolant.** S8 gives the logic on the related diesel. S10 board 121-005 gives the hoses with DX in the engine codes. The two agree.
+
+| Step | What the document says | Source | Conf. |
+|---|---|---|---|
+| Pump | A V-belt from the crankshaft "powers the alternator and water pump". Housing of die-cast aluminium, off-centre at the front of the engine; it "contains a thermostat" | S8 p. 211 | C, related |
+| Way out of the head | Diesel: "through a duct between cylinders 3 and 4". DX: hoses start from flanges on the head | S8 p. 211; S10 121-005 | C; the place differs by engine |
+| **Small circuit**, cold | The radiator is bypassed: the pump draws coolant from the outlet of the head and "pumps it back into the cylinder block". On the DX, hose 2 goes from the flange of the head to the pump | S8 p. 211; S10 121-005 | C |
+| **Large circuit**, warm | Head → hose 11 (533 121 101 F, for DX and JJ) → top of radiator → hose 1 → thermostat cover at the bottom of the pump | S10 121-005; schematic in S8 p. 212, fig. 5.1-28 | C |
+| Heater | Its own loop: from the head, through a valve worked by hand, back to the pump. Return hose 026 121 063 A, for EG, DX, JJ | S8 pp. 211–212; S10 121-005 | C |
+| Expansion tank | Joined to the circuit by two hoses (13, 14) | S10 121-005 | C |
+
+The bypass keeps coolant moving in the block when the thermostat is shut: general principle in S6 § 9-9, p. 9-6.
+
+**Thermostat temperatures: three documents, three answers.**
+
+| Starts to open | Fully open | Engine | Source |
+|---|---|---|---|
+| 80 °C | 86 °C | 1.5 L diesel, 1979 | S8 p. 211 |
+| ≈ 85 °C | ≈ 105 °C | Golf Mk1 injection engines | S4, no link |
+| 80 °C or 87 °C | 91 °C or 102 °C | Parts 056 121 113 A and 068 121 113 H; the second is listed for diesels | S10 121-001 |
+
+None that can be linked names the DX. The animation can show the switch from one circuit to the other. If it prints a temperature, it must name the engine it comes from.
+
+Shape: S10 board 121-001 shows the pump apart, with housing, pulley, thermostat and cover. S1 p. 11, photo D shows it on the DX, with the thermostat housing low and the bypass hose.
 
 ### 4.6 Intake and fuel: Bosch K-Jetronic (S6 pp. 4-42, 4-43; Bosch patents in §5)
 
@@ -261,6 +319,8 @@ Capacity 6.5 L (S2 p.5).
 | Auxiliary air valve / commande d'air additionnel | Adds air for a faster cold idle | – | Bypasses the throttle | Low cold idle or high hot idle (M) |
 | Throttle body / boîtier de papillon | Controls air, so power; two stages, 35 and 44 mm (S1 p.4) | – | On the manifold | Sticking, bad idle (M) |
 | Intake manifold / collecteur d'admission | Shares air between cylinders | Aluminium (S1 p.4) | On the head | Air leak, lean mixture (M) |
+
+**Shape and place.** Two S10 boards show the system apart, for EG, EN, DX and JJ: 133-001 has the air-flow meter, fuel distributor, warm-up regulator, air filter housing and intake pipe; 133-003 has the fuel lines, the injector with its insert and O-ring, the cold-start valve and the fuel filter. S1 p. 12, photo H shows the mixture control unit of the DX on its air filter box, and S1 p. 11, photo E shows it in the car. **No document gives their dimensions**: sizes read on these pictures are estimates.
 
 ### 4.7 Ignition (S6 ch. 15, pp. 15-1 to 15-17)
 
@@ -293,6 +353,8 @@ Capacity 6.5 L (S2 p.5).
 | Alternator / alternateur | Charges the battery | – | V-belt (S2 p.6) | Battery goes flat (M) |
 | V-belt / courroie trapézoïdale | Drives alternator and coolant pump (S4) | – | Crankshaft pulley | **No charge and no coolant flow** (deduced from the drive path) |
 | Battery / batterie | 12 V supply (S2 p.6) | – | Starter and ignition | No start (M) |
+
+**Starter, shape.** S10 board 911-000 shows it apart and assembled, with bracket and heat shield, in several versions. It does not say which one the DX has. Position and size: not found.
 
 ---
 
@@ -373,12 +435,12 @@ Blocked or dead: pipercams catalogue page (403), TheSamba worksheet (403), Volks
 
 1. **Piston height at TDC.** Form 5212 shows "+0.8" mm relative to the block face. Read as standing proud, it gives a compression ratio near 11, not the declared 10.0. The declared volumes (29 + 11 + gasket, total 49.47 cm³) instead suggest the crown sits about 0.2 mm *below* the face. Model it flush and publish no figure.
 2. **Torque.** 150 Nm (VW Newsroom) against 153 Nm (workshop manual). Publish 150 Nm, which has a public link.
-3. **Does a broken belt bend valves?** The workshop manual warns against turning the camshaft with a piston at TDC only for the 1.6 (EG), not for DX. A US text for the related JH engine calls it an "interference design". Do not state either for DX.
+3. **Does a broken belt bend valves?** The workshop manual warns against turning the camshaft with a piston at TDC only for the 1.6 (EG), not for DX. A US text for the related JH engine calls it an "interference design". S8 (1979) says of the petrol engines of the family that the valves were set back so that they do not touch the piston at TDC (p. 201), and that such engines "are not affected" (p. 208). It predates the DX. Do not state either for DX.
 4. **"Big end" of 54 mm** in the English FIA text is a mistranslation: it is the main journal. Rod journals are 47.8.
 
-**Not found**: intermediate sprocket tooth count; a document of the manufacturer that ties the V-belt and its three pulleys to the DX (Volkswagen Classic Parts lists several such pulleys with overall sizes, without saying which one is for the DX); DX ignition advance curve; flywheel outer diameter and ring-gear teeth; materials of camshaft, valves and bearings; official deck height; a DX-specific source for rotation direction; EA211 rod length.
+**Not found**: size and exact place of the oil drillings, oil pump version and starter version of the DX; its thermostat temperature in a document that can be linked; dimensions of the K-Jetronic parts; a document of the manufacturer that ties the V-belt and its three pulleys to the DX (Volkswagen Classic Parts lists several such pulleys with overall sizes, without saying which one is for the DX); DX ignition advance curve; flywheel outer diameter and ring-gear teeth; materials of camshaft, valves and bearings; official deck height; a DX-specific source for rotation direction; EA211 rod length and sprocket teeth.
 
-**Weak, rank C only**: 88 mm bore spacing; belt and sprocket tooth counts; V-belt length and coolant pump pulley; rotation direction.
+**Weak, rank C only**: belt and sprocket tooth counts; V-belt length and coolant pump pulley; rotation direction.
 
 **Best way to close them**: measure a scrap DX or JH block and sprockets with calipers, and buy one legitimate workshop manual. A photographed measurement is a primary source the site can own.
 
@@ -388,20 +450,47 @@ Blocked or dead: pipercams catalogue page (403), TheSamba worksheet (403), Volks
 
 **Recommendation: EA211, not EA888.** It still has a belt-driven camshaft, four cylinders and the same place in the car, so each difference stands out. The EA888 adds chains and balance shafts on an iron block ([Audi SSP 920243](https://static.nhtsa.gov/odi/tsbs/2014/MC-10122162-9999.pdf)), which blurs the comparison.
 
-| Item | DX, 1982 | EA211 1.4 TFSI (Audi code CUKB) | Conf. (EA211) |
+| Item | DX, 1982 | EA211 1.4 TSI, code CNLA | Conf. (EA211) |
 |---|---|---|---|
-| Displacement | 1781 cm³ | 1395 cm³ | C, S7 printed p.3 |
-| Bore × stroke | 81.0 × 86.4 mm | 74.5 × 80 mm | C, S7 |
-| Compression ratio | 10.0 | 10.0 | C, S7 |
-| Power | 82 kW at 5,800 rpm | 110 kW at 5,000–6,000 rpm | C, S7 |
-| Torque | 150 Nm at 3,500 rpm | 250 Nm at 1,600–3,500 rpm | C, S7 |
-| Firing order | 1-3-4-2 | 1-3-4-2 | C, S7 |
-| Cylinder spacing | 88 mm (W) | 82 mm | C, VW |
+| Displacement | 1781 cm³ | 1395 cm³ | C, S11 (2014) p. 18 |
+| Bore × stroke | 81.0 × 86.4 mm | 74.5 × 80.0 mm | C, S11 p. 18 |
+| Compression ratio | 10.0 | 10.5 | C, S11 p. 18. The Audi CUKB has 10.0 (S7 p. 3) |
+| Power | 82 kW at 5,800 rpm | 110 kW at 5,000 rpm | C, S11 p. 18 |
+| Torque | 150 Nm at 3,500 rpm | 250 Nm at 1,400–3,500 rpm (S11 p. 18) or 220 Nm (S12 p. 4) | C, conflicting |
+| Firing order | 1-3-4-2 | 1-3-4-2 | C, S11 p. 18 |
+| Cylinder spacing | 88 mm (related diesel, S8 p. 237) | 82 mm | C, VW |
 | Main bearings | 54 mm | 48 mm | C, VW |
+| Rod journals | 47.8 mm | 48.00 mm (−0.022 / −0.042) | C, S11 p. 31 |
+| Valves | 2 per cylinder | 4 per cylinder; inlet Ø 28.5, exhaust Ø 25.0 mm; lengths 110.25 and 110.09 mm | C, S11 p. 42 |
+| Valve lift | 9.8 mm at 1 mm clearance | 9 mm, inlet and exhaust | C, S12 p. 14 |
+| Camshaft phasing | none | inlet 50°, exhaust 40° of crankshaft | C, S12 p. 12; same ranges for CUKB, S7 p. 14 |
+| Timing belt | 121 teeth, 18 mm (W) | 163 teeth, 20 mm | W, [febi 47890](https://partsfinder.bilsteingroup.com/article/febi/47890) |
+| Sprocket teeth | 22 / 44 (W) | – ; ratio 2 : 1, as a four-stroke requires | **NF**; ratio D |
 | Tilt | 15° to rear | 12° to rear | C, VW |
-| Rod length | 144 mm | – | **NF** |
+| **Rod length** | 144 mm | – | **NF**, see below |
 
-"VW" = [VW Newsroom, *The new Golf: powertrain structure, engines and gearboxes*](https://www.volkswagen-newsroom.com/en/the-new-golf-das-auto-international-driving-presentation-2797/the-new-golf-powertrain-structure-engines-and-gearboxes-2835). S7 describes the Audi plug-in hybrid version; the Golf VII was sold with 90 and 103 kW versions, so choose one exact code before modelling.
+"VW" = [VW Newsroom, *The new Golf: powertrain structure, engines and gearboxes*](https://www.volkswagen-newsroom.com/en/the-new-golf-das-auto-international-driving-presentation-2797/the-new-golf-powertrain-structure-engines-and-gearboxes-2835), which describes the Golf VII family, not the CNLA by name.
+
+**Variant to choose: CNLA**, Volkswagen Jetta Hybrid, North America, model years 2013 and 2014, built from 07/2012 (S11 p. 18). It is the only code found with a published valve timing diagram. S7 describes the CUKB of the 2016 Audi A3 Sportback e-tron: do not mix the two. The five differences below cite S7, so their pages describe the CUKB.
+
+**Valve timing of the CNLA** (S12 p. 14; the figure does not say at what lift the angles are taken):
+
+| Valve | Position of the adjuster | Opens | Closes |
+|---|---|---|---|
+| Inlet | basic | 22° after TDC | 36° after BDC |
+| Inlet | fully adjusted | 28° before TDC | 14° before BDC |
+| Exhaust | basic | 25° before BDC | 25° before TDC |
+| Exhaust | fully adjusted | 15° after BDC | 15° after TDC |
+
+Check (D): the inlet stays open 194° and moves by 50°; the exhaust stays open 180° and moves by 40°. Both agree with the adjuster ranges.
+
+**Rod length: no document of rank A or B.** One rod maker sells **140 mm and 144 mm** rods for the same "1.4 TSI EA211" ([FCP Engineering](https://fcp-engineering.com/752-audi-vw-14-16v-tsi-ea211), rank C). The page contradicts itself, so neither figure can be published, even as an estimate. Searched without result:
+
+- S7, S11, S12, and the other Volkswagen and Audi training courses found on NHTSA;
+- the FIA database: no form for 1395 cm³;
+- patents, and open papers and theses in English, German, Czech, Polish and Chinese.
+
+Papers that may hold it, not read: [Applied Thermal Engineering 2021](https://doi.org/10.1016/j.applthermaleng.2021.117535) (the full-text index matches "EA211" and "rod length"; the publisher refuses automated reading), and the Volkswagen article in [MTZ 73, 2012, pp. 476–482](https://doi.org/10.1007/s35146-012-0363-9) (paid). A person can open the first one in a browser. Otherwise, measure a scrap rod.
 
 **Five differences that teach something**
 
@@ -423,6 +512,8 @@ This is a research summary, not legal advice. Items marked M need checking.
 | FIA homologation forms | Publicly viewable; the site says they are for consultation. **Link and cite; do not rehost scans or photos.** Redraw from the numbers |
 | Dimensions and facts | Facts as such are generally not protected by copyright; the drawing or text expressing them is (M) |
 | VW/Audi self-study programmes, including those on the NHTSA server | Still copyright Audi/VW. Link to the government address, do not copy images |
+| Volkswagen reports for the US Department of Transportation (S8, S9) | Written by a contractor, so not automatically public domain (M). Link and cite; redraw, do not copy the figures |
+| Volkswagen Classic Parts boards (S10) | Copyright Volkswagen. Link only |
 | VW workshop manual, Bentley, Haynes, Bosch booklets | Cite title and page only |
 | MAHLE, Motorservice, NTN-SNR, NGK brochures | Link only. Motorservice states that reproduction needs written permission |
 | Patents (US, FR) | These have expired (M). Text and drawings are generally reusable (M); link to the record |
