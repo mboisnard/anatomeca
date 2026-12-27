@@ -27,7 +27,8 @@
   "looks": {
     "whole": "Entière",
     "glass": "Transparente",
-    "cut": "En coupe"
+    "cut": "En coupe",
+    "path": "Couple"
   },
   "howItWorks": "Comment ça marche",
   "summary": "Présentation",

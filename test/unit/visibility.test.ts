@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { settle } from '../../src/core/selector.ts';
 import { catalogue } from '../../src/machines/catalogue.ts';
 import { isCut, isFaded, isPickable, type Focus } from '../../src/viewer/visibility.ts';
 
@@ -52,6 +53,18 @@ describe.each(machines)('%s', (_, machine) => {
     expect(solid(cutOpen)).toEqual(parts);
     for (const selected of parts) expect(open({ ...cutOpen, selected })).toEqual(sawn.filter((id) => id === selected));
     for (const step of machine.story) expect(open({ ...cutOpen, step })).toEqual([]);
+  });
+
+  test('leaves only what carries the torque, when it can tell', () => {
+    const { pathAt, selector } = machine;
+    const states = selector?.settings.map((setting) => ({ driveAngle: 1, selection: settle(selector, 1, setting) }))
+      ?? [{ driveAngle: 1 }];
+
+    for (const state of states) {
+      const focus: Focus = { ...NOTHING, casings: 'path', state };
+      expect(solid(focus)).toEqual(parts.filter((id) => pathAt?.(state).includes(id) ?? true));
+      expect(solid(focus)).not.toEqual([]);
+    }
   });
 
   test('keeps to the parts of a step', () => {

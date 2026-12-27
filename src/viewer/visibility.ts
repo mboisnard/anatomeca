@@ -1,10 +1,13 @@
 import type { Machine } from '../core/machine.ts';
+import type { MachineState } from '../core/state.ts';
 import type { Step } from '../core/story.ts';
 
-/** What surrounds the mechanism: as it is, in glass, or sawn open. */
-export type Casings = 'whole' | 'glass' | 'cut';
+/** What surrounds the mechanism: as it is, in glass, or sawn open. The path leaves only what carries the torque. */
+export type Casings = 'whole' | 'glass' | 'cut' | 'path';
 
 export interface Focus {
+  /** What the path depends on. */
+  state?: MachineState;
   casings: Casings;
   /** Shown alone, even within a step. */
   selected: string | null;
@@ -13,9 +16,10 @@ export interface Focus {
 }
 
 /** What the visitor looks at stays solid, the rest turns to glass so that nothing hides it. */
-export function isFaded(machine: Machine, id: string, { casings, selected, step }: Focus): boolean {
+export function isFaded(machine: Machine, id: string, { casings, selected, state, step }: Focus): boolean {
   if (selected !== null) return id !== selected;
   if (step) return !step.parts.includes(id);
+  if (casings === 'path') return state !== undefined && machine.pathAt?.(state).includes(id) === false;
   return casings === 'glass' && isCasing(machine, id);
 }
 

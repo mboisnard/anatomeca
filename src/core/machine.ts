@@ -93,6 +93,8 @@ export interface Machine<PartId extends string = string, FactId extends string =
   flashes?: readonly Flash[];
   /** For a machine that has something to open. */
   cut?: Cut<PartId>;
+  /** For a machine whose torque does not always take the same way: the parts that carry it. */
+  pathAt?: (state: MachineState) => readonly PartId[];
   /** The scenario that explains the machine, step by step. */
   story: Story<PartId>;
   /** How the machine leans once installed, in radians around its main axis. */
