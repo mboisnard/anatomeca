@@ -138,7 +138,7 @@
     },
     "outer-race": {
       "name": "Bol",
-      "role": "Il entraîne la roue. Ses six gorges sont aussi des arcs, dont le centre est un peu avant celui du joint\u00a0: avec celles de la noix, elles ne laissent à chaque bille qu’une seule place.",
+      "role": "Il entraîne la roue. Ses six gorges sont aussi des arcs, dont le centre est un peu avant celui du joint. Avec celles de la noix, elles forment pour chaque bille un chemin qui s’élargit vers l’ouverture\u00a0: la cage y retient la bille.",
       "simplification": "Le soufflet en caoutchouc qui le ferme n’est pas dessiné. Le bout qui entre dans le moyeu de la roue est estimé."
     }
   },
