@@ -31,6 +31,8 @@ export interface MachineTexts {
     note: string;
     kinds: Readonly<Record<string, { name: string; text: string }>>;
   };
+  /** The parts of the scenario where a visitor can start, besides its first step. */
+  chapters?: Readonly<Record<string, ChapterTexts>>;
   /** The steps of the scenario, one idea each. */
   story: Readonly<Record<string, StepTexts>>;
   parts: Readonly<Record<string, PartTexts>>;
@@ -38,6 +40,12 @@ export interface MachineTexts {
   facts: Texts;
   /** How a value was computed, or why it is an estimate. Several facts can share one. */
   proofs: Texts;
+}
+
+interface ChapterTexts {
+  title: string;
+  /** What the documents of its steps really describe, when it is not this very machine. Shown with them. */
+  note: string;
 }
 
 interface StepTexts {

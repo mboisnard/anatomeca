@@ -20,6 +20,10 @@ export interface Step<PartId extends string = string> {
   settings?: readonly [from: string, to: string];
   /** What the step is about: every other part fades. */
   parts: readonly PartId[];
+  /** What the step follows through the machine, such as its oil. The gases are left out meanwhile. */
+  flows?: readonly Flow<PartId>[];
+  /** The part of the scenario that the step belongs to, when a visitor can start there. */
+  chapter?: string;
   /** The question of the step is answered by touching one of these parts, all among `parts`. */
   answers?: readonly PartId[];
   /** The whole machine when absent. */
@@ -33,11 +37,16 @@ export type Story<PartId extends string = string> = readonly [Step<PartId>, ...S
 /** What fills a chamber or runs through a pipe. Each tone has one colour, in the 3D view and in the page. */
 export type Tone = 'air' | 'fresh' | 'squeezed' | 'burning' | 'spent';
 
+/** What fills its passages, where a gas spreads in them. */
+export type Liquid = 'oil' | 'coolant';
+
 /** A fluid on its way: a gas, a coolant, an oil. */
-export interface Flow {
-  tone: Tone;
+export interface Flow<PartId extends string = string> {
+  tone: Tone | Liquid;
   /** The points it goes through, in order. */
   path: readonly Vector[];
+  /** The part that carries it along, such as a drilled shaft. The path is then where that part was modelled. */
+  carrier?: PartId;
   /** Of the stream, in millimetres. */
   radius: number;
   /** From 0 when nothing passes to 1 at the most. */

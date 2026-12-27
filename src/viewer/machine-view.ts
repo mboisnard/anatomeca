@@ -1,10 +1,11 @@
 import { Box3, Group, Plane, Raycaster, Sphere, Vector2, Vector3, type Object3D } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import type { Machine } from '../core/machine.ts';
+import type { Machine, Pose } from '../core/machine.ts';
 import type { MachineState } from '../core/state.ts';
 import type { Step } from '../core/story.ts';
 import { Fluids } from './fluids/fluids.ts';
+import { readTones } from './fluids/tones.ts';
 import { PartMesh } from './part-mesh.ts';
 import { Stage } from './stage.ts';
 import type { Shade } from './surfaces/contact-shade.ts';
@@ -64,7 +65,7 @@ export class MachineView {
     const group = new Group();
     group.rotation.x = -machine.tilt;
     group.add(...[...this.#parts.values()].flatMap(({ meshes }) => meshes));
-    this.#fluids = new Fluids(machine, stage.canvas);
+    this.#fluids = new Fluids(machine, readTones(stage.canvas));
     if (this.#fluids.objects.length) group.add(...this.#fluids.objects);
     stage.scene.add(group);
     group.updateMatrixWorld(true);
@@ -83,13 +84,13 @@ export class MachineView {
     const { explosion, casings, selected, step } = display;
     const before = this.#shown;
     this.#shown = display;
-    this.#place(display);
+    const pose = this.#place(display);
     for (const [id, part] of this.#parts) {
       part.faded = isFaded(this.#machine, id, display);
       part.cut = isCut(this.#machine, id, display) ? this.#cutOf(part, explosion) : null;
     }
     const open = step !== undefined || (casings !== 'whole' && explosion === 0);
-    this.#fluids.show(display.state, open && selected === null);
+    this.#fluids.show(display, { pose, visible: open && selected === null });
     if (explosion !== before.explosion) this.#follow(selected);
     this.#turnTo(display, before);
     this.#stage.draw();
@@ -136,9 +137,10 @@ export class MachineView {
     return hits.sort((a, b) => a.distance - b.distance)[0]?.id ?? null;
   }
 
-  #place({ state, explosion }: Display): void {
+  #place({ state, explosion }: Display): Pose {
     const pose = this.#machine.pose(state);
     for (const [id, part] of this.#parts) part.place(pose[id], explosion);
+    return pose;
   }
 
   /** The cut goes with the part when the machine is pulled apart. */
