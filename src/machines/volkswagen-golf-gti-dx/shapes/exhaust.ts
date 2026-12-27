@@ -1,3 +1,5 @@
+import { toRadians } from '../../../core/angle.ts';
+import { hexNut } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
 import { barSkin, blend, pipeSkin } from '../../../modelling/skin.ts';
 import {
@@ -21,7 +23,7 @@ const PASSAGE = 14.5;
 const WALL = 4.5;
 const CELL = 4.5;
 const FLANGE = 13;
-/** From the middle of a port to its two screws. */
+/** From the middle of a port to its two studs. */
 const SCREWS = { above: 33.5, below: -33.8 };
 /** The studs of the outlet: three on each side of the two bores. */
 const STUDS = [-58, 0, 58].flatMap((x) => [-32, 32].map((z) => ({ x, z })));
@@ -97,6 +99,19 @@ function outletBlock(margin: number, from: number, to: number): Solid {
   return union(around, ...lugs);
 }
 
+/** What the arms melt into, behind the outlet. */
+function bodySkin(radius: number): Skin {
+  const lean = toRadians(OUTLET.lean);
+  const [y, z] = [OUTLET.y + 26 * Math.cos(lean), OUTLET.z + 26 * Math.sin(lean)];
+  return barSkin([-38, y, z], [38, y, z], radius);
+}
+
+/** The core of the casting: the four passages open into one chamber, without an edge that would hold the gases back. */
+function insideOf(bounds: readonly [Point, Point]): Solid {
+  return casting(blend(2, ...CYLINDERS.map((cylinder) => (
+    blend(12, bodySkin(27 - WALL), pipeSkin(smoothLine(exhaustArm(cylinder).slice(2), 14), PASSAGE))))), bounds, CELL);
+}
+
 /** Both bores open from one chamber. */
 function outletInside(): Solid {
   const bore = facts.exhaustOutletDiameter.value / 2;
@@ -121,9 +136,10 @@ function bosses(): Solid {
 
 export function exhaustManifold(): Solid {
   // Each arm melts into the body, not into its neighbours
-  const skin = blend(3, ...CYLINDERS.map(armSkin));
+  const skin = blend(3, ...CYLINDERS.map((cylinder) => blend(16, bodySkin(27), armSkin(cylinder))));
   const { z } = OUTLET;
-  const arms = casting(skin, [[-185, OUTLET.y - 25, z - 30], [185, OUTLET.y + 80, HEAD_BACK + 20]], CELL)
+  const bounds = [[-185, OUTLET.y - 25, z - 30], [185, OUTLET.y + 80, HEAD_BACK + 20]] as const;
+  const arms = casting(skin, bounds, CELL)
     .trimByPlane([0, 0, -1], 1 - HEAD_BACK);
   const body = union(
     inPlace(outletBlock(10, -BODY.plate, 0)),
@@ -132,17 +148,26 @@ export function exhaustManifold(): Solid {
   const outside = inPlace(cylinderY(200, 0, 80));
   const inside = union(
     inPlace(outletInside()),
-    ...CYLINDERS.map((cylinder) => tube(exhaustArm(cylinder).slice(2), { radius: PASSAGE, steps: 14, sides: 16 })),
+    insideOf(bounds),
     ...CYLINDERS.map(intoArm),
   );
-  const holes = CYLINDERS.flatMap((cylinder) => {
+  const fixings = CYLINDERS.flatMap((cylinder) => {
     const { x, y } = portCenter('exhaust', cylinder);
-    return Object.values(SCREWS).map((up) => cylinderZ(4.5, HEAD_BACK - FLANGE - 40, HEAD_BACK + 1, { x, y: y + up }));
+    return Object.values(SCREWS).map((up) => ({ x, y: y + up }));
   });
+  // Drilled, then cleared around each nut, where a spanner has to turn
+  const holes = fixings.flatMap((at) => [
+    cylinderZ(4.5, HEAD_BACK - FLANGE - 1, HEAD_BACK + 1, at),
+    cylinderZ(8.5, HEAD_BACK - FLANGE - 20, HEAD_BACK - FLANGE, at),
+  ]);
+  const nuts = fixings.flatMap(({ x, y }) => [
+    hexNut(8).rotate([-90, 0, 0]).translate([x, y, HEAD_BACK - FLANGE]),
+    cylinderZ(4, HEAD_BACK - FLANGE - 1, HEAD_BACK, { x, y }),
+  ]);
   const studs = STUDS.map((at) => cylinderY(4, -8, 26, at));
   return union(
     union(arms, body, bracing(), bosses(), ...CYLINDERS.map(flange), ...CYLINDERS.flatMap(ribs))
       .subtract(union(inside, outside, ...holes)),
-    finish('steel', inPlace(union(...studs))),
+    finish('steel', union(inPlace(union(...studs)), ...nuts)),
   );
 }

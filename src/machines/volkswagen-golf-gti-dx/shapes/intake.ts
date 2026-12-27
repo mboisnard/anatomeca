@@ -4,7 +4,6 @@ import { barSkin, blend, pipeSkin } from '../../../modelling/skin.ts';
 import {
   boxBetween,
   casting,
-  coneX,
   cylinderX,
   cylinderZ,
   hull,
@@ -14,7 +13,7 @@ import {
   type Skin,
   type Solid,
 } from '../../../modelling/solid.ts';
-import { coilY, smoothLine, tube } from '../../../modelling/tube.ts';
+import { coilY, smoothLine } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
 import { CYLINDERS } from '../layout.ts';
 import { HEAD_BACK, intakePipe, PLENUM, portCenter } from '../passages.ts';
@@ -97,6 +96,15 @@ function throttleScrews(): { y: number; z: number }[] {
   return [40, -38].flatMap((up) => [-22, 22].map((side) => ({ y: PLENUM.y + up, z: PLENUM.z + side })));
 }
 
+/** The core of the casting: the chamber widens into each pipe, without an edge that would hold the air back. */
+function insideOf(pipes: readonly Point[][]): Solid {
+  const { y, z, radius, from, to } = PLENUM;
+  const chamber = barSkin([from + radius, y, z], [to + radius, y, z], radius - WALL);
+  const skin = blend(2, ...pipes.map((through) => blend(12, chamber, pipeSkin(through, PASSAGE))));
+  return casting(skin, [[from, portCenter('inlet', 1).y - 25, -200], [150, y + 50, HEAD_BACK + 5]], CELL)
+    .trimByPlane([-1, 0, 0], WALL - to);
+}
+
 export function intakeManifold(): Solid {
   const pipes = CYLINDERS.map((cylinder) => smoothLine(intakePipe(cylinder), 14));
   const { y, z, radius, from, to } = PLENUM;
@@ -107,11 +115,9 @@ export function intakeManifold(): Solid {
   const rough = casting(skin, [[from - 10, portCenter('inlet', 1).y - 40, -200], [150, y + 50, HEAD_BACK + 20]], CELL)
     .subtract(boxBetween([-300, 0, HEAD_BACK], [300, 600, 0]).intersect(boxBetween([-300, 0, -200], [300, 340, 0])));
   const inside = union(
-    coneX([radius - 12, radius - WALL], from + 12, from + 40, { y, z }),
-    cylinderX(radius - WALL, from + 39, to - WALL, { y, z }),
+    insideOf(pipes),
     // The bores are taller than the chamber but narrower: metal closes what is left on each side
     throttleFlange(to - WALL - 1, to + 20, 0),
-    ...pipes.map((through) => tube(through, { radius: PASSAGE, steps: 16, sides: 16 })),
     ...CYLINDERS.map(intoPort),
   );
   const bolts = CYLINDERS.flatMap(screws);
@@ -119,7 +125,10 @@ export function intakeManifold(): Solid {
   const body = union(rough, chamberEnd, flange(), webs(), throttleFlange(to - 1 - 2 * WALL, to + 8, 11))
     .subtract(inside)
     .subtract(union(...bolts.map((at) => cylinderZ(4.2, HEAD_BACK - FLANGE - 1, HEAD_BACK + 1, at))));
-  const nuts = bolts.map((at) => hexNut(8).rotate([-90, 0, 0]).translate([at.x, at.y, HEAD_BACK - FLANGE]));
+  const nuts = bolts.flatMap((at) => [
+    hexNut(8).rotate([-90, 0, 0]).translate([at.x, at.y, HEAD_BACK - FLANGE]),
+    cylinderZ(4, HEAD_BACK - FLANGE - 1, HEAD_BACK, at),
+  ]);
   return union(body, finish('steel', union(...nuts)));
 }
 

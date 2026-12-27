@@ -8,8 +8,11 @@ import type { ValveKind } from './motion.ts';
  * the FIA form.
  */
 
-/** The milled face at the back of the head, that both manifolds are bolted to. */
-export const HEAD_BACK = -81;
+/**
+ * The milled face at the back of the head, that both manifolds are bolted to. Measured on photo F, as all the depths of
+ * the head: the shape of the bolt holes gives the angle of the camera, and the bore spacing gives the scale.
+ */
+export const HEAD_BACK = -70;
 
 /** The middle of a port on that face. The ports of the exhaust are lower, so that one manifold fits under the other. */
 export function portCenter(kind: ValveKind, cylinder: number): { x: number; y: number } {
@@ -22,16 +25,16 @@ export function portCenter(kind: ValveKind, cylinder: number): { x: number; y: n
 }
 
 /** The chamber that feeds the four pipes lies along the engine, above and behind the camshaft cover. */
-export const PLENUM = { y: 442, z: -106, radius: 38, from: -160, to: 48 };
+export const PLENUM = { y: 442, z: HEAD_BACK - 25, radius: 38, from: -160, to: 48 };
 /** Where the pipe of each cylinder leaves the chamber: they all lean towards the flywheel on their way down. */
 const OUTLETS = new Map([[1, -140], [2, -86], [3, -30], [4, 24]]);
 /** The pipe leaves the chamber backwards, goes down and comes back to the head. */
 const BEND = [
-  { y: 446, z: -112, along: 0 },
-  { y: 418, z: -146, along: 0.06 },
-  { y: 366, z: -164, along: 0.3 },
-  { y: 312, z: -160, along: 0.66 },
-  { y: headFace + facts.inletPortRise.value + 14, z: -134, along: 0.94 },
+  { y: 446, z: HEAD_BACK - 31, along: 0 },
+  { y: 418, z: HEAD_BACK - 65, along: 0.06 },
+  { y: 366, z: HEAD_BACK - 83, along: 0.3 },
+  { y: 312, z: HEAD_BACK - 79, along: 0.66 },
+  { y: headFace + facts.inletPortRise.value + 14, z: HEAD_BACK - 53, along: 0.94 },
   { y: headFace + facts.inletPortRise.value, z: HEAD_BACK - 6, along: 1 },
 ] as const;
 
