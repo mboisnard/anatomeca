@@ -1,12 +1,14 @@
 import { describe, expect, test } from 'vitest';
-import { GEARS, turnsIn } from '../../../src/machines/renault-twingo-jh1/gears.ts';
+import { engage, settle, turnBy, type Selection } from '../../../src/core/selector.ts';
+import { GEARS, turnsIn, type Gear } from '../../../src/machines/renault-twingo-jh1/gears.ts';
 import {
   differentialAngle,
+  engagement,
   misalignment,
-  settle,
-  shiftTo,
-  turnBy,
+  selector,
+  shiftAt,
   type Shafts,
+  type Shift,
 } from '../../../src/machines/renault-twingo-jh1/motion.ts';
 import { SHIFT_ANGLE, STAGES } from '../../../src/machines/renault-twingo-jh1/shift.ts';
 
@@ -17,14 +19,30 @@ const SHIFTS = GEARS.flatMap((from) => GEARS.filter((to) => to !== from).map((to
 const STEPS = 1500;
 const STEP = (1.25 * SHIFT_ANGLE) / STEPS;
 
-/** Every moment of a change of gear, from an angle where no tooth faces a gap. */
-function course(from: Shafts['from'], to: Shafts['to']): Shafts[] {
-  const moments = [shiftTo(to, settle(from, 1.234))];
-  for (let i = 0; i < STEPS; i++) moments.push(turnBy(STEP, moments.at(-1) ?? settle(from, 0)));
+type Moment = Shift & Shafts;
+
+/** From an angle where no tooth faces a gap. */
+function leaving(from: Gear, to: Gear): Selection {
+  return engage(settle(selector, 1.234, from), to);
+}
+
+/** The clutch has turned by more than its own angle says once a gear has changed: only the selection knows. */
+function read(selection: Selection): Moment {
+  return shiftAt({ driveAngle: 0, selection });
+}
+
+/** Every moment of a change of gear. */
+function course(from: Gear, to: Gear): Moment[] {
+  let selection = leaving(from, to);
+  const moments = [read(selection)];
+  for (let i = 0; i < STEPS; i++) {
+    selection = turnBy(selector, selection, STEP);
+    moments.push(read(selection));
+  }
   return moments;
 }
 
-function speeds(course: readonly Shafts[], shaft: 'primary' | 'secondary'): number[] {
+function speeds(course: readonly Moment[], shaft: 'primary' | 'secondary'): number[] {
   return course.slice(1).map((moment, i) => (moment[shaft] - (course[i]?.[shaft] ?? 0)) / STEP);
 }
 
@@ -37,13 +55,13 @@ test.each([
   ['fifth', (31 / 41) * (56 / 15)],
   ['reverse', -(39 / 11) * (56 / 15)],
 ] as const)('the wheels of the car turn as the teeth say in %s', (gear, ratio) => {
-  const { secondary } = turnBy(ratio * TURN, settle(gear, 0));
+  const { secondary } = read(turnBy(selector, settle(selector, 0, gear), ratio * TURN));
 
   expect(differentialAngle(secondary)).toBeCloseTo(TURN, 9);
 });
 
 test('nothing drives the car in neutral', () => {
-  expect(turnBy(TURN, settle('neutral', 0)).secondary).toBeCloseTo(0, 12);
+  expect(read(turnBy(selector, settle(selector, 0, 'neutral'), TURN)).secondary).toBeCloseTo(0, 12);
 });
 
 describe.each(SHIFTS)('from %s to %s', (from, to) => {
@@ -63,7 +81,7 @@ describe.each(SHIFTS)('from %s to %s', (from, to) => {
   });
 
   test('the same change in one go ends at the same place', () => {
-    const { primary, secondary } = turnBy(STEP * STEPS, moments[0] ?? settle(from, 0));
+    const { primary, secondary } = read(turnBy(selector, leaving(from, to), STEP * STEPS));
 
     expect(secondary).toBeCloseTo(moments.at(-1)?.secondary ?? NaN, 6);
     expect(to === 'neutral' ? 0 : misalignment({ to, primary, secondary })).toBeCloseTo(0, 6);
@@ -74,8 +92,19 @@ describe.each(SHIFTS.filter(([, to]) => to !== 'neutral'))('from %s to %s', (fro
   const engaging = course(from, to).filter(({ progress }) => progress >= STAGES.engage[0]);
 
   test('the sleeve only enters teeth that face it, and that stay there', () => {
+    expect(engaging.length).toBeGreaterThan(0);
     for (const moment of engaging) expect(misalignment(moment)).toBeCloseTo(0, 6);
   });
+});
+
+/** What the ring stops is short of the teeth of the wheel, which start after a third of the way. */
+test.each(DRIVING.filter((gear) => gear !== 'reverse'))('the ring holds the sleeve of %s until the speeds match', (gear) => {
+  const moments = course(gear === 'second' ? 'third' : 'second', gear);
+  const rubbing = moments.filter(({ progress }) => progress >= STAGES.approach[1] && progress <= STAGES.align[1]);
+
+  expect(rubbing.length).toBeGreaterThan(0);
+  for (const moment of rubbing) expect(engagement(gear, moment)).toBeLessThan(1 / 3);
+  expect(engagement(gear, moments.at(-1) ?? { from: gear, to: gear, progress: 0 })).toBe(1);
 });
 
 test.each(DRIVING.filter((gear) => gear !== 'reverse'))('the car keeps its speed until %s is engaged', (gear) => {

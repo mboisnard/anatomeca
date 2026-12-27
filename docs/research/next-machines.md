@@ -64,8 +64,8 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026, section 2.6 on 28
 | Final drive | 15 / 56 | 3.733 | C1 |
 | Speedometer drive | 21 / 20 | | C1 |
 | Oil capacity (JH) | 2.8 l | | C1 |
-| Centre distance primary to secondary | 66 mm ± 1, measured on the section | | estimate |
-| Centre distance secondary to differential | 116 mm ± 1.5, measured on the section | | estimate |
+| Centre distance primary to secondary | 66 mm ± 2, measured on the section | | estimate |
+| Centre distance secondary to differential | 116 mm ± 3, measured on the section | | estimate |
 | Gear module, helix angle | | | NF |
 | Differential side gear and pinion teeth | | | NF |
 

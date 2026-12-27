@@ -1,0 +1,358 @@
+{
+  "principle": "Two shafts carry five pairs of wheels that never leave each other. In each pair, one wheel turns freely around its shaft. A sleeve locks one of them at a time: the numbers of teeth of that pair then set the speed of the car and its torque.",
+  "limits": [
+    "This is version 002 of the JH1. Other versions, also fitted to the Twingo, have other numbers of teeth.",
+    "The clutch, the lever and its shaft, what pushes the sliding wheel of the reverse gear, the balls and locks of the rods, the oil pipe and the speedometer drive are not drawn.",
+    "The manual gives the number of teeth of every gear and of the final drive, but no dimension. Shapes and distances are measured on its section, at the scale of its bearings. The angles between the shafts and the outline of the casings are estimated.",
+    "The engine keeps the same speed here, so the car speeds up or slows down when the gear changes. A change of gear is slowed down so that the eye can follow it: it takes three turns of the engine.",
+    "The clutch opens before each change and closes after it. It has to be imagined: the primary shaft alone shows it, when it leaves the speed of the engine."
+  ],
+  "drive": "Engine angle",
+  "selector": {
+    "label": "Gear",
+    "settings": {
+      "neutral": "Neutral",
+      "first": "First",
+      "second": "Second",
+      "third": "Third",
+      "fourth": "Fourth",
+      "fifth": "Fifth",
+      "reverse": "Reverse"
+    }
+  },
+  "groups": {
+    "input": "The primary shaft",
+    "output": "The secondary shaft",
+    "synchronisers": "The sleeves and synchronisers",
+    "selection": "The forks and the reverse gear",
+    "differential": "The differential",
+    "casing": "The casing"
+  },
+  "story": {
+    "path": {
+      "title": "In at one end, out at the other",
+      "text": "The engine turns the [primary shaft](primary-shaft). One pair of wheels passes the rotation to the [secondary shaft](secondary-shaft), and the [differential](differential-ring) hands it to the wheels of the car. This is third gear."
+    },
+    "always-in-mesh": {
+      "title": "In mesh, but free",
+      "question": "In neutral, the engine turns, the five pairs are in mesh, and the car stands still. Which wheels turn without holding their shaft?",
+      "text": "The free wheels of the first four gears. They turn around the secondary shaft without holding it. In the fifth pair, it is the shaft that turns inside the free wheel. Engaging a gear means locking one free wheel to its shaft."
+    },
+    "first": {
+      "title": "First gear",
+      "text": "The [sleeve](first-second-sleeve) slides over small teeth on the side of the [free wheel](first-secondary) and locks it to the shaft. 11 teeth now drive 37. The shaft turns 3.4 times slower, with 3.4 times the torque."
+    },
+    "synchroniser": {
+      "title": "Same speed first",
+      "question": "From first to second, the wheel to lock still turns faster than the shaft. Which part can slow it down?",
+      "text": "The [synchroniser ring](synchro-ring). It turns with the shaft, and the sleeve pushes it onto a cone of the [wheel](second-secondary). The cones rub, and the friction brings the wheel to the speed of the shaft."
+    },
+    "blocker": {
+      "title": "No entry until then",
+      "text": "While the cones rub, the [ring](synchro-ring) is dragged a little aside. Its pointed teeth face those of the [sleeve](first-second-sleeve) and stop it. Once the speeds match, nothing drags the ring any more: it moves back, and the sleeve goes in."
+    },
+    "forks": {
+      "title": "One at a time",
+      "text": "A [fork](third-fourth-fork) on a sliding rod pushes each sleeve. A ball pressed into a notch keeps the rod in place. A lock between the rods lets only one move, so two gears can never be engaged together."
+    },
+    "fifth": {
+      "title": "Faster than the engine",
+      "text": "In fifth, 41 teeth drive 31: the secondary shaft turns faster than the engine, with less torque. Here the [free wheel](fifth-primary) is on the primary shaft, and the [sleeve](fifth-sleeve) works at the very end of the gearbox."
+    },
+    "reverse": {
+      "title": "Going backwards",
+      "question": "The engine always turns the same way. Which wheel makes the car go backwards?",
+      "text": "The [third wheel](reverse-idler). Two wheels in mesh turn in opposite directions, and one more between them reverses the output. It slides into straight teeth, cut around a [sleeve](third-fourth-sleeve). There is no synchroniser: the car has to stand still."
+    },
+    "differential": {
+      "title": "Two wheels, two speeds",
+      "text": "15 teeth drive the 56 of the [ring](differential-ring). It carries two [small gears](planet) that push both sides. Straight ahead, they do not turn on their pin. In a bend they do, and the outer wheel gains what the inner one loses."
+    }
+  },
+  "parts": {
+    "primary-shaft": {
+      "name": "Primary shaft",
+      "role": "It turns with the clutch. Its wheels turn with it, except that of the fifth gear.",
+      "simplification": "Its shape is read on the section of the manual, which carries no dimension. The clutch at its end is not drawn."
+    },
+    "first-primary": {
+      "name": "First gear, driving wheel",
+      "role": "Its 11 teeth always turn with the primary shaft. They drive the 37 teeth of the free wheel in front.",
+      "simplification": "On the real shaft it cannot be taken off so easily. It is drawn apart to show when it carries the torque."
+    },
+    "first-secondary": {
+      "name": "First gear, free wheel",
+      "role": "It turns freely around the secondary shaft, always in mesh. Once the sleeve holds it, its 37 teeth drive the shaft.",
+      "simplification": "The angle and the height of its teeth are estimated. Their number is published."
+    },
+    "second-primary": {
+      "name": "Second gear, driving wheel",
+      "role": "Its 22 teeth always turn with the primary shaft. They drive the 41 teeth of the free wheel in front.",
+      "simplification": "On the real shaft it cannot be taken off so easily. It is drawn apart to show when it carries the torque."
+    },
+    "second-secondary": {
+      "name": "Second gear, free wheel",
+      "role": "It turns freely around the secondary shaft, always in mesh. Once the sleeve holds it, its 41 teeth drive the shaft.",
+      "simplification": "The angle and the height of its teeth are estimated. Their number is published."
+    },
+    "third-primary": {
+      "name": "Third gear, driving wheel",
+      "role": "Its 28 teeth always turn with the primary shaft. They drive the 37 teeth of the free wheel in front.",
+      "simplification": "On the real shaft it cannot be taken off so easily. It is drawn apart to show when it carries the torque."
+    },
+    "third-secondary": {
+      "name": "Third gear, free wheel",
+      "role": "It turns freely around the secondary shaft, always in mesh. Once the sleeve holds it, its 37 teeth drive the shaft.",
+      "simplification": "The angle and the height of its teeth are estimated. Their number is published."
+    },
+    "fourth-primary": {
+      "name": "Fourth gear, driving wheel",
+      "role": "Its 30 teeth always turn with the primary shaft. They drive the 29 teeth of the free wheel in front.",
+      "simplification": "On the real shaft it cannot be taken off so easily. It is drawn apart to show when it carries the torque."
+    },
+    "fourth-secondary": {
+      "name": "Fourth gear, free wheel",
+      "role": "It turns freely around the secondary shaft, always in mesh. Once the sleeve holds it, its 29 teeth drive the shaft.",
+      "simplification": "The angle and the height of its teeth are estimated. Their number is published."
+    },
+    "reverse-primary": {
+      "name": "Reverse gear, driving wheel",
+      "role": "Its 11 straight teeth are long enough for the sliding wheel to stay in mesh all along its way.",
+      "simplification": "That the sliding wheel never leaves it is read in the manual of an older Renault gearbox, and is not confirmed for this one. On the real shaft it cannot be taken off so easily. It is drawn apart to show when it carries the torque."
+    },
+    "fifth-primary": {
+      "name": "Fifth gear, free wheel",
+      "role": "The only free wheel of the primary shaft. Its 41 teeth always turn with the secondary shaft. Once the sleeve holds it, the primary shaft drives it.",
+      "simplification": "The bush and the needles it turns on are drawn as part of the shaft."
+    },
+    "primary-nut": {
+      "name": "Nut of the primary shaft",
+      "role": "It holds the hub of the fifth gear at the end of the shaft.",
+      "simplification": "Its thread is not drawn."
+    },
+    "primary-rollers": {
+      "name": "Roller bearing of the primary shaft",
+      "role": "It carries the shaft on the side of the engine.",
+      "simplification": "Its size is read on the section, and its rollers do not turn here."
+    },
+    "secondary-shaft": {
+      "name": "Secondary shaft",
+      "role": "It carries four free wheels and their sleeves. The 15 teeth cut at its end drive the differential.",
+      "simplification": "Its shape is read on the section of the manual, which carries no dimension. The snap rings that hold the wheels are not drawn."
+    },
+    "fifth-secondary": {
+      "name": "Fifth gear, driven wheel",
+      "role": "Its 31 teeth always turn with the secondary shaft, and drive the free wheel in front.",
+      "simplification": "Its shape is read on the section of the manual, which carries no dimension."
+    },
+    "thrust-washers": {
+      "name": "Thrust washers",
+      "role": "They stand between two free wheels that do not turn at the same speed.",
+      "simplification": "Drawn as one ring. The gearbox has several thin ones."
+    },
+    "secondary-screw": {
+      "name": "Screw of the secondary shaft",
+      "role": "It holds the wheel of the fifth gear against the bearing.",
+      "simplification": "Its thread is not drawn."
+    },
+    "secondary-rollers": {
+      "name": "Roller bearing of the secondary shaft",
+      "role": "It carries the shaft next to the teeth that drive the differential.",
+      "simplification": "Its rollers do not turn here, and their number is estimated."
+    },
+    "shaft-bearing": {
+      "name": "Ball bearings of the shafts",
+      "role": "One at the end of each shaft, both of the same size. They also keep the shafts from sliding.",
+      "simplification": "Their balls do not roll here, and their number is estimated."
+    },
+    "first-second-hub": {
+      "name": "Hub of first and second",
+      "role": "Splined on the secondary shaft, it always turns with it. The sleeve slides along its teeth.",
+      "simplification": "The number of its teeth is estimated."
+    },
+    "third-fourth-hub": {
+      "name": "Hub of third and fourth",
+      "role": "Splined on the secondary shaft, it always turns with it. In reverse gear too, it takes the torque from the sleeve.",
+      "simplification": "The number of its teeth is estimated."
+    },
+    "fifth-hub": {
+      "name": "Hub of the fifth gear",
+      "role": "It turns with the primary shaft and carries the sleeve of the fifth gear.",
+      "simplification": "Its shape is read on the section of the manual, which carries no dimension."
+    },
+    "first-second-sleeve": {
+      "name": "Sleeve of first and second",
+      "role": "Pushed by its fork, it locks the free wheel of the first or of the second gear to the shaft.",
+      "simplification": "The number of its inner teeth is estimated."
+    },
+    "third-fourth-sleeve": {
+      "name": "Sleeve of third and fourth",
+      "role": "It locks the free wheel of the third or of the fourth gear to the shaft. The 39 teeth around it are those of the reverse gear.",
+      "simplification": "The number of its inner teeth is estimated."
+    },
+    "fifth-sleeve": {
+      "name": "Sleeve of the fifth gear",
+      "role": "It only works on one side: there is no sixth gear.",
+      "simplification": "The number of its inner teeth is estimated."
+    },
+    "synchro-ring": {
+      "name": "Synchroniser rings",
+      "role": "One for each gear except reverse. Rubbing on the cone of the wheel, the ring brings it to the speed of the sleeve, and bars the way until then.",
+      "simplification": "The angle of the cone and the play of the ring are estimated. It is drawn in bronze, as in the patent: the metal used by Renault is not confirmed."
+    },
+    "synchro-key": {
+      "name": "Rollers and springs",
+      "role": "Three in each hub. They follow the sleeve and push the ring against its cone, then give way when the sleeve goes on.",
+      "simplification": "The manual shows a roller and a clip in perspective. The shape of the clip is simplified."
+    },
+    "first-second-fork": {
+      "name": "Fork of first and second",
+      "role": "It slides with its rod and pushes the turning sleeve by its groove.",
+      "simplification": "The place of its rod is estimated from views in perspective."
+    },
+    "third-fourth-fork": {
+      "name": "Fork of third and fourth",
+      "role": "It slides with its rod and pushes the sleeve next to the reverse gear.",
+      "simplification": "The place of its rod is estimated from views in perspective. One arm is shorter, to leave room for the sliding wheel."
+    },
+    "fifth-fork": {
+      "name": "Fork of the fifth gear",
+      "role": "Its rod goes through the casing, since the fifth gear is outside the bearings.",
+      "simplification": "The place of its rod is estimated from views in perspective."
+    },
+    "reverse-idler": {
+      "name": "Sliding wheel of the reverse gear",
+      "role": "It slides along its shaft and joins both shafts. As a third wheel between them, it reverses the direction.",
+      "simplification": "Its number of teeth and its travel are estimated. They do not change the ratio."
+    },
+    "reverse-shaft": {
+      "name": "Shaft of the sliding wheel",
+      "role": "It does not turn. The sliding wheel turns and slides on it.",
+      "simplification": "Its diameter is estimated."
+    },
+    "differential-ring": {
+      "name": "Differential ring gear",
+      "role": "Its 56 teeth are driven by the 15 of the secondary shaft. The car needs this last reduction in every gear.",
+      "simplification": "The angle of its teeth is estimated."
+    },
+    "differential-case": {
+      "name": "Differential case",
+      "role": "It turns with the ring gear and carries the pin of the two small gears.",
+      "simplification": "Its shape is read on the section of the manual, which carries no dimension. Its two windows are drawn by eye."
+    },
+    "cross-pin": {
+      "name": "Differential pin",
+      "role": "The small gears turn around it. It pushes them, and they push both sides.",
+      "simplification": "Its shape is read on the section of the manual, which carries no dimension."
+    },
+    "planet": {
+      "name": "Small gears of the differential",
+      "role": "They share the torque between both wheels of the car, and let one turn faster than the other in a bend.",
+      "simplification": "Their number of teeth is estimated. The view only shows the car going straight ahead."
+    },
+    "left-side-gear": {
+      "name": "Left output",
+      "role": "A gear on one side, a bowl on the other: the left drive shaft slides in its three grooves.",
+      "simplification": "The drive shaft is not drawn. Its shape is read on the section of the manual, which carries no dimension."
+    },
+    "right-side-gear": {
+      "name": "Right output",
+      "role": "The right drive shaft is pushed onto its splines, and a pin holds it.",
+      "simplification": "The drive shaft is not drawn. Its shape is read on the section of the manual, which carries no dimension."
+    },
+    "large-bearing": {
+      "name": "Large differential bearing",
+      "role": "It carries the differential next to its ring gear.",
+      "simplification": "Its balls do not roll here, and their number is estimated."
+    },
+    "small-bearing": {
+      "name": "Small differential bearing",
+      "role": "It carries the other end of the differential.",
+      "simplification": "Its balls do not roll here, and their number is estimated."
+    },
+    "gear-casing": {
+      "name": "Gear casing",
+      "role": "It encloses the wheels, and holds the shafts in its end wall.",
+      "simplification": "Its section follows the manual. Its outline around the shafts and its ribs are drawn by eye."
+    },
+    "clutch-casing": {
+      "name": "Clutch casing",
+      "role": "It is screwed to the engine. It surrounds the clutch and carries the other ends of the shafts.",
+      "simplification": "Its section follows the manual. Its outline and the places of its screws are drawn by eye."
+    },
+    "joint-screws": {
+      "name": "Screws of the casing",
+      "role": "They hold both halves of the casing together.",
+      "simplification": "Their number and their places are estimated."
+    },
+    "end-cover": {
+      "name": "End cover",
+      "role": "It closes the end of the gearbox, around the fifth gear.",
+      "simplification": "Its shape is read on the section of the manual, which carries no dimension. The oil pipe that it holds is not drawn."
+    },
+    "seals": {
+      "name": "Oil seals",
+      "role": "They keep the oil inside, where a turning shaft goes out.",
+      "simplification": "Simplified. The one on the left side of the differential is not drawn."
+    }
+  },
+  "facts": {
+    "firstRatio": "Ratio of the first gear",
+    "fifthRatio": "Ratio of the fifth gear",
+    "finalRatio": "Ratio of the differential",
+    "outputPinionTeeth": "Teeth of the secondary shaft that drive the differential",
+    "differentialRingTeeth": "Teeth of the differential ring gear",
+    "dogTeeth": "Teeth that a sleeve grips on each free wheel",
+    "idlerTeeth": "Teeth of the sliding wheel",
+    "sideGearTeeth": "Teeth of each output gear of the differential",
+    "planetTeeth": "Teeth of each small gear of the differential",
+    "shaftDistance": "From the primary shaft to the secondary shaft",
+    "differentialDistance": "From the secondary shaft to the differential",
+    "idlerToPrimary": "From the sliding wheel to the primary shaft",
+    "idlerToSecondary": "From the sliding wheel to the secondary shaft",
+    "firstSecondHub": "Place of the hub of first and second along the shaft",
+    "thirdFourthHub": "Place of the hub of third and fourth along the shaft",
+    "fifthHub": "Place of the hub of the fifth gear along the shaft",
+    "shaftBearings": "Place of the ball bearings along the shafts",
+    "crossPin": "Place of the differential pin along the shafts",
+    "sleeveTravel": "Travel of a sleeve",
+    "blockedTravel": "Travel of a sleeve before the ring stops it",
+    "ringTravel": "Play between a ring and its cone",
+    "idlerTravel": "Travel of the sliding wheel",
+    "shaftBearingBore": "Ball bearings of the shafts, inner diameter",
+    "shaftBearingDiameter": "Ball bearings of the shafts, outer diameter",
+    "shaftBearingWidth": "Ball bearings of the shafts, width",
+    "rollerBearingBore": "Roller bearing of the secondary shaft, inner diameter",
+    "rollerBearingDiameter": "Roller bearing of the secondary shaft, outer diameter",
+    "largeBearingBore": "Large differential bearing, inner diameter",
+    "largeBearingDiameter": "Large differential bearing, outer diameter",
+    "largeBearingWidth": "Large differential bearing, width",
+    "smallBearingBore": "Small differential bearing, inner diameter",
+    "smallBearingDiameter": "Small differential bearing, outer diameter",
+    "smallBearingWidth": "Small differential bearing, width",
+    "helix": "Angle of the slanted teeth",
+    "shaftSlope": "Slope from the primary shaft down to the secondary shaft",
+    "differentialSlope": "Slope from the secondary shaft down to the differential",
+    "firstPrimaryTeeth": "First gear, teeth on the primary shaft",
+    "firstSecondaryTeeth": "First gear, teeth on the secondary shaft",
+    "secondPrimaryTeeth": "Second gear, teeth on the primary shaft",
+    "secondSecondaryTeeth": "Second gear, teeth on the secondary shaft",
+    "thirdPrimaryTeeth": "Third gear, teeth on the primary shaft",
+    "thirdSecondaryTeeth": "Third gear, teeth on the secondary shaft",
+    "fourthPrimaryTeeth": "Fourth gear, teeth on the primary shaft",
+    "fourthSecondaryTeeth": "Fourth gear, teeth on the secondary shaft",
+    "fifthPrimaryTeeth": "Fifth gear, teeth on the primary shaft",
+    "fifthSecondaryTeeth": "Fifth gear, teeth on the secondary shaft",
+    "reversePrimaryTeeth": "Reverse gear, teeth on the primary shaft",
+    "reverseSecondaryTeeth": "Reverse gear, teeth on the secondary shaft"
+  },
+  "proofs": {
+    "teethRatio": "Teeth of the driven wheel divided by those of the driving one.",
+    "measuredOnSection": "No document gives this dimension. It is measured on the section of the manual, p. 21-1, at the scale given by the diameters of its bearings, which their maker publishes.",
+    "chosenToMesh": "No document gives this distance. It is calculated for the three wheels to mesh, from the estimated 27 teeth of the sliding wheel and a tooth size that we chose, a module of 2.35 mm.",
+    "countedOnDrawing": "No document gives this number. It is counted on a drawing of the manual, where part of the teeth is hidden.",
+    "coneOnSection": "No document gives this number. The two numbers follow the angle of the cones on the section of the manual.",
+    "tooSmallOnSection": "Too small to be measured on the section of the manual. Chosen so that the ring stops the sleeve, then lets it through.",
+    "readOnDrawing": "No document gives this angle. It is read on views of the manual drawn in perspective."
+  }
+}

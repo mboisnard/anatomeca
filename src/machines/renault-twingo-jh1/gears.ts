@@ -4,6 +4,10 @@ import { facts } from './facts.ts';
 export const GEARS = ['neutral', 'first', 'second', 'third', 'fourth', 'fifth', 'reverse'] as const;
 export type Gear = (typeof GEARS)[number];
 
+export function isGear(setting: string): setting is Gear {
+  return GEARS.some((gear) => gear === setting);
+}
+
 /** Two wheels in mesh turn in opposite directions. In reverse, a third one stands between them. */
 const TURNS: Readonly<Record<Gear, number>> = {
   neutral: 0,

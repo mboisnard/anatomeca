@@ -1,21 +1,8 @@
 import type { Page } from '@playwright/test';
-import { clickAt, clickInTheMiddle, MACHINE, openMachine, sheet } from './machine-page.ts';
+import { clickAt, clickInTheMiddle, MACHINE, openMachine, sheet, stillImage } from './machine-page.ts';
 import { expect, expectAccessible, test } from './page.ts';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
-
-/** Software rendering is slow: an image is read once two in a row are the same. */
-async function stillImage(page: Page): Promise<Buffer> {
-  const canvas = page.locator('canvas');
-  let last = await canvas.screenshot();
-  await expect(async () => {
-    const next = await canvas.screenshot();
-    const still = next.equals(last);
-    last = next;
-    expect(still).toBe(true);
-  }).toPass();
-  return last;
-}
 
 /** Waits for the page to draw that many images: a slow computer takes the time it needs. */
 async function images(page: Page, count: number): Promise<void> {
