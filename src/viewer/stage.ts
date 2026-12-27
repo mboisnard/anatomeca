@@ -31,12 +31,14 @@ export class Stage {
   readonly #light = new DirectionalLight(0xfff6ea, 1.7);
   readonly #reflections: WebGLRenderTarget;
   readonly #resizing: ResizeObserver;
+  /** Something moved since the shadows were computed. Turning around the machine does not change them. */
+  #shadowsAreLate = true;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     this.#renderer = createRenderer(canvas);
     this.#pacer = new ImagePacer(contextOf(this.#renderer), this.#render);
-    this.viewpoint = new Viewpoint(canvas, this.draw);
+    this.viewpoint = new Viewpoint(canvas, this.#pacer.draw);
     this.#shade = new ContactShade(this.scene, this.viewpoint.camera);
     this.#reflections = createReflections(this.#renderer);
     this.scene.environment = this.#reflections.texture;
@@ -52,10 +54,11 @@ export class Stage {
     this.#resizing.observe(canvas);
   }
 
-  /** Asks for one image. Nothing is ever drawn otherwise. */
-  readonly draw = (): void => {
+  /** Asks for one image of a scene that changed. Nothing is ever drawn otherwise. */
+  draw(): void {
+    this.#shadowsAreLate = true;
     this.#pacer.draw();
-  };
+  }
 
   /** Lights a machine that fits in this sphere. */
   light({ center, radius }: Sphere): void {
@@ -90,10 +93,14 @@ export class Stage {
     this.#renderer.forceContextLoss();
   }
 
-  /** @param light fewer pixels and no contact shade, for a device that cannot follow */
+  /** @param light fewer pixels, no contact shade and late shadows, for a device that cannot follow */
   readonly #render = (light: boolean): void => {
     const pixelRatio = light ? LIGHT_PIXEL_RATIO : fullPixelRatio();
     if (pixelRatio !== this.#renderer.getPixelRatio()) this.#renderer.setPixelRatio(pixelRatio);
+    if (this.#shadowsAreLate && !light) {
+      this.#renderer.shadowMap.needsUpdate = true;
+      this.#shadowsAreLate = false;
+    }
     this.#shade.measure(this.#renderer, !light);
     this.#renderer.render(this.scene, this.viewpoint.camera);
   };
@@ -104,7 +111,7 @@ export class Stage {
     this.#renderer.setSize(clientWidth, clientHeight, false);
     this.#shade.resize(clientWidth, clientHeight);
     this.viewpoint.fit(clientWidth, clientHeight);
-    this.draw();
+    this.#pacer.draw();
   };
 }
 
@@ -118,6 +125,7 @@ function createRenderer(canvas: HTMLCanvasElement): WebGLRenderer {
   renderer.toneMapping = NeutralToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
   return renderer;
 }
 

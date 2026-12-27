@@ -1,4 +1,4 @@
-import { onBeforeUnmount, ref, watch, type Ref } from 'vue';
+import { onScopeDispose, ref, watch, type Ref } from 'vue';
 
 const TURN = 2 * Math.PI;
 /** How long a span lasts at the middle speed: long enough to read a line and look up. */
@@ -33,7 +33,9 @@ export function useDrive(cycle: number, onScreen: Readonly<Ref<boolean>>): Drive
 
   function advanceFrom(last: number): void {
     frame = requestAnimationFrame((now) => {
-      const turn = Math.min(left, ((now - last) / 1000) * turnsPerSecond(speed.value) * TURN * pace);
+      // The browser can date the first image before the moment that asked for it
+      const seconds = Math.max(0, now - last) / 1000;
+      const turn = Math.min(left, seconds * turnsPerSecond(speed.value) * TURN * pace);
       left -= turn;
       driveAngle.value = (driveAngle.value + turn) % cycle;
       if (left > 0) advanceFrom(now);
@@ -45,7 +47,7 @@ export function useDrive(cycle: number, onScreen: Readonly<Ref<boolean>>): Drive
     if (moves) advanceFrom(performance.now());
     else cancelAnimationFrame(frame);
   });
-  onBeforeUnmount(() => {
+  onScopeDispose(() => {
     running.value = false;
     cancelAnimationFrame(frame);
   });
