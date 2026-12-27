@@ -1,7 +1,7 @@
 {
   "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
   "limits": [
-    "Les injecteurs, le tuyau d’échappement et le démarreur ne sont pas encore dessinés. La pompe à huile est laissée de côté\u00a0: nous n’avons trouvé aucun document qui donne sa forme. Le radiateur d’huile, devant le moteur, n’est pas dessiné non plus, et aucun document trouvé ne dit où il rejoint le circuit.",
+    "Les injecteurs, le tuyau d’échappement et le démarreur ne sont pas encore dessinés. La pompe à huile est laissée de côté\u00a0: aucun document de Volkswagen que nous avons trouvé ne dit laquelle équipe ce moteur, ni sa taille. Le radiateur d’huile, devant le moteur, n’est pas dessiné non plus, et aucun document trouvé ne dit où il rejoint le circuit.",
     "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur sans mention est publiée. Une valeur marquée « estimé » n’est pas prouvée pour ce moteur : les sources de sa pièce disent pourquoi.",
     "Le trajet de l’air et des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes.",
     "Le trajet de l’huile est celui que Volkswagen décrit pour le diesel 1.5 de la même famille. Son ordre est documenté. La place de la plupart des passages, la taille, l’écart et la vitesse des gouttes sont estimés.",
@@ -97,7 +97,7 @@
     "oil-pump": {
       "title": "L’huile part d’en bas",
       "question": "L’huile attend dans le carter, sous tout le reste. Quelle pièce fait tourner la pompe qui la soulève\u00a0?",
-      "text": "Le [rotor](distributor-rotor) de l’allumeur\u00a0: son axe entraîne aussi la pompe, dans le [carter](oil-sump). Elle n’est pas dessinée\u00a0: aucun document trouvé ne donne sa forme. Le circuit est celui d’un moteur frère, le diesel 1.5."
+      "text": "Le [rotor](distributor-rotor) de l’allumeur\u00a0: son axe entraîne aussi la pompe, dans le [carter](oil-sump). Elle n’est pas dessinée\u00a0: aucun document de Volkswagen trouvé ne dit laquelle est montée. Le circuit est celui d’un moteur frère, le diesel 1.5."
     },
     "oil-filter": {
       "title": "D’abord, le filtre",
@@ -168,7 +168,7 @@
     "oil-sump": {
       "name": "Carter d’huile",
       "role": "Ce bac ferme le bas du moteur et sert de réserve d’huile.",
-      "simplification": "Sa forme est lue sur des photos. La pompe à huile et sa crépine ne sont pas dessinées\u00a0: aucun document trouvé ne donne leur forme."
+      "simplification": "Sa forme est lue sur des photos. La pompe à huile et sa crépine ne sont pas dessinées\u00a0: aucun document de Volkswagen trouvé ne dit quelle pompe équipe ce moteur, ni sa taille."
     },
     "head-gasket": {
       "name": "Joint de culasse",

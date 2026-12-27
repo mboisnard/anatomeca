@@ -1,7 +1,7 @@
 {
   "principle": "Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.",
   "limits": [
-    "The injectors, the exhaust pipe and the starter are not drawn yet. The oil pump is left out: we found no document that gives its shape. The oil radiator, in front of the engine, is not drawn either, and no document found says where it joins the circuit.",
+    "The injectors, the exhaust pipe and the starter are not drawn yet. The oil pump is left out: no Volkswagen document we found says which one this engine has, nor its size. The oil radiator, in front of the engine, is not drawn either, and no document found says where it joins the circuit.",
     "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value without a mark is published. One marked “estimated” is not proven for this engine: the sources of its part say why.",
     "The path of the air and the gases in the pipes and the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves.",
     "The way of the oil is the one Volkswagen describes for the 1.5 litre diesel of the same family. Its order is documented. The place of most passages, and the size, spacing and speed of the drops, are estimated.",
@@ -97,7 +97,7 @@
     "oil-pump": {
       "title": "The oil starts at the bottom",
       "question": "The oil waits in the sump, under everything else. Which part turns the pump that lifts it?",
-      "text": "The [rotor](distributor-rotor) of the distributor: its shaft also turns the pump, down in the [sump](oil-sump). The pump is not drawn: no document we found gives its shape. The circuit is that of a sister engine, the 1.5 diesel."
+      "text": "The [rotor](distributor-rotor) of the distributor: its shaft also turns the pump, down in the [sump](oil-sump). It is not drawn: no Volkswagen document we found says which one is fitted. The circuit is that of a sister engine, the 1.5 diesel."
     },
     "oil-filter": {
       "title": "First, the filter",
@@ -168,7 +168,7 @@
     "oil-sump": {
       "name": "Oil sump",
       "role": "This tray closes the bottom of the engine and stores its oil.",
-      "simplification": "Its shape is read on photos. The oil pump and its strainer are not drawn: no document we found gives their shape."
+      "simplification": "Its shape is read on photos. The oil pump and its strainer are not drawn: no Volkswagen document we found says which pump this engine has, nor its size."
     },
     "head-gasket": {
       "name": "Head gasket",

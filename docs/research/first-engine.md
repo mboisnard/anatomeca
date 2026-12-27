@@ -269,7 +269,7 @@ The 6.2 bar falls inside the 5.7–6.7 bar of S4 for the relief valve.
 - **Sump**, S10 [103-002](https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=051103601&illustration=103-002&normalizedIllustration=103002&episType=007): 051 103 601 for DX, JJ, EW, HN, 408 × 268 × 123 mm.
 - The DX itself: S1 p. 11, photo D shows the filter on its bracket, near the distributor.
 
-**Not found for the DX**: diameter and exact place of the drillings; which pump it has in a document of Volkswagen (two retailers list 027 115 105 for the DX, rank C: [Heritage](https://www.heritagepartscentre.com/uk/027115105-oil-pump-1-5-2-0-8v.html), [Mecatechnic](https://www.mecatechnic.com/en-GB/p/oil-pump-for-golf-1-gasoline_GC50200)); its shape; where the oil cooler joins the circuit; a pressure in a document that can be linked.
+**Not found for the DX**: diameter and exact place of the drillings; which pump it has in a document of Volkswagen (two retailers list 027 115 105 for the DX, rank C: [Heritage](https://www.heritagepartscentre.com/uk/027115105-oil-pump-1-5-2-0-8v.html), [Mecatechnic](https://www.mecatechnic.com/en-GB/p/oil-pump-for-golf-1-gasoline_GC50200); one of these pages shows a photo of it); its size; where the oil cooler joins the circuit; a pressure in a document that can be linked.
 
 ### 4.5 Cooling (S6 ch. 9, pp. 9-1 to 9-9)
 
