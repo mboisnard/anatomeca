@@ -326,6 +326,15 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'vw-classic-parts-coolant-pump': {
+    title: 'Parts catalogue of the Golf 1982–1984, board 121-001: coolant pump and thermostat',
+    publisher: 'Volkswagen Classic Parts',
+    year: null,
+    language: 'en',
+    url: 'https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=056121113A&illustration=121-001&normalizedIllustration=121001&episType=007',
+    access: 'free',
+    reliability: 'A',
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

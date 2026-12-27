@@ -1,6 +1,6 @@
 import type { Flow } from '../../core/story.ts';
-import type { Vector } from '../../core/vector.ts';
 import { oilFilter } from './layout.ts';
+import { flowOf, type Bore } from './liquids.ts';
 import {
   bracketInlet,
   bracketOutlet,
@@ -17,32 +17,16 @@ import {
   headRiser,
   mainBearingFeeds,
   riser,
-  type Bore,
 } from './oil-ways.ts';
 import type { PartId } from './parts.ts';
 
 /** The way of the oil, stage by stage. The pump never stops while the engine turns. */
 type OilFlow = Flow<PartId>;
 
-function oilThrough(path: readonly Vector[], radius: number): OilFlow {
-  return { tone: 'oil', path: path.flatMap(corner), radius, amountAt: () => 1 };
-}
+const oilThrough = flowOf('oil');
 
 function oilIn({ through, radius }: Bore): OilFlow {
   return oilThrough(through, radius);
-}
-
-/** Two holes meet at an angle, where the view would draw a bend: two more points hold it close to the corner. */
-function corner(point: Vector, i: number, path: readonly Vector[]): Vector[] {
-  const [before, after] = [path[i - 1], path[i + 1]];
-  return before && after ? [towards(point, before), point, towards(point, after)] : [point];
-}
-
-function towards(from: Vector, to: Vector): Vector {
-  const way = to.map((end, axis) => end - (from[axis] ?? 0));
-  const part = Math.min(0.4, 3 / Math.hypot(...way));
-  const [x = 0, y = 0, z = 0] = way;
-  return [from[0] + x * part, from[1] + y * part, from[2] + z * part];
 }
 
 const [filterX, , filterZ] = oilFilter;

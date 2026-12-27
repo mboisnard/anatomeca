@@ -5,6 +5,7 @@
     "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value without a mark is published. One marked “estimated” is not proven for this engine: the sources of its part say why.",
     "The path of the air and the gases in the pipes and the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves.",
     "The way of the oil is the one Volkswagen describes for the 1.5 litre diesel of the same family. Its order is documented. The place of most passages, and the size, spacing and speed of the drops, are estimated.",
+    "The way of the coolant is also the one Volkswagen describes for this diesel. The thermostat, the radiator, its hoses, the heater and the expansion tank are not drawn. In the car, the thermostat opens little by little: here, one circuit replaces the other at once.",
     "The cut view opens the parts as they are drawn here. The passages of the coolant and of the oil are simplified, so their outline proves nothing."
   ],
   "drive": "Crankshaft angle",
@@ -43,6 +44,10 @@
     "oil": {
       "title": "Follow the oil",
       "note": "The report describes the 1.5 litre diesel, which Volkswagen derived from a petrol engine of this family. No document found describes the oil circuit of this very engine."
+    },
+    "coolant": {
+      "title": "Follow the coolant",
+      "note": "The report describes the circuit of the 1.5 litre diesel of this family. The flange and the hose are read on a photo of this very engine. The two parts of the catalogue are listed for diesels."
     }
   },
   "story": {
@@ -115,13 +120,36 @@
       "title": "And back down",
       "question": "The oil has reached the very top. Which way does it go back to the sump?",
       "text": "It drops through three large holes that cross the [head](cylinder-head) and the [block](block), and ends in the [sump](oil-sump). The pump takes it up again: the same oil goes round as long as the engine turns."
+    },
+    "coolant-pump": {
+      "title": "The pump sets it moving",
+      "question": "Two belts turn on this engine. Which one drives the coolant pump?",
+      "text": "The [V-belt](v-belt), the one without teeth. It turns the [impeller](coolant-pump-impeller), whose blades throw the coolant into the [block](block). The circuit is that of a sister engine, the 1.5 diesel."
+    },
+    "coolant-block": {
+      "title": "Around the cylinders",
+      "text": "The [block](block) is hollow around its four cylinders. The coolant runs there, against their walls, and takes their heat away. It then climbs through the [head gasket](head-gasket) and cools the [head](cylinder-head)."
+    },
+    "coolant-cold": {
+      "title": "Cold: the small circuit",
+      "question": "The engine has just started and must warm up quickly. Does its coolant go to the radiator?",
+      "text": "Not yet. A thermostat, in the [pump](coolant-pump), keeps the way to the radiator shut. The coolant leaves the head by this [flange](coolant-outlet) and goes straight back to the pump, through the [hose](bypass-hose)."
+    },
+    "coolant-warm": {
+      "title": "Warm: the large circuit",
+      "text": "The thermostat has opened. The coolant leaves the [flange](coolant-outlet) for the radiator, cools down there, and comes back through the lower pipe of the [pump](coolant-pump). The radiator, in front of the engine, is not drawn."
+    },
+    "coolant-thermostat": {
+      "title": "How hot is warm?",
+      "question": "At what temperature does the thermostat start to open?",
+      "text": "The documents disagree: 80 °C on the sister diesel, 80 or 87 °C for two parts sold for diesels, about 85 °C in the workshop manual of the injection Golfs. None that we found settles it for this engine."
     }
   },
   "parts": {
     "block": {
       "name": "Cylinder block",
       "role": "The foundation of the engine. It holds the four cylinders, carries the crankshaft, and lets coolant and oil flow through passages cast into it.",
-      "simplification": "The outer shape is read on photos. The oil gallery, the bores of the bearings and those of the filter are measured on drawings of the related 1.5 litre diesel engine. The rest of the way from the pump to the filter, and the returns, are estimated. The coolant passages are not drawn."
+      "simplification": "The outer shape is read on photos. The oil gallery, the bores of the bearings and those of the filter are measured on drawings of the related 1.5 litre diesel engine. The rest of the way from the pump to the filter, and the returns, are estimated. The space for the coolant is measured on the same drawings. Its lower edge, its ends and the way in from the pump are simplified."
     },
     "crankshaft": {
       "name": "Crankshaft",
@@ -178,7 +206,7 @@
     "cylinder-head": {
       "name": "Cylinder head",
       "role": "It closes the top of the cylinders and forms the combustion chamber. It carries the valves, the spark plugs and the camshaft.",
-      "simplification": "The outside, its depth and the outline of the chambers are read on photos. The air and coolant passages are simplified. The oil gallery is a bore seen on a drawing of the related 1.5 litre diesel engine, which does not name it. The bores that lead to it take the shortest way."
+      "simplification": "The outside, its depth and the outline of the chambers are read on photos. The air passages are simplified. The space of the coolant, around the valves, is reduced to one channel and the bores that lead to it. The oil gallery is a bore seen on a drawing of the related 1.5 litre diesel engine, which does not name it. The bores that lead to it take the shortest way."
     },
     "camshaft": {
       "name": "Camshaft",
@@ -296,12 +324,22 @@
       "name": "Coolant pump",
       "role": "It moves the coolant between the engine and the radiator. Here the V-belt drives it, not the timing belt.",
       "failure": "A belt that is too tight overloads its bearings and damages them early.",
-      "simplification": "Its outline is read on photos. The thermostat, the hoses and the seals are not drawn."
+      "simplification": "Its outline is read on photos. The passage inside the arm that leads to the block is estimated. The thermostat, the hoses of the radiator and of the heater, and the seals are not drawn."
     },
     "coolant-pump-impeller": {
       "name": "Coolant pump impeller and its pulley",
       "role": "The pulley, the shaft and the impeller turn together. The blades of the impeller throw the coolant outward, and so push it into the engine.",
       "simplification": "The shape of the impeller and the number of its blades are estimated."
+    },
+    "coolant-outlet": {
+      "name": "Coolant flange",
+      "role": "The coolant leaves the cylinder head here, hot. One side leads back to the pump, the other to the radiator.",
+      "simplification": "Its place and outline are read on a photo. Its thickness is estimated. Its screws and the temperature sensors are not drawn."
+    },
+    "bypass-hose": {
+      "name": "Bypass hose",
+      "role": "While the thermostat is shut, the coolant comes back to the pump through it, without passing through the radiator. It never stops moving around the cylinders.",
+      "simplification": "Its route is read on a photo taken from the front. Its distance from the engine and its diameter are estimated."
     },
     "oil-filter": {
       "name": "Oil filter",

@@ -14,6 +14,7 @@ import {
   union,
   type Solid,
 } from '../../../modelling/solid.ts';
+import { INLET, OUTLET } from '../coolant-ways.ts';
 import { facts } from '../facts.ts';
 import {
   camshaftHeight,
@@ -32,6 +33,13 @@ import {
 } from '../layout.ts';
 import { VALVE_KINDS, type ValveKind } from '../motion.ts';
 import { HEAD_BACK, portCenter } from '../passages.ts';
+import {
+  blockCoolantBosses,
+  blockCoolantSpaces,
+  coolantSlots,
+  headCoolantSpaces,
+  headOutletBoss,
+} from './coolant-spaces.ts';
 import { leaned, SHANK } from './ignition.ts';
 import {
   blockOilBosses,
@@ -69,13 +77,11 @@ const PLATE = { x: 40, y: 112, face: 128 };
 export const COOLANT_PUMP_PAD = 107;
 
 export function block(): Solid {
-  const barrels = CYLINDERS.map((cylinder) => (
-    barSkin([cylinderPosition(cylinder), 95, 0], [cylinderPosition(cylinder), 190, 0], 52)));
   const ribs = BAYS.flatMap((x) => [-1, 1].map((side) => boxSkin([x, 22, side * 93], [3.5, 58, 9], 3)));
   const skin = blend(
     14,
     boxSkin([0, 206, DEPTH.z], [ROUGH, 15, DEPTH.half], 5),
-    ...barrels,
+    ...blockCoolantBosses(COOLANT_PUMP_PAD),
     boxSkin([0, 70, 0], [ROUGH, 22, 74], 8),
     boxSkin([0, 8, 0], [ROUGH, 62, 95], 10),
     boxSkin([0, BLOCK_BOTTOM + 6, 0], [ROUGH, 7, 104], 3),
@@ -106,6 +112,7 @@ export function block(): Solid {
     boxBetween([-300, -200, -200], [300, BLOCK_BOTTOM, 200]),
     ...CYLINDERS.map((cylinder) => cylinderY(BORE_RADIUS, 0, 300, { x: cylinderPosition(cylinder) })),
     boxBetween([-190, coolantPump[1] - 46, COOLANT_PUMP_PAD], [-100, coolantPump[1] + 44, 200]),
+    boxBetween([-190, INLET.y - 24, COOLANT_PUMP_PAD], [-100, INLET.y + 24, 200]),
     cylinderX(facts.mainJournalDiameter.value / 2 + 0.3, -300, 300),
     cylinderX(SHAFT_JOURNAL + 0.4, -300, 160, { y: SHAFT_Y, z: SHAFT_Z }),
     leaned(union(cylinderY(SHANK + 0.4, -20, 107), boxBetween([-30, 55, -30], [56, 118, 69])))
@@ -122,7 +129,7 @@ export function block(): Solid {
     cylinderY(facts.oilFilterDiameter.value / 2 + 1.5, -40, 104, { x: oilFilter[0], z: oilFilter[2] }),
     // Room for the bearing caps under the crankshaft
     boxBetween([-300, -200, -51], [300, 0, 51]),
-    ...coolantPassages(deckHeight - 25, deckHeight + 5),
+    ...blockCoolantSpaces(),
     ...blockOilDrillings(),
   );
   return union(rough.subtract(milled).subtract(cast), ...blockFittings());
@@ -161,19 +168,6 @@ function castCapacity(): Solid {
 function squareEnds(): Solid[] {
   return [-1, 1].map((side) => side * (HALF_LENGTH + 20))
     .map((x) => boxBetween([x - 20, -200, -200], [x + 20, 500, 200]));
-}
-
-/** Two slots at the front leave their place to the passages of the oil, as on photo F. */
-function coolantPassages(from: number, to: number): Solid[] {
-  const slots = CYLINDERS.flatMap((cylinder) => [-1, 1].flatMap((side) => [-1, 1].map((depth) => (
-    { cylinder, side, depth }))));
-  return slots.filter(({ cylinder, side, depth }) => (
-    depth < 0 || side > 0 || cylinder % 2 !== 0)).map(({ cylinder, side, depth }) => {
-    const x = cylinderPosition(cylinder);
-    // Each slot follows the bore: it is further from the middle where it is nearer to the axis of the cylinder
-    return hull(...[[14, 48.5], [28, 42.5]].map(([across = 0, z = 0]) => (
-      cylinderY(2.8, from, to, { x: x + side * across, z: depth * z }))));
-  });
 }
 
 /** An oval chamber, as on the photo of the bare head. */
@@ -220,6 +214,7 @@ export function cylinderHead(): Solid {
     // The columns between the spark plugs: at the front, two of them bring the oil back
     barSkin([78, headFace + 40, 50], [78, headFace + 86, 50], 13),
     ...headOilBosses(),
+    headOutletBoss(),
     ...ports,
   );
   const valves = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.flatMap((kind) => {
@@ -241,12 +236,13 @@ export function cylinderHead(): Solid {
     boxBetween([-300, 0, -200], [300, headFace, 200]),
     boxBetween([-300, camshaftHeight, -200], [300, 500, 200]),
     boxBetween([-300, 0, -200], [300, 500, HEAD_BACK]),
+    boxBetween([OUTLET.x - 14, OUTLET.y - 20, OUTLET.face], [OUTLET.x + 28, OUTLET.y + 20, 200]),
     ...squareEnds(),
     ...CYLINDERS.flatMap((cylinder) => [chamber(cylinder), plugHole(cylinder)]),
     ...valves,
     cylinderX(facts.camJournalDiameter.value / 2 + 0.4, -300, 190, { y: camshaftHeight }),
     ...HEAD_BOLTS.flatMap((at) => [cylinderY(5.5, 0, 500, at), cylinderY(11, headFace + 50, 500, at)]),
-    ...coolantPassages(headFace - 1, headFace + 14),
+    ...headCoolantSpaces(),
     ...headOilDrillings(),
   ));
   // Room at the front for the caps of the spark plugs
@@ -266,7 +262,7 @@ export function headGasket(): Solid {
   return outline.subtract(union(
     ...CYLINDERS.map((cylinder) => cylinderY(BORE_RADIUS + 1, -5, 5, { x: cylinderPosition(cylinder) })),
     ...HEAD_BOLTS.map(({ x, z }) => cylinderY(6, -5, 5, { x, z })),
-    ...coolantPassages(-5, 5),
+    ...coolantSlots(-5, 5),
     ...drainHoles(-5, 5),
     riserHole(-5, 5),
   )).translate([0, deckHeight, 0]);

@@ -1,6 +1,7 @@
 import { barSkin } from '../../../modelling/skin.ts';
 import { cylinderY, drilled, type Skin, type Solid } from '../../../modelling/solid.ts';
 import { headFace } from '../layout.ts';
+import type { Bore } from '../liquids.ts';
 import {
   blockDrains,
   camshaftBearingFeeds,
@@ -17,11 +18,10 @@ import {
   mainBearingFeeds,
   RISER,
   riser,
-  type Bore,
 } from '../oil-ways.ts';
 
 /** What the drill removes for the oil, and the metal that a casting needs around it. */
-function drill({ through, radius }: Bore): Solid {
+export function drill({ through, radius }: Bore): Solid {
   return drilled(through, radius);
 }
 

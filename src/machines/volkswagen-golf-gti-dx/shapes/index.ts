@@ -4,6 +4,7 @@ import type { PartId } from '../parts.ts';
 import * as accessories from './accessories.ts';
 import * as bottomEnd from './bottom-end.ts';
 import * as castings from './castings.ts';
+import { bypassHose, coolantOutlet } from './coolant-spaces.ts';
 import * as covers from './covers.ts';
 import * as exhaust from './exhaust.ts';
 import * as ignition from './ignition.ts';
@@ -51,4 +52,6 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'oil-filter': oilFilter.oilFilterOnBracket,
   'coolant-pump': accessories.coolantPumpHousing,
   'coolant-pump-impeller': accessories.coolantPumpImpeller,
+  'coolant-outlet': coolantOutlet,
+  'bypass-hose': bypassHose,
 };

@@ -337,6 +337,26 @@ export const parts = {
     material: 'steel',
     explode: [-190, -60, 480],
   },
+  'coolant-outlet': {
+    group: 'accessories',
+    roleCitations: [cite('vw-diesel-data-base', 'p. 211 and 212'), cite('fia-a-5096', 'photo D')],
+    facts: [],
+    furtherReading: cite('vw-diesel-data-base', 'p. 211 and 212'),
+    material: 'aluminium',
+    explode: [0, 60, 300],
+  },
+  'bypass-hose': {
+    group: 'accessories',
+    roleCitations: [
+      cite('vw-diesel-data-base', 'p. 211 and 212'),
+      cite('us-army-tm-9-8000', 'p. 9-6'),
+      cite('fia-a-5096', 'photo D'),
+    ],
+    facts: [],
+    furtherReading: cite('vw-diesel-data-base', 'p. 211 and 212'),
+    material: 'rubber',
+    explode: [0, 0, 620],
+  },
   'oil-filter': {
     group: 'accessories',
     roleCitations: [cite('us-army-tm-9-8000', 'p. 8-6.1'), cite('us-army-tm-9-8000', 'p. 8-7'), cite('fia-a-5096', 'photo D')],

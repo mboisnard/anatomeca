@@ -1,6 +1,7 @@
 import type { Vector } from '../../core/vector.ts';
 import { facts } from './facts.ts';
 import { camshaftHeight, cylinderPosition, CYLINDERS, deckHeight, headFace, oilFilter } from './layout.ts';
+import type { Bore } from './liquids.ts';
 import { cylinderAngle } from './motion.ts';
 
 /**
@@ -10,11 +11,6 @@ import { cylinderAngle } from './motion.ts';
  * report by Volkswagen, at the scale of its stroke. "Photo F": the bare head of this engine in the FIA form, at the
  * scale of its bolts. What neither shows is drawn the shortest way, and the texts of the parts say so.
  */
-export interface Bore {
-  /** The holes meet at these points. */
-  through: readonly Vector[];
-  radius: number;
-}
 
 const SPACING = facts.boreSpacing.value;
 /** The middle of each bearing of the crankshaft, and of the camshaft above it. */
