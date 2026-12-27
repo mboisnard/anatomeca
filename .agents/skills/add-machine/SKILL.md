@@ -32,7 +32,8 @@ address of the page, so it never changes afterwards.
   says. Four to ten steps.
 - **Start whole, then go in**: the first step shows what moves, the next ones look at one place.
 - **Ask before you show**, at two steps or more, when a visitor can guess from what they have just seen. The text then
-  starts with the answer.
+  starts with the answer. When the answer is a part, list it in `answers`: the visitor touches it. Leave out a question
+  that several parts of the step could answer.
 - **`parts` holds what the step names**, and what holds it in place. The rest fades.
 - **Tie a word to its part** with `[words](part-id)` in the text, once per part and three at most: a click shows it alone.
 - **Look at each step** on a computer and at the size of a phone: nothing that the text names is hidden or cut.
