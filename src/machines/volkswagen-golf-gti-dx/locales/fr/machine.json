@@ -1,7 +1,7 @@
 {
   "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
   "limits": [
-    "Les injecteurs, l’échappement, le démarreur et la pompe à huile ne sont pas encore dessinés.",
+    "Les injecteurs, le tuyau d’échappement, le démarreur et la pompe à huile ne sont pas encore dessinés.",
     "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur sans mention est publiée. Une valeur marquée « estimé » n’est pas prouvée pour ce moteur : les sources de sa pièce disent pourquoi.",
     "Le trajet de l’air et des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes."
   ],
@@ -10,6 +10,7 @@
     "bottom-end": "Le bas moteur",
     "head": "La culasse et les soupapes",
     "intake": "L’admission",
+    "exhaust": "L’échappement",
     "timing": "La distribution",
     "accessories": "Les accessoires",
     "ignition": "L’allumage"
@@ -65,7 +66,7 @@
     },
     "exhaust": {
       "title": "4. Il expire",
-      "text": "La [soupape d’échappement](exhaust-valve) s’ouvre et le [piston](piston) remonte. Il chasse les gaz brûlés par l’autre conduit. La soupape d’admission s’ouvre ensuite, et tout recommence."
+      "text": "La [soupape d’échappement](exhaust-valve) s’ouvre et le [piston](piston) remonte. Il chasse les gaz brûlés par l’autre conduit, dans le [collecteur d’échappement](exhaust-manifold). La soupape d’admission s’ouvre ensuite, et tout recommence."
     },
     "valves": {
       "title": "Qui ouvre les soupapes\u00a0?",
@@ -182,7 +183,12 @@
     "intake-manifold": {
       "name": "Collecteur d’admission",
       "role": "Il partage l’air entre les quatre cylindres, le plus également possible. Ici il ne transporte que de l’air\u00a0: l’essence est pulvérisée plus loin, dans la culasse, juste avant chaque soupape d’admission.",
-      "simplification": "Son contour est lu sur des photos. L’ouverture de chaque conduit et la place de ses vis viennent du plan de la fiche FIA. La jambe de force, les durites et les injecteurs ne sont pas dessinés."
+      "simplification": "Son contour est lu sur des photos. L’ouverture de chaque conduit et la place de ses vis viennent du plan de la fiche FIA. La jambe de force, les durites, leurs deux raccords et les injecteurs ne sont pas dessinés."
+    },
+    "exhaust-manifold": {
+      "name": "Collecteur d’échappement",
+      "role": "Il rassemble les gaz brûlés des quatre cylindres et les mène au tuyau d’échappement. Des parois lisses et des coudes doux aident les pistons à chasser les gaz.",
+      "simplification": "Son contour est mesuré sur deux photos de la fiche FIA, ses ouvertures et le diamètre de ses deux sorties sont publiés. La façon dont les quatre passages se rejoignent à l’intérieur n’est pas visible : une chambre commune au-dessus des deux sorties est une estimation. L’écran thermique, la jambe de force et le tuyau d’échappement ne sont pas dessinés."
     },
     "throttle-body": {
       "name": "Boîtier de papillons",
@@ -360,6 +366,13 @@
     "inletPortHeight": "Hauteur d’un conduit d’admission, à 2 mm près",
     "exhaustPortWidth": "Largeur d’un conduit d’échappement, côté culasse, à 2 mm près",
     "exhaustPortHeight": "Hauteur d’un conduit d’échappement, côté culasse, à 2 mm près",
+    "exhaustManifoldPortWidth": "Largeur d’une ouverture du collecteur, à 2 mm près",
+    "exhaustManifoldPortHeight": "Hauteur d’une ouverture du collecteur, à 2 mm près",
+    "exhaustOutletDiameter": "Diamètre de chacune des deux sorties",
+    "inletPortRise": "Hauteur du milieu d’un conduit d’admission au-dessus du plan de joint",
+    "exhaustPortRise": "Hauteur du milieu d’un conduit d’échappement au-dessus du plan de joint",
+    "inletPortOffset": "Distance d’un conduit d’admission au milieu de son cylindre, le long du moteur",
+    "exhaustPortOffset": "Distance d’un conduit d’échappement au milieu de son cylindre, le long du moteur",
     "primaryThrottleDiameter": "Diamètre du petit papillon",
     "secondaryThrottleDiameter": "Diamètre du grand papillon"
   },

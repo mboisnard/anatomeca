@@ -4,6 +4,7 @@ import * as accessories from './accessories.ts';
 import * as bottomEnd from './bottom-end.ts';
 import * as castings from './castings.ts';
 import * as covers from './covers.ts';
+import * as exhaust from './exhaust.ts';
 import * as ignition from './ignition.ts';
 import * as intake from './intake.ts';
 import * as timing from './timing.ts';
@@ -34,6 +35,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'distributor-rotor': ignition.distributorRotor,
   'ignition-leads': ignition.ignitionLeads,
   'intake-manifold': intake.intakeManifold,
+  'exhaust-manifold': exhaust.exhaustManifold,
   'throttle-body': intake.throttleBody,
   'timing-belt': timing.beltLink,
   'crankshaft-sprocket': timing.crankshaftSprocket,

@@ -8,17 +8,19 @@ import {
   cylinderX,
   cylinderZ,
   hull,
+  pressed,
   union,
+  type Point,
   type Skin,
   type Solid,
 } from '../../../modelling/solid.ts';
 import { coilY, smoothLine, tube } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
-import { CYLINDERS, valvePosition } from '../layout.ts';
-import { HEAD_BACK, intakePipe, PLENUM, PORT_HEIGHT } from '../passages.ts';
+import { CYLINDERS } from '../layout.ts';
+import { HEAD_BACK, intakePipe, PLENUM, portCenter } from '../passages.ts';
 import { port } from './castings.ts';
 
-/** Outlines come from photos C, D and E of the FIA form. Its drawing I gives the port and the place of the screws. */
+/** Outlines come from photos C, D, E and I of the FIA form. Its drawing I gives the port and places the screws. */
 const WALL = 4;
 /** Radius of the inside of a pipe. */
 const PASSAGE = 16;
@@ -29,22 +31,45 @@ const PRIMARY = { y: PLENUM.y + 24, radius: facts.primaryThrottleDiameter.value 
 const SECONDARY = { y: PLENUM.y - 21, radius: facts.secondaryThrottleDiameter.value / 2 };
 const BODY = { from: PLENUM.to + 8, plates: PLENUM.to + 32, to: PLENUM.to + 58 };
 
-/** The screws are 25 mm on each side of the port, slightly above its middle: the two pipes in the middle share one. */
+/** The screws are 24 mm on each side of a port, slightly above its middle. There is none between the middle two. */
 function screws(cylinder: number): { x: number; y: number }[] {
-  return [-25, 25].map((side) => ({ x: valvePosition('inlet', cylinder) + side, y: PORT_HEIGHT + 9 }));
+  const { x, y } = portCenter('inlet', cylinder);
+  return [-24, 24].map((side) => ({ x: x + side, y: y + 7 })).filter((at) => Math.abs(at.x) > 24);
 }
 
-function flange(cylinder: number): Solid {
-  const x = valvePosition('inlet', cylinder);
-  return hull(
-    cylinderZ(24, HEAD_BACK - FLANGE, HEAD_BACK, { x, y: PORT_HEIGHT - 1 }),
-    ...screws(cylinder).map((at) => cylinderZ(9, HEAD_BACK - FLANGE, HEAD_BACK, at)),
-  );
+/** One plate for the four ports. It arches over the exhaust ports, to leave room for the flanges of their manifold. */
+function flange(): Solid {
+  const [from, to] = [HEAD_BACK - FLANGE, HEAD_BACK];
+  const eyes = CYLINDERS.map((cylinder) => hull(
+    cylinderZ(22, from, to, portCenter('inlet', cylinder)),
+    ...screws(cylinder).map((at) => cylinderZ(7.5, from, to, at)),
+  ));
+  const middle = CYLINDERS.slice(1, -1).map((cylinder) => portCenter('inlet', cylinder));
+  const arches = CYLINDERS.slice(1, -1).map((cylinder) => ({
+    x: portCenter('exhaust', cylinder).x,
+    y: portCenter('inlet', cylinder).y + 11,
+  }));
+  return union(
+    ...eyes,
+    hull(...middle.map(({ x, y }) => cylinderZ(12, from, to, { x, y: y + 4 }))),
+    ...arches.map((at) => cylinderZ(20, from, to, at)),
+  ).subtract(union(...arches.map(({ x, y }) => (
+    hull(cylinderZ(13.5, from - 1, to + 1, { x, y }), cylinderZ(13.5, from - 1, to + 1, { x, y: y - 40 }))))));
+}
+
+/** Thin walls join the pipes, from the flange to the chamber. */
+function webs(): Solid {
+  const lines = CYLINDERS.map((cylinder) => intakePipe(cylinder).slice(1, -1));
+  return union(...lines.slice(1).flatMap((line, i) => line.slice(1).map((point, j) => {
+    const corners = [point, line[j], lines[i]?.[j], lines[i]?.[j + 1]];
+    return pressed(corners.filter((corner): corner is Point => corner !== undefined), 2);
+  })));
 }
 
 /** Where the round pipe starts to take the shape of the port, still on the axis of the pipe. */
 function mouth(cylinder: number): { x: number; y: number; z: number } {
-  return { x: valvePosition('inlet', cylinder), y: PORT_HEIGHT + 9, z: HEAD_BACK - 32 };
+  const { x, y } = portCenter('inlet', cylinder);
+  return { x, y: y + 9, z: HEAD_BACK - 32 };
 }
 
 /** The passage goes from round to oval without leaving its wall. */
@@ -56,10 +81,11 @@ function intoPort(cylinder: number): Solid {
 /** The outside of the pipe follows, and stops at the flange so that the flange stays in sight. */
 function portSkin(cylinder: number): Skin {
   const { x, y, z } = mouth(cylinder);
+  const port = portCenter('inlet', cylinder);
   const radius = facts.inletPortWidth.value / 2;
   const straight = facts.inletPortHeight.value / 2 - radius;
   return blend(4, ...[-straight, straight].map((up) => (
-    barSkin([x, y, z], [x, PORT_HEIGHT + up, HEAD_BACK - FLANGE / 2], radius + WALL))));
+    barSkin([x, y, z], [x, port.y + up, HEAD_BACK - FLANGE / 2], radius + WALL))));
 }
 
 /** Oval, around both bores. */
@@ -78,7 +104,7 @@ export function intakeManifold(): Solid {
   // Each pipe melts into the chamber, not into its neighbours
   const skin = blend(3, ...CYLINDERS.map((cylinder, i) => (
     blend(18, chamber, blend(4, pipeSkin((pipes[i] ?? []).slice(0, -1), PASSAGE + WALL), portSkin(cylinder))))));
-  const rough = casting(skin, [[from - 10, PORT_HEIGHT - 40, -200], [150, y + 50, HEAD_BACK + 20]], CELL)
+  const rough = casting(skin, [[from - 10, portCenter('inlet', 1).y - 40, -200], [150, y + 50, HEAD_BACK + 20]], CELL)
     .subtract(boxBetween([-300, 0, HEAD_BACK], [300, 600, 0]).intersect(boxBetween([-300, 0, -200], [300, 340, 0])));
   const inside = union(
     coneX([radius - 12, radius - WALL], from + 12, from + 40, { y, z }),
@@ -90,7 +116,7 @@ export function intakeManifold(): Solid {
   );
   const bolts = CYLINDERS.flatMap(screws);
   const chamberEnd = cylinderX(radius, to - radius, to, { y, z });
-  const body = union(rough, chamberEnd, ...CYLINDERS.map(flange), throttleFlange(to - 1 - 2 * WALL, to + 8, 11))
+  const body = union(rough, chamberEnd, flange(), webs(), throttleFlange(to - 1 - 2 * WALL, to + 8, 11))
     .subtract(inside)
     .subtract(union(...bolts.map((at) => cylinderZ(4.2, HEAD_BACK - FLANGE - 1, HEAD_BACK + 1, at))));
   const nuts = bolts.map((at) => hexNut(8).rotate([-90, 0, 0]).translate([at.x, at.y, HEAD_BACK - FLANGE]));

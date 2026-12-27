@@ -31,6 +31,8 @@ are now false. When the part answers a question that a visitor would ask, give i
 
 - Take the scale from a known dimension **at the same depth**. What is nearer to the camera looks larger.
 - Judge an angle against a neighbour that is known to be straight, not against the edge of the photo.
+- Two photos of one part, from two sides, give its place in space: solve both cameras from points already known, and
+  check that a distance you left free comes back right. One photo alone leaves the depth open.
 - The value is `estimated`, and its tolerance covers what two readings of the photo give.
 
 ## Check

@@ -1,26 +1,29 @@
-import { toDegrees, wrapAngle } from '../../core/angle.ts';
+import { toDegrees, toRadians, wrapAngle } from '../../core/angle.ts';
 import type { Flash, Flow } from '../../core/story.ts';
 import type { Vector } from '../../core/vector.ts';
 import { exhaustLift, inletLift } from './facts.ts';
 import { cylinderPosition, CYLINDERS, headFace, sparkPlugPlacement, valvePosition } from './layout.ts';
 import { CYCLE, cylinderAngle, VALVE_KINDS, valveLift, type ValveKind } from './motion.ts';
-import { HEAD_BACK, intakePipe, PLENUM, PORT_HEIGHT } from './passages.ts';
+import { exhaustArm, HEAD_BACK, intakePipe, OUTLET, PLENUM, portCenter } from './passages.ts';
 
 const HIGHEST = { inlet: highest(inletLift.points), exhaust: highest(exhaustLift.points) };
 
 /** Every port opens at the back of the head, on the side opposite the plugs. Its bend is drawn by eye. */
 function portPath(kind: ValveKind, cylinder: number): Vector[] {
   const x = valvePosition(kind, cylinder);
+  const port = portCenter(kind, cylinder);
   const inwards: Vector[] = [
-    [x, PORT_HEIGHT + 6, -150],
-    [x, PORT_HEIGHT, HEAD_BACK],
-    [x, headFace + 30, -36],
+    [port.x, port.y, HEAD_BACK],
+    [x, headFace + 34, -36],
     [x, headFace + 14, -8],
     [x, headFace - 8, 4],
     [(x + cylinderPosition(cylinder)) / 2, headFace - 42, 0],
   ];
-  // The petrol is sprayed in the head: before it, there is only air
-  return kind === 'inlet' ? inwards.slice(1) : inwards.reverse();
+  if (kind === 'inlet') return inwards;
+  const lean = toRadians(OUTLET.lean);
+  const [end] = exhaustArm(cylinder).slice(-1);
+  const out: Vector = [end?.[0] ?? 0, OUTLET.y - 60 * Math.cos(lean), OUTLET.z - 60 * Math.sin(lean)];
+  return [...inwards.reverse(), ...exhaustArm(cylinder).slice(1), out];
 }
 
 /** From the throttle plates to the head, by the pipe of this cylinder. */

@@ -3,10 +3,10 @@ import { toRadians } from '../../../src/core/angle.ts';
 import { facts } from '../../../src/machines/volkswagen-golf-gti-dx/facts.ts';
 import { distributorDrive } from '../../../src/machines/volkswagen-golf-gti-dx/layout.ts';
 import type { PartId } from '../../../src/machines/volkswagen-golf-gti-dx/parts.ts';
-import { HEAD_BACK, PLENUM } from '../../../src/machines/volkswagen-golf-gti-dx/passages.ts';
+import { HEAD_BACK, OUTLET, PLENUM } from '../../../src/machines/volkswagen-golf-gti-dx/passages.ts';
 import { pose } from '../../../src/machines/volkswagen-golf-gti-dx/pose.ts';
 import { shapes } from '../../../src/machines/volkswagen-golf-gti-dx/shapes/index.ts';
-import { boxBetween, union, type Solid } from '../../../src/modelling/solid.ts';
+import { boxBetween, cylinderY, union, type Solid } from '../../../src/modelling/solid.ts';
 import { toMatrix } from '../../../src/viewer/placement.ts';
 
 /** Grams per cubic centimetre. */
@@ -65,17 +65,32 @@ test('the intermediate shaft slides into the block through its own bearing', () 
   expect(radius + toothHeight).toBeLessThan(20);
 });
 
-test('the intake manifold does not leak: plugged, its inside is cut off from the outside', () => {
-  const plugged = union(
-    shapes['intake-manifold'](),
-    boxBetween([-250, 200, HEAD_BACK - 1], [250, 330, HEAD_BACK + 20]),
-    boxBetween([PLENUM.to + 7, 380, -200], [PLENUM.to + 20, 500, -20]),
-  );
-  const around = boxBetween([-300, 150, -300], [300, 550, 0]);
+/** The air outside a plugged part, then the air caught inside it. Any other pocket would come third. */
+function airAround(plugged: Solid): (number | undefined)[] {
+  const around = boxBetween([-300, 100, -400], [300, 550, 0]);
+  return around.subtract(plugged).decompose().map((air) => air.volume()).sort((a, b) => b - a);
+}
 
-  const [outside, inside] = around.subtract(plugged).decompose().map((air) => air.volume()).sort((a, b) => b - a);
+const headFacePlug = boxBetween([-250, 200, HEAD_BACK - 1], [250, 360, HEAD_BACK + 20]);
+
+test('the intake manifold does not leak: plugged, its inside is cut off from the outside', () => {
+  const throttlePlug = boxBetween([PLENUM.to + 7, 380, -200], [PLENUM.to + 20, 500, -20]);
+
+  const [outside, inside] = airAround(union(shapes['intake-manifold'](), headFacePlug, throttlePlug));
 
   // The chamber alone, 38 mm in radius less its wall, over 180 mm
   expect(inside).toBeGreaterThan(Math.PI * 34 ** 2 * 180);
+  expect(outside).toBeGreaterThan(inside ?? Infinity);
+});
+
+test('the exhaust manifold does not leak: plugged, its inside is cut off from the outside', () => {
+  const outletPlug = cylinderY(100, -1, 10)
+    .rotate([180 + OUTLET.lean, 0, 0])
+    .translate([0, OUTLET.y, OUTLET.z]);
+
+  const [outside, inside] = airAround(union(shapes['exhaust-manifold'](), headFacePlug, outletPlug));
+
+  // Four arms of at least 100 mm, as wide as the narrow side of a port
+  expect(inside).toBeGreaterThan(4 * Math.PI * 13 ** 2 * 100);
   expect(outside).toBeGreaterThan(inside ?? Infinity);
 });

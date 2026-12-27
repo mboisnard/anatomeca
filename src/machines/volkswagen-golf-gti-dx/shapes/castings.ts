@@ -31,7 +31,7 @@ import {
   valvePosition,
 } from '../layout.ts';
 import { VALVE_KINDS, type ValveKind } from '../motion.ts';
-import { HEAD_BACK, PORT_HEIGHT } from '../passages.ts';
+import { HEAD_BACK, portCenter } from '../passages.ts';
 import { leaned } from './ignition.ts';
 
 /** Outlines come from the photos of the FIA form: only the dimensions read from `facts` are documented. */
@@ -170,9 +170,9 @@ export function port(kind: ValveKind, cylinder: number, from: number, to: number
   const [width, height] = kind === 'inlet'
     ? [facts.inletPortWidth.value, facts.inletPortHeight.value]
     : [facts.exhaustPortWidth.value, facts.exhaustPortHeight.value];
-  const x = valvePosition(kind, cylinder);
+  const { x, y } = portCenter(kind, cylinder);
   const straight = (height - width) / 2;
-  return hull(...[-straight, straight].map((up) => cylinderZ(width / 2, from, to, { x, y: PORT_HEIGHT + up })));
+  return hull(...[-straight, straight].map((up) => cylinderZ(width / 2, from, to, { x, y: y + up })));
 }
 
 /** The thread of the spark plug, and the well that lets the wrench in. */
@@ -185,14 +185,16 @@ function plugHole(cylinder: number): Solid {
 
 export function cylinderHead(): Solid {
   const base = camshaftHeight - headFace;
-  const ports = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.map((kind) => valvePosition(kind, cylinder)))
-    .map((x) => barSkin([x, headFace + 60, -12], [x, headFace + 34, -74], 21));
+  const ports = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.map((kind) => {
+    const { x, y } = portCenter(kind, cylinder);
+    return barSkin([valvePosition(kind, cylinder), headFace + 48, -12], [x, y, -74], 21);
+  }));
   const skin = blend(
     10,
     boxSkin([0, headFace + 24, 0], [ROUGH, 26, 72], 5),
     boxSkin([0, headFace + 72, 6], [ROUGH, 50, 54], 6),
     boxSkin([0, headFace + base - 12, 0], [ROUGH, 14, 56], 4),
-    boxSkin([0, headFace + 36, -76], [ROUGH, 22, 6], 3),
+    boxSkin([0, headFace + 58, -76], [ROUGH, 40, 6], 3),
     // The columns at the front, between the spark plugs
     ...[-78, 0, 78].map((x) => barSkin([x, headFace + 40, 58], [x, headFace + 86, 58], 13)),
     ...ports,
