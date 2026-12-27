@@ -1,4 +1,6 @@
+import { rod } from '../../../modelling/connecting-rod.ts';
 import { gear } from '../../../modelling/gear.ts';
+import { hollowPin, ringedPiston, ringSet } from '../../../modelling/piston.ts';
 import {
   boxBetween,
   coneX,
@@ -6,7 +8,6 @@ import {
   cylinderY,
   hull,
   turnedX,
-  turnedY,
   union,
   type Solid,
 } from '../../../modelling/solid.ts';
@@ -17,8 +18,6 @@ import { cylinderPosition, CYLINDERS } from '../layout.ts';
 const CRANK_RADIUS = facts.stroke.value / 2;
 const MAIN_RADIUS = facts.mainJournalDiameter.value / 2;
 const ROD_JOURNAL_RADIUS = facts.rodJournalDiameter.value / 2;
-const PIN_RADIUS = facts.pistonPinDiameter.value / 2;
-const PISTON_RADIUS = facts.pistonDiameter.value / 2;
 const CROWN = facts.compressionHeight.value;
 const SPACING = facts.boreSpacing.value;
 
@@ -85,95 +84,42 @@ function around(count: number, radius: number): { y: number; z: number }[] {
   });
 }
 
-/** Upright, with the centre of the big end at the origin. */
 export function connectingRod(): Solid {
-  const length = facts.rodLength.value;
-  const bigEnd = facts.rodBigEndBore.value / 2;
-  const bosses = [-1, 1].map((side) => boxBetween([-9, -21, side * 31 - 6], [9, 19, side * 31 + 6]));
-  const beam = hull(
-    boxBetween([-7, 26, -14], [7, 28, 14]),
-    boxBetween([-7, length - 14, -9], [7, length - 12, 9]),
-  );
-  const recess = hull(
-    boxBetween([2, 36, -9.5], [9, 38, 9.5]),
-    boxBetween([2, length - 24, -5.5], [9, length - 22, 5.5]),
-  );
-  const ends = [cylinderX(bigEnd + 4.5, -12.5, 12.5), cylinderX(14.5, -12.5, 12.5, { y: length })];
-  const body = union(...ends, ...bosses, beam);
-  const bolts = [-1, 1].map((side) => cylinderY(4.5, -27, 23, { z: side * 32 }));
-  const split = boxBetween([-20, -0.4, -60], [20, 0.4, 60]);
-
-  return union(body.subtract(union(recess, recess.mirror([1, 0, 0]), split)), ...bolts)
-    .subtract(cylinderX(ROD_JOURNAL_RADIUS + 0.1, -20, 20))
-    .subtract(cylinderX(PIN_RADIUS, -20, 20, { y: length }));
+  return rod({
+    length: facts.rodLength.value,
+    width: 25,
+    bigEndDiameter: facts.rodBigEndBore.value,
+    journalDiameter: facts.rodJournalDiameter.value,
+    pinDiameter: facts.pistonPinDiameter.value,
+  });
 }
 
-const RING_GROOVES = [
+const RINGS = [
   { top: CROWN - 6, height: 1.6 },
   { top: CROWN - 11.5, height: 1.8 },
   { top: CROWN - 17, height: 4 },
 ] as const;
-const GROOVE_DEPTH = 3.8;
-
-const SKIRT_END = -29;
 /** A bowl of the volume declared to the FIA, 11 cm³. */
 const BOWL_RADIUS = 27;
 const BOWL_DEPTH = 11_000 / (Math.PI * BOWL_RADIUS ** 2);
 
-/** The pin is at the origin, the crown at the top. */
 export function piston(): Solid {
-  const outside = turnedY([
-    [0, SKIRT_END],
-    [PISTON_RADIUS, SKIRT_END],
-    [PISTON_RADIUS, CROWN - 1],
-    [PISTON_RADIUS - 1, CROWN],
-    [0, CROWN],
-  ]);
-  const inside = turnedY([
-    [0, SKIRT_END - 1],
-    [PISTON_RADIUS - 4.5, SKIRT_END - 1],
-    [PISTON_RADIUS - 7.5, 8],
-    [PISTON_RADIUS - 13, CROWN - 14],
-    [0, CROWN - 14],
-  ]);
-  const grooves = RING_GROOVES.map(({ top, height }) => (
-    ring(PISTON_RADIUS + 1, PISTON_RADIUS - GROOVE_DEPTH, top - height, top)));
-  const flats = [-1, 1].map((side) => (
-    boxBetween([side * 48 - 11, SKIRT_END - 1, -24], [side * 48 + 11, 12, 24])));
-
-  return union(outside.subtract(inside), pinBosses()).subtract(union(
-    cylinderX(PIN_RADIUS, -60, 60),
-    cylinderY(BOWL_RADIUS, CROWN - BOWL_DEPTH, CROWN + 1),
-    ...grooves,
-    ...flats,
-  ));
+  return ringedPiston({
+    diameter: facts.pistonDiameter.value,
+    crown: CROWN,
+    skirt: 29,
+    pinDiameter: facts.pistonPinDiameter.value,
+    rings: RINGS,
+    hollow: cylinderY(BOWL_RADIUS, CROWN - BOWL_DEPTH, CROWN + 1),
+  });
 }
 
-/** What holds the pin inside the piston. */
-function pinBosses(): Solid {
-  const bosses = [-1, 1].flatMap((side) => [
-    cylinderX(15, side * 25 - 11, side * 25 + 11),
-    boxBetween([side * 24 - 8, 0, -15], [side * 24 + 8, CROWN - 10, 15]),
-  ]);
-  return union(...bosses).intersect(cylinderY(PISTON_RADIUS - 2, SKIRT_END, CROWN - 2));
-}
-
-function ring(outer: number, inner: number, from: number, to: number): Solid {
-  return turnedY([[inner, from], [outer, from], [outer, to], [inner, to]]);
-}
-
-/** The three rings of one piston, their gaps 120° apart. */
 export function pistonRings(): Solid {
-  const bore = facts.bore.value / 2 - 0.1;
-  return union(...RING_GROOVES.map(({ top, height }, i) => (
-    ring(bore, bore - 3.4, top - height + 0.15, top - 0.15)
-      .subtract(boxBetween([bore - 6, top - 9, -0.5], [bore + 2, top + 2, 0.5]))
-      .rotate([0, i * 120 + 40, 0]))));
+  return ringSet(facts.bore.value, RINGS);
 }
 
 export function pistonPin(): Solid {
-  const half = facts.pistonPinLength.value / 2;
-  return cylinderX(PIN_RADIUS - 0.05, -half, half).subtract(cylinderX(6.5, -half - 1, half + 1));
+  return hollowPin(facts.pistonPinDiameter.value, facts.pistonPinLength.value);
 }
 
 /** The five caps that hold the crankshaft in the block. */
