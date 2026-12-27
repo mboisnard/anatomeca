@@ -33,6 +33,14 @@ import {
 import { VALVE_KINDS, type ValveKind } from '../motion.ts';
 import { HEAD_BACK, portCenter } from '../passages.ts';
 import { leaned, SHANK } from './ignition.ts';
+import {
+  blockOilBosses,
+  blockOilDrillings,
+  drainHoles,
+  headOilBosses,
+  headOilDrillings,
+  riserHole,
+} from './oil-drillings.ts';
 import { SHAFT_JOURNAL } from './timing.ts';
 
 /** Outlines come from the photos of the FIA form: only the dimensions read from `facts` are documented. */
@@ -74,6 +82,7 @@ export function block(): Solid {
     boxSkin([ROUGH, 62, 0], [6, 122, 106], 4),
     barSkin([-160, SHAFT_Y, SHAFT_Z], [165, SHAFT_Y, SHAFT_Z], 27),
     barSkin(onDistributor([0, -5, 0]), onDistributor([0, 60, 0]), 25),
+    ...blockOilBosses(ROUGH),
     // Where the flange of the oil filter is bolted
     boxSkin([oilFilter[0], 122, PLATE.face - 20], [26, 24, 20], 8),
     boxSkin([PLATE.x, PLATE.y, PLATE.face - 20], [36, 34, 20], 8),
@@ -114,6 +123,7 @@ export function block(): Solid {
     // Room for the bearing caps under the crankshaft
     boxBetween([-300, -200, -51], [300, 0, 51]),
     ...coolantPassages(deckHeight - 25, deckHeight + 5),
+    ...blockOilDrillings(),
   );
   return union(rough.subtract(milled).subtract(cast), ...blockFittings());
 }
@@ -153,13 +163,17 @@ function squareEnds(): Solid[] {
     .map((x) => boxBetween([x - 20, -200, -200], [x + 20, 500, 200]));
 }
 
+/** Two slots at the front leave their place to the passages of the oil, as on photo F. */
 function coolantPassages(from: number, to: number): Solid[] {
-  return CYLINDERS.flatMap((cylinder) => [-1, 1].flatMap((side) => [-1, 1].map((depth) => {
+  const slots = CYLINDERS.flatMap((cylinder) => [-1, 1].flatMap((side) => [-1, 1].map((depth) => (
+    { cylinder, side, depth }))));
+  return slots.filter(({ cylinder, side, depth }) => (
+    depth < 0 || side > 0 || cylinder % 2 !== 0)).map(({ cylinder, side, depth }) => {
     const x = cylinderPosition(cylinder);
     // Each slot follows the bore: it is further from the middle where it is nearer to the axis of the cylinder
     return hull(...[[14, 48.5], [28, 42.5]].map(([across = 0, z = 0]) => (
       cylinderY(2.8, from, to, { x: x + side * across, z: depth * z }))));
-  })));
+  });
 }
 
 /** An oval chamber, as on the photo of the bare head. */
@@ -203,8 +217,9 @@ export function cylinderHead(): Solid {
     boxSkin([0, headFace + 72, 6], [ROUGH, 50, 54], 6),
     boxSkin([0, headFace + base - 12, 0], [ROUGH, 14, 56], 4),
     boxSkin([0, headFace + 58, HEAD_BACK + 5], [ROUGH, 40, 6], 3),
-    // The columns at the front, between the spark plugs
-    ...[-78, 0, 78].map((x) => barSkin([x, headFace + 40, 50], [x, headFace + 86, 50], 13)),
+    // The columns between the spark plugs: at the front, two of them bring the oil back
+    barSkin([78, headFace + 40, 50], [78, headFace + 86, 50], 13),
+    ...headOilBosses(),
     ...ports,
   );
   const valves = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.flatMap((kind) => {
@@ -232,6 +247,7 @@ export function cylinderHead(): Solid {
     cylinderX(facts.camJournalDiameter.value / 2 + 0.4, -300, 190, { y: camshaftHeight }),
     ...HEAD_BOLTS.flatMap((at) => [cylinderY(5.5, 0, 500, at), cylinderY(11, headFace + 50, 500, at)]),
     ...coolantPassages(headFace - 1, headFace + 14),
+    ...headOilDrillings(),
   ));
   // Room at the front for the caps of the spark plugs
   const wells = CYLINDERS.map((cylinder) => (
@@ -245,11 +261,14 @@ export function cylinderHead(): Solid {
 }
 
 export function headGasket(): Solid {
-  const outline = roundedPlate(headFace - deckHeight);
+  const thickness = headFace - deckHeight;
+  const outline = union(roundedPlate(thickness), ...drainHoles(0, thickness, 3));
   return outline.subtract(union(
     ...CYLINDERS.map((cylinder) => cylinderY(BORE_RADIUS + 1, -5, 5, { x: cylinderPosition(cylinder) })),
     ...HEAD_BOLTS.map(({ x, z }) => cylinderY(6, -5, 5, { x, z })),
     ...coolantPassages(-5, 5),
+    ...drainHoles(-5, 5),
+    riserHole(-5, 5),
   )).translate([0, deckHeight, 0]);
 }
 

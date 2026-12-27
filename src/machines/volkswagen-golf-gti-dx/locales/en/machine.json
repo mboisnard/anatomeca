@@ -1,9 +1,10 @@
 {
   "principle": "Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.",
   "limits": [
-    "The injectors, the exhaust pipe, the starter and the oil pump are not drawn yet.",
+    "The injectors, the exhaust pipe and the starter are not drawn yet. The oil pump is left out: we found no document that gives its shape. The oil radiator, in front of the engine, is not drawn either, and no document found says where it joins the circuit.",
     "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value without a mark is published. One marked “estimated” is not proven for this engine: the sources of its part say why.",
     "The path of the air and the gases in the pipes and the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves.",
+    "The way of the oil is the one Volkswagen describes for the 1.5 litre diesel of the same family. Its order is documented. The place of most passages, and the size, spacing and speed of the drops, are estimated.",
     "The cut view opens the parts as they are drawn here. The passages of the coolant and of the oil are simplified, so their outline proves nothing."
   ],
   "drive": "Crankshaft angle",
@@ -36,6 +37,12 @@
         "name": "Exhaust",
         "text": "The exhaust valve is open. The piston goes back up and pushes the burnt gases out."
       }
+    }
+  },
+  "chapters": {
+    "oil": {
+      "title": "Follow the oil",
+      "note": "The report describes the 1.5 litre diesel, which Volkswagen derived from a petrol engine of this family. No document found describes the oil circuit of this very engine."
     }
   },
   "story": {
@@ -86,18 +93,40 @@
     "flywheel": {
       "title": "Between two pushes",
       "text": "The pushes come in jolts. The heavy [flywheel](flywheel) at the end of the [crankshaft](crankshaft) takes in part of each one, then gives it back: the rotation becomes smooth."
+    },
+    "oil-pump": {
+      "title": "The oil starts at the bottom",
+      "question": "The oil waits in the sump, under everything else. Which part turns the pump that lifts it?",
+      "text": "The [rotor](distributor-rotor) of the distributor: its shaft also turns the pump, down in the [sump](oil-sump). The pump is not drawn: no document we found gives its shape. The circuit is that of a sister engine, the 1.5 diesel."
+    },
+    "oil-filter": {
+      "title": "First, the filter",
+      "text": "The pump pushes the oil through the [filter](oil-filter). It comes in around the pleated paper, goes through it, and leaves its dirt there. Clean, it comes out through the middle."
+    },
+    "oil-crankshaft": {
+      "title": "To the crankshaft",
+      "text": "A long gallery runs along the [block](block). From there, five bores feed the bearings of the [crankshaft](crankshaft). The crankshaft is drilled too: the oil goes on inside it, up to the [connecting rods](connecting-rod)."
+    },
+    "oil-camshaft": {
+      "title": "Up to the camshaft",
+      "text": "A single bore climbs through the [head gasket](head-gasket). In the head, a second gallery feeds the bearings of the [camshaft](camshaft). The oil that splashes out of them wets the lobes, the [tappets](tappet) and the valves."
+    },
+    "oil-return": {
+      "title": "And back down",
+      "question": "The oil has reached the very top. Which way does it go back to the sump?",
+      "text": "It drops through three large holes that cross the [head](cylinder-head) and the [block](block), and ends in the [sump](oil-sump). The pump takes it up again: the same oil goes round as long as the engine turns."
     }
   },
   "parts": {
     "block": {
       "name": "Cylinder block",
       "role": "The foundation of the engine. It holds the four cylinders, carries the crankshaft, and lets coolant and oil flow through passages cast into it.",
-      "simplification": "The outer shape is read on photos. The internal coolant and oil passages are not drawn."
+      "simplification": "The outer shape is read on photos. The oil gallery, the bores of the bearings and those of the filter are measured on drawings of the related 1.5 litre diesel engine. The rest of the way from the pump to the filter, and the returns, are estimated. The coolant passages are not drawn."
     },
     "crankshaft": {
       "name": "Crankshaft",
       "role": "It turns the up-and-down motion of the pistons into rotation. Its counterweights, opposite each rod journal, balance the moving masses.",
-      "simplification": "The shape of the counterweights is estimated and the oil holes are not drawn."
+      "simplification": "The shape of the counterweights is estimated. The oil holes follow the general principle, and lean as on a drawing of the related 1.5 litre diesel engine: which bearing feeds which rod is not documented."
     },
     "main-bearing-caps": {
       "name": "Main bearing caps",
@@ -139,17 +168,17 @@
     "oil-sump": {
       "name": "Oil sump",
       "role": "This tray closes the bottom of the engine and stores its oil.",
-      "simplification": "Its shape is read on photos. The oil pump is not drawn yet."
+      "simplification": "Its shape is read on photos. The oil pump and its strainer are not drawn: no document we found gives their shape."
     },
     "head-gasket": {
       "name": "Head gasket",
       "role": "Clamped between the block and the head, it holds the pressure of the combustion. Its holes let coolant and oil pass from one to the other.",
-      "simplification": "The coolant holes are read on a photo of the bare head. The smaller oil holes are not drawn."
+      "simplification": "The holes are read on a photo of the bare head. It shows four large ones for three returns of the oil: which three is our guess, and so is the small hole that feeds the head."
     },
     "cylinder-head": {
       "name": "Cylinder head",
       "role": "It closes the top of the cylinders and forms the combustion chamber. It carries the valves, the spark plugs and the camshaft.",
-      "simplification": "The outside, its depth and the outline of the chambers are read on photos. The air and coolant passages are simplified."
+      "simplification": "The outside, its depth and the outline of the chambers are read on photos. The air and coolant passages are simplified. The oil gallery is a bore seen on a drawing of the related 1.5 litre diesel engine, which does not name it. The bores that lead to it take the shortest way."
     },
     "camshaft": {
       "name": "Camshaft",
@@ -235,7 +264,7 @@
     "intermediate-shaft": {
       "name": "Intermediate shaft",
       "role": "Driven by the belt, it turns the distributor, which in turn drives the oil pump.",
-      "simplification": "Its place, its bearings and the place of its gear are measured on drawings by Volkswagen of the related 1.5 litre diesel engine. The teeth that turn the distributor are helical, as the workshop manual says, but their number is estimated. The oil pump is not drawn yet."
+      "simplification": "Its place, its bearings and the place of its gear are measured on drawings by Volkswagen of the related 1.5 litre diesel engine. The teeth that turn the distributor are helical, as the workshop manual says, but their number is estimated. The oil pump is not drawn."
     },
     "tensioner": {
       "name": "Belt tensioner",
@@ -277,7 +306,7 @@
     "oil-filter": {
       "name": "Oil filter",
       "role": "It holds back most of the impurities that the oil has picked up in the engine. It is a sealed can: it is unscrewed to be replaced.",
-      "simplification": "Its outline and that of its flange are read on photos. The filter element is not drawn."
+      "simplification": "Its outline and that of its flange are read on photos. The inside follows the common design that the manual describes: the number of pleats is estimated."
     }
   },
   "facts": {
