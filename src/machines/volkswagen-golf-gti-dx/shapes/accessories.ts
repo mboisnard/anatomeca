@@ -2,15 +2,19 @@ import { finish } from '../../../modelling/finish.ts';
 import {
   boxBetween,
   cylinderX,
+  drilled,
   hull,
   turnedX,
   union,
   type ProfilePoint,
   type Solid,
 } from '../../../modelling/solid.ts';
+import { PUMP_PIPES, pumpOutlet } from '../coolant-ways.ts';
 import { facts } from '../facts.ts';
 import { alternator, coolantPump, vBeltPlane } from '../layout.ts';
 import { COOLANT_PUMP_PAD } from './castings.ts';
+import { PIPE } from './coolant-spaces.ts';
+import { drill } from './oil-drillings.ts';
 
 /**
  * What the V-belt drives. Each part is drawn around its own axis, with the middle of the belt at x = 0. Outlines come
@@ -111,6 +115,7 @@ export function coolantPumpImpeller(): Solid {
 /** The housing, bolted to the front of the block, and the arm that carries the alternator. */
 export function coolantPumpHousing(): Solid {
   const { wall, back, bore } = PUMP;
+  const { bypass, radiator } = PUMP_PIPES;
   const lugs = around(6).map((angle) => (
     cylinderX(7, wall - 2, wall + 9, { y: 47 }).rotate([angle + 30, 0, 0])));
   const outside = union(
@@ -118,9 +123,10 @@ export function coolantPumpHousing(): Solid {
     cylinderX(47, wall, wall + 9),
     ...lugs,
     cylinderX(44, wall + 9, back),
-    hull(cylinderX(28, back - 2, back + 24), cylinderX(20, back + 4, back + 30, { y: -28, z: 4 })),
-    cylinderX(17, back + 28, back + 66, { y: -28, z: 4 }),
-    cylinderX(10, back + 20, back + 60, { y: 14, z: 4 }),
+    hull(cylinderX(28, back - 2, back + 24), cylinderX(20, back + 4, back + 30, radiator)),
+    cylinderX(17, back + 28, radiator.end, radiator),
+    cylinderX(PIPE, back + 20, bypass.end, bypass),
+    drilled(pumpOutlet.through, pumpOutlet.radius + 5),
     boxBetween([wall + 7, -32, -PUMP_FACE], [back + 20, 26, -20]),
     alternatorArm(),
   );
@@ -130,9 +136,10 @@ export function coolantPumpHousing(): Solid {
       cylinderX(12, -20, wall - 8),
       cylinderX(39, wall + 5, back - 4),
       cylinderX(20, back - 5, back + 20),
-      hull(cylinderX(17, back + 6, back + 20), cylinderX(14, back + 6, back + 26, { y: -28, z: 4 })),
-      cylinderX(14, back + 20, back + 70, { y: -28, z: 4 }),
-      cylinderX(7, back + 10, back + 70, { y: 14, z: 4 }),
+      hull(cylinderX(17, back + 6, back + 20), cylinderX(14, back + 6, back + 26, radiator)),
+      cylinderX(14, back + 20, radiator.end + 1, radiator),
+      cylinderX(7, back + 10, bypass.end + 1, bypass),
+      drill(pumpOutlet),
       boxBetween([-100, -200, -200], [300, 300, -PUMP_FACE]),
     ))
     .translate([...coolantPump]);

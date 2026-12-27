@@ -1,7 +1,8 @@
 import { toRadians } from '../../core/angle.ts';
 import type { Look, Story } from '../../core/story.ts';
 import { cite } from '../../sources.ts';
-import { cylinderPosition, deckHeight, oilFilter } from './layout.ts';
+import { aroundCylinders, largeCircuit, smallCircuit, throughHead, throughPump } from './coolant.ts';
+import { coolantPump, cylinderPosition, deckHeight, oilFilter } from './layout.ts';
 import { intoPump, throughFilter, toCamshaft, toCrankshaft, wholeLoop } from './oil.ts';
 import type { PartId } from './parts.ts';
 
@@ -142,5 +143,58 @@ export const story: Story<PartId> = [
     parts: [...VALVE_GEAR, 'connecting-rod', 'piston', 'intermediate-shaft', 'distributor-rotor'],
     flows: wholeLoop,
     citations: [cite('vw-diesel-data-base', 'p. 211')],
+  },
+  {
+    id: 'coolant-pump',
+    chapter: 'coolant',
+    span: degrees(0, 720),
+    parts: ['crankshaft-pulley', 'v-belt', 'coolant-pump-impeller', 'timing-belt', 'crankshaft-sprocket'],
+    flows: throughPump,
+    answers: ['v-belt'],
+    look: { center: [coolantPump[0] + 60, 45, 90], radius: 165, from: [0.75, 0.3, 1] },
+    citations: [cite('vw-diesel-data-base', 'p. 211'), cite('us-army-tm-9-8000', 'p. 9-4')],
+  },
+  {
+    id: 'coolant-block',
+    chapter: 'coolant',
+    span: degrees(0, 720),
+    parts: ['piston', 'connecting-rod', 'inlet-valve', 'exhaust-valve'],
+    flows: [...throughPump, ...aroundCylinders, ...throughHead],
+    look: { center: [0, deckHeight - 20, 10], radius: 215, from: [-0.35, 0.45, 1] },
+    citations: [cite('vw-diesel-data-base', 'p. 185, 186 and 212'), cite('us-army-tm-9-8000', 'p. 9-1 and 9-2')],
+  },
+  {
+    id: 'coolant-cold',
+    chapter: 'coolant',
+    span: degrees(0, 720),
+    parts: ['v-belt', 'coolant-pump-impeller', 'piston'],
+    flows: smallCircuit,
+    look: { center: [-45, 130, 60], radius: 240, from: [0.25, 0.25, 1] },
+    citations: [
+      cite('vw-diesel-data-base', 'p. 211 and 212'),
+      cite('us-army-tm-9-8000', 'p. 9-6'),
+      cite('fia-a-5096', 'photo D'),
+    ],
+  },
+  {
+    id: 'coolant-warm',
+    chapter: 'coolant',
+    span: degrees(0, 720),
+    parts: ['v-belt', 'coolant-pump-impeller', 'piston'],
+    flows: largeCircuit,
+    look: { center: [-30, 115, 120], radius: 260, from: [1, 0.3, 0.55] },
+    citations: [cite('vw-diesel-data-base', 'p. 211 and 212')],
+  },
+  {
+    id: 'coolant-thermostat',
+    chapter: 'coolant',
+    span: degrees(0, 720),
+    parts: ['v-belt', 'coolant-pump-impeller', 'piston'],
+    flows: largeCircuit,
+    citations: [
+      cite('vw-diesel-data-base', 'p. 211'),
+      cite('vw-classic-parts-coolant-pump', 'items 11 and (11)'),
+      cite('vw-golf-manual', 'Thermostat'),
+    ],
   },
 ];

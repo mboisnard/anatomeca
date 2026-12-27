@@ -302,9 +302,17 @@ The bypass keeps coolant moving in the block when the thermostat is shut: genera
 |---|---|---|---|
 | 80 °C | 86 °C | 1.5 L diesel, 1979 | S8 p. 211 |
 | ≈ 85 °C | ≈ 105 °C | Golf Mk1 injection engines | S4, no link |
-| 80 °C or 87 °C | 91 °C or 102 °C | Parts 056 121 113 A and 068 121 113 H; the second is listed for diesels | S10 121-001 |
+| 80 °C or 87 °C | 91 °C or 102 °C | Parts 056 121 113 A and 068 121 113 H; the first is listed for diesel and industrial engines, the second for the diesels CR, JK and CY | S10 121-001 |
 
 None that can be linked names the DX. The animation can show the switch from one circuit to the other. If it prints a temperature, it must name the engine it comes from.
+
+**Coolant spaces**, measured on both sections of S8 at the scale of the stroke, so an estimate for the DX:
+
+- Jacket of the block, p. 185: about 8 mm wide, from 5 to 7 mm outside the bore, closed just under the gasket. It goes down to about 78 mm above the crankshaft at the back, and 139 mm at the front, above the main oil gallery. The outer wall ends about 60 mm from the axis of the cylinders.
+- P. 186 also draws a narrow space between two cylinders. The bores of the DX are 4.5 mm wider for the same spacing: whether it keeps this space is not documented, so the model leaves the metal there.
+- Opening at the front of the block, p. 186: about 41 × 42 mm, centred 146 mm before the middle of the engine and 124 mm above the crankshaft, with a bolt on each side. The drawing does not name it. It is where the pump of photo D is bolted: our reading.
+- Head, p. 186: the coolant surrounds the guides of the valves, from about 14 to 62 mm above the gasket.
+- Flange and bypass hose of the DX, S1 p. 11, photo D, at the scale of the spark plugs: the flange is between the third and the fourth plug, about 50 mm above the gasket. The hose, about 30 mm wide, leaves it towards the belt, goes down beside the alternator and ends at the pump.
 
 Shape: S10 board 121-001 shows the pump apart, with housing, pulley, thermostat and cover. S1 p. 11, photo D shows it on the DX, with the thermostat housing low and the bypass hose.
 

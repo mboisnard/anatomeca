@@ -22,6 +22,8 @@ export const cut: Cut<PartId> = {
     'alternator-rotor',
     'coolant-pump',
     'coolant-pump-impeller',
+    'coolant-outlet',
+    'bypass-hose',
     'v-belt',
   ],
 };

@@ -5,6 +5,7 @@
     "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur sans mention est publiée. Une valeur marquée « estimé » n’est pas prouvée pour ce moteur : les sources de sa pièce disent pourquoi.",
     "Le trajet de l’air et des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes.",
     "Le trajet de l’huile est celui que Volkswagen décrit pour le diesel 1.5 de la même famille. Son ordre est documenté. La place de la plupart des passages, la taille, l’écart et la vitesse des gouttes sont estimés.",
+    "Le trajet de l’eau est lui aussi celui que Volkswagen décrit pour ce diesel. Le thermostat, le radiateur, ses durites, le chauffage et le vase d’expansion ne sont pas dessinés. Dans la voiture, le thermostat s’ouvre peu à peu\u00a0: ici, un circuit remplace l’autre d’un coup.",
     "La vue en coupe ouvre les pièces telles qu’elles sont dessinées ici. Les passages de l’eau et de l’huile sont simplifiés : leur contour ne prouve rien."
   ],
   "drive": "Angle du vilebrequin",
@@ -43,6 +44,10 @@
     "oil": {
       "title": "Suivre l’huile",
       "note": "Le rapport décrit le diesel 1.5, que Volkswagen a tiré d’un moteur à essence de cette famille. Aucun document trouvé ne décrit le circuit d’huile de ce moteur précis."
+    },
+    "coolant": {
+      "title": "Suivre l’eau",
+      "note": "Le rapport décrit le circuit du diesel 1.5 de cette famille. La bride et la durite sont lues sur une photo de ce moteur précis. Les deux pièces du catalogue y sont données pour des diesels."
     }
   },
   "story": {
@@ -115,13 +120,36 @@
       "title": "Et elle redescend",
       "question": "L’huile est arrivée tout en haut. Par où retourne-t-elle au carter\u00a0?",
       "text": "Elle tombe par trois grands trous qui traversent la [culasse](cylinder-head) et le [bloc](block), et finit dans le [carter](oil-sump). La pompe la reprend\u00a0: la même huile tourne tant que le moteur tourne."
+    },
+    "coolant-pump": {
+      "title": "La pompe la met en mouvement",
+      "question": "Deux courroies tournent sur ce moteur. Laquelle entraîne la pompe à eau\u00a0?",
+      "text": "La [courroie trapézoïdale](v-belt), celle qui n’a pas de dents. Elle fait tourner la [turbine](coolant-pump-impeller), dont les pales chassent l’eau dans le [bloc](block). Le circuit est celui d’un moteur frère, le diesel 1.5."
+    },
+    "coolant-block": {
+      "title": "Autour des cylindres",
+      "text": "Le [bloc](block) est creux autour de ses quatre cylindres. L’eau y circule, contre leurs parois, et emporte leur chaleur. Elle monte ensuite à travers le [joint de culasse](head-gasket) et refroidit la [culasse](cylinder-head)."
+    },
+    "coolant-cold": {
+      "title": "À froid\u00a0: le petit circuit",
+      "question": "Le moteur vient de démarrer et doit chauffer vite. Son eau va-t-elle au radiateur\u00a0?",
+      "text": "Pas encore. Un thermostat, dans la [pompe](coolant-pump), garde fermé le chemin du radiateur. L’eau sort de la culasse par cette [bride](coolant-outlet) et revient tout droit à la pompe, par la [durite](bypass-hose)."
+    },
+    "coolant-warm": {
+      "title": "À chaud\u00a0: le grand circuit",
+      "text": "Le thermostat s’est ouvert. L’eau quitte la [bride](coolant-outlet) vers le radiateur, y refroidit, et revient par le tuyau du bas de la [pompe](coolant-pump). Le radiateur, devant le moteur, n’est pas dessiné."
+    },
+    "coolant-thermostat": {
+      "title": "Chaud, c’est combien\u00a0?",
+      "question": "À quelle température le thermostat commence-t-il à s’ouvrir\u00a0?",
+      "text": "Les documents ne sont pas d’accord\u00a0: 80\u00a0°C sur le diesel frère, 80 ou 87\u00a0°C pour deux pièces vendues pour des diesels, environ 85\u00a0°C dans le manuel d’atelier des Golf à injection. Aucun de ceux que nous avons trouvés ne tranche pour ce moteur."
     }
   },
   "parts": {
     "block": {
       "name": "Bloc-cylindres",
       "role": "C’est la fondation du moteur. Il contient les quatre cylindres, porte le vilebrequin et laisse passer l’eau et l’huile dans des conduits venus de fonderie.",
-      "simplification": "Le contour extérieur est lu sur des photos. La galerie d’huile, les perçages des paliers et ceux du filtre sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Le reste du trajet de la pompe au filtre et les retours sont estimés. Les conduits d’eau ne sont pas dessinés."
+      "simplification": "Le contour extérieur est lu sur des photos. La galerie d’huile, les perçages des paliers et ceux du filtre sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Le reste du trajet de la pompe au filtre et les retours sont estimés. L’espace de l’eau est mesuré sur les mêmes dessins. Son bord inférieur, ses extrémités et l’arrivée depuis la pompe sont simplifiés."
     },
     "crankshaft": {
       "name": "Vilebrequin",
@@ -178,7 +206,7 @@
     "cylinder-head": {
       "name": "Culasse",
       "role": "Elle ferme le haut des cylindres et forme la chambre de combustion. Elle porte les soupapes, les bougies et l’arbre à cames.",
-      "simplification": "L’extérieur, sa profondeur et le contour des chambres sont lus sur des photos. Les passages d’air et d’eau sont simplifiés. La galerie d’huile est un perçage vu sur un dessin du moteur diesel 1.5 de la même famille, qui ne le nomme pas. Les perçages qui y mènent vont au plus court."
+      "simplification": "L’extérieur, sa profondeur et le contour des chambres sont lus sur des photos. Les passages d’air sont simplifiés. L’espace de l’eau, autour des soupapes, est réduit à un canal et aux perçages qui y mènent. La galerie d’huile est un perçage vu sur un dessin du moteur diesel 1.5 de la même famille, qui ne le nomme pas. Les perçages qui y mènent vont au plus court."
     },
     "camshaft": {
       "name": "Arbre à cames",
@@ -296,12 +324,22 @@
       "name": "Pompe à eau",
       "role": "Elle fait circuler le liquide de refroidissement entre le moteur et le radiateur. Ici, la courroie trapézoïdale l’entraîne, et non la courroie de distribution.",
       "failure": "Une courroie trop tendue surcharge ses paliers et les abîme avant l’heure.",
-      "simplification": "Son contour est lu sur des photos. Le thermostat, les durites et les joints ne sont pas dessinés."
+      "simplification": "Son contour est lu sur des photos. Le passage à l’intérieur du bras qui mène au bloc est estimé. Le thermostat, les durites du radiateur et du chauffage, et les joints ne sont pas dessinés."
     },
     "coolant-pump-impeller": {
       "name": "Turbine de pompe à eau et sa poulie",
       "role": "La poulie, l’arbre et la turbine tournent ensemble. Les pales de la turbine chassent le liquide vers l’extérieur, et le poussent ainsi dans le moteur.",
       "simplification": "La forme de la turbine et le nombre de ses pales sont estimés."
+    },
+    "coolant-outlet": {
+      "name": "Bride de sortie d’eau",
+      "role": "L’eau chaude quitte ici la culasse. Un côté ramène à la pompe, l’autre mène au radiateur.",
+      "simplification": "Sa place et son contour sont lus sur une photo. Son épaisseur est estimée. Ses vis et les sondes de température ne sont pas dessinées."
+    },
+    "bypass-hose": {
+      "name": "Durite de dérivation",
+      "role": "Tant que le thermostat est fermé, l’eau revient par elle à la pompe, sans passer par le radiateur. Elle ne cesse jamais de circuler autour des cylindres.",
+      "simplification": "Son trajet est lu sur une photo prise de face. Son écart au moteur et son diamètre sont estimés."
     },
     "oil-filter": {
       "name": "Filtre à huile",
