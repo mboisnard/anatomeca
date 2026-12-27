@@ -1,3 +1,5 @@
+import type { Placement } from '../machine.ts';
+
 export type Vector2 = readonly [x: number, y: number];
 
 export interface Pulley {
@@ -70,6 +72,35 @@ export function tightenBelt({ pulleysAt, length, slack, tight }: Tightening): { 
     else taut = middle;
   }
   return { offset: taut, belt: beltPath(pulleysAt(taut)) };
+}
+
+/** Where a belt runs on a wheel that it meshes with. */
+export function pitchRadius(teeth: number, pitch: number): number {
+  return (teeth * pitch) / (2 * Math.PI);
+}
+
+/** Angles, from +y towards +x, of the first tooth of a belt on each of its pulleys while the belt has not moved. */
+export function firstTeeth({ at, contacts }: BeltPath, pulleys: readonly Pulley[], pitch: number): number[] {
+  return pulleys.map(({ center: [centerX, centerY] }, i) => {
+    const [x, y] = at(Math.ceil((contacts[i] ?? 0) / pitch) * pitch).position;
+    return Math.atan2(x - centerX, y - centerY);
+  });
+}
+
+interface PlacedBelt {
+  /** Seen from the end of the main axis: z to the right, y up. */
+  path: BeltPath;
+  /** Where the belt is along the main axis. */
+  plane: number;
+  links: number;
+}
+
+/** Where the pieces of a belt are once it has moved. One is drawn going down, its inner side towards the back. */
+export function beltLinks({ path, plane, links }: PlacedBelt, travel: number): Placement[] {
+  return Array.from({ length: links }, (_, link) => {
+    const { position: [z, y], direction } = path.at((link * path.length) / links + travel);
+    return { position: [plane, y, z], rotation: { axis: [1, 0, 0], angle: -direction - Math.PI / 2 } };
+  });
 }
 
 function neighbour<T>(list: readonly T[], index: number): T {

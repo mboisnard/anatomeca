@@ -1,6 +1,6 @@
 import type { Placement, Pose } from '../../core/machine.ts';
-import type { BeltPath } from '../../core/mechanisms/belt.ts';
-import { rodAngle } from '../../core/mechanisms/slider-crank.ts';
+import { beltLinks } from '../../core/mechanisms/belt.ts';
+import { rodPlacement } from '../../core/mechanisms/slider-crank.ts';
 import type { MachineState } from '../../core/state.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facts } from './facts.ts';
@@ -59,7 +59,8 @@ export function pose({ driveAngle }: MachineState): Pose<PartId> {
     'flywheel': crankshaft,
     'crankshaft-pulley': crankshaft,
     'crankshaft-sprocket': turned(driveAngle + toothAngles.crankshaft),
-    'connecting-rod': CYLINDERS.map((cylinder) => connectingRod(cylinder, driveAngle)),
+    'connecting-rod': CYLINDERS.map((cylinder) => (
+      rodPlacement(CRANK, cylinderAngle(cylinder, driveAngle), cylinderPosition(cylinder)))),
     'piston': pistons,
     'piston-rings': pistons,
     'piston-pin': pistons,
@@ -84,17 +85,6 @@ function turned(angle: number, position: Vector = [0, 0, 0]): Placement {
   return { position, rotation: { axis: MAIN_AXIS, angle } };
 }
 
-/** The big end follows the rod journal, and the rod leans so that its other end stays above the crankshaft. */
-function connectingRod(cylinder: number, driveAngle: number): Placement {
-  const angle = cylinderAngle(cylinder, driveAngle);
-  const journal: Vector = [
-    cylinderPosition(cylinder),
-    CRANK.crankRadius * Math.cos(angle),
-    CRANK.crankRadius * Math.sin(angle),
-  ];
-  return turned(-rodAngle(CRANK, angle), journal);
-}
-
 function valve(kind: ValveKind, cylinder: number, driveAngle: number): Placement {
   return { position: [valvePosition(kind, cylinder), valveTipHeight - valveLift(kind, cylinder, driveAngle), 0] };
 }
@@ -105,19 +95,4 @@ function valveSpring(kind: ValveKind, cylinder: number, driveAngle: number): Pla
     position: [valvePosition(kind, cylinder), springSeatHeight, 0],
     scale: [1, (length - valveLift(kind, cylinder, driveAngle)) / length, 1],
   };
-}
-
-interface Belt {
-  path: BeltPath;
-  /** Where the belt is along the main axis. */
-  plane: number;
-  links: number;
-}
-
-/** A link is drawn with the belt going down, its inner side towards the back. */
-function beltLinks({ path, plane, links }: Belt, travel: number): Placement[] {
-  return Array.from({ length: links }, (_, link) => {
-    const { position: [z, y], direction } = path.at((link * path.length) / links + travel);
-    return turned(-direction - Math.PI / 2, [plane, y, z]);
-  });
 }

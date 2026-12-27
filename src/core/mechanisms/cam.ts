@@ -1,8 +1,15 @@
-import { wrapAngle } from '../angle.ts';
+import { toDegrees, wrapAngle } from '../angle.ts';
 import type { Vector2 } from './belt.ts';
+import { curveThrough, type Points } from './curve.ts';
 
 /** Lift of a flat follower, from the angle between the peak of the lobe and the follower, in radians. */
 export type LiftLaw = (angleFromPeak: number) => number;
+
+/** A lobe with two equal flanks, from a table of degrees after its peak and lifts. */
+export function evenLift(table: Points): LiftLaw {
+  const lift = curveThrough(table);
+  return (angleFromPeak) => lift(Math.abs(toDegrees(angleFromPeak)));
+}
 
 const STEP = 1e-3;
 
