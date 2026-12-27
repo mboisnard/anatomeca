@@ -1,9 +1,10 @@
 {
   "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
   "limits": [
-    "Les injecteurs, le tuyau d’échappement, le démarreur et la pompe à huile ne sont pas encore dessinés.",
+    "Les injecteurs, le tuyau d’échappement et le démarreur ne sont pas encore dessinés. La pompe à huile est laissée de côté\u00a0: nous n’avons trouvé aucun document qui donne sa forme. Le radiateur d’huile, devant le moteur, n’est pas dessiné non plus, et aucun document trouvé ne dit où il rejoint le circuit.",
     "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur sans mention est publiée. Une valeur marquée « estimé » n’est pas prouvée pour ce moteur : les sources de sa pièce disent pourquoi.",
     "Le trajet de l’air et des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes.",
+    "Le trajet de l’huile est celui que Volkswagen décrit pour le diesel 1.5 de la même famille. Son ordre est documenté. La place de la plupart des passages, la taille, l’écart et la vitesse des gouttes sont estimés.",
     "La vue en coupe ouvre les pièces telles qu’elles sont dessinées ici. Les passages de l’eau et de l’huile sont simplifiés : leur contour ne prouve rien."
   ],
   "drive": "Angle du vilebrequin",
@@ -36,6 +37,12 @@
         "name": "Échappement",
         "text": "La soupape d’échappement est ouverte. Le piston remonte et chasse les gaz brûlés."
       }
+    }
+  },
+  "chapters": {
+    "oil": {
+      "title": "Suivre l’huile",
+      "note": "Le rapport décrit le diesel 1.5, que Volkswagen a tiré d’un moteur à essence de cette famille. Aucun document trouvé ne décrit le circuit d’huile de ce moteur précis."
     }
   },
   "story": {
@@ -86,18 +93,40 @@
     "flywheel": {
       "title": "Entre deux poussées",
       "text": "Les poussées arrivent par à-coups. Le lourd [volant moteur](flywheel), au bout du [vilebrequin](crankshaft), absorbe une part de chacune puis la restitue\u00a0: la rotation devient régulière."
+    },
+    "oil-pump": {
+      "title": "L’huile part d’en bas",
+      "question": "L’huile attend dans le carter, sous tout le reste. Quelle pièce fait tourner la pompe qui la soulève\u00a0?",
+      "text": "Le [rotor](distributor-rotor) de l’allumeur\u00a0: son axe entraîne aussi la pompe, dans le [carter](oil-sump). Elle n’est pas dessinée\u00a0: aucun document trouvé ne donne sa forme. Le circuit est celui d’un moteur frère, le diesel 1.5."
+    },
+    "oil-filter": {
+      "title": "D’abord, le filtre",
+      "text": "La pompe pousse l’huile dans le [filtre](oil-filter). Elle arrive autour du papier plissé, le traverse et y laisse ses saletés. Propre, elle ressort par le milieu."
+    },
+    "oil-crankshaft": {
+      "title": "Vers le vilebrequin",
+      "text": "Une longue galerie court le long du [bloc](block). De là, cinq perçages alimentent les paliers du [vilebrequin](crankshaft). Il est percé lui aussi\u00a0: l’huile continue à l’intérieur, jusqu’aux [bielles](connecting-rod)."
+    },
+    "oil-camshaft": {
+      "title": "Jusqu’à l’arbre à cames",
+      "text": "Un seul perçage monte à travers le [joint de culasse](head-gasket). Dans la culasse, une deuxième galerie alimente les paliers de l’[arbre à cames](camshaft). L’huile qui en jaillit mouille les cames, les [poussoirs](tappet) et les soupapes."
+    },
+    "oil-return": {
+      "title": "Et elle redescend",
+      "question": "L’huile est arrivée tout en haut. Par où retourne-t-elle au carter\u00a0?",
+      "text": "Elle tombe par trois grands trous qui traversent la [culasse](cylinder-head) et le [bloc](block), et finit dans le [carter](oil-sump). La pompe la reprend\u00a0: la même huile tourne tant que le moteur tourne."
     }
   },
   "parts": {
     "block": {
       "name": "Bloc-cylindres",
       "role": "C’est la fondation du moteur. Il contient les quatre cylindres, porte le vilebrequin et laisse passer l’eau et l’huile dans des conduits venus de fonderie.",
-      "simplification": "Le contour extérieur est lu sur des photos. Les conduits internes d’eau et d’huile ne sont pas dessinés."
+      "simplification": "Le contour extérieur est lu sur des photos. La galerie d’huile, les perçages des paliers et ceux du filtre sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Le reste du trajet de la pompe au filtre et les retours sont estimés. Les conduits d’eau ne sont pas dessinés."
     },
     "crankshaft": {
       "name": "Vilebrequin",
       "role": "Il transforme le va-et-vient des pistons en rotation. Ses contrepoids, à l’opposé de chaque maneton, équilibrent les masses en mouvement.",
-      "simplification": "La forme des contrepoids est estimée et les perçages d’huile ne sont pas dessinés."
+      "simplification": "La forme des contrepoids est estimée. Les perçages d’huile suivent le principe général, inclinés comme sur un dessin du moteur diesel 1.5 de la même famille\u00a0: quel palier alimente quelle bielle n’est pas documenté."
     },
     "main-bearing-caps": {
       "name": "Chapeaux de palier",
@@ -139,17 +168,17 @@
     "oil-sump": {
       "name": "Carter d’huile",
       "role": "Ce bac ferme le bas du moteur et sert de réserve d’huile.",
-      "simplification": "Sa forme est lue sur des photos. La pompe à huile n’est pas encore dessinée."
+      "simplification": "Sa forme est lue sur des photos. La pompe à huile et sa crépine ne sont pas dessinées\u00a0: aucun document trouvé ne donne leur forme."
     },
     "head-gasket": {
       "name": "Joint de culasse",
       "role": "Serré entre le bloc et la culasse, il retient la pression de la combustion. Ses trous laissent passer l’eau et l’huile d’une pièce à l’autre.",
-      "simplification": "Les trous d’eau sont lus sur une photo de la culasse nue. Les trous d’huile, plus petits, ne sont pas dessinés."
+      "simplification": "Les trous sont lus sur une photo de la culasse nue. On y voit quatre grands trous pour trois retours d’huile\u00a0: le choix des trois est une supposition, comme le petit trou qui alimente la culasse."
     },
     "cylinder-head": {
       "name": "Culasse",
       "role": "Elle ferme le haut des cylindres et forme la chambre de combustion. Elle porte les soupapes, les bougies et l’arbre à cames.",
-      "simplification": "L’extérieur, sa profondeur et le contour des chambres sont lus sur des photos. Les passages d’air et d’eau sont simplifiés."
+      "simplification": "L’extérieur, sa profondeur et le contour des chambres sont lus sur des photos. Les passages d’air et d’eau sont simplifiés. La galerie d’huile est un perçage vu sur un dessin du moteur diesel 1.5 de la même famille, qui ne le nomme pas. Les perçages qui y mènent vont au plus court."
     },
     "camshaft": {
       "name": "Arbre à cames",
@@ -235,7 +264,7 @@
     "intermediate-shaft": {
       "name": "Arbre intermédiaire",
       "role": "Entraîné par la courroie, il fait tourner l’allumeur, qui entraîne à son tour la pompe à huile.",
-      "simplification": "Sa place, ses paliers et la place de son engrenage sont mesurés sur des dessins, par Volkswagen, du moteur diesel 1.5 de la même famille. Les dents qui entraînent l’allumeur sont en hélice, comme le dit le manuel d’atelier, mais leur nombre est estimé. La pompe à huile n’est pas encore dessinée."
+      "simplification": "Sa place, ses paliers et la place de son engrenage sont mesurés sur des dessins, par Volkswagen, du moteur diesel 1.5 de la même famille. Les dents qui entraînent l’allumeur sont en hélice, comme le dit le manuel d’atelier, mais leur nombre est estimé. La pompe à huile n’est pas dessinée."
     },
     "tensioner": {
       "name": "Galet tendeur",
@@ -277,7 +306,7 @@
     "oil-filter": {
       "name": "Filtre à huile",
       "role": "Il retient la plupart des impuretés que l’huile a ramassées dans le moteur. C’est une boîte scellée : on la dévisse pour la remplacer.",
-      "simplification": "Son contour et celui de son support sont lus sur des photos. L’élément filtrant n’est pas dessiné."
+      "simplification": "Son contour et celui de son support sont lus sur des photos. L’intérieur suit le modèle courant que décrit le manuel\u00a0: le nombre de plis est estimé."
     }
   },
   "facts": {

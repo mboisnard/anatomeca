@@ -100,6 +100,14 @@ export function pressed(corners: readonly Point[], radius: number): Solid {
   return Kernel.hull(corners.map((corner) => ball.translate([...corner])));
 }
 
+/** What a drill removes when its holes meet at these points. */
+export function drilled(through: readonly Point[], radius: number): Solid {
+  // Mostly hidden: it needs fewer faces than a hole that a visitor looks at
+  const tip = Kernel.sphere(radius, 12);
+  return union(...through.slice(1).map((to, i) => (
+    hull(tip.translate([...through[i] ?? to]), tip.translate([...to])))));
+}
+
 /** A solid given by its skin: each triangle lists its corners against the clock, seen from outside. */
 export function fromTriangles(points: readonly Point[], triangles: readonly (readonly number[])[]): Solid {
   return new Kernel(new kernel.Mesh({

@@ -1,12 +1,14 @@
 import { toRadians } from '../../core/angle.ts';
 import type { Look, Story } from '../../core/story.ts';
 import { cite } from '../../sources.ts';
-import { cylinderPosition, deckHeight } from './layout.ts';
+import { cylinderPosition, deckHeight, oilFilter } from './layout.ts';
+import { intoPump, throughFilter, toCamshaft, toCrankshaft, wholeLoop } from './oil.ts';
 import type { PartId } from './parts.ts';
 
 const CYLINDER_1 = cylinderPosition(1);
 const VALVE_GEAR = ['camshaft', 'tappet', 'valve-spring', 'inlet-valve', 'exhaust-valve'] as const;
 const CRANK_GEAR = ['crankshaft', 'connecting-rod', 'piston', 'piston-rings', 'piston-pin'] as const;
+const PUMP_DRIVE = ['crankshaft-sprocket', 'timing-belt', 'intermediate-shaft', 'distributor-rotor'] as const;
 const INSIDE: readonly PartId[] = [...CRANK_GEAR, ...VALVE_GEAR, 'spark-plug'];
 
 /** Cylinder 1 from the camshaft to the crankshaft, slightly from the side so that the ports show behind. */
@@ -95,5 +97,50 @@ export const story: Story<PartId> = [
     parts: ['crankshaft', 'flywheel', 'connecting-rod', 'piston'],
     look: { center: [40, 60, 0], radius: 250, from: [1, 0.35, 0.9] },
     citations: [cite('us-army-tm-9-8000', 'p. 2-7')],
+  },
+  {
+    id: 'oil-pump',
+    chapter: 'oil',
+    span: degrees(0, 720),
+    parts: PUMP_DRIVE,
+    flows: intoPump,
+    answers: ['distributor-rotor'],
+    look: { center: [60, 0, 60], radius: 190, from: [0.45, 0.3, 1] },
+    citations: [cite('vw-golf-manual', 'Repair Groups 13, 17 and 28'), cite('vw-diesel-data-base', 'p. 185 and 211')],
+  },
+  {
+    id: 'oil-filter',
+    chapter: 'oil',
+    span: degrees(0, 720),
+    parts: ['distributor-rotor'],
+    flows: [...intoPump, ...throughFilter],
+    look: { center: [oilFilter[0], 32, 110], radius: 140, from: [-0.55, 0.2, 1] },
+    citations: [cite('vw-diesel-data-base', 'p. 185 and 211'), cite('us-army-tm-9-8000', 'p. 8-7 to 8-9')],
+  },
+  {
+    id: 'oil-crankshaft',
+    chapter: 'oil',
+    span: degrees(0, 720),
+    parts: ['connecting-rod', 'piston', 'piston-pin', 'main-bearing-caps'],
+    flows: toCrankshaft,
+    look: { center: [0, 45, 20], radius: 215, from: [0.35, 0.3, 1] },
+    citations: [cite('vw-diesel-data-base', 'p. 185, 186 and 211'), cite('us-army-tm-9-8000', 'p. 8-13')],
+  },
+  {
+    id: 'oil-camshaft',
+    chapter: 'oil',
+    span: degrees(0, 720),
+    parts: VALVE_GEAR,
+    flows: toCamshaft,
+    look: { center: [0, deckHeight + 30, 20], radius: 225, from: [0.3, 0.35, 1] },
+    citations: [cite('vw-diesel-data-base', 'p. 211')],
+  },
+  {
+    id: 'oil-return',
+    chapter: 'oil',
+    span: degrees(0, 720),
+    parts: [...VALVE_GEAR, 'connecting-rod', 'piston', 'intermediate-shaft', 'distributor-rotor'],
+    flows: wholeLoop,
+    citations: [cite('vw-diesel-data-base', 'p. 211')],
   },
 ];

@@ -13,6 +13,7 @@ import {
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import { cylinderPosition, CYLINDERS } from '../layout.ts';
+import { crankshaftOilDrillings } from './oil-drillings.ts';
 
 /** Outlines are estimated, then tuned until each part has its declared weight: only `facts` is documented. */
 const CRANK_RADIUS = facts.stroke.value / 2;
@@ -42,7 +43,7 @@ export function crankshaft(): Solid {
     cylinderX(15, NOSE_END + 4, -2 * SPACING),
     cylinderX(22, -2 * SPACING - 22, -2 * SPACING),
   );
-  return union(...mains, ...throws, flange, nose);
+  return union(...mains, ...throws, flange, nose).subtract(union(...crankshaftOilDrillings()));
 }
 
 /** One cheek: a round nose around the rod journal, and the counterweight on the other side. */

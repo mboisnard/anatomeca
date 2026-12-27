@@ -8,6 +8,7 @@ import * as covers from './covers.ts';
 import * as exhaust from './exhaust.ts';
 import * as ignition from './ignition.ts';
 import * as intake from './intake.ts';
+import * as oilFilter from './oil-filter.ts';
 import * as timing from './timing.ts';
 import * as valvetrain from './valvetrain.ts';
 
@@ -47,7 +48,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'v-belt': accessories.vBeltLink,
   'alternator': accessories.alternatorHousing,
   'alternator-rotor': accessories.alternatorRotor,
-  'oil-filter': accessories.oilFilterOnFlange,
+  'oil-filter': oilFilter.oilFilterOnBracket,
   'coolant-pump': accessories.coolantPumpHousing,
   'coolant-pump-impeller': accessories.coolantPumpImpeller,
 };
