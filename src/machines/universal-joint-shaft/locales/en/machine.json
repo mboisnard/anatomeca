@@ -1,7 +1,7 @@
 {
   "principle": "A universal joint lets a shaft turn at an angle, but not at a steady speed: with 1,000 rpm on one side and an angle of 30°, the other side goes from 866 to 1,155 rpm, twice per turn. A second joint, at the same angle, takes the variation away. In French, “cardan” names this joint, and also the shaft that drives a front wheel. That one has constant-velocity joints, which keep the speed steady on their own.",
   "limits": [
-    "The propeller shaft is made of catalogue parts of the Spicer 1310 series. Their dimensions are converted from inches. What the catalogue does not give, such as the outline of the forgings, is read on the photos of the maker.",
+    "The propeller shaft is made of catalogue parts of the Spicer 1310 series. Most of their dimensions are converted from inches. What the catalogue does not give, such as the outline of the forgings, is read on the photos of the maker.",
     "The tube is much shorter than in a car. The angle is that of the example of the manual, and the largest that these forks allow.",
     "The shaft of the front wheel is not that of a given car. Its proportions come from the drawing of a patent, its size is estimated. The joint at its other end and the rubber boots are not drawn.",
     "Everything turns much more slowly than the speeds given in the text. The variation is the real one: at this angle, the shaft is never more than about 4° ahead or behind, which is hard to see."
@@ -29,7 +29,7 @@
     "slip": {
       "title": "A shaft that changes length",
       "question": "The springs of the car flex, and the axle moves forward and backward. Which part lets the shaft get longer?",
-      "text": "The one with [splines](tube-shaft). Its teeth slide in the grooves of the [slip yoke](slip-yoke), by up to 78 mm, and still make it turn. The [cap](dust-cap) seals the end."
+      "text": "The one with [splines](tube-shaft). Its teeth slide in the grooves of the [slip yoke](slip-yoke), by up to 78 mm, and the two still turn together. The [cap](dust-cap) seals the end."
     },
     "uneven": {
       "title": "A hidden flaw",
@@ -119,7 +119,7 @@
     "wheel-shaft": {
       "name": "Shaft",
       "role": "It carries the rotation from the differential to the wheel, and follows the suspension and the steering.",
-      "simplification": "It is cut shorter than in a car. The splines of its left end take a second joint, which is not drawn."
+      "simplification": "It is cut shorter than in a car, and the number of its splines is estimated. The splines of its left end take a second joint, which is not drawn."
     },
     "inner-race": {
       "name": "Inner race",
@@ -129,7 +129,7 @@
     "cage": {
       "name": "Cage",
       "role": "It holds the six balls in one plane, which always cuts the angle between the two shafts in two.",
-      "simplification": "Its colour makes it stand out: a real one is made of steel. Its proportions are read on the drawing of the patent."
+      "simplification": "Its colour is only there to make it stand out. Its proportions are read on the drawing of the patent."
     },
     "ball": {
       "name": "Balls",
