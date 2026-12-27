@@ -1,6 +1,7 @@
-import type { MachineState, Placement, Pose } from '../../core/machine.ts';
+import type { Placement, Pose } from '../../core/machine.ts';
 import type { BeltPath } from '../../core/mechanisms/belt.ts';
 import { rodAngle } from '../../core/mechanisms/slider-crank.ts';
+import type { MachineState } from '../../core/state.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facts } from './facts.ts';
 import {

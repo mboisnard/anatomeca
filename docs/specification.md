@@ -20,12 +20,12 @@ named machine to a source the visitor can open. That proof is what this project 
 ## What a visitor does
 
 - **Choose** a machine from the home page.
-- **Turn** it by hand or let it run, from stopped to slow motion. Every part follows the real mechanical law.
+- **Turn** it by hand or let it run, from very slow to fast, or place it at an angle. Every part follows the real mechanical law.
 - **Take it apart** with one control that stops anywhere, while the machine keeps turning.
 - **See inside** through a transparent block, then through a section cut.
 - **Pick a part** in the 3D view or in the list, and read what it does, what happens without it, its main values with
   their basis, and the best document to go further.
-- **Follow the guided tour**, ten steps with one idea each.
+- **Follow the scenario** of the machine: a few steps with one idea each, in slow motion, close to what they explain.
 - **Check** everything on the sources page of the machine: each document, each estimate, what the model leaves out.
 - **Report an error** from any part.
 - **Share** the address of a part or a step.
@@ -48,7 +48,7 @@ Each one ends with something a visitor can observe.
 | Milestone | Outcome | Why at this point |
 |---|---|---|
 | 1. First engine | I take a classic Volkswagen four-cylinder apart while it turns, and check its values | One machine done well decides whether the idea works |
-| 2. Learning path | I follow the tour, the glossary, the spark, the air and the fuel | The first engine must teach a beginner before a second one comes |
+| 2. Learning path | I follow the scenario, the glossary, the spark, the air and the fuel | The first engine must teach a beginner before a second one comes |
 | 3. Inside it | I cut the engine, follow oil and water, see what a failure does | Needs documents on internal galleries |
 | 4. Old and modern | I compare it with a recent Volkswagen engine | The electronics make sense once the mechanics are known |
 | 5. Transmissions | I change gear in a manual gearbox, then an automatic one, down to the drive shafts | Proves that the site is not limited to engines |
@@ -70,5 +70,5 @@ Each one ends with something a visitor can observe.
 
 - **Power, consumption or temperature simulation.** Each figure would need its own validation.
 - **An engine builder.** An imaginary engine breaks the first principle.
-- **Sound, augmented reality, accounts, quizzes.** None serves the first visit.
+- **Sound, augmented reality, accounts, scores.** None serves the first visit.
 - **Repair instructions.** The manual gives them, and we link to it.

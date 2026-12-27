@@ -1,7 +1,10 @@
-import { Color, DoubleSide, LatheGeometry, Mesh, MeshBasicMaterial, Vector2, type Object3D } from 'three';
-import { TONES, type MachineState, type Phases, type Tone } from '../core/machine.ts';
+import { DoubleSide, LatheGeometry, Mesh, MeshBasicMaterial, Vector2, type Object3D } from 'three';
+import type { Phases } from '../core/machine.ts';
+import type { MachineState } from '../core/state.ts';
+import type { Tone } from '../core/story.ts';
 import { FADED_LAYER } from './contact-shade.ts';
 import { toMatrix } from './placement.ts';
+import type { ToneColors } from './tones.ts';
 
 /** Radius 1 and height 1, standing on y = 0: the machine says how to stretch it. */
 const OUTLINE = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([radius, height]) => new Vector2(radius, height));
@@ -12,14 +15,11 @@ export class ChamberGas {
   readonly meshes: readonly Object3D[];
   readonly #phases: Phases;
   readonly #fills: readonly Mesh<LatheGeometry, MeshBasicMaterial>[];
-  readonly #colors: Readonly<Record<Tone, Color>>;
+  readonly #colors: ToneColors;
 
-  /** @param canvas where the style sheet gives the colour of each tone */
-  constructor(phases: Phases, canvas: HTMLCanvasElement) {
-    const style = getComputedStyle(canvas);
+  constructor(phases: Phases, colors: ToneColors) {
     this.#phases = phases;
-    this.#colors = Object.fromEntries(TONES.map((tone) => (
-      [tone, new Color(style.getPropertyValue(`--tone-${tone}`).trim())]))) as Record<Tone, Color>;
+    this.#colors = colors;
     this.#fills = phases.chambers.map(() => {
       const material = new MeshBasicMaterial({
         transparent: true,

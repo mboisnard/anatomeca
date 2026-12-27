@@ -1,9 +1,11 @@
-import { Box3, Group, Raycaster, Sphere, Vector2, type Object3D } from 'three';
+import { Box3, Group, Raycaster, Sphere, Vector2, Vector3, type Object3D } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import type { Machine, MachineState } from '../core/machine.ts';
-import { ChamberGas } from './chamber-gas.ts';
+import type { Machine } from '../core/machine.ts';
+import type { MachineState } from '../core/state.ts';
+import type { Step } from '../core/story.ts';
 import type { Shade } from './contact-shade.ts';
+import { Fluids } from './fluids.ts';
 import { PartMesh } from './part-mesh.ts';
 import { Stage } from './stage.ts';
 
@@ -13,6 +15,8 @@ export interface Display {
   explosion: number;
   seeThrough: boolean;
   selected: string | null;
+  /** The step of the scenario on screen. It decides what is seen through and where the camera is. */
+  step?: Step | undefined;
 }
 
 interface Setup {
@@ -30,8 +34,9 @@ const CLICK_SLACK = 6;
 export class MachineView {
   readonly #machine: Machine;
   readonly #stage: Stage;
+  readonly #group: Group;
   readonly #parts: ReadonlyMap<string, PartMesh>;
-  readonly #gas: ChamberGas | undefined;
+  readonly #fluids: Fluids;
   readonly #assembled: Sphere;
   readonly #apart: Sphere;
   readonly #listening = new AbortController();
@@ -52,15 +57,17 @@ export class MachineView {
   private constructor(stage: Stage, models: Object3D, { machine, display, onPick }: Setup) {
     this.#stage = stage;
     this.#machine = machine;
-    this.#shown = display;
+    // Without its step, so that the camera goes to it even when the page opens there
+    this.#shown = { ...display, step: undefined };
     this.#parts = createParts(machine, models, stage.shade);
 
     const group = new Group();
     group.rotation.x = -machine.tilt;
     group.add(...[...this.#parts.values()].flatMap(({ meshes }) => meshes));
-    this.#gas = machine.phases && new ChamberGas(machine.phases, stage.canvas);
-    if (this.#gas) group.add(...this.#gas.meshes);
+    this.#fluids = new Fluids(machine, stage.canvas);
+    if (this.#fluids.objects.length) group.add(...this.#fluids.objects);
     stage.scene.add(group);
+    this.#group = group;
 
     this.#apart = this.#measure({ ...display, explosion: 1 });
     this.#assembled = this.#measure({ ...display, explosion: 0 });
@@ -70,15 +77,15 @@ export class MachineView {
   }
 
   show(display: Display): void {
-    const { explosion, seeThrough, selected } = display;
-    const hidden = explosion === 0 && selected !== null && !this.#machine.parts[selected]?.casing;
+    const { explosion, selected, step } = display;
     this.#place(display);
     for (const [id, part] of this.#parts) {
       part.selected = id === selected;
-      part.seenThrough = seeThrough || hidden;
+      part.faded = this.#isFaded(id, display);
     }
-    this.#gas?.show(display.state, explosion === 0 && (seeThrough || hidden));
+    this.#fluids.show(display.state, step !== undefined || (explosion === 0 && this.#isOpen(display)));
     if (explosion !== this.#shown.explosion) this.#stage.follow(this.#sphereAt(explosion));
+    if (step !== this.#shown.step) this.#lookAt(step);
     this.#shown = display;
     this.#stage.draw();
   }
@@ -86,7 +93,7 @@ export class MachineView {
   dispose(): void {
     this.#listening.abort();
     for (const part of this.#parts.values()) part.dispose();
-    this.#gas?.dispose();
+    this.#fluids.dispose();
     this.#stage.dispose();
   }
 
@@ -116,6 +123,27 @@ export class MachineView {
   #place({ state, explosion }: Display): void {
     const pose = this.#machine.pose(state);
     for (const [id, part] of this.#parts) part.place(pose[id], explosion);
+  }
+
+  /** The casings let the inside show, because the visitor asked for it or chose a part that they hide. */
+  #isOpen({ explosion, seeThrough, selected }: Display): boolean {
+    return seeThrough || (explosion === 0 && selected !== null && !this.#machine.parts[selected]?.casing);
+  }
+
+  #isFaded(id: string, display: Display): boolean {
+    if (display.step) return !display.step.parts.includes(id);
+    return this.#machine.parts[id]?.casing === true && this.#isOpen(display);
+  }
+
+  #lookAt(step: Step | undefined): void {
+    if (step?.look) {
+      const { center, radius, from } = step.look;
+      const upright = this.#group.quaternion;
+      this.#stage.glideTo(
+        new Sphere(new Vector3(...center).applyQuaternion(upright), radius),
+        new Vector3(...from).applyQuaternion(upright),
+      );
+    } else this.#stage.glideTo(this.#sphereAt(this.#shown.explosion));
   }
 
   #measure(display: Display): Sphere {

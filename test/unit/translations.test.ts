@@ -53,7 +53,7 @@ test('every translated file belongs to a language of the site', () => {
 });
 
 /** Everything a machine needs to say, read from its definition. */
-function neededBy({ groups, parts, facts, phases }: Machine): string[] {
+function neededBy({ groups, parts, facts, phases, story }: Machine): string[] {
   const proofs = Object.values(facts).flatMap((fact) => {
     if (fact.basis === 'published') return [];
     return fact.basis === 'derived' ? fact.method : fact.reason;
@@ -62,6 +62,7 @@ function neededBy({ groups, parts, facts, phases }: Machine): string[] {
     'principle',
     'drive',
     ...groups.map((group) => `groups.${group}`),
+    ...story.flatMap(({ id }) => [`story.${id}.title`, `story.${id}.text`]),
     ...Object.entries(parts).flatMap(([id, { failureCitations }]) => (
       ['name', 'role', 'simplification', ...failureCitations ? ['failure'] : []].map((key) => `parts.${id}.${key}`))),
     ...Object.keys(facts).map((id) => `facts.${id}`),
@@ -72,7 +73,7 @@ function neededBy({ groups, parts, facts, phases }: Machine): string[] {
 }
 
 test.each(machines.map((machine) => [machine.id, machine] as const))('%s explains all it shows, and nothing else', (id, machine) => {
-  const written = keysOf(read(filesOf(REFERENCE)[`${id}/machine`] ?? '')).filter((key) => !key.startsWith('limits.'));
+  const written = keysOf(read(filesOf(REFERENCE)[`${id}/machine`] ?? '')).filter((key) => !/^limits\.|^story\..+\.question$/.test(key));
   const needed = neededBy(machine);
 
   expect({ missing: difference(needed, written), unknown: difference(written, needed) })

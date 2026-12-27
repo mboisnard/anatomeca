@@ -2,7 +2,8 @@
   "principle": "Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.",
   "limits": [
     "The injection, the exhaust, the distributor and the oil pump are not drawn yet.",
-    "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value marked Estimated is not proven for this engine, and says why."
+    "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value marked Estimated is not proven for this engine, and says why.",
+    "The path of the gases in the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves."
   ],
   "drive": "Crankshaft angle",
   "groups": {
@@ -31,6 +32,47 @@
         "name": "Exhaust",
         "text": "The exhaust valve is open. The piston goes back up and pushes the burnt gases out."
       }
+    }
+  },
+  "story": {
+    "inside": {
+      "title": "What moves inside",
+      "text": "Take away the castings and this is what is left. Four pistons go up and down, and connecting rods turn that into the rotation of the crankshaft. Follow the first cylinder, on the belt side."
+    },
+    "intake": {
+      "title": "1. It breathes in",
+      "text": "The piston goes down and leaves an empty space above it. The inlet valve is open, so the mixture of air and petrol rushes in through its port."
+    },
+    "compression": {
+      "title": "2. It squeezes",
+      "question": "The valves are shut and the piston comes back up. Where does the mixture go?",
+      "text": "Nowhere: it is trapped. It ends up squeezed into the small space left under the cylinder head, and the energy of the petrol is concentrated there."
+    },
+    "spark": {
+      "title": "The spark",
+      "text": "The piston reaches the top. A high voltage jumps between the two electrodes of the spark plug, and this spark sets the mixture on fire."
+    },
+    "power": {
+      "title": "3. It pushes",
+      "question": "The mixture burns with both valves shut. What can move?",
+      "text": "Only the piston. The burning gases drive it down, and its rod turns the crankshaft. Of the four strokes, it is the only one that gives power."
+    },
+    "exhaust": {
+      "title": "4. It breathes out",
+      "text": "The exhaust valve opens and the piston comes back up. It pushes the burnt gases out through the other port. The inlet valve then opens, and it all starts again."
+    },
+    "valves": {
+      "title": "Who opens the valves?",
+      "text": "The camshaft. Each of its lobes pushes a valve down, and a spring closes it. The toothed belt makes it turn exactly half as fast as the crankshaft: one opening for two turns."
+    },
+    "turns": {
+      "title": "Each cylinder in turn",
+      "question": "Pistons 1 and 4 rise together. Do they fire together?",
+      "text": "No. When one burns its mixture, the other breathes in. The cylinders fire one after the other, 1, 3, 4 then 2, so that a new push comes every half turn."
+    },
+    "flywheel": {
+      "title": "Between two pushes",
+      "text": "The pushes come in jolts. The heavy flywheel at the end of the crankshaft takes in part of each one, then gives it back: the rotation becomes smooth."
     }
   },
   "parts": {

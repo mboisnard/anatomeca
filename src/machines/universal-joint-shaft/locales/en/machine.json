@@ -10,6 +10,26 @@
     "shafts": "The shafts",
     "joints": "The joints"
   },
+  "story": {
+    "angle": {
+      "title": "Turning around a corner",
+      "text": "The engine is fixed in the car and the axle moves up and down with the road. The shaft between them has to turn while it leans: that is what the joint at each end is for."
+    },
+    "cross": {
+      "title": "Two forks and a cross",
+      "text": "Each shaft ends with a fork. The two forks are at right angles, and a cross joins them. Each fork pivots on its own arm of the cross, so the joint bends and still turns."
+    },
+    "uneven": {
+      "title": "A hidden flaw",
+      "question": "The first shaft turns at a steady speed. Does the leaning one do the same?",
+      "text": "No. It speeds up and slows down twice in each turn. With an angle of 30° and a steady 1,000 rpm on one side, the other goes from 866 to 1,155 rpm."
+    },
+    "second-joint": {
+      "title": "The second joint puts it right",
+      "question": "How can the wheels still get a steady rotation?",
+      "text": "With a second joint at the same angle, and both forks of the leaning shaft in the same plane. It slows down exactly what the first one speeds up, and the last shaft turns steadily."
+    }
+  },
   "parts": {
     "input-shaft": {
       "name": "Input shaft",

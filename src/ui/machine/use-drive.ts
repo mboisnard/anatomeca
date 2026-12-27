@@ -1,6 +1,9 @@
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue';
 
 const TURN = 2 * Math.PI;
+/** How long a span lasts at the middle speed: long enough to read a line and look up. */
+const SPAN_SECONDS = 5;
+const MIDDLE_SPEED = 0.5;
 /** In turns per second: slow enough to follow a flame, fast enough to see the whole machine at work. */
 const SPEEDS = { slowest: 0.02, fastest: 4 };
 
@@ -9,20 +12,29 @@ interface Drive {
   running: Ref<boolean>;
   /** 0 for the slowest motion, 1 for the fastest. */
   speed: Ref<number>;
+  /** Moves from one angle to another, then stops. */
+  play: (span: readonly [from: number, to: number]) => void;
+  /** Lets the machine turn without end again. */
+  release: () => void;
 }
 
 /** The angle of the machine, which moves by itself while it runs and stays where it is when it stops. */
 export function useDrive(cycle: number): Drive {
   const driveAngle = ref(0);
   const running = ref(false);
-  const speed = ref(0.5);
+  const speed = ref(MIDDLE_SPEED);
+  /** What is left to turn, and how fast compared to a free run. */
+  let left = Infinity;
+  let pace = 1;
   let frame = 0;
 
   function advanceFrom(last: number): void {
     frame = requestAnimationFrame((now) => {
-      const turns = ((now - last) / 1000) * turnsPerSecond(speed.value);
-      driveAngle.value = (driveAngle.value + turns * TURN) % cycle;
-      advanceFrom(now);
+      const turn = Math.min(left, ((now - last) / 1000) * turnsPerSecond(speed.value) * TURN * pace);
+      left -= turn;
+      driveAngle.value = (driveAngle.value + turn) % cycle;
+      if (left > 0) advanceFrom(now);
+      else running.value = false;
     });
   }
 
@@ -35,7 +47,20 @@ export function useDrive(cycle: number): Drive {
     cancelAnimationFrame(frame);
   });
 
-  return { driveAngle, running, speed };
+  function play([from, to]: readonly [from: number, to: number]): void {
+    driveAngle.value = from % cycle;
+    left = to - from;
+    // Each span lasts as long as the others, whatever its angle: a spark is over in a few degrees
+    pace = left / (SPAN_SECONDS * turnsPerSecond(MIDDLE_SPEED) * TURN);
+    running.value = true;
+  }
+
+  function release(): void {
+    left = Infinity;
+    pace = 1;
+  }
+
+  return { driveAngle, running, speed, play, release };
 }
 
 /** Each step of the slider multiplies the speed, since the eye compares speeds that way. */

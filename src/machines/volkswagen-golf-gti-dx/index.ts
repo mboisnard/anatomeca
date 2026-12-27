@@ -3,9 +3,11 @@ import { defineMachine } from '../../core/machine.ts';
 import { cite } from '../../sources.ts';
 import { volkswagenGolfGtiDxCard } from './card.ts';
 import { exhaustLift, facts, firing, inletLift } from './facts.ts';
+import { flows, sparks } from './gases.ts';
 import { CYCLE } from './motion.ts';
 import { groups, parts } from './parts.ts';
 import { pose } from './pose.ts';
+import { story } from './story.ts';
 import { strokes } from './strokes.ts';
 
 export const volkswagenGolfGtiDx = defineMachine({
@@ -19,6 +21,9 @@ export const volkswagenGolfGtiDx = defineMachine({
   parts,
   drive: { cycle: CYCLE },
   phases: strokes,
+  flows,
+  flashes: sparks,
+  story,
   tilt: toRadians(facts.tilt.value),
   pose,
 });
