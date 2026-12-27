@@ -67,12 +67,13 @@ only links to them and wires its hooks.
 
 ## Git and pull requests
 
-- `master` only changes through a pull request with a green `CI gate`, merged by rebase. Merging is the maintainer's.
+- `master` only changes through a pull request with a green `CI gate`, merged by rebase. The agent merges
+  its own, except one that loosens a rule, a budget or a test: that one waits for the maintainer.
 - A branch is named `<issue>-<short-description>`, a commit `[TOPIC] Imperative subject (#issue)`.
 - Everything on GitHub is in English, the conclusion first, under 300 words. A pull request says `Closes #<issue>` and
   quotes the commands it ran.
 - An issue says what someone observes once it is done and how to check it, following the forms of
-  `.github/ISSUE_TEMPLATE`. `/implement-issue` takes one to a pull request.
+  `.github/ISSUE_TEMPLATE`. `/implement-issue` takes one to its merge.
 
 ## Code style
 
