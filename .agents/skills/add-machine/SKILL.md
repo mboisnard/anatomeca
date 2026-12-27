@@ -51,6 +51,8 @@ already.
   `src/core/selector.ts`. The page shows its control, `settings` of a step engages one, and the pose reads
   `selection`. What changes speed with the gear follows `selection.angles`, never the drive angle times a
   ratio: it would jump.
+- **The cylinders are not upright**, as in a V: compute each one upright, from the angle since it fired, then lean the
+  result to its bank. Take from a drawing which cylinders share a journal: a flat crankshaft hides the mistake.
 - **It is only back in place after thousands of turns**: `cycle` says so, and the angle slider keeps to two turns.
 - **The copies of a part are placed around a shaft**: `explode` takes a list, one direction for each copy.
 - **Nothing goes back and forth**, as in a turbine: what must be shown is a flow. `flows` in `src/core/story.ts` sends

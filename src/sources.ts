@@ -254,6 +254,33 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'fia-b-241': {
+    title: 'Homologation form B-241, Ferrari 308 Quattrovalvole, Group B',
+    publisher: 'FISA / FIA, declared by Ferrari',
+    year: 1983,
+    language: 'fr',
+    url: 'https://historicdb.fia.com/sites/default/files/car_attachment/1601078401/homologation_form_number_241_group_b.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
+  'ferrari-308-gtb-quattrovalvole': {
+    title: 'Ferrari 308 GTB Quattrovalvole (1982)',
+    publisher: 'Ferrari',
+    year: null,
+    language: 'en',
+    url: 'https://www.ferrari.com/en-EN/auto/308-gtb-quattrovalvole',
+    access: 'free',
+    reliability: 'A',
+  },
+  'ferrari-308-qv-us-manual': {
+    title: '308 quattrovalvole, owner’s manual, U.S. version, 1983 models',
+    publisher: 'Ferrari',
+    year: 1983,
+    language: 'en',
+    url: null,
+    access: 'paid',
+    reliability: 'A',
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;
