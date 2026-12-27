@@ -1,28 +1,30 @@
 import { expect, test } from 'vitest';
-import { ImageQueue } from '../../src/viewer/image-queue.ts';
+import { ImageQueue, type Chip } from '../../src/viewer/pace/image-queue.ts';
 
 /** A graphics chip that finishes an image when the test says so. */
-function fakeChip(): { gl: WebGL2RenderingContext; finishOne: () => void; lose: () => void } {
-  const [SIGNALED, UNSIGNALED] = [1, 0];
-  const sent: { status: number }[] = [];
+function fakeChip(): { gl: Chip; finishOne: () => void; lose: () => void } {
+  const SIGNALED = 0x9119;
+  const UNSIGNALED = 0x9118;
+  const statuses = new Map<WebGLSync, number>();
   let lost = false;
-  const gl = {
-    SIGNALED,
-    fenceSync: () => {
-      const sync = { status: UNSIGNALED };
-      sent.push(sync);
-      return lost ? null : sync;
-    },
-    getSyncParameter: ({ status }: { status: number }) => status,
-    isContextLost: () => lost,
-    flush: () => undefined,
-    deleteSync: () => undefined,
-  };
   return {
-    gl: gl as unknown as WebGL2RenderingContext,
+    gl: {
+      SIGNALED,
+      SYNC_GPU_COMMANDS_COMPLETE: 0x9117,
+      SYNC_STATUS: 0x9114,
+      fenceSync: () => {
+        const sync = {};
+        statuses.set(sync, UNSIGNALED);
+        return lost ? null : sync;
+      },
+      getSyncParameter: (sync) => statuses.get(sync),
+      isContextLost: () => lost,
+      flush: () => undefined,
+      deleteSync: () => undefined,
+    },
     finishOne: () => {
-      const next = sent.find(({ status }) => status === UNSIGNALED);
-      if (next) next.status = SIGNALED;
+      const next = [...statuses].find(([, status]) => status === UNSIGNALED);
+      if (next) statuses.set(next[0], SIGNALED);
     },
     lose: () => {
       lost = true;

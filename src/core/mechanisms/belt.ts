@@ -73,7 +73,9 @@ export function tightenBelt({ pulleysAt, length, slack, tight }: Tightening): { 
 }
 
 function neighbour<T>(list: readonly T[], index: number): T {
-  return list.at(index % list.length) as T;
+  const found = list.at(index % list.length);
+  if (found === undefined) throw new RangeError('A belt needs pulleys');
+  return found;
 }
 
 /** Positive when the pulley is on the right of the belt, inside the loop. */

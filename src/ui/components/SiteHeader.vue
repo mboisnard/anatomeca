@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
-import { translatePath } from '../addresses.ts';
-import { SITE_NAME } from '../site.ts';
-import { useLanguage } from '../use-language.ts';
-import LanguageSelector from './LanguageSelector.vue';
+import LanguageSelector from '../language/LanguageSelector.vue';
+import { useLanguage } from '../language/use-language.ts';
+import { translatePath } from '../routing/addresses.ts';
+import { SITE_NAME } from '../routing/site.ts';
 
 const LOGO = `${import.meta.env.BASE_URL}favicon.svg`;
 

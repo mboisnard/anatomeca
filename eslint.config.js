@@ -53,6 +53,9 @@ export default defineConfig(
         ignoreStrings: true,
         ignoreTemplateLiterals: true,
       }],
+      // An assertion silences the compiler: narrow the type, or give the value the right one
+      '@typescript-eslint/consistent-type-assertions': ['error', { assertionStyle: 'never' }],
+      '@typescript-eslint/no-non-null-assertion': 'error',
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],

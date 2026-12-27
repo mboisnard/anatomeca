@@ -4,6 +4,7 @@ import type { Machine } from '../../src/core/machine.ts';
 import { LANGUAGES } from '../../src/core/text.ts';
 import { catalogue } from '../../src/machines/catalogue.ts';
 import { sources } from '../../src/sources.ts';
+import texts from '../../src/ui/locales/en.json' with { type: 'json' };
 
 const [REFERENCE, ...TRANSLATIONS] = LANGUAGES;
 const machines = await Promise.all(catalogue.map(({ load }) => load()));
@@ -81,9 +82,10 @@ test.each(machines.map((machine) => [machine.id, machine] as const))('%s explain
 });
 
 test('a document without a link says why', () => {
-  const { sourceNotes } = read(filesOf(REFERENCE).interface ?? '') as { sourceNotes: Record<string, string> };
   const silent = Object.entries(sources).filter(([, { url }]) => url === null).map(([id]) => id);
 
-  expect(difference(silent, Object.keys(sourceNotes))).toEqual([]);
-  expect(difference(Object.keys(sourceNotes), Object.keys(sources))).toEqual([]);
+  const explained = Object.keys(texts.sourceNotes);
+
+  expect(difference(silent, explained)).toEqual([]);
+  expect(difference(explained, Object.keys(sources))).toEqual([]);
 });

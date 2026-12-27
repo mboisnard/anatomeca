@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { Effort } from '../../src/viewer/effort.ts';
+import { Effort } from '../../src/viewer/pace/effort.ts';
 
 function after(durations: readonly number[]): Effort {
   const effort = new Effort();

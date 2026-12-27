@@ -13,7 +13,7 @@ The code holds no text that a visitor reads. Each language has the same files:
 
 ## Steps
 
-1. Add the language to `LANGUAGE_NAMES` in `src/core/text.ts`, under its own name. Its pages live at `/<language>/`.
+1. Add the language to `LANGUAGES` in `src/core/text.ts`, and its own name to `LANGUAGE_NAMES` below. Its pages live at `/<language>/`.
 2. Copy the English files under the code of the new language, then translate the values. The keys never change.
 3. Add `public/preview-<language>.png`, the picture of shared links, 1200 by 630.
 4. Run `node --run check`: it names each text that is missing or unknown, by language and key.

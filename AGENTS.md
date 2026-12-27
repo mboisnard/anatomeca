@@ -21,12 +21,14 @@ git config core.hooksPath .githooks                        # once per clone
 ## Where the code goes
 
 - `src/core`: types and mechanisms, pure functions. Imports nothing.
-- `src/viewer`: the 3D view, for any machine. Imports the core only.
+- `src/viewer`: the 3D view, for any machine, split into `surfaces`, `fluids`, `camera` and
+  `pace` (when an image is drawn). Imports the core only.
 - `src/machines/<machine>`: data, motion and shapes of one machine. Imports the core and the sources. Its `card.ts` is
   what the home page says of it, and is on every page: the rest only loads on the page of the machine.
 - `src/machines/catalogue.ts`: the only place that names the machines. The pages, the build and the tests start from it.
 - `src/modelling`: solids for the shapes. Runs ahead of time only, `tools` turns the shapes into `public/models`.
-- `src/ui`: pages and components.
+- `src/ui`: `pages` put together what the other folders hold: `components` for every page, `language`, `routing`, and
+  `machine` with its three zones, `stage` (the view and its controls), `story` (the scenario), `article` (the text).
 - `locales`, in `src/ui` and in each machine: every text that a visitor reads, one JSON file per language.
 - `test/machines/every-machine.test.ts` covers every machine of the catalogue. `test/machines/<machine>` only holds what
   its own documents allow to prove, such as a declared weight.
@@ -61,7 +63,7 @@ only links to them and wires its hooks.
 - Three.js loads by dynamic import once the page is mounted: the pages are also rendered at build time, without a
   browser.
 - Every link starts from the base `/anatomeca/`: use `RouterLink`, or `import.meta.env.BASE_URL` for a file.
-- A new kind of page is added to `src/ui/addresses.ts`, or it answers 404 once deployed. A machine has its page already.
+- A new kind of page is added to `src/ui/routing/addresses.ts`, or it answers 404 once deployed. A machine has its page already.
 
 ## Git and pull requests
 

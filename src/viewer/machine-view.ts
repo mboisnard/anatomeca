@@ -4,10 +4,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Machine } from '../core/machine.ts';
 import type { MachineState } from '../core/state.ts';
 import type { Step } from '../core/story.ts';
-import type { Shade } from './contact-shade.ts';
-import { Fluids } from './fluids.ts';
+import { Fluids } from './fluids/fluids.ts';
 import { PartMesh } from './part-mesh.ts';
 import { Stage } from './stage.ts';
+import type { Shade } from './surfaces/contact-shade.ts';
 
 export interface Display {
   state: MachineState;
@@ -21,7 +21,8 @@ export interface Display {
 
 interface Setup {
   machine: Machine;
-  modelUrl: string;
+  /** The file of the machine, as built by tools/build-models.ts. */
+  model: ArrayBuffer;
   display: Display;
   /** The visitor clicked a part, or nothing. */
   onPick: (part: string | null) => void;
@@ -42,11 +43,11 @@ export class MachineView {
   readonly #listening = new AbortController();
   #shown: Display;
 
-  /** Loads the models, then draws the machine as asked. */
+  /** Reads the model, then draws the machine as asked. */
   static async open(canvas: HTMLCanvasElement, setup: Setup): Promise<MachineView> {
     const stage = new Stage(canvas);
     try {
-      const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(setup.modelUrl);
+      const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(setup.model, '');
       return new MachineView(stage, scene, setup);
     } catch (error) {
       stage.dispose();
@@ -71,7 +72,9 @@ export class MachineView {
 
     this.#apart = this.#measure({ ...display, explosion: 1 });
     this.#assembled = this.#measure({ ...display, explosion: 0 });
-    stage.frame(this.#sphereAt(display.explosion));
+    const sphere = this.#sphereAt(display.explosion);
+    stage.light(sphere);
+    stage.viewpoint.frame(sphere);
     this.show(display);
     this.#listenToClicks(onPick);
   }
@@ -84,7 +87,7 @@ export class MachineView {
       part.faded = this.#isFaded(id, display);
     }
     this.#fluids.show(display.state, step !== undefined || (explosion === 0 && this.#isOpen(display)));
-    if (explosion !== this.#shown.explosion) this.#stage.follow(this.#sphereAt(explosion));
+    if (explosion !== this.#shown.explosion) this.#follow(this.#sphereAt(explosion));
     if (step !== this.#shown.step) this.#lookAt(step);
     this.#shown = display;
     this.#stage.draw();
@@ -112,7 +115,7 @@ export class MachineView {
   #partAt(x: number, y: number): string | null {
     const { clientWidth, clientHeight } = this.#stage.canvas;
     const ray = new Raycaster();
-    ray.setFromCamera(new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2), this.#stage.camera);
+    ray.setFromCamera(new Vector2((x / clientWidth) * 2 - 1, 1 - (y / clientHeight) * 2), this.#stage.viewpoint.camera);
     const hits = [...this.#parts]
       .filter(([, part]) => part.pickable)
       .flatMap(([id, { meshes }]) => (
@@ -139,11 +142,16 @@ export class MachineView {
     if (step?.look) {
       const { center, radius, from } = step.look;
       const upright = this.#group.quaternion;
-      this.#stage.glideTo(
+      this.#stage.viewpoint.glideTo(
         new Sphere(new Vector3(...center).applyQuaternion(upright), radius),
         new Vector3(...from).applyQuaternion(upright),
       );
-    } else this.#stage.glideTo(this.#sphereAt(this.#shown.explosion));
+    } else this.#stage.viewpoint.glideTo(this.#sphereAt(this.#shown.explosion));
+  }
+
+  #follow(sphere: Sphere): void {
+    this.#stage.light(sphere);
+    this.#stage.viewpoint.follow(sphere);
   }
 
   #measure(display: Display): Sphere {

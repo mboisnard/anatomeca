@@ -1,8 +1,9 @@
-/** Every language of the site, by its own name. The first one is the language the site opens in. */
-export const LANGUAGE_NAMES = { en: 'English', fr: 'Français' } as const;
+/** Every language of the site. The first one is the language the site opens in. */
+export const LANGUAGES = ['en', 'fr'] as const;
+export type Language = (typeof LANGUAGES)[number];
 
-export type Language = keyof typeof LANGUAGE_NAMES;
-export const LANGUAGES = Object.keys(LANGUAGE_NAMES) as [Language, ...Language[]];
+/** By their own name. */
+export const LANGUAGE_NAMES: Readonly<Record<Language, string>> = { en: 'English', fr: 'Français' };
 
 /** What the home page says of a machine, in one language: `locales/<language>/card.json`. */
 export interface CardTexts {

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { turnsPerSecond } from '../../src/ui/machine/use-drive.ts';
+import { turnsPerSecond } from '../../src/ui/machine/stage/use-drive.ts';
 
 test('the speed goes from one turn in 50 seconds to four turns per second', () => {
   expect(turnsPerSecond(0)).toBeCloseTo(1 / 50, 9);

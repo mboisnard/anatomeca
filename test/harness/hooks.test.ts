@@ -27,7 +27,9 @@ function replaceCheckBy(command: string): void {
 test('an agent cannot stop on a change that check refuses, and is told once', () => {
   replaceCheckBy('echo broken layer && exit 1');
 
-  expect(stop()).toEqual({ code: 2, message: expect.stringContaining('broken layer') as string });
+  const blocked = stop();
+  expect(blocked.code).toBe(2);
+  expect(blocked.message).toContain('broken layer');
   expect(stop()).toMatchObject({ code: 0 });
 
   repository.write('src/core/other.ts', 'export {};\n');
@@ -46,16 +48,19 @@ test('an edit is fixed when a linter can, and handed back when it cannot', () =>
   expect(editOf(repository.write('src/core/fine.ts', 'export const fine = "yes"\n'))).toMatchObject({ code: 0 });
 
   const refused = editOf(repository.write('src/core/any.ts', 'export const loose: any = 1;\n'));
-  expect(refused).toEqual({ code: 2, message: expect.stringContaining('no-explicit-any') as string });
+  expect(refused.code).toBe(2);
+  expect(refused.message).toContain('no-explicit-any');
 
   const rawColor = editOf(repository.write('src/ui/styles/raw.css', 'p {\n  color: #123456;\n}\n'));
-  expect(rawColor).toEqual({ code: 2, message: expect.stringContaining('tokens.css') as string });
+  expect(rawColor.code).toBe(2);
+  expect(rawColor.message).toContain('tokens.css');
 });
 
 test('nobody pushes to master', () => {
   const push = repository.run('.githooks/pre-push', [], 'refs/heads/x abc refs/heads/master def\n');
 
-  expect(push).toEqual({ code: 1, message: expect.stringContaining('pull request') as string });
+  expect(push.code).toBe(1);
+  expect(push.message).toContain('pull request');
 });
 
 test.each([

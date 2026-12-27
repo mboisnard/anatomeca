@@ -76,8 +76,7 @@ describe.each(machines)('%s', (id, card, machine) => {
 });
 
 function placementsOf(machine: Machine, part: string, driveAngle: number): readonly Placement[] {
-  const placed = machine.pose({ driveAngle })[part] ?? {};
-  return Array.isArray(placed) ? placed as readonly Placement[] : [placed as Placement];
+  return [machine.pose({ driveAngle })[part] ?? {}].flat();
 }
 
 /** Round shapes made of flat faces overlap by a few cubic millimetres. */

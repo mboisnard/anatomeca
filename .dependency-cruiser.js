@@ -50,6 +50,20 @@ export default {
       from: { path: '^src', pathNot: '^src/(modelling|machines/[^/]+/shapes)/' },
       to: { path: '^src/(modelling|machines/[^/]+/shapes)/' },
     },
+    {
+      name: 'the-text-of-a-machine-stands-alone',
+      comment: 'The text is read without the 3D view, and does not render again while the machine runs',
+      severity: 'error',
+      from: { path: '^src/ui/machine/article/' },
+      to: { path: '^src/(viewer|ui/machine/(stage|story))/' },
+    },
+    {
+      name: 'the-view-does-not-reach-into-the-text',
+      comment: 'The page joins the two: what both need is in src/ui/machine itself',
+      severity: 'error',
+      from: { path: '^src/ui/machine/(stage|story)/' },
+      to: { path: '^src/ui/machine/article/' },
+    },
     { name: 'no-cycle', severity: 'error', from: {}, to: { circular: true } },
   ],
   options: {

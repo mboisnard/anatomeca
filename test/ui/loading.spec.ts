@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { catalogue } from '../../src/machines/catalogue.ts';
-import { machinePath } from '../../src/ui/addresses.ts';
+import { machinePath } from '../../src/ui/routing/addresses.ts';
+import { MACHINE } from './machine-page.ts';
 import { expect, test } from './page.ts';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -48,14 +49,13 @@ for (const { card: { id } } of catalogue) {
 }
 
 test('a visitor only downloads the texts of their own language', async ({ page }) => {
-  const [{ card: { id } }] = catalogue as [(typeof catalogue)[number]];
   const languages = new Set<string>();
   page.on('request', (request) => {
     const language = /\/(?:site|machine)-texts-(?:.+-)?([a-z]{2})-.{8}\.js$/.exec(request.url())?.[1];
     if (language) languages.add(language);
   });
 
-  await page.goto(`.${machinePath(id, 'fr')}`);
+  await page.goto(`fr/${MACHINE}`);
   await expectRunning(page);
   expect([...languages]).toEqual(['fr']);
 

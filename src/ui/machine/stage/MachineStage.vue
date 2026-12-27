@@ -1,0 +1,135 @@
+<script setup lang="ts">
+import { computed, ref, useTemplateRef, watch } from 'vue';
+import type { Machine } from '../../../core/machine.ts';
+import type { Step } from '../../../core/story.ts';
+import type { MachineTexts } from '../../../core/text.ts';
+import { useLanguage } from '../../language/use-language.ts';
+import StoryPanel from '../story/StoryPanel.vue';
+import { useStory } from '../story/use-story.ts';
+import MachineCanvas from './MachineCanvas.vue';
+import MachineControls from './MachineControls.vue';
+import PartCard from './PartCard.vue';
+import { useDrive } from './use-drive.ts';
+import { useOnScreen } from './use-on-screen.ts';
+
+/** The machine and all that acts on it. What changes at each image stays in here, away from the text of the page. */
+const { machine, texts, selected } = defineProps<{ machine: Machine; texts: MachineTexts; selected: string | null }>();
+const emit = defineEmits<{ select: [part: string | null]; readMore: [part: string] }>();
+
+const { texts: site } = useLanguage();
+const stage = useTemplateRef<HTMLElement>('stage');
+const { driveAngle, running, speed, play, release } = useDrive(machine.drive.cycle, useOnScreen(stage));
+const { index, step, answered, open, close } = useStory(() => machine);
+const explosion = ref(0);
+const seeThrough = ref(false);
+const viewReady = ref(false);
+const selectedTexts = computed(() => (selected ? texts.parts[selected] : undefined));
+const display = computed(() => ({
+  state: { driveAngle: driveAngle.value },
+  explosion: explosion.value,
+  seeThrough: seeThrough.value,
+  selected,
+  step: step.value,
+}));
+
+watch([step, viewReady], ([shown, ready], [before]) => {
+  if (!ready) return;
+  if (shown) begin(shown);
+  else {
+    if (before) release();
+    running.value = !prefersStill();
+  }
+});
+
+/** A step that asks something waits at its first image, the others play by themselves. */
+function begin({ id, span }: Step): void {
+  explosion.value = 0;
+  running.value = false;
+  if (texts.story[id]?.question === undefined && !prefersStill()) play(span);
+  else driveAngle.value = span[prefersStill() ? 1 : 0] % machine.drive.cycle;
+}
+
+/** A machine is alive when the page opens, unless the visitor asked their system for less motion. */
+function prefersStill(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function scrollIntoView(): void {
+  stage.value?.scrollIntoView();
+}
+defineExpose({ scrollIntoView });
+</script>
+
+<template>
+  <div ref="stage" class="machine-stage">
+    <MachineCanvas :machine="machine" :display="display" @ready="viewReady = true" @select="emit('select', $event)" />
+    <StoryPanel
+      v-if="step"
+      v-model:speed="speed"
+      v-model:answered="answered"
+      :story="machine.story"
+      :texts="texts.story"
+      :index="index"
+      @open="open"
+      @play="play(step.span)"
+      @close="close"
+    />
+    <template v-else>
+      <button type="button" class="learn" @click="open(0)">{{ site.learn }}</button>
+      <PartCard
+        v-if="selected && selectedTexts"
+        :part="selectedTexts"
+        @close="emit('select', null)"
+        @more="emit('readMore', selected)"
+      />
+      <MachineControls
+        v-model:running="running"
+        v-model:speed="speed"
+        v-model:drive-angle="driveAngle"
+        v-model:explosion="explosion"
+        v-model:see-through="seeThrough"
+        :machine="machine"
+        :label="texts.drive"
+      />
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.machine-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--header-height));
+}
+
+.learn {
+  position: absolute;
+  top: var(--space-m);
+  left: var(--space-m);
+  padding: var(--space-xs) var(--space-m);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (width >= 60rem) {
+  .part-card {
+    display: none;
+  }
+}
+
+@media (width < 60rem) {
+  /* The first line of the text shows below, so that the visitor knows there is more */
+  .machine-stage {
+    position: relative;
+    height: calc(100svh - var(--header-height) - var(--space-xl));
+    border-bottom: 1px solid var(--line);
+  }
+}
+</style>
