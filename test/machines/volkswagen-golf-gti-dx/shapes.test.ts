@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { toRadians } from '../../../src/core/angle.ts';
 import { facts } from '../../../src/machines/volkswagen-golf-gti-dx/facts.ts';
+import { flows } from '../../../src/machines/volkswagen-golf-gti-dx/gases.ts';
 import { distributorDrive } from '../../../src/machines/volkswagen-golf-gti-dx/layout.ts';
 import type { PartId } from '../../../src/machines/volkswagen-golf-gti-dx/parts.ts';
 import { HEAD_BACK, OUTLET, PLENUM } from '../../../src/machines/volkswagen-golf-gti-dx/passages.ts';
@@ -8,6 +9,7 @@ import { pose } from '../../../src/machines/volkswagen-golf-gti-dx/pose.ts';
 import { shapes } from '../../../src/machines/volkswagen-golf-gti-dx/shapes/index.ts';
 import { SHAFT_JOURNAL } from '../../../src/machines/volkswagen-golf-gti-dx/shapes/timing.ts';
 import { boxBetween, cylinderY, union, type Solid } from '../../../src/modelling/solid.ts';
+import { smoothLine, tube } from '../../../src/modelling/tube.ts';
 import { toMatrix } from '../../../src/viewer/placement.ts';
 
 /** Grams per cubic centimetre. */
@@ -73,6 +75,17 @@ function airAround(plugged: Solid): (number | undefined)[] {
 }
 
 const headFacePlug = boxBetween([-250, 200, HEAD_BACK - 1], [250, 360, HEAD_BACK + 20]);
+
+const castings = (['intake-manifold', 'cylinder-head', 'exhaust-manifold'] as const)
+  .map((part) => [part, shapes[part]()] as const);
+
+/** A leak test sees one volume only: a pipe full of metal would go unnoticed. */
+test.each(flows.map((flow, i) => ({ ...flow, i })))('no casting stands in the way of stream $i, of $tone', ({ path }) => {
+  const thread = tube(smoothLine(path, 12), { radius: 3, steps: 60, sides: 8 });
+
+  const blocked = castings.filter(([, casting]) => thread.intersect(casting).volume() > 1);
+  expect(blocked.map(([part]) => part)).toEqual([]);
+});
 
 test('the intake manifold does not leak: plugged, its inside is cut off from the outside', () => {
   const throttlePlug = boxBetween([PLENUM.to + 7, 380, -200], [PLENUM.to + 20, 500, -20]);

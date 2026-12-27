@@ -8,14 +8,14 @@ import { exhaustArm, HEAD_BACK, intakePipe, OUTLET, PLENUM, portCenter } from '.
 
 const HIGHEST = { inlet: highest(inletLift.points), exhaust: highest(exhaustLift.points) };
 
-/** Every port opens at the back of the head, on the side opposite the plugs. Its bend is drawn by eye. */
+/** Every port opens at the back of the head, on the side opposite the plugs, and goes down to its valve. */
 function portPath(kind: ValveKind, cylinder: number): Vector[] {
   const x = valvePosition(kind, cylinder);
   const port = portCenter(kind, cylinder);
   const inwards: Vector[] = [
     [port.x, port.y, HEAD_BACK],
-    [x, headFace + 34, -36],
-    [x, headFace + 14, -8],
+    [(x + port.x) / 2, (port.y + headFace + 28) / 2, HEAD_BACK / 2],
+    [x, headFace + 24, -8],
     [x, headFace - 8, 4],
     [(x + cylinderPosition(cylinder)) / 2, headFace - 42, 0],
   ];

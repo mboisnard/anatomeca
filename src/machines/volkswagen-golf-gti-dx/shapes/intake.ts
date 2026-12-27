@@ -36,6 +36,9 @@ function screws(cylinder: number): { x: number; y: number }[] {
   return [-24, 24].map((side) => ({ x: x + side, y: y + 7 })).filter((at) => Math.abs(at.x) > 24);
 }
 
+/** Radius of the arches: as wide as the nuts on each side allow. */
+const ARCH = { inside: 12.4, outside: 18.4 };
+
 /** One plate for the four ports. It arches over the exhaust ports, to leave room for the flanges of their manifold. */
 function flange(): Solid {
   const [from, to] = [HEAD_BACK - FLANGE, HEAD_BACK];
@@ -44,16 +47,20 @@ function flange(): Solid {
     ...screws(cylinder).map((at) => cylinderZ(7.5, from, to, at)),
   ));
   const middle = CYLINDERS.slice(1, -1).map((cylinder) => portCenter('inlet', cylinder));
-  const arches = CYLINDERS.slice(1, -1).map((cylinder) => ({
-    x: portCenter('exhaust', cylinder).x,
-    y: portCenter('inlet', cylinder).y + 11,
-  }));
+  const arches = CYLINDERS.slice(1, -1).map((cylinder) => {
+    const { x: over } = portCenter('exhaust', cylinder);
+    // From the screw on one side of the exhaust port to the screw on the other
+    const feet = CYLINDERS.flatMap(screws).sort((a, b) => Math.abs(a.x - over) - Math.abs(b.x - over)).slice(0, 2);
+    const [left = { x: over, y: 0 }, right = left] = feet;
+    return { feet, x: (left.x + right.x) / 2, y: left.y + 6 };
+  });
   return union(
     ...eyes,
     hull(...middle.map(({ x, y }) => cylinderZ(12, from, to, { x, y: y + 4 }))),
-    ...arches.map((at) => cylinderZ(20, from, to, at)),
+    ...arches.map(({ feet, x, y }) => (
+      hull(cylinderZ(ARCH.outside, from, to, { x, y }), ...feet.map((foot) => cylinderZ(7.5, from, to, foot))))),
   ).subtract(union(...arches.map(({ x, y }) => (
-    hull(cylinderZ(13.5, from - 1, to + 1, { x, y }), cylinderZ(13.5, from - 1, to + 1, { x, y: y - 40 }))))));
+    hull(...[y, y - 40].map((up) => cylinderZ(ARCH.inside, from - 1, to + 1, { x, y: up })))))));
 }
 
 /** Thin walls join the pipes, from the flange to the chamber. */
@@ -99,10 +106,12 @@ function throttleScrews(): { y: number; z: number }[] {
 /** The core of the casting: the chamber widens into each pipe, without an edge that would hold the air back. */
 function insideOf(pipes: readonly Point[][]): Solid {
   const { y, z, radius, from, to } = PLENUM;
-  const chamber = barSkin([from + radius, y, z], [to + radius, y, z], radius - WALL);
+  const chamber = barSkin([from + radius, y, z], [to - radius, y, z], radius - WALL);
   const skin = blend(2, ...pipes.map((through) => blend(12, chamber, pipeSkin(through, PASSAGE))));
-  return casting(skin, [[from, portCenter('inlet', 1).y - 25, -200], [150, y + 50, HEAD_BACK + 5]], CELL)
-    .trimByPlane([-1, 0, 0], WALL - to);
+  return union(
+    casting(skin, [[from, portCenter('inlet', 1).y - 25, -200], [150, y + 50, HEAD_BACK + 5]], CELL),
+    cylinderX(radius - WALL, to - radius, to - WALL, { y, z }),
+  );
 }
 
 export function intakeManifold(): Solid {
@@ -121,7 +130,8 @@ export function intakeManifold(): Solid {
     ...CYLINDERS.map(intoPort),
   );
   const bolts = CYLINDERS.flatMap(screws);
-  const chamberEnd = cylinderX(radius, to - radius, to, { y, z });
+  // The chamber widens into the flange of the throttle body, without a step
+  const chamberEnd = hull(cylinderX(radius, to - radius, to, { y, z }), throttleFlange(to - 1, to, 11));
   const body = union(rough, chamberEnd, flange(), webs(), throttleFlange(to - 1 - 2 * WALL, to + 8, 11))
     .subtract(inside)
     .subtract(union(...bolts.map((at) => cylinderZ(4.2, HEAD_BACK - FLANGE - 1, HEAD_BACK + 1, at))));
