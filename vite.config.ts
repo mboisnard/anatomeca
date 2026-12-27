@@ -2,6 +2,7 @@ import { writeFileSync } from 'node:fs';
 import vue from '@vitejs/plugin-vue';
 import type {} from 'vite-ssg';
 import { defineConfig } from 'vitest/config';
+import { catalogue } from './src/machines/catalogue.ts';
 import { allPaths } from './src/ui/routing/addresses.ts';
 import { sitemap } from './src/ui/routing/sitemap.ts';
 
@@ -9,6 +10,9 @@ const MACHINE_ENTRY = /\/src\/machines\/([^/]+)\/index\.ts$/;
 
 const SITE_TEXTS = /\/src\/(?:ui\/locales\/|machines\/[^/]+\/locales\/)([^/]+?)(?:\/card)?\.json$/;
 const MACHINE_TEXTS = /\/src\/machines\/([^/]+)\/locales\/([^/]+)\/machine\.json$/;
+
+/** The tests that each machine of the catalogue goes through. */
+const EVERY_MACHINE = 'test/machines/every-machine.test.ts';
 
 /** One file for all that the site says in a language, and one per machine, instead of one per JSON file. */
 function textsOf(path: string): string | null {
@@ -40,7 +44,17 @@ export default defineConfig({
     onFinished: () => { writeFileSync('dist/sitemap.xml', sitemap()); },
   },
   test: {
-    include: ['test/{unit,machines,harness}/**/*.test.ts'],
     testTimeout: 30_000,
+    projects: [
+      {
+        extends: true,
+        test: { name: 'code', include: ['test/{unit,machines,harness}/**/*.test.ts'], exclude: [EVERY_MACHINE] },
+      },
+      // One run per machine, side by side: a long catalogue would otherwise wait for its machines one after the other
+      ...catalogue.map(({ card: { id } }) => ({
+        extends: true as const,
+        test: { name: id, include: [EVERY_MACHINE], provide: { machine: id } },
+      })),
+    ],
   },
 });
