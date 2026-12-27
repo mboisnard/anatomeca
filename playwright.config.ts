@@ -15,8 +15,8 @@ export default defineConfig({
     launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', testIgnore: '*.phone.spec.ts', use: { ...devices['Desktop Chrome'] } },
+    { name: 'phone', testIgnore: '*.desktop.spec.ts', use: { ...devices['Pixel 7'] } },
   ],
   webServer: { command: `vite preview --port ${PORT} --strictPort`, port: PORT, reuseExistingServer: false },
 });

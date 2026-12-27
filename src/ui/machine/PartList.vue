@@ -2,10 +2,14 @@
 import { computed, nextTick, useTemplateRef, watch } from 'vue';
 import type { Machine } from '../../core/machine.ts';
 import type { MachineTexts } from '../../core/text.ts';
+import { isTextBeside } from '../layout.ts';
+import { useLanguage } from '../use-language.ts';
 import PartSheet from './PartSheet.vue';
 
 const { machine, texts, selected } = defineProps<{ machine: Machine; texts: MachineTexts; selected: string | null }>();
-const emit = defineEmits<{ select: [part: string | null] }>();
+const emit = defineEmits<{ select: [part: string | null]; show: [] }>();
+
+const { texts: site } = useLanguage();
 
 const list = useTemplateRef<HTMLElement>('list');
 const groups = computed(() => machine.groups.map((id) => ({
@@ -13,11 +17,17 @@ const groups = computed(() => machine.groups.map((id) => ({
   parts: Object.keys(machine.parts).filter((part) => machine.parts[part]?.group === id),
 })));
 
+// On a phone, this would take the visitor away from the machine they have just touched
 watch(() => selected, async (part) => {
-  if (!part) return;
+  if (!part || !isTextBeside()) return;
   await nextTick();
-  list.value?.querySelector(`#${part}`)?.scrollIntoView({ block: 'nearest' });
+  scrollTo(part, 'nearest');
 }, { flush: 'post' });
+
+function scrollTo(part: string, block: ScrollLogicalPosition = 'start'): void {
+  list.value?.querySelector(`#${part}`)?.scrollIntoView({ block });
+}
+defineExpose({ scrollTo });
 
 /** The browser opens and closes a sheet by itself, by mouse or keyboard: this only follows. */
 function follow(part: string, { currentTarget }: Event): void {
@@ -39,6 +49,7 @@ function follow(part: string, { currentTarget }: Event): void {
         @toggle="follow(id, $event)"
       >
         <summary>{{ texts.parts[id]?.name }}</summary>
+        <button type="button" @click="emit('show')">{{ site.showPart }}</button>
         <PartSheet :id="id" :machine="machine" :texts="texts" />
       </details>
     </section>
@@ -57,7 +68,7 @@ h3 {
 }
 
 details {
-  scroll-margin-block: var(--stage-height, 0) var(--space-m);
+  scroll-margin-block: var(--space-m);
   border-bottom: 1px solid var(--line);
 }
 
@@ -80,5 +91,23 @@ details[open] summary {
   color: var(--accent);
   font-size: var(--text-large);
   font-weight: 700;
+}
+
+button {
+  margin: 0 var(--space-m) var(--space-xs);
+  padding: var(--space-2xs) 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (width >= 60rem) {
+  button {
+    display: none;
+  }
 }
 </style>

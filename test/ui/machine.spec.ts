@@ -1,18 +1,8 @@
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { MACHINE, openMachine, sheet } from './machine-page.ts';
 import { expect, expectAccessible, test } from './page.ts';
 
-const MACHINE = 'volkswagen-golf-gti-dx/';
-
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
-
-async function openMachine(page: Page, address = MACHINE): Promise<void> {
-  await page.goto(address);
-  await expect(page.getByRole('status')).toBeHidden({ timeout: 20_000 });
-}
-
-function sheet(page: Page, part: string): Locator {
-  return page.locator(`details#${part}`);
-}
 
 /** Software rendering is slow: an image is read once two in a row are the same. */
 async function stillImage(page: Page): Promise<Buffer> {
@@ -25,6 +15,13 @@ async function stillImage(page: Page): Promise<Buffer> {
     expect(still).toBe(true);
   }).toPass();
   return last;
+}
+
+/** Waits for the page to draw that many images: a slow computer takes the time it needs. */
+async function images(page: Page, count: number): Promise<void> {
+  await page.evaluate(async (left) => {
+    for (let i = 0; i < left; i++) await new Promise(requestAnimationFrame);
+  }, count);
 }
 
 function wordsOf(page: Page): Promise<string> {
@@ -73,64 +70,9 @@ test('no text changes by itself while the machine runs', async ({ page }) => {
   await page.getByLabel('Speed').fill('1');
 
   const before = await wordsOf(page);
-  const image = await page.locator('canvas').screenshot();
-  await expect.poll(async () => (await page.locator('canvas').screenshot()).equals(image)).toBe(false);
+  await images(page, 20);
 
   expect(await wordsOf(page)).toBe(before);
-});
-
-test('a click on a part opens its sheet, and the address leads back to it', async ({ page }) => {
-  await openMachine(page);
-  const box = await page.locator('canvas').boundingBox();
-
-  await page.locator('canvas').click({ position: { x: (box?.width ?? 0) / 2, y: (box?.height ?? 0) / 2 } });
-
-  await expect(page).toHaveURL(/#alternator$/);
-  await expect(sheet(page, 'alternator')).toHaveAttribute('open');
-  await expect(sheet(page, 'alternator')).toBeInViewport();
-});
-
-test('a part opens and closes with the keyboard, one at a time', async ({ page }) => {
-  await openMachine(page, `fr/${MACHINE}`);
-
-  await sheet(page, 'camshaft').locator('summary').first().press('Enter');
-  await expect(page).toHaveURL(/#camshaft$/);
-  await sheet(page, 'piston').locator('summary').first().press('Enter');
-
-  await expect(page).toHaveURL(/#piston$/);
-  await expect(sheet(page, 'camshaft')).not.toHaveAttribute('open');
-  await sheet(page, 'piston').locator('summary').first().press('Enter');
-  await expect(page).not.toHaveURL(/#/);
-});
-
-test('a value leads to the document that proves it', async ({ page }) => {
-  await openMachine(page, `${MACHINE}#connecting-rod`);
-  const rod = sheet(page, 'connecting-rod');
-
-  await rod.getByText('Published').first().click();
-
-  await expect(rod.getByText('144 mm')).toBeVisible();
-  await expect(rod.getByRole('link', { name: /A-5096/ }).first()).toHaveAttribute('href', /historicdb\.fia\.com/);
-});
-
-test('a value read in an unofficial copy says that it must be confirmed', async ({ page }) => {
-  await openMachine(page, `${MACHINE}#piston-pin`);
-  const pin = sheet(page, 'piston-pin');
-
-  await pin.getByText('Published').first().click();
-
-  await expect(pin.getByText('To be confirmed').first()).toBeVisible();
-});
-
-test('a visitor reports an error on the part they read', async ({ page }) => {
-  await openMachine(page, `fr/${MACHINE}#piston`);
-
-  const href = await sheet(page, 'piston').getByRole('link', { name: 'Signaler une erreur' }).getAttribute('href');
-  const { pathname, searchParams } = new URL(href ?? '');
-
-  expect(pathname).toBe('/mboisnard/anatomeca/issues/new');
-  expect(searchParams.get('title')).toBe('Error: volkswagen-golf-gti-dx, piston');
-  expect(searchParams.get('page')).toBe('https://mboisnard.github.io/anatomeca/fr/volkswagen-golf-gti-dx/#piston');
 });
 
 test('the home page leads to the machine', async ({ page }) => {
