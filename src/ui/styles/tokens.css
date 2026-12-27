@@ -11,6 +11,7 @@
   --on-accent: #fff;
 
   /* What fills a chamber, in the 3D view and in the page */
+  --tone-air: #7d93dc;
   --tone-fresh: #58b5c0;
   --tone-squeezed: #1d7684;
   --tone-burning: #ff7a18;

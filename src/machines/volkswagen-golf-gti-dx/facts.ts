@@ -522,6 +522,42 @@ export const facts = {
     tolerance: 10,
     reason: 'fitted',
   },
+  inletPortWidth: {
+    value: 32,
+    unit: 'mm',
+    basis: 'published',
+    citations: [cite('fia-a-5096', 'p. 14')],
+  },
+  inletPortHeight: {
+    value: 36,
+    unit: 'mm',
+    basis: 'published',
+    citations: [cite('fia-a-5096', 'p. 14')],
+  },
+  exhaustPortWidth: {
+    value: 26,
+    unit: 'mm',
+    basis: 'published',
+    citations: [cite('fia-a-5096', 'p. 14')],
+  },
+  exhaustPortHeight: {
+    value: 34,
+    unit: 'mm',
+    basis: 'published',
+    citations: [cite('fia-a-5096', 'p. 14')],
+  },
+  primaryThrottleDiameter: {
+    value: 35,
+    unit: 'mm',
+    basis: 'published',
+    citations: [cite('fia-a-5096', 'p. 4')],
+  },
+  secondaryThrottleDiameter: {
+    value: 44,
+    unit: 'mm',
+    basis: 'published',
+    citations: [cite('fia-a-5096', 'p. 4')],
+  },
 } as const satisfies Record<string, Fact>;
 
 export type FactId = keyof typeof facts;

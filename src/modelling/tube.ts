@@ -8,9 +8,18 @@ interface Tube {
   sides: number;
 }
 
+/** The smooth line through the given points, cut into equal pieces. */
+export function smoothLine(through: readonly Point[], pieces: number): Point[] {
+  return curveOf(through).getSpacedPoints(pieces).map(({ x, y, z }): Point => [x, y, z]);
+}
+
+function curveOf(through: readonly Point[]): CatmullRomCurve3 {
+  return new CatmullRomCurve3(through.map((point) => new Vector3(...point)), false, 'centripetal');
+}
+
 /** A hose, a lead or a wire: it goes smoothly through the given points. */
 export function tube(through: readonly Point[], { radius, steps, sides }: Tube): Solid {
-  const curve = new CatmullRomCurve3(through.map((point) => new Vector3(...point)), false, 'centripetal');
+  const curve = curveOf(through);
   const { normals, binormals } = curve.computeFrenetFrames(steps, false);
   const rings = normals.map((normal, step) => {
     const center = curve.getPointAt(step / steps);
