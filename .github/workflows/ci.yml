@@ -61,13 +61,15 @@ jobs:
           path: dist
 
   ui:
-    name: Test the built site in a browser (${{ matrix.project }})
+    name: Test the built site in a browser (${{ matrix.project }}, ${{ matrix.share }} of 3)
     needs: build
     # One computer each: without a graphics card, drawing a machine takes all of its cores
     strategy:
       fail-fast: false
       matrix:
         project: [desktop, phone]
+        # Raise it, here, in the name above and in the command below, when a share takes more than two minutes
+        share: [1, 2, 3]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -82,7 +84,8 @@ jobs:
         uses: $/.github/actions/setup
 
       - name: Install the browser
-        run: pnpm exec playwright install --with-deps chromium
+        # Not --with-deps: the computers of GitHub already hold what Chromium needs, and that once took five minutes
+        run: pnpm exec playwright install --only-shell chromium
 
       - name: Fetch the site
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -96,14 +99,14 @@ jobs:
           tar --extract --file site/artifact.tar --directory dist
 
       - name: Run the UI tests
-        run: node --run test:ui -- --project=${{ matrix.project }}
+        run: node --run test:ui -- --project=${{ matrix.project }} --shard=${{ matrix.share }}/3
 
       # Of a success too: it says how close the slowest test is to its limit
       - name: Keep the report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report-${{ matrix.project }}
+          name: playwright-report-${{ matrix.project }}-${{ matrix.share }}
           path: playwright-report/
           retention-days: 7
 

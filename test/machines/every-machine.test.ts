@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
-import { describe, expect, test } from 'vitest';
+import { isDeepStrictEqual } from 'node:util';
+import { describe, expect, inject, test } from 'vitest';
 import type { Machine, Placement } from '../../src/core/machine.ts';
 import type { Source } from '../../src/core/source.ts';
 import { catalogue } from '../../src/machines/catalogue.ts';
@@ -9,11 +10,20 @@ import { toMatrix } from '../../src/viewer/placement.ts';
 import { toGlb } from '../../tools/glb.ts';
 import { solidsOf } from '../../tools/solids.ts';
 
-// Loaded before the tests are collected, since each machine names its own
-const machines = await Promise.all(catalogue.map(async ({ card, load }) => [card.id, card, await load()] as const));
+declare module 'vitest' {
+  interface ProvidedContext {
+    machine: string;
+  }
+}
 
-/** Every machine of the catalogue goes through these tests: a new one has nothing to add here. */
-describe.each(machines)('%s', (id, card, machine) => {
+/** vite.config.ts runs this file once for each machine of the catalogue: a new one has nothing to add here. */
+const id = inject('machine');
+const entry = catalogue.find(({ card }) => card.id === id);
+if (!entry) throw new Error(`No machine ${id} in the catalogue`);
+const { card } = entry;
+const machine = await entry.load();
+
+describe('a machine of the catalogue', () => {
   let built: Promise<ReadonlyMap<string, Solid>> | undefined;
   /** Built once, by the first test that needs them: it takes seconds, and the others can do without. */
   function solidsOnce(): Promise<ReadonlyMap<string, Solid>> {
@@ -86,12 +96,19 @@ function placementsOf(machine: Machine, part: string, driveAngle: number): reado
 /** Round shapes made of flat faces overlap by a few cubic millimetres. */
 const FACETS = 20;
 
+/** Two parts that stand still are only looked at when the cycle starts: nothing changes between them afterwards. */
 function collisionsAt(machine: Machine, solids: ReadonlyMap<string, Solid>, driveAngle: number): string[] {
-  const placed = [...solids]
-    .flatMap(([part, solid]) => placementsOf(machine, part, driveAngle)
-      .map((placement) => ({ part, solid: solid.transform(toMatrix(placement).elements) })));
+  const placed = [...solids].flatMap(([part, solid]) => {
+    const atStart = placementsOf(machine, part, 0);
+    return placementsOf(machine, part, driveAngle).map((placement, copy) => ({
+      part,
+      solid: solid.transform(toMatrix(placement).elements),
+      toCheck: driveAngle === 0 || !isDeepStrictEqual(placement, atStart[copy]),
+    }));
+  });
 
-  return placed.flatMap(({ part, solid }, i) => placed.slice(i + 1)
+  return placed.flatMap(({ part, solid, toCheck }, i) => placed.slice(i + 1)
+    .filter((other) => toCheck || other.toCheck)
     .filter((other) => boxesMeet(solid, other.solid) && solid.intersect(other.solid).volume() > FACETS)
     .map((other) => `${part} and ${other.part}`));
 }

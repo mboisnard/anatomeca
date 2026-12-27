@@ -8,6 +8,8 @@ export default defineConfig({
   testDir: 'test/ui',
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
+  // Any test may run on any computer: the CI shares them evenly, however many machines the catalogue holds
+  fullyParallel: true,
   // Two tests at once share the cores that draw the machine: each one becomes too slow, a different one each time
   workers: process.env.CI ? 1 : '50%',
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
