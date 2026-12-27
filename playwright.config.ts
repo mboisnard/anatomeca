@@ -8,6 +8,8 @@ export default defineConfig({
   testDir: 'test/ui',
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
+  // Two tests at once share the cores that draw the machine: each one becomes too slow, a different one each time
+  workers: process.env.CI ? 1 : '50%',
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: `http://localhost:${PORT}/anatomeca/`,
@@ -16,7 +18,8 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop', testIgnore: '*.phone.spec.ts', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', testIgnore: '*.desktop.spec.ts', use: { ...devices['Pixel 7'] } },
+    // The layout of a phone, without its dense screen: that is four times the pixels to draw, for nothing to check
+    { name: 'phone', testIgnore: '*.desktop.spec.ts', use: { ...devices['Pixel 7'], deviceScaleFactor: 1 } },
   ],
   webServer: { command: `vite preview --port ${PORT} --strictPort`, port: PORT, reuseExistingServer: false },
 });
