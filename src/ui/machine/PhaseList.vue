@@ -1,24 +1,22 @@
 <script setup lang="ts">
 import type { Phases } from '../../core/machine.ts';
-import { useLanguage } from '../use-language.ts';
+import type { MachineTexts } from '../../core/text.ts';
 import SourceReference from './SourceReference.vue';
 import ToneMark from './ToneMark.vue';
 
-const { phases } = defineProps<{ phases: Phases }>();
-
-const { t } = useLanguage();
+const { phases, texts } = defineProps<{ phases: Phases; texts: NonNullable<MachineTexts['phases']> }>();
 </script>
 
 <template>
   <section class="phase-list">
-    <h3>{{ t(phases.label) }}</h3>
+    <h3>{{ texts.label }}</h3>
     <dl>
       <template v-for="(kind, id) in phases.kinds" :key="id">
-        <dt><ToneMark :tone="kind.tone" /> {{ t(kind.name) }}</dt>
-        <dd>{{ t(kind.text) }}</dd>
+        <dt><ToneMark :tone="kind.tone" /> {{ texts.kinds[id]?.name }}</dt>
+        <dd>{{ texts.kinds[id]?.text }}</dd>
       </template>
     </dl>
-    <p>{{ t(phases.note) }}</p>
+    <p>{{ texts.note }}</p>
     <p v-for="(citation, i) in phases.citations" :key="i"><SourceReference :citation="citation" /></p>
   </section>
 </template>

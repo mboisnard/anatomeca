@@ -1,0 +1,52 @@
+{
+  "principle": "Quand l’arbre d’entrée tourne à 1\u202f000\u00a0tr/min, l’arbre de transmission, incliné de 30°, passe de 866 à 1\u202f155\u00a0tr/min, deux fois par tour. Un second joint, au même angle, produit la variation inverse : l’arbre de sortie retrouve 1\u202f000\u00a0tr/min.",
+  "limits": [
+    "Dans la langue courante, « changer un cardan » désigne souvent l’arbre d’une roue avant motrice. Ses joints sont d’un autre type, dits homocinétiques. Ils ne sont pas encore montrés ici.",
+    "Le manuel décrit le principe, pas une voiture précise. Les dimensions des pièces sont donc estimées.",
+    "Les vitesses affichées sont celles du manuel. La vue tourne beaucoup plus lentement."
+  ],
+  "drive": "Angle de l’arbre d’entrée",
+  "groups": {
+    "shafts": "Les arbres",
+    "joints": "Les joints"
+  },
+  "parts": {
+    "input-shaft": {
+      "name": "Arbre d’entrée",
+      "role": "Il arrive de la boîte de vitesses et tourne à vitesse constante. Sa fourche entraîne le premier croisillon.",
+      "simplification": "Dans une voiture, une liaison coulissante laisse aussi l’ensemble changer de longueur. Elle n’est pas dessinée."
+    },
+    "propeller-shaft": {
+      "name": "Arbre de transmission",
+      "role": "C’est un tube, bien plus résistant qu’un arbre plein de même masse. Ses deux fourches sont dans le même plan. Décalées d’un quart de tour, elles empêcheraient le second joint de corriger le premier.",
+      "simplification": "Il est bien plus court ici que dans une voiture, et incliné bien davantage, pour que le mouvement se voie."
+    },
+    "output-shaft": {
+      "name": "Arbre de sortie",
+      "role": "Il entraîne le pont arrière. Comme les deux joints ont le même angle, il retrouve à chaque instant la vitesse de l’arbre d’entrée.",
+      "simplification": "La bride qui le fixe au pont n’est pas dessinée."
+    },
+    "cross": {
+      "name": "Croisillon",
+      "role": "Il relie les deux fourches, placées à angle droit. Chacune pivote sur un de ses axes, ce qui laisse passer la rotation malgré l’angle.",
+      "simplification": "Ses proportions sont estimées."
+    },
+    "bearing-cup": {
+      "name": "Cuvettes de roulement",
+      "role": "Un roulement à chacun des quatre bouts du croisillon laisse les fourches pivoter.",
+      "simplification": "Ce qui les retient dans les fourches n’est pas dessiné, leurs dimensions sont estimées. Leur couleur sert à les repérer."
+    }
+  },
+  "facts": {
+    "bend": "Angle entre deux arbres qui se suivent",
+    "inputSpeed": "Vitesse de l’arbre d’entrée",
+    "lowestSpeed": "Vitesse la plus basse de l’arbre de transmission",
+    "highestSpeed": "Vitesse la plus haute de l’arbre de transmission",
+    "jointSpacing": "Distance entre les deux joints",
+    "crossSpan": "Distance entre les bouts de deux cuvettes opposées",
+    "tubeDiameter": "Diamètre du tube"
+  },
+  "proofs": {
+    "noDimension": "Le manuel décrit le principe, sans dimension. Choisie pour que les pièces s’assemblent et tournent sans se toucher."
+  }
+}

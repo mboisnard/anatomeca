@@ -2,13 +2,12 @@
 import { onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue';
 import type { Machine } from '../../core/machine.ts';
 import type { Display, MachineView } from '../../viewer/machine-view.ts';
-import { messages } from '../messages.ts';
 import { useLanguage } from '../use-language.ts';
 
 const { machine, display } = defineProps<{ machine: Machine; display: Display }>();
 const emit = defineEmits<{ ready: []; select: [part: string | null] }>();
 
-const { t } = useLanguage();
+const { texts } = useLanguage();
 const canvas = useTemplateRef('canvas');
 const view = shallowRef<MachineView>();
 const failed = ref(false);
@@ -55,8 +54,8 @@ async function open(): Promise<void> {
 
 <template>
   <div class="machine-stage">
-    <canvas ref="canvas" role="img" tabindex="0" :aria-label="t(messages.view)" />
-    <p v-if="!view" role="status">{{ t(failed ? messages.noView : messages.loading) }}</p>
+    <canvas ref="canvas" role="img" tabindex="0" :aria-label="texts.view" />
+    <p v-if="!view" role="status">{{ failed ? texts.noView : texts.loading }}</p>
   </div>
 </template>
 

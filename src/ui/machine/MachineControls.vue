@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import type { Machine } from '../../core/machine.ts';
-import { messages } from '../messages.ts';
 import { useLanguage } from '../use-language.ts';
 
-const { machine } = defineProps<{ machine: Machine }>();
+const { machine, label } = defineProps<{ machine: Machine; label: string }>();
 const running = defineModel<boolean>('running', { required: true });
 const driveAngle = defineModel<number>('driveAngle', { required: true });
 const explosion = defineModel<number>('explosion', { required: true });
 const seeThrough = defineModel<boolean>('seeThrough', { required: true });
 
-const { t } = useLanguage();
+const { texts } = useLanguage();
 const id = useId();
 const lastDegree = computed(() => Math.round((machine.drive.cycle * 180) / Math.PI));
 const hasCasing = computed(() => Object.values(machine.parts).some(({ casing }) => casing));
@@ -25,9 +24,9 @@ const degrees = computed({
 
 <template>
   <div class="machine-controls">
-    <button type="button" @click="running = !running">{{ t(running ? messages.stop : messages.run) }}</button>
+    <button type="button" @click="running = !running">{{ running ? texts.stop : texts.run }}</button>
     <label :for="`${id}-angle`">
-      <span>{{ t(machine.drive.label) }} <strong aria-hidden="true">{{ degrees }}°</strong></span>
+      <span>{{ label }} <strong aria-hidden="true">{{ degrees }}°</strong></span>
       <input
         :id="`${id}-angle`"
         v-model.number="degrees"
@@ -37,7 +36,7 @@ const degrees = computed({
       >
     </label>
     <label :for="`${id}-explosion`">
-      <span>{{ t(messages.explosion) }}</span>
+      <span>{{ texts.explosion }}</span>
       <input
         :id="`${id}-explosion`"
         v-model.number="explosion"
@@ -49,7 +48,7 @@ const degrees = computed({
     </label>
     <label v-if="hasCasing" class="toggle" :for="`${id}-see-through`">
       <input :id="`${id}-see-through`" v-model="seeThrough" type="checkbox">
-      {{ t(messages.seeThrough) }}
+      {{ texts.seeThrough }}
     </label>
   </div>
 </template>

@@ -27,6 +27,7 @@ git config core.hooksPath .githooks                        # once per clone
 - `src/machines/catalogue.ts`: the only place that names the machines. The pages, the build and the tests start from it.
 - `src/modelling`: solids for the shapes. Runs ahead of time only, `tools` turns the shapes into `public/models`.
 - `src/ui`: pages and components.
+- `locales`, in `src/ui` and in each machine: every text that a visitor reads, one JSON file per language.
 - `test/machines/every-machine.test.ts` covers every machine of the catalogue. `test/machines/<machine>` only holds what
   its own documents allow to prove, such as a declared weight.
 
@@ -39,7 +40,8 @@ never `engine`, `cylinder` or `crank`: the lint refuses these words.
 only links to them and wires its hooks.
 
 - `.agents/skills`: how to carry out a kind of work. Read the skill before the work, even when no tool loaded it:
-  `implement-issue` for a ticket, `add-machine`, `model-a-part` and `add-source` for what a machine is made of.
+  `implement-issue` for a ticket, `add-machine`, `model-a-part` and `add-source` for what a machine is made of,
+  `add-language` for the texts.
 - `.agents/agents`: fresh eyes for what no tool can check.
 - `.agents/hooks`: lint after each edit, `check` before the end of a turn. `.githooks` does it again for people.
 - `test/harness`: breaks each rule on purpose, to prove that it holds.
@@ -75,4 +77,4 @@ only links to them and wires its hooks.
 - Solid names over comments. A comment gives a reason the code cannot: a trap, an external constraint.
 - The simplest thing that works. Nothing is built for a machine that does not exist yet.
 - Colors and sizes come from `src/ui/styles/tokens.css`, so that every page looks like the others.
-- A text a visitor reads exists in French and in English, with French typography in French.
+- No text a visitor reads is in the code. It exists in every language of `src/core/text.ts`, with its own typography.

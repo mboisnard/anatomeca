@@ -15,10 +15,12 @@ The files of a machine, in the order to change them. Each only reads the ones be
    formula: a second table, a value worked out by hand. See it fail.
 4. **`shapes/`**: the solid, drawn at rest around its own origin. The outline may hold bare numbers, since no document
    gives it. The `simplification` of the part says so.
-5. **`parts.ts`**: name, role, sheet, material. `casing` when it hides moving parts, `interlocks` when its teeth sink into
+5. **`parts.ts`**: group, proofs, facts, material. `casing` when it hides moving parts, `interlocks` when its teeth sink into
    its neighbours, `explode` along the direction in which a mechanic takes it off.
 6. **`pose.ts`**: only when the part moves, or exists in several copies. Copies are a list of placements of one solid,
    never a union.
+7. **`locales/<language>/machine.json`**: its name, role and simplification, and the name of each new fact, in every
+   language. The check names what is missing.
 
 The compiler refuses a part without a shape and a shape without a part.
 

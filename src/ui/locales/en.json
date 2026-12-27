@@ -1,0 +1,57 @@
+{
+  "tagline": "The anatomy of machines",
+  "intro": "Real machines to take apart and run in 3D. Every value says where it comes from.",
+  "openMachine": "Open in 3D",
+  "sourceCode": "Source code",
+  "independent": "An independent project, not affiliated with the manufacturers it names.",
+  "language": "Language",
+  "view": "3D view. Arrows to turn, plus and minus to zoom.",
+  "loading": "Loading the 3D view…",
+  "noView": "The 3D view cannot be shown here. Every part is still explained on this page.",
+  "now": "Right now",
+  "run": "Run",
+  "stop": "Stop",
+  "explosion": "Pull apart",
+  "seeThrough": "See through",
+  "howItWorks": "How it works",
+  "parts": "The parts",
+  "partsHint": "Touch a part in the 3D view, or choose it here.",
+  "failure": "When it fails",
+  "reportError": "Report an error on this part",
+  "goFurther": "To go further",
+  "simplification": "What the drawing simplifies",
+  "limits": "What the model does not show",
+  "sources": "The documents",
+  "sourcesHint": "Every document this page cites.",
+  "source": "Source",
+  "paid": "paid",
+  "bases": {
+    "published": "Published",
+    "derived": "Computed",
+    "estimated": "Estimated"
+  },
+  "units": {
+    "mm": "mm",
+    "g": "g",
+    "cm³": "cm³",
+    "°": "°",
+    "kW": "kW",
+    "Nm": "Nm",
+    "rpm": "rpm",
+    "teeth": "teeth",
+    "ratio": "to 1"
+  },
+  "reliabilities": {
+    "A": "Manufacturer, standard or official manual",
+    "B": "Technical publisher, university or museum",
+    "C": "Enthusiast site"
+  },
+  "documentLanguages": {
+    "fr": "in French",
+    "en": "in English",
+    "de": "in German"
+  },
+  "sourceNotes": {
+    "vw-golf-manual": "Read in an unofficial reproduction, hence without a link. To be confirmed on an original copy."
+  }
+}

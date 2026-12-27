@@ -27,49 +27,14 @@ function gasAt(cylinder: number, driveAngle: number): Placement {
 }
 
 export const strokes: Phases<Stroke> = {
-  label: { fr: 'Les quatre temps', en: 'The four strokes' },
   kinds: {
-    intake: {
-      name: { fr: 'Admission', en: 'Intake' },
-      tone: 'fresh',
-      text: {
-        fr: 'Le piston descend, soupape d’admission ouverte, et aspire le mélange d’air et d’essence.',
-        en: 'The piston goes down with the inlet valve open, and draws in the mixture of air and fuel.',
-      },
-    },
-    compression: {
-      name: { fr: 'Compression', en: 'Compression' },
-      tone: 'squeezed',
-      text: {
-        fr: 'Les deux soupapes sont fermées. Le piston remonte et comprime le mélange.',
-        en: 'Both valves are closed. The piston goes back up and compresses the mixture.',
-      },
-    },
-    power: {
-      name: { fr: 'Combustion', en: 'Power' },
-      tone: 'burning',
-      text: {
-        fr: 'Le mélange brûle, se dilate et repousse le piston vers le bas. C’est le seul temps qui fournit un travail.',
-        en: 'The mixture burns, expands and drives the piston down. It is the only stroke that delivers work.',
-      },
-      drives: true,
-    },
-    exhaust: {
-      name: { fr: 'Échappement', en: 'Exhaust' },
-      tone: 'spent',
-      text: {
-        fr: 'La soupape d’échappement est ouverte. Le piston remonte et chasse les gaz brûlés.',
-        en: 'The exhaust valve is open. The piston goes back up and pushes the burnt gases out.',
-      },
-    },
+    intake: { tone: 'fresh' },
+    compression: { tone: 'squeezed' },
+    power: { tone: 'burning', drives: true },
+    exhaust: { tone: 'spent' },
   },
   citations: [cite('us-army-tm-9-8000', 'p. 2-4, 2-7, 2-18 and 3-18')],
-  note: {
-    fr: 'Les pistons 1 et 4 montent ensemble, comme les 2 et 3, mais ils ne s’allument jamais ensemble : quand l’un brûle son mélange, l’autre aspire le sien. Une combustion démarre ainsi à chaque demi-tour, dans l’ordre 1-3-4-2. Le cylindre 1 est du côté de la courroie. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.',
-    en: 'Pistons 1 and 4 rise together, and so do 2 and 3, but they never fire together: while one burns its mixture, the other draws its own in. So a combustion starts every half turn, in the order 1-3-4-2. Cylinder 1 is on the side of the belt. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.',
-  },
   chambers: CYLINDERS.map((cylinder) => ({
-    name: { fr: `Cylindre ${cylinder}`, en: `Cylinder ${cylinder}` },
     phaseAt: ({ driveAngle }) => strokeAt(cylinder, driveAngle),
     fillAt: ({ driveAngle }) => gasAt(cylinder, driveAngle),
   })),

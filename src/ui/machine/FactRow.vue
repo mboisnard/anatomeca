@@ -1,30 +1,30 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { Fact } from '../../core/fact.ts';
-import { BASES, UNITS } from '../messages.ts';
+import type { Machine } from '../../core/machine.ts';
+import type { MachineTexts } from '../../core/text.ts';
 import { useLanguage } from '../use-language.ts';
 import SourceReference from './SourceReference.vue';
 
-const { fact } = defineProps<{ fact: Fact }>();
+const { machine, texts, id } = defineProps<{ machine: Machine; texts: MachineTexts; id: string }>();
 
-const { language, t } = useLanguage();
+const { language, texts: site } = useLanguage();
+const fact = computed(() => machine.facts[id]);
 const format = computed(() => new Intl.NumberFormat(language.value, { maximumFractionDigits: 3 }));
-const value = computed(() => `${format.value.format(fact.value)}\u00a0${t(UNITS[fact.unit])}`);
 </script>
 
 <template>
-  <div class="fact-row">
-    <dt>{{ t(fact.label) }}</dt>
+  <div v-if="fact" class="fact-row">
+    <dt>{{ texts.facts[id] }}</dt>
     <dd class="value">
-      {{ value }}
+      {{ format.format(fact.value) }}&nbsp;{{ site.units[fact.unit] }}
       <span v-if="fact.basis === 'estimated'">± {{ format.format(fact.tolerance) }}</span>
     </dd>
     <dd class="proof">
       <details>
-        <summary :class="fact.basis">{{ t(BASES[fact.basis]) }}</summary>
-        <p v-if="fact.basis === 'estimated'">{{ t(fact.reason) }}</p>
+        <summary :class="fact.basis">{{ site.bases[fact.basis] }}</summary>
+        <p v-if="fact.basis === 'estimated'">{{ texts.proofs[fact.reason] }}</p>
         <template v-else>
-          <p v-if="fact.basis === 'derived'">{{ t(fact.method) }}</p>
+          <p v-if="fact.basis === 'derived'">{{ texts.proofs[fact.method] }}</p>
           <p v-for="(citation, i) in fact.citations" :key="i"><SourceReference :citation="citation" /></p>
         </template>
       </details>

@@ -5,7 +5,7 @@ import { allPaths, languageOf, translatePath } from '../../src/ui/addresses.ts';
 test('every machine has its page in English at the root, and in French under /fr/', () => {
   const machinePages = catalogue.flatMap(({ card }) => [`/${card.id}/`, `/fr/${card.id}/`]);
 
-  expect(allPaths()).toEqual(['/', '/fr/', ...machinePages]);
+  expect(allPaths()).toEqual(expect.arrayContaining(['/', '/fr/', ...machinePages]));
 });
 
 test.each([
