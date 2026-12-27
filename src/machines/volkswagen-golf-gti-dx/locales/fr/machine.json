@@ -122,7 +122,7 @@
       "text": "Elle tombe par trois grands trous qui traversent la [culasse](cylinder-head) et le [bloc](block), et finit dans le [carter](oil-sump). La pompe la reprend\u00a0: la même huile tourne tant que le moteur tourne."
     },
     "coolant-pump": {
-      "title": "La pompe la met en mouvement",
+      "title": "La pompe lance l’eau",
       "question": "Deux courroies tournent sur ce moteur. Laquelle entraîne la pompe à eau\u00a0?",
       "text": "La [courroie trapézoïdale](v-belt), celle qui n’a pas de dents. Elle fait tourner la [turbine](coolant-pump-impeller), dont les pales chassent l’eau dans le [bloc](block). Le circuit est celui d’un moteur frère, le diesel 1.5."
     },

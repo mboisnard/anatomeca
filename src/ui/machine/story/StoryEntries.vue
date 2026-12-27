@@ -51,4 +51,15 @@ button + button {
   border-color: var(--line);
   font-size: var(--text-small);
 }
+
+/* A phone has little height: the chapters share a line, above the machine */
+@media (width < 48rem) {
+  .story-entries {
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  button:first-child {
+    grid-column: 1 / -1;
+  }
+}
 </style>
