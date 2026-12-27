@@ -101,6 +101,15 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'iso-5296-1': {
+    title: 'Synchronous belt drives, belts, part 1 (ISO 5296-1:1989, published as IS 9804-1:2009)',
+    publisher: 'Bureau of Indian Standards',
+    year: 2009,
+    language: 'en',
+    url: 'https://law.resource.org/pub/in/bis/S01/is.9804.1.2009.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
   'ntn-snr-timing': {
     title: 'Distribution moteur',
     publisher: 'NTN-SNR',

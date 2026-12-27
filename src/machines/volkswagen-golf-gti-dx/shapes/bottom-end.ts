@@ -1,10 +1,10 @@
+import { gear } from '../../../modelling/gear.ts';
 import {
   boxBetween,
   coneX,
   cylinderX,
   cylinderY,
   hull,
-  toothedWheel,
   turnedX,
   turnedY,
   union,
@@ -72,7 +72,7 @@ export function flywheel(): Solid {
     [48, CRANK_END + 8],
     [15, CRANK_END + 8],
   ]);
-  const ringGear = toothedWheel({ teeth: 129, radius, depth: 4 }, CRANK_END + 2, CRANK_END + 13)
+  const ringGear = gear({ teeth: 129, radius: radius - 2 }, CRANK_END + 2, CRANK_END + 13)
     .subtract(cylinderX(radius - 9, CRANK_END, CRANK_END + 20));
   const bolts = around(6, 30).map(({ y, z }) => cylinderX(7, CRANK_END + 7, CRANK_END + 15, { y, z }));
   return union(disc, ringGear, ...bolts);

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'vitest';
-import { toRadians } from '../../src/core/angle.ts';
+import { toDegrees, toRadians } from '../../src/core/angle.ts';
 import { beltPath, tightenBelt } from '../../src/core/mechanisms/belt.ts';
 import { lobeOutline } from '../../src/core/mechanisms/cam.ts';
+import { crossedHelices } from '../../src/core/mechanisms/crossed-gears.ts';
 import { curveThrough } from '../../src/core/mechanisms/curve.ts';
 import { rodAngle, sliderHeight } from '../../src/core/mechanisms/slider-crank.ts';
 
@@ -81,5 +82,24 @@ describe('belt', () => {
 
     expect(offset).toBeCloseTo(100, 6);
     expect(belt.length).toBeCloseTo(200 + 20 * Math.PI, 6);
+  });
+});
+
+describe('wheels whose axes cross', () => {
+  test('two equal wheels at a right angle share the lean of their teeth', () => {
+    expect(crossedHelices({ angle: Math.PI / 2, radii: [10, 10], teeth: [13, 13] }).map(toDegrees)).toEqual([
+      expect.closeTo(45, 9),
+      expect.closeTo(45, 9),
+    ]);
+  });
+
+  /** By hand from the radius of a helical gear, module × teeth ÷ (2 × cos lean), for a normal module of 2 mm. */
+  test('teeth cut by the same tool at 60° and 30° give back these angles', () => {
+    const radii = [10 / Math.cos(toRadians(60)), 20 / Math.cos(toRadians(30))] as const;
+
+    expect(crossedHelices({ angle: toRadians(90), radii, teeth: [10, 20] }).map(toDegrees)).toEqual([
+      expect.closeTo(60, 9),
+      expect.closeTo(30, 9),
+    ]);
   });
 });

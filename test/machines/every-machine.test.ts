@@ -87,7 +87,6 @@ const FACETS = 20;
 
 function collisionsAt(machine: Machine, solids: ReadonlyMap<string, Solid>, driveAngle: number): string[] {
   const placed = [...solids]
-    .filter(([part]) => !machine.parts[part]?.interlocks)
     .flatMap(([part, solid]) => placementsOf(machine, part, driveAngle)
       .map((placement) => ({ part, solid: solid.transform(toMatrix(placement).elements) })));
 

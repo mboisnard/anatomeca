@@ -198,7 +198,7 @@ export const parts = {
   'distributor-rotor': {
     group: 'ignition',
     roleCitations: [cite('vw-golf-manual', 'Repair Groups 13, 17 and 28'), cite('us-army-tm-9-8000', 'p. 15-6')],
-    facts: [],
+    facts: ['distributorGearTeeth', 'distributorGearRadius'],
     furtherReading: cite('us-army-tm-9-8000', 'p. 15-6'),
     material: 'steel',
     explode: [260, 40, 260],
@@ -215,10 +215,9 @@ export const parts = {
     group: 'timing',
     roleCitations: [cite('ntn-snr-timing', 'p. 3'), cite('us-army-tm-9-8000', 'p. 3-30')],
     failureCitations: [cite('ntn-snr-timing', 'p. 3')],
-    facts: ['beltTeeth', 'beltPitch', 'beltWidth'],
+    facts: ['beltTeeth', 'beltPitch', 'beltWidth', 'beltToothWidth', 'beltToothHeight'],
     furtherReading: cite('ntn-snr-timing', 'p. 3-8'),
     material: 'rubber',
-    interlocks: true,
     explode: [-340, 0, 0],
   },
   'crankshaft-sprocket': {
@@ -240,7 +239,7 @@ export const parts = {
   'intermediate-shaft': {
     group: 'timing',
     roleCitations: [cite('vw-golf-manual', 'Repair Groups 13, 17 and 28')],
-    facts: ['intermediateSprocketTeeth', 'intermediateShaftHeight', 'intermediateShaftOffset'],
+    facts: ['intermediateSprocketTeeth', 'intermediateShaftHeight', 'intermediateShaftOffset', 'distributorGearTeeth'],
     furtherReading: cite('vw-golf-manual', 'Repair Groups 13, 17 and 28'),
     material: 'steel',
     explode: [-340, 0, 0],

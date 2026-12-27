@@ -19,7 +19,7 @@ import {
   sprocketRadius,
   tensioner,
   timingBelt,
-  toothAngle,
+  toothAngles,
   valvePosition,
   valveTipHeight,
   vBelt,
@@ -46,14 +46,6 @@ const VALVES = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.map((kind) => ({ cyli
 const TIMING_BELT = { path: timingBelt, plane: beltPlane, links: facts.beltTeeth.value };
 /** The V-belt has no teeth: it is cut into pieces about as long as it is wide. */
 const V_BELT = { path: vBelt, plane: vBeltPlane, links: Math.round(vBelt.length / facts.vBeltWidth.value) };
-/** The belt meets the pulleys in this order. */
-const [CRANKSHAFT_PULLEY, , CAMSHAFT_PULLEY, INTERMEDIATE_PULLEY] = [0, 1, 2, 1 + 2] as const;
-const TOOTH_ANGLES = {
-  crankshaft: toothAngle(CRANKSHAFT_PULLEY),
-  camshaft: toothAngle(CAMSHAFT_PULLEY),
-  intermediate: toothAngle(INTERMEDIATE_PULLEY),
-};
-
 /** Where each moving part is. The parts that are not here never move. */
 export function pose({ driveAngle }: MachineState): Pose<PartId> {
   const crankshaft = turned(driveAngle);
@@ -66,14 +58,14 @@ export function pose({ driveAngle }: MachineState): Pose<PartId> {
     'crankshaft': crankshaft,
     'flywheel': crankshaft,
     'crankshaft-pulley': crankshaft,
-    'crankshaft-sprocket': turned(driveAngle + TOOTH_ANGLES.crankshaft),
+    'crankshaft-sprocket': turned(driveAngle + toothAngles.crankshaft),
     'connecting-rod': CYLINDERS.map((cylinder) => connectingRod(cylinder, driveAngle)),
     'piston': pistons,
     'piston-rings': pistons,
     'piston-pin': pistons,
     'camshaft': turned(camshaft, [0, camshaftHeight, 0]),
-    'camshaft-sprocket': turned(camshaft + TOOTH_ANGLES.camshaft, [beltPlane, camshaftHeight, 0]),
-    'intermediate-shaft': turned(intermediateShaftAngle(driveAngle) + TOOTH_ANGLES.intermediate, intermediateShaft),
+    'camshaft-sprocket': turned(camshaft + toothAngles.camshaft, [beltPlane, camshaftHeight, 0]),
+    'intermediate-shaft': turned(intermediateShaftAngle(driveAngle) + toothAngles.intermediate, intermediateShaft),
     'tensioner': turned((-driveAngle * sprocketRadius.crankshaft) / facts.tensionerRadius.value, tensioner),
     'timing-belt': beltLinks(TIMING_BELT, driveAngle * sprocketRadius.crankshaft),
     'v-belt': beltLinks(V_BELT, vBeltTravel(driveAngle)),

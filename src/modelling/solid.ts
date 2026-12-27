@@ -6,6 +6,8 @@ kernel.setup();
 
 /** Fine enough to look round up close, coarse enough to stay light. */
 const ROUND = { minAngle: 6, minEdgeLength: 0.9 };
+/** A twisted solid is made of slices that turn by this much at most, in degrees. */
+const TWIST_STEP = 9;
 
 export type Solid = Manifold;
 export type Point = readonly [x: number, y: number, z: number];
@@ -71,23 +73,12 @@ export function turnedX(profile: readonly ProfilePoint[]): Solid {
   return Kernel.revolve(polygon(profile), ROUND).rotate([0, 90, 0]);
 }
 
-/** A flat outline seen from the end of the main axis, given a thickness. */
-export function plateX(outline: readonly SidePoint[], from: number, to: number): Solid {
-  return alongX(polygon(outline), from, to);
-}
-
-/** A toothed wheel with a gap at the top, centred on the main axis. */
-export function toothedWheel(
-  { teeth, radius, depth }: { teeth: number; radius: number; depth: number },
-  from: number,
-  to: number,
-): Solid {
-  const steps = [[0, -depth], [0.24, -depth], [0.36, 0], [0.64, 0], [0.76, -depth]] as const;
-  const outline = Array.from({ length: teeth }, (_, tooth) => steps.map(([part, rise]): SidePoint => {
-    const angle = ((tooth + part) / teeth) * 2 * Math.PI;
-    return [(radius + rise) * Math.sin(angle), (radius + rise) * Math.cos(angle)];
-  })).flat();
-  return plateX(outline, from, to);
+/**
+ * A flat outline seen from the end of the main axis, given a thickness.
+ * @param twist how much it turns around the axis from one end to the other, in radians. It is as drawn at `to`.
+ */
+export function plateX(outline: readonly SidePoint[], from: number, to: number, twist = 0): Solid {
+  return alongX(polygon(outline), from, to, twist);
 }
 
 /** A solid whose edges and corners are all rounded: the smallest one that holds a ball at each of these points. */
@@ -123,6 +114,8 @@ function polygon(points: readonly (readonly [number, number])[]): CrossSection {
   return new Section([twiceArea < 0 ? outline.reverse() : outline]);
 }
 
-function alongX(section: CrossSection, from: number, to: number): Solid {
-  return section.extrude(to - from).rotate([0, -90, 0]).translate([to, 0, 0]);
+function alongX(section: CrossSection, from: number, to: number, twist = 0): Solid {
+  const degrees = (twist * 180) / Math.PI;
+  const slices = Math.ceil(Math.abs(degrees) / TWIST_STEP);
+  return section.extrude(to - from, slices, degrees).rotate([0, -90, 0]).translate([to, 0, 0]);
 }

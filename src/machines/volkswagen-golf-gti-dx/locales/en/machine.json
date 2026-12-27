@@ -202,7 +202,7 @@
     "distributor-rotor": {
       "name": "Distributor rotor",
       "role": "The intermediate shaft turns it at half the speed of the crankshaft. When a cylinder has to fire, its contact passes in front of the terminal of that cylinder.",
-      "simplification": "Its direction of rotation comes from a sheet about the later 1.8 engine. The size of the gears is estimated, and their teeth should be helical."
+      "simplification": "Its direction of rotation comes from a sheet about the later 1.8 engine. The size and the number of teeth of its wheel are estimated. The lean of the teeth follows from them."
     },
     "ignition-leads": {
       "name": "Spark plug leads",
@@ -213,7 +213,7 @@
       "name": "Timing belt",
       "role": "Its teeth tie the camshaft to the crankshaft so that the valves always open at the right moment. Glass fibres keep it from stretching.",
       "failure": "When it breaks, the pistons can hit the valves. No document found says whether they do in this engine.",
-      "simplification": "The exact shape of the teeth is estimated."
+      "simplification": "The profile of the teeth is that of the standard for this pitch. No document says that Volkswagen followed it."
     },
     "crankshaft-sprocket": {
       "name": "Crankshaft sprocket",
@@ -228,7 +228,7 @@
     "intermediate-shaft": {
       "name": "Intermediate shaft",
       "role": "Driven by the belt, it turns the distributor, which in turn drives the oil pump.",
-      "simplification": "Its position is read on photos. The oil pump is not drawn yet."
+      "simplification": "Its position is read on photos. The teeth that turn the distributor are helical, as the workshop manual says, but their number is estimated. The oil pump is not drawn yet."
     },
     "tensioner": {
       "name": "Belt tensioner",
@@ -319,6 +319,8 @@
     "idleAdvance": "Ignition advance at idle",
     "beltTeeth": "Teeth of the belt",
     "beltPitch": "Distance between two teeth",
+    "beltToothWidth": "Width of a tooth of the belt at its foot",
+    "beltToothHeight": "Height of a tooth of the belt",
     "beltWidth": "Width of the belt",
     "crankshaftSprocketTeeth": "Teeth of the crankshaft sprocket",
     "camshaftSprocketTeeth": "Teeth of the camshaft sprocket",
@@ -348,6 +350,8 @@
     "distributorPosition": "From the middle of the engine to the gear of the distributor",
     "distributorLean": "Lean of the distributor towards the flywheel",
     "distributorOffset": "Offset of the distributor to the front",
+    "distributorGearTeeth": "Teeth of each of the two wheels that turn the distributor",
+    "distributorGearRadius": "Radius of the wheel of the distributor",
     "distributorFirstTerminal": "Direction of the terminal of cylinder 1, from the front towards the flywheel",
     "oilFilterDiameter": "Diameter of the oil filter",
     "oilFilterPosition": "From the middle of the engine to the axis of the oil filter",
@@ -373,6 +377,8 @@
     "coolantPumpPulleyDiameter": "A parts catalogue gives 133 mm at the edge of the pulley. The belt runs a little lower, at a depth estimated at 3 mm.",
     "alternatorPulleyDiameter": "No document gives this dimension. The photos of the FIA form put it near 64 mm. Exactly half of the crankshaft pulley is kept, so that the animation repeats without a jump.",
     "vBeltCatalogues": "Read in online parts catalogues only, for a Golf without power steering or air conditioning. No document of the manufacturer that we consulted gives this dimension.",
-    "distributorFirstTerminal": "No document that was read shows which lead goes to which terminal. Two terminals face the front on the photos."
+    "distributorFirstTerminal": "No document that was read shows which lead goes to which terminal. Two terminals face the front on the photos.",
+    "beltProfile": "The standard gives this value for a belt of the same pitch, with teeth of this kind.",
+    "distributorGearTeeth": "Number not found. It is the same on both wheels, so that the distributor turns as fast as the intermediate shaft."
   }
 }
