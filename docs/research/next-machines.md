@@ -272,7 +272,7 @@ The earlier two-valve 308 GTB (FIA form 648) has a dry sump. The Quattrovalvole 
 
 **Moving parts and links.** Eight slider-cranks, two rods per crankpin; two gears from the crankshaft, each with its toothed belt; cams on bucket tappets; gears; clutch.
 
-**To draw it.** The section of one bank and the layout of the belts are in source U, p. 64 and 65; the engine is photographed on F p. 11 and 12. The rod of `src/modelling` weighs the 460 g declared when it is about 19 mm wide, with a journal of 43.5 mm, both assumed.
+**To draw it.** The section of one bank and the layout of the belts are in source U, p. 64 and 65; the engine is photographed on F p. 11 and 12. The rod of `src/modelling` weighs the 460 g declared when it is about 19 mm wide, with a journal of 43.5 mm and a pin of 18 to 22 mm, all three assumed.
 
 **Classic mistake.** Using an American cross-plane crankshaft (throws at 90°) and its sound for a Ferrari V8.
 
