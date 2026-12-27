@@ -24,7 +24,11 @@ const { texts: site } = useLanguage();
 const step = computed(() => story[index]);
 const text = computed(() => (step.value ? texts.story[step.value.id] : undefined));
 const asks = computed(() => text.value?.question !== undefined && !answered.value);
-const isLast = computed(() => index === story.length - 1);
+/** Each chapter is told by itself, from its first step to its last. */
+const chapter = computed(() => story.filter((other) => other.chapter === step.value?.chapter));
+const isFirst = computed(() => step.value === chapter.value.at(0));
+const isLast = computed(() => step.value === chapter.value.at(-1));
+const note = computed(() => texts.chapters?.[step.value?.chapter ?? '']?.note);
 
 const panel = useTemplateRef<HTMLElement>('panel');
 // The button that opened the story is gone: the keyboard goes on from here
@@ -50,7 +54,7 @@ function goOn(): void {
     :aria-label="site.learn"
   >
     <header>
-      <span class="progress">{{ index + 1 }} / {{ story.length }}</span>
+      <span class="progress">{{ chapter.indexOf(step) + 1 }} / {{ chapter.length }}</span>
       <strong>{{ text.title }}</strong>
       <button type="button" class="plain" :aria-label="site.close" @click="emit('close')">×</button>
     </header>
@@ -65,12 +69,13 @@ function goOn(): void {
       <template v-else>
         <StoryText v-model:pointed="pointed" :text="text.text" />
         <FoldedSection :title="site.source">
+          <p v-if="note">{{ note }}</p>
           <DocumentList :claims="step.citations.map((citation) => ({ citation }))" />
         </FoldedSection>
       </template>
     </div>
     <footer>
-      <button type="button" :disabled="index === 0" @click="emit('open', index - 1)">{{ site.previous }}</button>
+      <button type="button" :disabled="isFirst" @click="emit('open', index - 1)">{{ site.previous }}</button>
       <button type="button" :class="{ main: asks }" @click="play">{{ asks ? site.reveal : site.again }}</button>
       <button type="button" :class="{ main: !asks }" @click="goOn">{{ isLast ? site.finish : site.next }}</button>
       <SpeedSlider v-model="speed" />
@@ -114,6 +119,10 @@ strong {
   max-width: 46rem;
   padding: var(--space-xs) 0;
   overflow-y: auto;
+}
+
+p {
+  margin: 0 0 var(--space-xs);
 }
 
 footer {

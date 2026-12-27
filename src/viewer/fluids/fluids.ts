@@ -1,34 +1,53 @@
 import type { Object3D } from 'three';
-import type { Machine } from '../../core/machine.ts';
+import type { Machine, Placement, Pose } from '../../core/machine.ts';
 import type { MachineState } from '../../core/state.ts';
+import type { Flow, Step } from '../../core/story.ts';
 import { ChamberGas } from './chamber-gas.ts';
 import { FlashLight } from './flash-light.ts';
 import { FlowStream } from './flow-stream.ts';
-import { readTones } from './tones.ts';
+import { LiquidStream } from './liquid-stream.ts';
+import { isLiquid, type ToneColors } from './tones.ts';
 
 /** What runs through the machine and is not a part: it only shows once the casings are open. */
 export class Fluids {
   readonly objects: readonly Object3D[];
-  readonly #shown: readonly { show: (state: MachineState, visible: boolean) => void; dispose: () => void }[];
+  /** What a machine always shows, unless a step follows something else. */
+  readonly #usual: readonly (ChamberGas | FlashLight)[];
+  readonly #usualFlows: readonly Flow[];
+  readonly #streams: ReadonlyMap<Flow, FlowStream | LiquidStream>;
 
-  constructor({ phases, flows = [], flashes = [] }: Machine, canvas: HTMLCanvasElement) {
-    const colors = readTones(canvas);
+  constructor({ phases, flows = [], flashes = [], story }: Machine, colors: ToneColors) {
     const gas = phases ? [new ChamberGas(phases, colors)] : [];
-    const streams = flows.map((flow) => new FlowStream(flow, colors[flow.tone]));
     const lights = flashes.map((flash) => new FlashLight(flash, colors.burning));
-    this.#shown = [...gas, ...streams, ...lights];
+    this.#usual = [...gas, ...lights];
+    this.#usualFlows = flows;
+    this.#streams = new Map([...flows, ...story.flatMap((step) => step.flows ?? [])]
+      .map((flow) => [flow, new (isLiquid(flow.tone) ? LiquidStream : FlowStream)(flow, colors[flow.tone])]));
     this.objects = [
       ...gas.flatMap(({ meshes }) => meshes),
-      ...streams.map(({ mesh }) => mesh),
+      ...[...this.#streams.values()].map(({ mesh }) => mesh),
       ...lights.map(({ sprite }) => sprite),
     ];
   }
 
-  show(state: MachineState, visible: boolean): void {
-    for (const fluid of this.#shown) fluid.show(state, visible);
+  show(
+    { state, step }: { state: MachineState; step?: Step | undefined },
+    { pose, visible }: { pose: Pose; visible: boolean },
+  ): void {
+    for (const fluid of this.#usual) fluid.show(state, visible && !step?.flows);
+    const followed = step?.flows ?? this.#usualFlows;
+    for (const [flow, stream] of this.#streams) {
+      stream.show(state, visible && followed.includes(flow), placementOf(pose, flow.carrier));
+    }
   }
 
   dispose(): void {
-    for (const fluid of this.#shown) fluid.dispose();
+    for (const fluid of [...this.#usual, ...this.#streams.values()]) fluid.dispose();
   }
+}
+
+/** A part that exists in several copies carries nothing: the drops could only follow one of them. */
+function placementOf(pose: Pose, part: string | undefined): Placement | undefined {
+  const [placement] = [part === undefined ? [] : pose[part] ?? []].flat();
+  return placement;
 }

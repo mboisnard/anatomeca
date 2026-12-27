@@ -4,7 +4,7 @@ import type { Machine } from '../../../core/machine.ts';
 import type { Step } from '../../../core/story.ts';
 import type { MachineTexts } from '../../../core/text.ts';
 import type { Casings } from '../../../viewer/visibility.ts';
-import { useLanguage } from '../../language/use-language.ts';
+import StoryEntries from '../story/StoryEntries.vue';
 import StoryPanel from '../story/StoryPanel.vue';
 import { useStory } from '../story/use-story.ts';
 import MachineCanvas from './MachineCanvas.vue';
@@ -17,7 +17,6 @@ import { useOnScreen } from './use-on-screen.ts';
 const { machine, texts, selected } = defineProps<{ machine: Machine; texts: MachineTexts; selected: string | null }>();
 const emit = defineEmits<{ select: [part: string | null]; readMore: [part: string] }>();
 
-const { texts: site } = useLanguage();
 const stage = useTemplateRef<HTMLElement>('stage');
 const { driveAngle, running, speed, selection, select, turnTo, place, play, release } = useDrive(
   { cycle: machine.drive.cycle, selector: machine.selector },
@@ -95,7 +94,7 @@ defineExpose({ scrollIntoView });
       @close="close"
     />
     <template v-else>
-      <button type="button" class="learn" @click="open(0)">{{ site.learn }}</button>
+      <StoryEntries :story="machine.story" :chapters="texts.chapters" @open="open" />
       <PartCard
         v-if="selected && selectedTexts"
         :part="selectedTexts"
@@ -125,20 +124,6 @@ defineExpose({ scrollIntoView });
   display: flex;
   flex-direction: column;
   height: calc(100dvh - var(--header-height));
-}
-
-.learn {
-  position: absolute;
-  top: var(--space-m);
-  left: var(--space-m);
-  padding: var(--space-xs) var(--space-m);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--accent);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
 }
 
 @media (width >= 60rem) {

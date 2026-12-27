@@ -43,6 +43,8 @@ already.
   that several parts of the step could answer.
 - **`parts` holds what the step names**, and what holds it in place. The rest fades.
 - **Tie a word to its part** with `[words](part-id)` in the text, once per part and three at most: a click shows it alone.
+- **A second subject is a chapter**: give its steps the same `chapter`, its title and its `note` in the texts. It gets a
+  button of its own, and is told by itself. `flows` of a step says what it follows, instead of the gases.
 - **Look at each step** on a computer and at the size of a phone: nothing that the text names is hidden or cut.
 
 ## When the machine does not fit
@@ -56,6 +58,7 @@ already.
 - **It is only back in place after thousands of turns**: `cycle` says so, and the angle slider keeps to two turns.
 - **The copies of a part are placed around a shaft**: `explode` takes a list, one direction for each copy.
 - **Nothing goes back and forth**, as in a turbine: what must be shown is a flow. `flows` in `src/core/story.ts` sends
-  drops along a path, `flashes` lights a point. Both only depend on the state of the machine.
+  drops along a path, `flashes` lights a point. Both only depend on the state of the machine. A test proves that the
+  drops meet no metal, as in `oil.test.ts` of the Golf.
 - **Very large or very small**: the view frames any size, but look at the shadows and at the depth. Past a few metres,
   the hatching of a cut is too fine to see.

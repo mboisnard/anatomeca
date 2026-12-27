@@ -63,6 +63,14 @@ describe('a machine of the catalogue', () => {
     }
   });
 
+  test('starts with the scenario of the whole machine, then tells each chapter in one go', () => {
+    const chapters = machine.story.map(({ chapter }) => chapter);
+    const starts = chapters.filter((chapter, i) => i === 0 || chapter !== chapters[i - 1]);
+
+    expect(starts[0]).toBeUndefined();
+    expect(new Set(starts).size).toBe(starts.length);
+  });
+
   test('rests no published value on enthusiast sites alone', () => {
     const registry: Readonly<Record<string, Source>> = sources;
     const weak = Object.entries(machine.facts).filter(([, fact]) => fact.basis === 'published'
