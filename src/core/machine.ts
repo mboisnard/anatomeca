@@ -1,4 +1,5 @@
 import type { Fact, FactTable } from './fact.ts';
+import type { Selector } from './selector.ts';
 import type { Citation, Citations } from './source.ts';
 import type { MachineState } from './state.ts';
 import type { Flash, Flow, Story, Tone } from './story.ts';
@@ -26,8 +27,11 @@ export interface Part<FactId extends string = string, GroupId extends string = s
   material: Material;
   /** Hides moving parts: it can be made transparent. */
   casing?: boolean;
-  /** Where the part goes once the machine is pulled apart, in millimetres. */
-  explode: Vector;
+  /**
+   * Where the part goes once the machine is pulled apart, in millimetres. A list sends each copy its own way:
+   * those placed around a shaft all leave it.
+   */
+  explode: Vector | readonly Vector[];
 }
 
 /** Where each part is. A part that is absent stays where it was modelled, a list places several copies. */
@@ -81,6 +85,8 @@ export interface Machine<PartId extends string = string, FactId extends string =
     /** The angle after which the machine looks the same, in radians. */
     cycle: number;
   };
+  /** For a machine that can be set, such as a gearbox. */
+  selector?: Selector;
   phases?: Phases;
   /** What runs through the machine, such as its gases. */
   flows?: readonly Flow[];

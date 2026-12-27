@@ -55,7 +55,7 @@ test('every translated file belongs to a language of the site', () => {
 });
 
 /** Everything a machine needs to say, read from its definition. */
-function neededBy({ groups, parts, facts, phases, story }: Machine): string[] {
+function neededBy({ groups, parts, facts, phases, selector, story }: Machine): string[] {
   const proofs = Object.values(facts).flatMap((fact) => {
     if (fact.basis === 'published') return [];
     return fact.basis === 'derived' ? fact.method : fact.reason;
@@ -69,6 +69,7 @@ function neededBy({ groups, parts, facts, phases, story }: Machine): string[] {
       ['name', 'role', 'simplification', ...failureCitations ? ['failure'] : []].map((key) => `parts.${id}.${key}`))),
     ...Object.keys(facts).map((id) => `facts.${id}`),
     ...new Set(proofs.map((proof) => `proofs.${proof}`)),
+    ...selector ? ['selector.label', ...selector.settings.map((setting) => `selector.settings.${setting}`)] : [],
     ...phases ? ['phases.label', 'phases.note'] : [],
     ...Object.keys(phases?.kinds ?? {}).flatMap((kind) => [`phases.kinds.${kind}.name`, `phases.kinds.${kind}.text`]),
   ];

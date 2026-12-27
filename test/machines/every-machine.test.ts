@@ -1,8 +1,11 @@
 import { existsSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, inject, test } from 'vitest';
-import type { Machine, Placement } from '../../src/core/machine.ts';
+import type { Part, Placement } from '../../src/core/machine.ts';
+import { settle } from '../../src/core/selector.ts';
 import type { Source } from '../../src/core/source.ts';
+import type { MachineState } from '../../src/core/state.ts';
+import type { Vector } from '../../src/core/vector.ts';
 import { catalogue } from '../../src/machines/catalogue.ts';
 import type { Solid } from '../../src/modelling/solid.ts';
 import { sources } from '../../src/sources.ts';
@@ -48,14 +51,15 @@ describe('a machine of the catalogue', () => {
   });
 
   test('tells its scenario with steps of their own, that move and show something', () => {
-    const { story, drive } = machine;
+    const { story, drive, selector } = machine;
 
     expect(new Set(story.map(({ id: step }) => step)).size).toBe(story.length);
-    for (const { span: [from, to], parts, answers = parts } of story) {
+    for (const { span: [from, to], parts, answers = parts, settings = [] } of story) {
       expect(to).toBeGreaterThan(from);
       expect(to - from).toBeLessThanOrEqual(drive.cycle);
       expect(parts).not.toEqual([]);
       expect(parts).toEqual(expect.arrayContaining([...answers]));
+      expect(selector?.settings ?? []).toEqual(expect.arrayContaining([...settings]));
     }
   });
 
@@ -77,7 +81,8 @@ describe('a machine of the catalogue', () => {
 
   test('stays within the budget of a phone', async () => {
     const solids = await solidsOnce();
-    const triangles = [...solids].map(([part, solid]) => solid.numTri() * placementsOf(machine, part, 0).length);
+    const triangles = [...solids]
+      .map(([part, solid]) => solid.numTri() * placementsOf(part, { driveAngle: 0 }).length);
     const file = await toGlb(solids);
 
     expect(triangles.reduce((sum, count) => sum + count, 0)).toBeLessThan(300_000);
@@ -85,32 +90,71 @@ describe('a machine of the catalogue', () => {
   });
 
   test.each([0, 1, 2, 3, 4, 5, 6, 7])('runs no part into another, at %s eighths of the cycle', async (eighths) => {
-    expect(collisionsAt(machine, await solidsOnce(), (eighths / 8) * machine.drive.cycle)).toEqual([]);
+    expect(collisionsAt(await solidsOnce(), (eighths / 8) * machine.drive.cycle)).toEqual([]);
   });
 });
 
-function placementsOf(machine: Machine, part: string, driveAngle: number): readonly Placement[] {
-  return [machine.pose({ driveAngle })[part] ?? {}].flat();
+describe('a machine pulled apart', () => {
+  const parts = Object.entries(machine.parts).map(([part, { explode }]) => ({ part, ways: waysOf(explode) }));
+
+  test('sends each copy its own way, or all of them together', () => {
+    const counted = parts.filter(({ ways }) => ways.length > 1)
+      .map(({ part, ways }) => [ways.length, placementsOf(part, { driveAngle: 0 }).length]);
+
+    for (const [ways, copies] of counted) expect(ways).toBe(copies);
+  });
+
+  /** One plane saws all the copies of a part, so it can only follow them if they cross it together. */
+  test('keeps the copies of a sawn part together through the cut', () => {
+    const sawn = machine.cut?.parts ?? [];
+    const towards = machine.cut?.towards ?? [0, 0, 0];
+    const distances = parts.filter(({ part }) => sawn.includes(part))
+      .map(({ ways }) => ways.map((way) => way.reduce((sum, along, axis) => sum + along * (towards[axis] ?? 0), 0)));
+
+    for (const [first = 0, ...others] of distances) for (const other of others) expect(other).toBeCloseTo(first, 6);
+  });
+});
+
+/** With each of its settings in turn, for a machine that has some. */
+function statesAt(driveAngle: number): readonly MachineState[] {
+  const { selector } = machine;
+  if (!selector) return [{ driveAngle }];
+  return selector.settings.map((setting) => ({ driveAngle, selection: settle(selector, driveAngle, setting) }));
+}
+
+function placementsOf(part: string, state: MachineState): readonly Placement[] {
+  return [machine.pose(state)[part] ?? {}].flat();
+}
+
+function waysOf(explode: Part['explode']): readonly Vector[] {
+  return explode.flatMap((way) => (typeof way === 'number' ? [] : [way]));
 }
 
 /** Round shapes made of flat faces overlap by a few cubic millimetres. */
 const FACETS = 20;
 
 /** Two parts that stand still are only looked at when the cycle starts: nothing changes between them afterwards. */
-function collisionsAt(machine: Machine, solids: ReadonlyMap<string, Solid>, driveAngle: number): string[] {
-  const placed = [...solids].flatMap(([part, solid]) => {
-    const atStart = placementsOf(machine, part, 0);
-    return placementsOf(machine, part, driveAngle).map((placement, copy) => ({
-      part,
-      solid: solid.transform(toMatrix(placement).elements),
-      toCheck: driveAngle === 0 || !isDeepStrictEqual(placement, atStart[copy]),
-    }));
+function collisionsAt(solids: ReadonlyMap<string, Solid>, driveAngle: number): string[] {
+  const starts = statesAt(0);
+  return statesAt(driveAngle).flatMap((state, i) => {
+    const placed = [...solids].flatMap(([part, solid]) => {
+      const atStart = placementsOf(part, starts[i] ?? state);
+      return placementsOf(part, state).map((placement, copy) => ({
+        part,
+        solid: solid.transform(toMatrix(placement).elements),
+        toCheck: driveAngle === 0 || !isDeepStrictEqual(placement, atStart[copy]),
+      }));
+    });
+    return pairs(placed)
+      .filter(([one, other]) => one.toCheck || other.toCheck)
+      .filter(([one, other]) => boxesMeet(one.solid, other.solid)
+        && one.solid.intersect(other.solid).volume() > FACETS)
+      .map(([one, other]) => [one.part, 'and', other.part, state.selection?.to ?? ''].join(' ').trim());
   });
+}
 
-  return placed.flatMap(({ part, solid, toCheck }, i) => placed.slice(i + 1)
-    .filter((other) => toCheck || other.toCheck)
-    .filter((other) => boxesMeet(solid, other.solid) && solid.intersect(other.solid).volume() > FACETS)
-    .map((other) => `${part} and ${other.part}`));
+function pairs<T>(items: readonly T[]): (readonly [T, T])[] {
+  return items.flatMap((item, i) => items.slice(i + 1).map((other) => [item, other] as const));
 }
 
 function boxesMeet(a: Solid, b: Solid): boolean {

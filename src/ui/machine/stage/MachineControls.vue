@@ -1,47 +1,45 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import type { Machine } from '../../../core/machine.ts';
+import type { MachineTexts } from '../../../core/text.ts';
 import type { Casings } from '../../../viewer/visibility.ts';
 import { useLanguage } from '../../language/use-language.ts';
 import SpeedSlider from '../SpeedSlider.vue';
+import AngleSlider from './AngleSlider.vue';
+import SettingChoice from './SettingChoice.vue';
 
-const { machine, label } = defineProps<{ machine: Machine; label: string }>();
+const { machine, texts: words, driveAngle, setting } = defineProps<{
+  machine: Machine;
+  texts: MachineTexts;
+  driveAngle: number;
+  setting: string | undefined;
+}>();
+const emit = defineEmits<{ turn: [angle: number]; select: [setting: string] }>();
 const running = defineModel<boolean>('running', { required: true });
 const speed = defineModel<number>('speed', { required: true });
-const driveAngle = defineModel<number>('driveAngle', { required: true });
 const explosion = defineModel<number>('explosion', { required: true });
 const casings = defineModel<Casings>('casings', { required: true });
 
 const { texts } = useLanguage();
 const id = useId();
-const lastDegree = computed(() => Math.round((machine.drive.cycle * 180) / Math.PI));
 const looks = computed((): Casings[] => [
   'whole',
   ...Object.values(machine.parts).some(({ casing }) => casing) ? ['glass' as const] : [],
   ...machine.cut ? ['cut' as const] : [],
 ]);
-const degrees = computed({
-  get: () => Math.round((driveAngle.value * 180) / Math.PI),
-  set: (value) => {
-    driveAngle.value = (value * Math.PI) / 180;
-  },
-});
 </script>
 
 <template>
   <div class="machine-controls">
     <button type="button" @click="running = !running">{{ running ? texts.stop : texts.run }}</button>
     <SpeedSlider v-if="running" v-model="speed" />
-    <label v-else :for="`${id}-angle`">
-      <span>{{ label }} <strong aria-hidden="true">{{ degrees }}°</strong></span>
-      <input
-        :id="`${id}-angle`"
-        v-model.number="degrees"
-        type="range"
-        min="0"
-        :max="lastDegree"
-      >
-    </label>
+    <AngleSlider
+      v-else
+      :label="words.drive"
+      :cycle="machine.drive.cycle"
+      :model-value="driveAngle"
+      @update:model-value="emit('turn', $event)"
+    />
     <label :for="`${id}-explosion`">
       <span>{{ texts.explosion }}</span>
       <input
@@ -53,6 +51,13 @@ const degrees = computed({
         step="0.01"
       >
     </label>
+    <SettingChoice
+      v-if="machine.selector && words.selector && setting !== undefined"
+      :settings="machine.selector.settings"
+      :texts="words.selector"
+      :model-value="setting"
+      @update:model-value="emit('select', $event)"
+    />
     <fieldset v-if="looks.length > 1">
       <legend>{{ texts.look }}</legend>
       <label v-for="look in looks" :key="look" :for="`${id}-${look}`">
@@ -84,10 +89,6 @@ const degrees = computed({
 label {
   display: grid;
   gap: var(--space-2xs);
-}
-
-strong {
-  font-variant-numeric: tabular-nums;
 }
 
 button {
@@ -123,6 +124,11 @@ fieldset {
 legend {
   padding: 0;
   margin-bottom: var(--space-2xs);
+}
+
+/* Five controls do not fit on one line */
+.setting-choice ~ fieldset {
+  grid-column: 1 / -1;
 }
 
 fieldset label {
