@@ -27,7 +27,8 @@
   "looks": {
     "whole": "Whole",
     "glass": "See through",
-    "cut": "Cut open"
+    "cut": "Cut open",
+    "path": "Torque"
   },
   "howItWorks": "How it works",
   "summary": "Presentation",

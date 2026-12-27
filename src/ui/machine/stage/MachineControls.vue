@@ -26,6 +26,7 @@ const looks = computed((): Casings[] => [
   'whole',
   ...Object.values(machine.parts).some(({ casing }) => casing) ? ['glass' as const] : [],
   ...machine.cut ? ['cut' as const] : [],
+  ...machine.pathAt ? ['path' as const] : [],
 ]);
 </script>
 
@@ -40,6 +41,13 @@ const looks = computed((): Casings[] => [
       :model-value="driveAngle"
       @update:model-value="emit('turn', $event)"
     />
+    <SettingChoice
+      v-if="machine.selector && words.selector && setting !== undefined"
+      :settings="machine.selector.settings"
+      :texts="words.selector"
+      :model-value="setting"
+      @update:model-value="emit('select', $event)"
+    />
     <label :for="`${id}-explosion`">
       <span>{{ texts.explosion }}</span>
       <input
@@ -51,13 +59,6 @@ const looks = computed((): Casings[] => [
         step="0.01"
       >
     </label>
-    <SettingChoice
-      v-if="machine.selector && words.selector && setting !== undefined"
-      :settings="machine.selector.settings"
-      :texts="words.selector"
-      :model-value="setting"
-      @update:model-value="emit('select', $event)"
-    />
     <fieldset v-if="looks.length > 1">
       <legend>{{ texts.look }}</legend>
       <label v-for="look in looks" :key="look" :for="`${id}-${look}`">
@@ -115,7 +116,8 @@ input[type='range'] {
 
 fieldset {
   display: flex;
-  gap: var(--space-m);
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-m);
   margin: 0;
   padding: 0;
   border: 0;
@@ -127,6 +129,10 @@ legend {
 }
 
 /* Five controls do not fit on one line */
+.machine-controls:has(.setting-choice) {
+  grid-template-columns: auto 1fr auto 1fr;
+}
+
 .setting-choice ~ fieldset {
   grid-column: 1 / -1;
 }
@@ -145,6 +151,10 @@ input[type='radio'] {
 @media (width < 48rem) {
   .machine-controls {
     grid-template-columns: auto 3fr 2fr;
+  }
+
+  .machine-controls:has(.setting-choice) {
+    grid-template-columns: auto 1fr;
   }
 
   button {
