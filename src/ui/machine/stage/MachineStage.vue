@@ -110,9 +110,9 @@ defineExpose({ scrollIntoView });
         :machine="machine"
         :texts="texts"
         :drive-angle="driveAngle"
-        :setting="selection?.to"
+        :setting="selection?.next ?? selection?.to"
         @turn="turnTo"
-        @select="select"
+        @select="select($event, prefersStill())"
       />
     </template>
   </div>

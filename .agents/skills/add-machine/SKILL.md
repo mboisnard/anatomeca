@@ -44,8 +44,8 @@ address of the page, so it never changes afterwards.
 
 - **One angle is not enough**, as for the engaged gear of a gearbox: give the machine a `selector`, see
   `src/core/selector.ts`. The page shows its control, `settings` of a step engages one, and the pose reads
-  `selection`. What changes speed with the gear is named in `ratiosAt` and follows `selection.angles`, never the
-  drive angle times a ratio: it would jump.
+  `selection`. What changes speed with the gear follows `selection.angles`, never the drive angle times a
+  ratio: it would jump.
 - **It is only back in place after thousands of turns**: `cycle` says so, and the angle slider keeps to two turns.
 - **The copies of a part are placed around a shaft**: `explode` takes a list, one direction for each copy.
 - **Nothing goes back and forth**, as in a turbine: what must be shown is a flow. `flows` in `src/core/story.ts` sends
