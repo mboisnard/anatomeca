@@ -2,7 +2,7 @@
   "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
   "limits": [
     "Les injecteurs, l’échappement, le démarreur et la pompe à huile ne sont pas encore dessinés.",
-    "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur marquée « Estimé » n’est pas prouvée pour ce moteur, et dit pourquoi.",
+    "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur sans mention est publiée. Une valeur marquée « estimé » n’est pas prouvée pour ce moteur : les sources de sa pièce disent pourquoi.",
     "Le trajet de l’air et des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes."
   ],
   "drive": "Angle du vilebrequin",

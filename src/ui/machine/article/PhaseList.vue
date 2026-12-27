@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import type { Phases } from '../../../core/machine.ts';
 import type { MachineTexts } from '../../../core/text.ts';
-import SourceReference from '../SourceReference.vue';
+import FoldedSection from '../FoldedSection.vue';
 import ToneMark from './ToneMark.vue';
 
 const { phases, texts } = defineProps<{ phases: Phases; texts: NonNullable<MachineTexts['phases']> }>();
 </script>
 
 <template>
-  <section class="phase-list">
-    <h3>{{ texts.label }}</h3>
+  <FoldedSection :title="texts.label">
     <dl>
       <template v-for="(kind, id) in phases.kinds" :key="id">
         <dt><ToneMark :tone="kind.tone" /> {{ texts.kinds[id]?.name }}</dt>
@@ -17,20 +16,10 @@ const { phases, texts } = defineProps<{ phases: Phases; texts: NonNullable<Machi
       </template>
     </dl>
     <p>{{ texts.note }}</p>
-    <p v-for="(citation, i) in phases.citations" :key="i"><SourceReference :citation="citation" /></p>
-  </section>
+  </FoldedSection>
 </template>
 
 <style scoped>
-.phase-list {
-  font-size: var(--text-small);
-}
-
-h3 {
-  margin: var(--space-m) 0 var(--space-xs);
-  font-size: var(--text-small);
-}
-
 dl {
   margin: 0 0 var(--space-s);
 }
@@ -44,7 +33,6 @@ dd {
 }
 
 p {
-  margin-bottom: var(--space-xs);
-  color: var(--ink-soft);
+  margin: 0;
 }
 </style>

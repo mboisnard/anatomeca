@@ -11,8 +11,8 @@ named machine to a source the visitor can open. That proof is what this project 
 1. **Real machines.** A page shows one exact model, with its code and years. Never "an engine".
 2. **Nothing false.** A simplification may leave something out, and says so. It never states something untrue.
 3. **Every value has a basis.** `published`: a document states it. `derived`: computed from published values, with the
-   method shown. `estimated`: our judgement, with its reason and tolerance. The visitor reads which one it is without a
-   click.
+   method shown. `estimated`: our judgement, with its reason and tolerance. A computed or estimated value says so at
+   first sight. A value without a mark is published.
 4. **No document, no machine.** A machine enters the collection only when enough reliable documents describe it.
 5. **Every language is an equal.** The site opens in English, and each page says the same in French, with the same depth.
 6. **Smooth on a phone.** The budgets below fail the build.
@@ -23,11 +23,12 @@ named machine to a source the visitor can open. That proof is what this project 
 - **Turn** it by hand or let it run, from very slow to fast, or place it at an angle. Every part follows the real mechanical law.
 - **Take it apart** with one control that stops anywhere, while the machine keeps turning.
 - **See inside** through a transparent block, then through a section cut.
-- **Pick a part** in the 3D view or in the list, and read what it does, what happens without it, its main values with
-  their basis, and the best document to go further.
+- **Pick a part** in the 3D view or in the list, and read what it does, what happens without it and its main
+  values. One closed section holds the rest: how the values were found, what the drawing simplifies, and each document
+  with what it proves.
 - **Follow the scenario** of the machine: a few steps with one idea each, in slow motion, close to what they explain.
   A click on the name of a part shows it alone.
-- **Check** everything on the sources page of the machine: each document, each estimate, what the model leaves out.
+- **Check** everything in the last sections of the page: each document, each estimate, what the model leaves out.
 - **Report an error** from any part.
 - **Share** the address of a part or a step.
 

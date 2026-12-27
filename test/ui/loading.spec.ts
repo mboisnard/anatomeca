@@ -43,7 +43,7 @@ for (const { card: { id } } of catalogue) {
     await expectRunning(page);
     requested.clear();
     await page.locator(`a[href$="${machinePath(id, 'en')}"]`).click();
-    await expect(page.getByRole('heading', { name: 'The documents' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'About this model' })).toBeVisible();
     expect([...requested]).toEqual([id]);
   });
 }

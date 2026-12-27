@@ -3,10 +3,11 @@ import { computed, useTemplateRef } from 'vue';
 import type { Machine } from '../../../core/machine.ts';
 import type { MachineTexts } from '../../../core/text.ts';
 import { useLanguage } from '../../language/use-language.ts';
-import SourceReference from '../SourceReference.vue';
+import FoldedSection from '../FoldedSection.vue';
 import FactRow from './FactRow.vue';
 import PartList from './PartList.vue';
 import PhaseList from './PhaseList.vue';
+import ProofSection from './ProofSection.vue';
 import SourceList from './SourceList.vue';
 
 const { machine, texts, selected } = defineProps<{ machine: Machine; texts: MachineTexts; selected: string | null }>();
@@ -14,6 +15,11 @@ const emit = defineEmits<{ select: [part: string | null]; showStage: [] }>();
 
 const { texts: site } = useLanguage();
 const card = computed(() => site.value.cards[machine.id]);
+const claims = computed(() => [
+  ...machine.summaryCitations.map((citation) => ({ citation, about: site.value.summary })),
+  ...machine.principleCitations.map((citation) => ({ citation, about: site.value.howItWorks })),
+  ...machine.phases?.citations.map((citation) => ({ citation, about: texts.phases?.label })) ?? [],
+]);
 const parts = useTemplateRef<InstanceType<typeof PartList>>('parts');
 
 function scrollToPart(part: string): void {
@@ -27,9 +33,6 @@ defineExpose({ scrollToPart });
     <h1>{{ card?.name }}</h1>
     <p v-if="machine.period" class="period">{{ machine.period }}</p>
     <p>{{ card?.summary }}</p>
-    <p v-for="(citation, i) in machine.summaryCitations" :key="i" class="note">
-      <SourceReference :citation="citation" />
-    </p>
     <dl>
       <FactRow
         v-for="id in machine.highlights"
@@ -42,10 +45,8 @@ defineExpose({ scrollToPart });
 
     <h2>{{ site.howItWorks }}</h2>
     <p>{{ texts.principle }}</p>
-    <p v-for="(citation, i) in machine.principleCitations" :key="i" class="note">
-      <SourceReference :citation="citation" />
-    </p>
     <PhaseList v-if="machine.phases && texts.phases" :phases="machine.phases" :texts="texts.phases" />
+    <ProofSection :machine="machine" :texts="texts" :facts="machine.highlights" :claims="claims" />
 
     <h2>{{ site.parts }}</h2>
     <p class="note">{{ site.partsHint }}</p>
@@ -58,14 +59,13 @@ defineExpose({ scrollToPart });
       @show="emit('showStage')"
     />
 
-    <h2>{{ site.limits }}</h2>
-    <ul>
-      <li v-for="limit in texts.limits" :key="limit">{{ limit }}</li>
-    </ul>
-
-    <h2>{{ site.sources }}</h2>
-    <p class="note">{{ site.sourcesHint }}</p>
-    <SourceList :machine="machine" />
+    <h2>{{ site.about }}</h2>
+    <FoldedSection :title="site.limits">
+      <ul>
+        <li v-for="limit in texts.limits" :key="limit">{{ limit }}</li>
+      </ul>
+    </FoldedSection>
+    <FoldedSection :title="site.sources"><SourceList :machine="machine" /></FoldedSection>
   </article>
 </template>
 

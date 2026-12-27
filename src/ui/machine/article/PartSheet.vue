@@ -5,8 +5,8 @@ import type { Machine } from '../../../core/machine.ts';
 import type { MachineTexts } from '../../../core/text.ts';
 import { useLanguage } from '../../language/use-language.ts';
 import { errorReportUrl, pageUrl } from '../../routing/site.ts';
-import SourceReference from '../SourceReference.vue';
 import FactRow from './FactRow.vue';
+import ProofSection from './ProofSection.vue';
 
 const { machine, texts, id } = defineProps<{ machine: Machine; texts: MachineTexts; id: string }>();
 
@@ -14,6 +14,13 @@ const { language, texts: site } = useLanguage();
 const route = useRoute();
 const part = computed(() => machine.parts[id]);
 const text = computed(() => texts.parts[id]);
+const claims = computed(() => (part.value
+  ? [
+      { citation: part.value.furtherReading, about: site.value.goFurther },
+      ...part.value.roleCitations.map((citation) => ({ citation, about: site.value.role })),
+      ...part.value.failureCitations?.map((citation) => ({ citation, about: site.value.failure })) ?? [],
+    ]
+  : []));
 const reportUrl = computed(() => errorReportUrl({
   address: `${pageUrl(route.path, language.value)}#${id}`,
   subject: `${machine.id}, ${id}`,
@@ -36,17 +43,13 @@ const reportUrl = computed(() => errorReportUrl({
         :texts="texts"
       />
     </dl>
-    <h4>{{ site.goFurther }}</h4>
-    <p><SourceReference :citation="part.furtherReading" /></p>
-    <h4>{{ site.simplification }}</h4>
-    <p>{{ text.simplification }}</p>
-    <h4>{{ site.source }}</h4>
-    <ul>
-      <li v-for="(citation, i) in [...part.roleCitations, ...part.failureCitations ?? []]" :key="i">
-        <SourceReference :citation="citation" />
-      </li>
-    </ul>
-    <p class="report"><a :href="reportUrl">{{ site.reportError }}</a></p>
+    <ProofSection :machine="machine" :texts="texts" :facts="part.facts" :claims="claims">
+      <h4>{{ site.simplification }}</h4>
+      <p>{{ text.simplification }}</p>
+      <template #end>
+        <p class="report"><a :href="reportUrl">{{ site.reportError }}</a></p>
+      </template>
+    </ProofSection>
   </div>
 </template>
 
@@ -60,19 +63,12 @@ h4 {
   font-size: var(--text-small);
 }
 
-h4 ~ p,
-ul {
-  font-size: var(--text-small);
-}
-
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+h4 + p {
+  margin-bottom: var(--space-s);
 }
 
 .report {
-  margin-top: var(--space-m);
+  margin: var(--space-s) 0 0;
 }
 
 dl {
