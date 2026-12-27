@@ -27,7 +27,7 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026. "Opened" means th
 | Machine | Reference chosen | Sourcing | Main gap |
 |---|---|---|---|
 | Manual gearbox | Renault JH1-002, Twingo I | A for every tooth count, but no free official link | centre distance, module, differential bevel gears |
-| Cardan / drive shafts | Hooke joint (TM 9-8000) + ball joint + tripod joint | A for principle (Army manual, patents) | dimensions of the actual Twingo shaft |
+| Cardan / drive shafts | Dana Spicer 1310 propeller shaft (TM 9-8000) + ball joint | A for principle and for the propeller shaft (Army manual, maker's catalogue, patents) | dimensions of the actual Twingo shaft |
 | Electric powertrain | Nissan LEAF 2011-2012 | A, free, US national laboratory | magnet geometry, air gap |
 | Lawn mower engine | Honda GCV160 | A, free, manufacturer | rod length, pulley teeth |
 | Automatic gearbox | GM THM400 / 3L80 | A for ratios; tooth counts rest on one C source that the A ratios corroborate | official per-gear application chart |
@@ -110,6 +110,14 @@ The part number and exact joint types of the Twingo shaft were **not found**. Pr
 | Maximum angles (47° or 50° ball joint, 23° or 26° tripod) and plunge (50 mm) | the extracts contradict each other | same | C2: do not publish |
 
 The TM says the driven shaft matches the driving speed at 45°, 135°, 225° and 315°. That is a rounding: with the exact law the crossing points move with the joint angle. Animate the formula, not the round numbers.
+
+It also says (p. 28-5) that the cross lies, at those four moments, in the plane that bisects the angle of the shafts. The geometry does not agree: at 30°, that plane and the plane of the cross are always at least 15° apart. The cross rocks from square with one shaft to square with the other, twice per turn. The site only says that it rocks.
+
+**Published since then (27 December 2026).** The site uses these documents, all opened:
+- Dana Spicer publishes the dimensions and weights of its 1310 series: the 10 Series catalogue p. 4 and 5 (tube, splines, slip), and one page per part on danaaftermarket.com (5-153X, 2-3-8001KX, 2-40-1711, 2-28-367, 2-4-6641-1, 2-70-18X). The weights of 2-3-8001KX contradict each other: not used. The flange yokes 2-2-329 do not reach 30°.
+- NTN Corporation, patent US 6,267,682: six balls, col. 1; usual offset of the grooves, 0.14 times their radius, col. 4; proportions, fig. 23. It gives no absolute size.
+- NTN-SNR, guide of the constant-velocity joints, p. 3: "La transmission (ou cardan)", the second meaning of the word. Larousse, "cardan": the first one.
+- Still not found: the size of a ball joint of a given car, and a free drawing of its sliding joint.
 
 **Classic mistake.** Turning both sides of a single Hooke joint at the same constant speed; calling a constant-velocity joint a cardan; showing the balls fixed to one race instead of staying in the plane that bisects the shaft angle.
 

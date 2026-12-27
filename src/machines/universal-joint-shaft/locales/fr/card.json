@@ -1,4 +1,4 @@
 {
   "name": "Arbre à deux joints de cardan",
-  "summary": "Deux joints de cardan transmettent la rotation entre des arbres qui ne sont pas alignés. Le premier rend la vitesse irrégulière, le second la corrige."
+  "summary": "Deux joints de cardan transmettent la rotation entre des arbres qui ne sont pas alignés. Le premier rend la vitesse irrégulière, le second la corrige. À côté, l’arbre d’une roue avant, dont le joint garde à lui seul une vitesse constante."
 }

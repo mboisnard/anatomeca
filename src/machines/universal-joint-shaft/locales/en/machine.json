@@ -1,60 +1,145 @@
 {
-  "principle": "When the input shaft turns at 1,000 rpm, the propeller shaft, slanted by 30°, goes from 866 to 1,155 rpm, twice per turn. A second joint, at the same angle, produces the opposite variation: the output shaft is back at 1,000 rpm.",
+  "principle": "A universal joint lets a shaft turn at an angle, but not at a steady speed: with 1,000 rpm on one side and an angle of 30°, the other side goes from 866 to 1,155 rpm, twice per turn. A second joint, at the same angle, takes the variation away. In French, “cardan” names this joint, and also the shaft that drives a front wheel. That one has constant-velocity joints, which keep the speed steady on their own.",
   "limits": [
-    "When the front wheels of a car are driven, their shafts use another type of joint, called constant-velocity. It is not shown here yet.",
-    "The manual describes the principle, not a given car. The dimensions of the parts are therefore estimated.",
-    "The speeds shown are those of the manual. The view turns much more slowly."
+    "The propeller shaft is made of catalogue parts of the Spicer 1310 series. Their dimensions are converted from inches. What the catalogue does not give, such as the outline of the forgings, is read on the photos of the maker.",
+    "The tube is much shorter than in a car. The angle is that of the example of the manual, and the largest that these forks allow.",
+    "The shaft of the front wheel is not that of a given car. Its proportions come from the drawing of a patent, its size is estimated. The joint at its other end and the rubber boots are not drawn.",
+    "Everything turns much more slowly than the speeds given in the text. The variation is the real one: at this angle, the shaft is never more than about 4° ahead or behind, which is hard to see."
   ],
-  "drive": "Angle of the input shaft",
+  "drive": "Angle of the input fork",
   "groups": {
-    "shafts": "The shafts",
-    "joints": "The joints"
+    "shaft": "The propeller shaft",
+    "joints": "The universal joints",
+    "wheel": "The shaft of a front wheel"
   },
   "story": {
     "angle": {
       "title": "Turning around a corner",
-      "text": "The engine is fixed in the car and the axle moves up and down with the road. The [shaft](propeller-shaft) between them has to turn while it leans: that is what the joint at each end is for."
+      "text": "The engine is fixed to the frame, higher than the axle, which moves up and down with the road. The [shaft](tube) between them has to turn while its angle keeps changing: that is what the joint at each end is for."
     },
     "cross": {
       "title": "Two forks and a cross",
-      "text": "Each shaft ends with a fork. The two forks are at right angles, and a [cross](cross) joins them. Each fork pivots on its own arm of the cross, so the joint bends and still turns."
+      "question": "Two forks at right angles, which never touch each other. What passes the rotation from one to the other?",
+      "text": "The [cross](cross). Each fork pivots on two of its arms. The joint can bend in every direction, and it still turns."
+    },
+    "needles": {
+      "title": "Four small bearings",
+      "text": "The forks pivot on the cross all the time. So each arm turns inside a [cup](bearing-cup) lined with thin rollers, the [needles](needles). The grease between them goes in through the small nipple of the [cross](cross)."
+    },
+    "slip": {
+      "title": "A shaft that changes length",
+      "question": "The springs of the car flex, and the axle moves forward and backward. Which part lets the shaft get longer?",
+      "text": "The one with [splines](tube-shaft). Its teeth slide in the grooves of the [slip yoke](slip-yoke), by up to 78 mm, and still make it turn. The [cap](dust-cap) seals the end."
     },
     "uneven": {
       "title": "A hidden flaw",
-      "question": "The first shaft turns at a steady speed. Does the leaning one do the same?",
-      "text": "No. It speeds up and slows down twice in each turn. With an angle of 30° and a steady 1,000 rpm on one side, the other goes from 866 to 1,155 rpm."
+      "question": "The first fork turns at a steady 1,000 rpm. Does the leaning shaft do the same?",
+      "text": "No. In the quarter turn you have just seen, it went from 866 to 1,155 rpm. In the next one, it slows down again. The larger the angle, the larger the variation."
     },
     "second-joint": {
-      "title": "The second joint puts it right",
-      "question": "How can the wheels still get a steady rotation?",
-      "text": "With a second joint at the same angle, and both forks of the leaning shaft in the same plane. It slows down exactly what the first one speeds up, and the [last shaft](output-shaft) turns steadily."
+      "title": "The second joint undoes it",
+      "question": "The fork that drives the first joint ends up upright. How does the one that drives the second joint stand?",
+      "text": "Flat. The [first](input-yoke) speeds the shaft up while the [other](tube-yoke) slows the output down by as much. That needs equal angles, and both forks of the shaft in one plane: a quarter turn off, the output would reach 1,333 rpm."
+    },
+    "other-cardan": {
+      "title": "The other “cardan”",
+      "text": "In French, “cardan” names the joint you have just seen, but also this: the [shaft](wheel-shaft) that drives a front wheel. It has no cross. A wheel that steers by up to 30° needs a steady speed, so its joints are [constant-velocity](outer-race) ones."
+    },
+    "balls": {
+      "title": "Six balls instead of a cross",
+      "question": "The outer half has become glass. What drives it?",
+      "text": "The six [balls](ball). Each one sits in two grooves: one in the [inner race](inner-race), one in the outer half. They are the only points where one half drives the other."
+    },
+    "halfway": {
+      "title": "Always halfway",
+      "text": "The [cage](cage) keeps the [balls](ball) in the plane that cuts the angle between the shafts in two. There, each ball is as far from one shaft as from the other, so both turn at the same speed. The cross, instead, rocks back and forth."
     }
   },
   "parts": {
-    "input-shaft": {
-      "name": "Input shaft",
-      "role": "It comes from the gearbox and turns at a constant speed. Its yoke drives the first cross.",
-      "simplification": "In a car, a slip joint also lets the assembly change length. It is not drawn."
+    "input-yoke": {
+      "name": "Input fork (end yoke)",
+      "role": "It turns with the shaft that comes from the gearbox, at a steady speed, and drives the first cross. Its half-round ears let the propeller shaft come off once the straps are removed.",
+      "simplification": "The shaft of the gearbox, which fills its splined hole, is not drawn, nor is its nut."
     },
-    "propeller-shaft": {
-      "name": "Propeller shaft",
-      "role": "A tube, much stronger than a solid shaft of the same weight. Its two yokes are in the same plane. A quarter of a turn apart, they would keep the second joint from correcting the first.",
-      "simplification": "It is much shorter here than in a car, and slanted much more, so that the motion can be seen."
+    "slip-yoke": {
+      "name": "Slip yoke",
+      "role": "A fork at one end, a splined sleeve at the other. The rest of the shaft slides in it, so that the length follows the axle.",
+      "simplification": "The markings of the forging are not drawn. Where the plug at the bottom of the sleeve is comes from the catalogue, its shape is estimated."
     },
-    "output-shaft": {
-      "name": "Output shaft",
-      "role": "It drives the rear axle. As both joints have the same angle, it is back at the speed of the input shaft at every moment.",
-      "simplification": "The flange that fixes it to the axle is not drawn."
+    "dust-cap": {
+      "name": "Cap of the slip joint",
+      "role": "It holds the seal at the end of the sleeve. Its nipple takes the grease of the splines.",
+      "simplification": "It is made of one piece here. Its size is estimated from the photo."
+    },
+    "tube-shaft": {
+      "name": "Splined shaft",
+      "role": "It slides in the slip yoke and turns with it. Its other end is welded to the tube.",
+      "simplification": "The blue colour is that of the maker's photo. The shape of the teeth is simplified, their number and their diameter are not."
+    },
+    "tube": {
+      "name": "Tube",
+      "role": "It carries the rotation from one joint to the other. A hollow shaft is much stronger than a solid one of the same weight.",
+      "simplification": "It is cut to the length that each vehicle needs. It is very short here, to show both joints at once. The outline of the welds is estimated."
+    },
+    "tube-yoke": {
+      "name": "Fork welded to the tube",
+      "role": "It drives the second cross. It stands in the same plane as the fork of the slip yoke: this is what lets the second joint take away the variation of the first.",
+      "simplification": "The markings of the forging are not drawn, its inside is estimated."
+    },
+    "output-yoke": {
+      "name": "Output fork (end yoke)",
+      "role": "It drives the axle. Both joints have the same angle, so it is at the speed of the input fork at every moment.",
+      "simplification": "The shaft of the axle, which fills its splined hole, is not drawn, nor is its nut."
     },
     "cross": {
       "name": "Cross (journal)",
-      "role": "It joins the two yokes, set at right angles. Each pivots on one of its pins, which lets the rotation through despite the angle.",
-      "simplification": "Its proportions are estimated."
+      "role": "It joins two forks set at right angles, and each fork pivots on two of its arms. It is also the reservoir of grease for its four bearings.",
+      "simplification": "The shape of its centre and its nipple are read on photos. Only the holes in the arms are drawn, not the inner ducts."
     },
     "bearing-cup": {
-      "name": "Bearing cups",
-      "role": "A bearing at each of the four ends of the cross lets the yokes pivot.",
-      "simplification": "What holds them in the yokes is not drawn, their dimensions are estimated. Their colour is there to make them stand out."
+      "name": "Bearing cup",
+      "role": "It is held in the ear of a fork, and turns around an arm of the cross on a row of needles. Its seal keeps the grease in and the dirt out.",
+      "simplification": "The thickness of its wall and the outline of the seal are estimated."
+    },
+    "needles": {
+      "name": "Needles",
+      "role": "Thin rollers side by side between the cup and the arm of the cross. The grease fills the space between them.",
+      "simplification": "Their number, 29 per cup, and their diameter are estimated from a photo. They follow the motion together, without each one rolling on itself."
+    },
+    "snap-ring": {
+      "name": "Snap ring",
+      "role": "It springs into a groove in the ear of the fork, and keeps the cup from coming out.",
+      "simplification": "The bend of its two ends is simplified."
+    },
+    "strap": {
+      "name": "Strap and its bolts",
+      "role": "It holds a cup against the end yoke. Remove it, and the end of the shaft comes off.",
+      "simplification": "The distance between the bolts is published, the thickness of the strap is estimated."
+    },
+    "wheel-shaft": {
+      "name": "Shaft",
+      "role": "It carries the rotation from the differential to the wheel, and follows the suspension and the steering.",
+      "simplification": "It is cut shorter than in a car. The splines of its left end take a second joint, which is not drawn."
+    },
+    "inner-race": {
+      "name": "Inner race",
+      "role": "It turns with the shaft and pushes the balls. Its six grooves are arcs whose centre is a little past that of the joint.",
+      "simplification": "Its proportions are read on the drawing of the patent."
+    },
+    "cage": {
+      "name": "Cage",
+      "role": "It holds the six balls in one plane, which always cuts the angle between the two shafts in two.",
+      "simplification": "Its colour makes it stand out: a real one is made of steel. Its proportions are read on the drawing of the patent."
+    },
+    "ball": {
+      "name": "Balls",
+      "role": "The only points where the inner half drives the outer half. They move back and forth in their grooves at each turn.",
+      "simplification": "They follow their grooves exactly, but do not roll on themselves."
+    },
+    "outer-race": {
+      "name": "Outer race",
+      "role": "It drives the wheel. Its six grooves are arcs too, with a centre a little before that of the joint: with those of the inner race, they hold each ball in a single place.",
+      "simplification": "The rubber boot that closes it is not drawn. The end that goes into the hub of the wheel is estimated."
     }
   },
   "facts": {
@@ -62,11 +147,49 @@
     "inputSpeed": "Speed of the input shaft",
     "lowestSpeed": "Lowest speed of the propeller shaft",
     "highestSpeed": "Highest speed of the propeller shaft",
-    "jointSpacing": "Distance between the two joints",
-    "crossSpan": "Distance across two opposite bearing cups",
-    "tubeDiameter": "Diameter of the tube"
+    "misassembledSpeed": "Highest speed of the output if the two forks of the shaft were a quarter turn apart",
+    "allowedBend": "Angle that the maker gives for this fork",
+    "crossSpan": "Distance across two opposite cups",
+    "cupDiameter": "Diameter of a cup",
+    "crossMass": "Weight of the cross with its bearings, as sold",
+    "pinDiameter": "Diameter of an arm of the cross",
+    "needleDiameter": "Diameter of a needle",
+    "yokeWidth": "Width of the fork over its ears",
+    "plugDistance": "From the centre of the joint to the plug of the sleeve",
+    "slipYokeLength": "From the centre of the joint to the end of the splines",
+    "splineDiameter": "Diameter over the splines",
+    "splines": "Splines",
+    "splineLength": "Length of the splines",
+    "slipTravel": "Total slip",
+    "slip": "How far it is pulled out here",
+    "tubeShaftNeck": "From the end of the splines to the flare",
+    "tubeShaftLength": "From the end of the splines to the weld",
+    "tubeShaftMass": "Weight of the splined shaft",
+    "tubeDiameter": "Diameter of the tube",
+    "tubeWall": "Thickness of the tube",
+    "tubeLength": "Length of the tube",
+    "tubeYokeLength": "From the centre of the joint to the weld",
+    "tubeYokeMass": "Weight of the fork",
+    "endYokeLength": "From the centre of the joint to the end of the hub",
+    "endYokeBore": "Length of the hole",
+    "endYokeHub": "Diameter of the hub",
+    "endYokeSplineDiameter": "Diameter over the splines of the hole",
+    "endYokeSplines": "Splines of the hole",
+    "endYokeMass": "Weight of the fork",
+    "strapBoltSpacing": "Distance between the two bolts of a strap",
+    "ballSpacing": "Angle between two balls",
+    "trackOffsetRatio": "Offset of the centre of a groove, compared to its radius",
+    "trackRadius": "Radius of the grooves, to the centre of the balls",
+    "ballDiameter": "Diameter of a ball",
+    "ballJointDiameter": "Diameter of the outer race",
+    "wheelShaftDiameter": "Diameter of the shaft over its splines"
   },
   "proofs": {
-    "noDimension": "The manual describes the principle, without a dimension. Chosen so that the parts fit and turn without touching."
+    "quarterTurn": "At its fastest, one joint divides the speed by the cosine of its angle. If the second did so at the same moment as the first, the output would reach 1,000 / (cos 30°)², or 1,333 rpm.",
+    "photo": "The maker does not publish it. Read on its photo of the 5-153X joint, against the published diameter of the cup.",
+    "halfway": "The slip depends on where the axle is. Halfway through the travel that the catalogue allows.",
+    "cutToLength": "The tube is cut for each vehicle. Chosen short, so that both joints can be seen up close.",
+    "sixBalls": "Six balls, evenly spread over a full turn: 360 / 6.",
+    "patentDrawing": "The patent draws this type of joint without giving its size. Proportions read on its figure 23, for an outer race of about 90 mm."
   }
 }

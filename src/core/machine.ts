@@ -13,7 +13,7 @@ export interface Placement {
 }
 
 export type Material = 'cast-iron' | 'steel' | 'polished-steel' | 'aluminium' | 'machined-aluminium' | 'brass'
-  | 'copper' | 'rubber' | 'black-plastic' | 'ceramic' | 'gasket' | 'painted-steel';
+  | 'copper' | 'rubber' | 'black-plastic' | 'blue-plastic' | 'ceramic' | 'gasket' | 'painted-steel';
 
 export interface Part<FactId extends string = string, GroupId extends string = string> {
   group: GroupId;
