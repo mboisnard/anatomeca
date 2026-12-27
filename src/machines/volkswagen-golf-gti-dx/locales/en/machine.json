@@ -1,7 +1,7 @@
 {
   "principle": "Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.",
   "limits": [
-    "The injection, the exhaust, the distributor and the oil pump are not drawn yet.",
+    "The injection, the exhaust, the starter and the oil pump are not drawn yet.",
     "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value marked Estimated is not proven for this engine, and says why.",
     "The path of the gases in the ports, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves."
   ],
@@ -10,7 +10,8 @@
     "bottom-end": "The bottom end",
     "head": "The head and the valves",
     "timing": "The timing drive",
-    "accessories": "The accessories"
+    "accessories": "The accessories",
+    "ignition": "The ignition"
   },
   "phases": {
     "label": "The four strokes",
@@ -69,6 +70,11 @@
       "title": "Each cylinder in turn",
       "question": "Pistons 1 and 4 rise together. Do they fire together?",
       "text": "No. When one burns its mixture, the other breathes in. The cylinders fire one after the other, 1, 3, 4 then 2, so that a new push comes every half turn."
+    },
+    "distributor": {
+      "title": "Who sends the spark",
+      "question": "What chooses the cylinder that gets the spark?",
+      "text": "The rotor of the distributor. The high voltage arrives at its centre. As it turns, it hands it to one terminal after the other, and each terminal leads to a single spark plug."
     },
     "flywheel": {
       "title": "Between two pushes",
@@ -173,6 +179,21 @@
       "role": "A spark jumps between its two electrodes and lights the mixture, just before the piston reaches the top.",
       "simplification": "Usual dimensions of a spark plug, lean read on photos."
     },
+    "distributor": {
+      "name": "Distributor",
+      "role": "It receives the high voltage of the coil and sends it to each spark plug in turn. Each terminal of its cap is connected to one cylinder, in the firing order.",
+      "simplification": "Its outline is read on photos. The coil, the Hall sender and the advance mechanism are not drawn."
+    },
+    "distributor-rotor": {
+      "name": "Distributor rotor",
+      "role": "The intermediate shaft turns it at half the speed of the crankshaft. When a cylinder has to fire, its contact passes in front of the terminal of that cylinder.",
+      "simplification": "Its direction of rotation comes from a sheet about the later 1.8 engine. The size of the gears is estimated, and their teeth should be helical."
+    },
+    "ignition-leads": {
+      "name": "Spark plug leads",
+      "role": "They carry the high voltage from the distributor to the spark plugs.",
+      "simplification": "Their path is estimated from the photos. The lead that comes from the coil is not drawn."
+    },
     "timing-belt": {
       "name": "Timing belt",
       "role": "Its teeth tie the camshaft to the crankshaft so that the valves always open at the right moment. Glass fibres keep it from stretching.",
@@ -192,7 +213,7 @@
     "intermediate-shaft": {
       "name": "Intermediate shaft",
       "role": "Driven by the belt, it turns the distributor, which in turn drives the oil pump.",
-      "simplification": "Its position is read on photos. The distributor and the oil pump are not drawn yet."
+      "simplification": "Its position is read on photos. The oil pump is not drawn yet."
     },
     "tensioner": {
       "name": "Belt tensioner",
@@ -230,6 +251,11 @@
       "name": "Coolant pump impeller and its pulley",
       "role": "The pulley, the shaft and the impeller turn together. The blades of the impeller throw the coolant outward, and so push it into the engine.",
       "simplification": "The shape of the impeller and the number of its blades are estimated."
+    },
+    "oil-filter": {
+      "name": "Oil filter",
+      "role": "It holds back most of the impurities that the oil has picked up in the engine. It is a sealed can: it is unscrewed to be replaced.",
+      "simplification": "Its outline and that of its flange are read on photos. The filter element is not drawn."
     }
   },
   "facts": {
@@ -303,7 +329,14 @@
     "springRetainerDepth": "From the tip of the valve stem to the top of the spring",
     "sparkPlugTilt": "Lean of the spark plug to the front",
     "sparkPlugHeight": "Height of the electrodes above the gasket",
-    "sparkPlugOffset": "Offset of the electrodes to the front"
+    "sparkPlugOffset": "Offset of the electrodes to the front",
+    "distributorPosition": "From the middle of the engine to the gear of the distributor",
+    "distributorLean": "Lean of the distributor towards the flywheel",
+    "distributorOffset": "Offset of the distributor to the front",
+    "distributorFirstTerminal": "Direction of the terminal of cylinder 1, from the front towards the flywheel",
+    "oilFilterDiameter": "Diameter of the oil filter",
+    "oilFilterPosition": "From the middle of the engine to the axis of the oil filter",
+    "oilFilterOffset": "Offset of the oil filter to the front"
   },
   "proofs": {
     "boreSpacing": "A value repeated by enthusiast sites, no document of the manufacturer found.",
@@ -318,6 +351,7 @@
     "crankshaftPulleyDiameter": "No document gives this dimension. On the photos of the FIA form, this pulley is as large as that of the coolant pump, as far as they can be read.",
     "coolantPumpPulleyDiameter": "A parts catalogue gives 133 mm at the edge of the pulley. The belt runs a little lower, at a depth estimated at 3 mm.",
     "alternatorPulleyDiameter": "No document gives this dimension. The photos of the FIA form put it near 64 mm. Exactly half of the crankshaft pulley is kept, so that the animation repeats without a jump.",
-    "vBeltCatalogues": "Read in online parts catalogues only, for a Golf without power steering or air conditioning. No document of the manufacturer that we consulted gives this dimension."
+    "vBeltCatalogues": "Read in online parts catalogues only, for a Golf without power steering or air conditioning. No document of the manufacturer that we consulted gives this dimension.",
+    "distributorFirstTerminal": "No document that was read shows which lead goes to which terminal. Two terminals face the front on the photos."
   }
 }

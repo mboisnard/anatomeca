@@ -1,7 +1,7 @@
 {
   "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
   "limits": [
-    "L’injection, l’échappement, l’allumeur et la pompe à huile ne sont pas encore dessinés.",
+    "L’injection, l’échappement, le démarreur et la pompe à huile ne sont pas encore dessinés.",
     "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur marquée « Estimé » n’est pas prouvée pour ce moteur, et dit pourquoi.",
     "Le trajet des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes."
   ],
@@ -10,7 +10,8 @@
     "bottom-end": "Le bas moteur",
     "head": "La culasse et les soupapes",
     "timing": "La distribution",
-    "accessories": "Les accessoires"
+    "accessories": "Les accessoires",
+    "ignition": "L’allumage"
   },
   "phases": {
     "label": "Les quatre temps",
@@ -69,6 +70,11 @@
       "title": "Chacun son tour",
       "question": "Les pistons 1 et 4 montent ensemble. Explosent-ils ensemble\u00a0?",
       "text": "Non. Quand l’un brûle son mélange, l’autre aspire le sien. Les cylindres s’allument l’un après l’autre, 1, 3, 4 puis 2, et une nouvelle poussée arrive à chaque demi-tour."
+    },
+    "distributor": {
+      "title": "Le chef d’orchestre",
+      "question": "Qui choisit le cylindre qui reçoit l’étincelle\u00a0?",
+      "text": "Le rotor de l’allumeur. La haute tension arrive en son centre. En tournant, il la donne à une borne après l’autre, et chaque borne est reliée à une seule bougie."
     },
     "flywheel": {
       "title": "Entre deux poussées",
@@ -173,6 +179,21 @@
       "role": "Une étincelle saute entre ses deux électrodes et enflamme le mélange, juste avant que le piston n’arrive en haut.",
       "simplification": "Dimensions courantes d’une bougie, inclinaison lue sur des photos."
     },
+    "distributor": {
+      "name": "Allumeur",
+      "role": "Il reçoit la haute tension de la bobine et l’envoie à chaque bougie à son tour. Chaque borne de sa tête est reliée à un cylindre, dans l’ordre d’allumage.",
+      "simplification": "Son contour est lu sur des photos. La bobine, le capteur à effet Hall et le mécanisme d’avance ne sont pas dessinés."
+    },
+    "distributor-rotor": {
+      "name": "Rotor d’allumeur",
+      "role": "L’arbre intermédiaire le fait tourner deux fois moins vite que le vilebrequin. Quand un cylindre doit s’allumer, son contact passe devant la borne de ce cylindre.",
+      "simplification": "Son sens de rotation vient d’une fiche du moteur 1.8 suivant. La taille des engrenages est estimée, et leurs dents devraient être en hélice."
+    },
+    "ignition-leads": {
+      "name": "Fils de bougie",
+      "role": "Ils portent la haute tension de l’allumeur aux bougies.",
+      "simplification": "Leur trajet est estimé d’après les photos. Le fil qui vient de la bobine n’est pas dessiné."
+    },
     "timing-belt": {
       "name": "Courroie de distribution",
       "role": "Ses dents lient le vilebrequin à l’arbre à cames pour que les soupapes s’ouvrent toujours au bon moment. Des fibres de verre l’empêchent de s’étirer.",
@@ -192,7 +213,7 @@
     "intermediate-shaft": {
       "name": "Arbre intermédiaire",
       "role": "Entraîné par la courroie, il fait tourner l’allumeur, qui entraîne à son tour la pompe à huile.",
-      "simplification": "Sa position est lue sur des photos. L’allumeur et la pompe à huile ne sont pas encore dessinés."
+      "simplification": "Sa position est lue sur des photos. La pompe à huile n’est pas encore dessinée."
     },
     "tensioner": {
       "name": "Galet tendeur",
@@ -230,6 +251,11 @@
       "name": "Turbine de pompe à eau et sa poulie",
       "role": "La poulie, l’arbre et la turbine tournent ensemble. Les pales de la turbine chassent le liquide vers l’extérieur, et le poussent ainsi dans le moteur.",
       "simplification": "La forme de la turbine et le nombre de ses pales sont estimés."
+    },
+    "oil-filter": {
+      "name": "Filtre à huile",
+      "role": "Il retient la plupart des impuretés que l’huile a ramassées dans le moteur. C’est une boîte scellée : on la dévisse pour la remplacer.",
+      "simplification": "Son contour et celui de son support sont lus sur des photos. L’élément filtrant n’est pas dessiné."
     }
   },
   "facts": {
@@ -303,7 +329,14 @@
     "springRetainerDepth": "Du sommet de la queue de soupape au haut du ressort",
     "sparkPlugTilt": "Inclinaison de la bougie vers l’avant",
     "sparkPlugHeight": "Hauteur des électrodes au-dessus du plan de joint",
-    "sparkPlugOffset": "Écart des électrodes vers l’avant"
+    "sparkPlugOffset": "Écart des électrodes vers l’avant",
+    "distributorPosition": "Du milieu du moteur à l’engrenage de l’allumeur",
+    "distributorLean": "Inclinaison de l’allumeur vers le volant moteur",
+    "distributorOffset": "Écart de l’allumeur vers l’avant",
+    "distributorFirstTerminal": "Direction de la borne du cylindre 1, de l’avant vers le volant moteur",
+    "oilFilterDiameter": "Diamètre du filtre à huile",
+    "oilFilterPosition": "Du milieu du moteur à l’axe du filtre à huile",
+    "oilFilterOffset": "Écart du filtre à huile vers l’avant"
   },
   "proofs": {
     "boreSpacing": "Valeur répétée par des sites de passionnés, aucun document du constructeur trouvé.",
@@ -318,6 +351,7 @@
     "crankshaftPulleyDiameter": "Aucun document ne donne cette cote. Sur les photos du formulaire FIA, cette poulie a la taille de celle de la pompe à eau, à la précision de la lecture.",
     "coolantPumpPulleyDiameter": "Un catalogue de pièces donne 133\u00a0mm au bord de la poulie. La courroie court un peu plus bas, à une profondeur estimée à 3\u00a0mm.",
     "alternatorPulleyDiameter": "Aucun document ne donne cette cote. Les photos du formulaire FIA la situent vers 64\u00a0mm. La moitié exacte de la poulie de vilebrequin est retenue, pour que l’animation se répète sans saut.",
-    "vBeltCatalogues": "Relevé dans des catalogues de pièces en ligne seulement, pour une Golf sans direction assistée ni climatisation. Aucune notice du constructeur consultée ne donne cette cote."
+    "vBeltCatalogues": "Relevé dans des catalogues de pièces en ligne seulement, pour une Golf sans direction assistée ni climatisation. Aucune notice du constructeur consultée ne donne cette cote.",
+    "distributorFirstTerminal": "Aucun document consulté ne montre à quelle borne va chaque fil. Deux bornes font face à l’avant sur les photos."
   }
 }

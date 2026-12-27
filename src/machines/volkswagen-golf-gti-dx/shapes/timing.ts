@@ -10,11 +10,13 @@ import {
   type Solid,
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
-import { beltPlane, camshaftHeight, coolantPump, intermediateShaft, sprocketRadius, tensioner } from '../layout.ts';
+import { beltPlane, camshaftHeight, coolantPump, distributor, intermediateShaft, sprocketRadius, tensioner } from '../layout.ts';
 
 const HALF_BELT = facts.beltWidth.value / 2;
 const TOOTH = 3;
 const [, SHAFT_Y, SHAFT_Z] = intermediateShaft;
+/** The gear that turns the distributor. */
+const [GEAR_X] = distributor;
 
 /** One tooth of the belt and its share of the back, upright, with the pitch line at the origin and the tooth at -z. */
 export function beltLink(): Solid {
@@ -60,8 +62,8 @@ export function camshaftSprocket(): Solid {
 export function intermediateShaftWithSprocket(): Solid {
   const wheel = spokedSprocket(facts.intermediateSprocketTeeth.value, sprocketRadius.intermediate)
     .translate([beltPlane, 0, 0]);
-  const helicalGear = toothedWheel({ teeth: 13, radius: 19, depth: 4 }, 88, 112);
-  return union(wheel, cylinderX(14, beltPlane, 130), cylinderX(20, -180, -150), cylinderX(20, 112, 132), helicalGear);
+  const helicalGear = toothedWheel({ teeth: 13, radius: 19, depth: 4 }, GEAR_X - 12, GEAR_X + 12);
+  return union(wheel, cylinderX(14, beltPlane, 178), cylinderX(20, -180, -150), cylinderX(20, 166, 180), helicalGear);
 }
 
 export function beltTensioner(): Solid {

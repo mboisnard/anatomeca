@@ -473,6 +473,55 @@ export const facts = {
     tolerance: 3,
     reason: 'fitted',
   },
+  distributorPosition: {
+    value: 134,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 10,
+    reason: 'readOnPhotos',
+  },
+  distributorLean: {
+    value: 10,
+    unit: '°',
+    basis: 'estimated',
+    tolerance: 4,
+    reason: 'readOnPhotos',
+  },
+  distributorOffset: {
+    value: 131.5,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 15,
+    reason: 'fitted',
+  },
+  distributorFirstTerminal: {
+    value: 45,
+    unit: '°',
+    basis: 'estimated',
+    tolerance: 45,
+    reason: 'distributorFirstTerminal',
+  },
+  oilFilterDiameter: {
+    value: 75,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 5,
+    reason: 'readOnPhotos',
+  },
+  oilFilterPosition: {
+    value: 92,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 8,
+    reason: 'readOnPhotos',
+  },
+  oilFilterOffset: {
+    value: 170,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 10,
+    reason: 'fitted',
+  },
 } as const satisfies Record<string, Fact>;
 
 export type FactId = keyof typeof facts;

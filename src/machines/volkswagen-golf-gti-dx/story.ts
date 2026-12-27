@@ -73,6 +73,13 @@ export const story: Story<PartId> = [
     citations: [cite('us-army-tm-9-8000', 'p. 2-18 and 3-18'), cite('vw-golf-manual', 'Repair Groups 10 and 13')],
   },
   {
+    id: 'distributor',
+    span: degrees(360, 1080),
+    parts: ['distributor-rotor', 'ignition-leads', 'spark-plug', 'intermediate-shaft', 'piston'],
+    look: { center: [40, 190, 90], radius: 175, from: [0.35, 0.75, 1] },
+    citations: [cite('us-army-tm-9-8000', 'p. 15-6')],
+  },
+  {
     id: 'flywheel',
     span: degrees(360, 1080),
     parts: ['crankshaft', 'flywheel', 'connecting-rod', 'piston'],

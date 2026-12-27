@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { toRadians } from '../../../src/core/angle.ts';
+import { toDegrees, toRadians } from '../../../src/core/angle.ts';
 import type { Placement } from '../../../src/core/machine.ts';
 import type { Vector } from '../../../src/core/vector.ts';
 import { facts } from '../../../src/machines/volkswagen-golf-gti-dx/facts.ts';
@@ -10,6 +10,8 @@ import {
   CYCLE,
   lobeLift,
   pistonPinHeight,
+  rotorAngle,
+  terminalAngle,
   valveLift,
   type ValveKind,
 } from '../../../src/machines/volkswagen-golf-gti-dx/motion.ts';
@@ -114,4 +116,14 @@ test('what the V-belt drives is back in place after a cycle, so that the motion 
   const turns = [alternatorAngle(CYCLE), coolantPumpAngle(CYCLE)].map((angle) => angle / toRadians(360));
 
   expect(turns).toEqual([4, 2]);
+});
+
+test('the rotor passes a terminal at each quarter turn, in the firing order', () => {
+  const passed = [1, 3, 4, 2].map((cylinder) => toDegrees(terminalAngle(1) - terminalAngle(cylinder)));
+
+  expect(passed.map(Math.round)).toEqual([0, 90, 180, 270]);
+});
+
+test('the rotor is back on the first terminal when the first cylinder fires again', () => {
+  expect(toDegrees(rotorAngle(0) - rotorAngle(CYCLE))).toBeCloseTo(360);
 });

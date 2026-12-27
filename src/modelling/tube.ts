@@ -9,7 +9,7 @@ interface Tube {
 }
 
 /** A hose, a lead or a wire: it goes smoothly through the given points. */
-function tube(through: readonly Point[], { radius, steps, sides }: Tube): Solid {
+export function tube(through: readonly Point[], { radius, steps, sides }: Tube): Solid {
   const curve = new CatmullRomCurve3(through.map((point) => new Vector3(...point)), false, 'centripetal');
   const { normals, binormals } = curve.computeFrenetFrames(steps, false);
   const rings = normals.map((normal, step) => {

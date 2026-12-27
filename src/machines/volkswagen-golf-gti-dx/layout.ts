@@ -41,6 +41,27 @@ export function sparkPlugPlacement(cylinder: number): Required<Pick<Placement, '
 export const beltPlane = cylinderPosition(1) - facts.beltPlane.value;
 export const intermediateShaft: Vector = [0, facts.intermediateShaftHeight.value, facts.intermediateShaftOffset.value];
 
+/** Where the gear of the distributor meets that of the intermediate shaft. */
+export const distributor: Vector = [
+  facts.distributorPosition.value,
+  facts.intermediateShaftHeight.value,
+  facts.distributorOffset.value,
+];
+/** The distributor leans towards the flywheel. This is its axis, from its gear to its cap. */
+export const distributorAxis: Vector = [
+  Math.sin(toRadians(facts.distributorLean.value)),
+  Math.cos(toRadians(facts.distributorLean.value)),
+  0,
+];
+/** On the axis of the distributor, at this distance from its gear. */
+export function alongDistributor(distance: number): Vector {
+  const [x, y, z] = distributor;
+  const [sine, cosine] = distributorAxis;
+  return [x + distance * sine, y + distance * cosine, z];
+}
+
+export const oilFilter: Vector = [facts.oilFilterPosition.value, 0, facts.oilFilterOffset.value];
+
 export const sprocketRadius = {
   crankshaft: pitchRadius(facts.crankshaftSprocketTeeth.value),
   camshaft: pitchRadius(facts.camshaftSprocketTeeth.value),
