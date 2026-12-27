@@ -27,7 +27,7 @@ const NO_BARE_NUMBER = {
 };
 
 export default defineConfig(
-  { ignores: ['dist/', 'public/', 'playwright-report/', 'test-results/'] },
+  { ignores: ['dist/', 'models/', 'public/', 'playwright-report/', 'test-results/'] },
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,
   vue.configs['flat/recommended'],

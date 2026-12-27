@@ -26,7 +26,7 @@ git config core.hooksPath .githooks                        # once per clone
 - `src/machines/<machine>`: data, motion and shapes of one machine. Imports the core and the sources. Its `card.ts` is
   what the home page says of it, and is on every page: the rest only loads on the page of the machine.
 - `src/machines/catalogue.ts`: the only place that names the machines. The pages, the build and the tests start from it.
-- `src/modelling`: solids for the shapes. Runs ahead of time only, `tools` turns the shapes into `public/models`.
+- `src/modelling`: solids for the shapes. Runs ahead of time only, `tools` turns the shapes into `models`.
 - `src/ui`: `pages` put together what the other folders hold: `components` for every page, `language`, `routing`, and
   `machine` with its three zones, `stage` (the view and its controls), `story` (the scenario), `article` (the text).
 - `locales`, in `src/ui` and in each machine: every text that a visitor reads, one JSON file per language.

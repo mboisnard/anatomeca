@@ -4,7 +4,7 @@ import { toGlb } from './glb.ts';
 import { solidsOf } from './solids.ts';
 
 /** Turns the shapes of each machine into the file that the browser loads. */
-const FOLDER = 'public/models';
+const FOLDER = 'models';
 
 mkdirSync(FOLDER, { recursive: true });
 for (const { card } of catalogue) {

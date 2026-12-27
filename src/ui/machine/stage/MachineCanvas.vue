@@ -3,6 +3,8 @@ import { onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch } fr
 import type { Machine } from '../../../core/machine.ts';
 import type { Display, MachineView } from '../../../viewer/machine-view.ts';
 import { useLanguage } from '../../language/use-language.ts';
+import { openNewVersion } from '../../routing/new-version.ts';
+import { modelAddress } from './model-address.ts';
 
 const { machine, display } = defineProps<{ machine: Machine; display: Display }>();
 const emit = defineEmits<{ ready: []; select: [part: string | null] }>();
@@ -17,8 +19,9 @@ onMounted(async () => {
   try {
     await open();
   } catch {
-    // No WebGL, or the file did not arrive: the page explains the machine without the view
-    failed.value = true;
+    if (leaving.signal.aborted) return;
+    // No WebGL, or a file did not arrive: the page explains the machine without the view
+    failed.value = !await openNewVersion(window.location.href);
   }
 });
 onBeforeUnmount(() => {
@@ -31,7 +34,7 @@ watch(() => display, (shown) => view.value?.show(shown));
 async function open(): Promise<void> {
   const [{ MachineView }, model] = await Promise.all([
     import('../../../viewer/machine-view.ts'),
-    fetchModel(`${import.meta.env.BASE_URL}models/${machine.id}.glb`),
+    fetchModel(modelAddress(machine.id)),
   ]);
   if (!canvas.value) return;
 
