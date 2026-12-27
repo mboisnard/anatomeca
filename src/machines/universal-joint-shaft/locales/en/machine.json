@@ -13,11 +13,11 @@
   "story": {
     "angle": {
       "title": "Turning around a corner",
-      "text": "The engine is fixed in the car and the axle moves up and down with the road. The shaft between them has to turn while it leans: that is what the joint at each end is for."
+      "text": "The engine is fixed in the car and the axle moves up and down with the road. The [shaft](propeller-shaft) between them has to turn while it leans: that is what the joint at each end is for."
     },
     "cross": {
       "title": "Two forks and a cross",
-      "text": "Each shaft ends with a fork. The two forks are at right angles, and a cross joins them. Each fork pivots on its own arm of the cross, so the joint bends and still turns."
+      "text": "Each shaft ends with a fork. The two forks are at right angles, and a [cross](cross) joins them. Each fork pivots on its own arm of the cross, so the joint bends and still turns."
     },
     "uneven": {
       "title": "A hidden flaw",
@@ -27,7 +27,7 @@
     "second-joint": {
       "title": "The second joint puts it right",
       "question": "How can the wheels still get a steady rotation?",
-      "text": "With a second joint at the same angle, and both forks of the leaning shaft in the same plane. It slows down exactly what the first one speeds up, and the last shaft turns steadily."
+      "text": "With a second joint at the same angle, and both forks of the leaning shaft in the same plane. It slows down exactly what the first one speeds up, and the [last shaft](output-shaft) turns steadily."
     }
   },
   "parts": {

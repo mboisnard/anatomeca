@@ -39,37 +39,37 @@
   "story": {
     "inside": {
       "title": "Ce qui bouge à l’intérieur",
-      "text": "Sans les grandes pièces de fonderie, voici ce qui reste. Quatre pistons montent et descendent, et des bielles en font la rotation du vilebrequin. Suivez le premier cylindre, du côté de la courroie."
+      "text": "Sans les grandes pièces de fonderie, voici ce qui reste. Quatre [pistons](piston) montent et descendent, et des [bielles](connecting-rod) en font la rotation du [vilebrequin](crankshaft). Suivez le premier cylindre, du côté de la courroie."
     },
     "air": {
       "title": "L’air arrive",
-      "text": "Il entre par les papillons, en haut, et quatre conduits le partagent entre les cylindres. Il n’y a pas encore d’essence\u00a0: elle est pulvérisée tout au bout, juste avant la soupape d’admission."
+      "text": "Il entre par les [papillons](throttle-body), en haut, et quatre [conduits](intake-manifold) le partagent entre les cylindres. Il n’y a pas encore d’essence\u00a0: elle est pulvérisée tout au bout, juste avant la [soupape d’admission](inlet-valve)."
     },
     "intake": {
       "title": "1. Il aspire",
-      "text": "Le piston descend et laisse un vide au-dessus de lui. La soupape d’admission est ouverte, et le mélange d’air et d’essence s’engouffre par son conduit."
+      "text": "Le [piston](piston) descend et laisse un vide au-dessus de lui. La [soupape d’admission](inlet-valve) est ouverte, et le mélange d’air et d’essence s’engouffre par son conduit."
     },
     "compression": {
       "title": "2. Il comprime",
       "question": "Les soupapes sont fermées et le piston remonte. Où va le mélange\u00a0?",
-      "text": "Nulle part\u00a0: il est enfermé. Il finit serré dans le petit espace qui reste sous la culasse, et l’énergie de l’essence s’y concentre."
+      "text": "Nulle part\u00a0: il est enfermé. Il finit serré dans le petit espace qui reste sous la [culasse](cylinder-head), et l’énergie de l’essence s’y concentre."
     },
     "spark": {
       "title": "L’étincelle",
-      "text": "Le piston arrive en haut. Une haute tension saute entre les deux électrodes de la bougie, et cette étincelle enflamme le mélange."
+      "text": "Le [piston](piston) arrive en haut. Une haute tension saute entre les deux électrodes de la [bougie](spark-plug), et cette étincelle enflamme le mélange."
     },
     "power": {
       "title": "3. Il pousse",
       "question": "Le mélange brûle, les deux soupapes fermées. Qu’est-ce qui peut bouger\u00a0?",
-      "text": "Seulement le piston. Les gaz en feu le chassent vers le bas, et sa bielle fait tourner le vilebrequin. Des quatre temps, c’est le seul qui fournit de la puissance."
+      "text": "Seulement le [piston](piston). Les gaz en feu le chassent vers le bas, et sa [bielle](connecting-rod) fait tourner le [vilebrequin](crankshaft). Des quatre temps, c’est le seul qui fournit de la puissance."
     },
     "exhaust": {
       "title": "4. Il expire",
-      "text": "La soupape d’échappement s’ouvre et le piston remonte. Il chasse les gaz brûlés par l’autre conduit. La soupape d’admission s’ouvre ensuite, et tout recommence."
+      "text": "La [soupape d’échappement](exhaust-valve) s’ouvre et le [piston](piston) remonte. Il chasse les gaz brûlés par l’autre conduit. La soupape d’admission s’ouvre ensuite, et tout recommence."
     },
     "valves": {
       "title": "Qui ouvre les soupapes\u00a0?",
-      "text": "L’arbre à cames. Chacune de ses cames pousse une soupape vers le bas, et un ressort la referme. La courroie crantée le fait tourner exactement deux fois moins vite que le vilebrequin\u00a0: une ouverture pour deux tours."
+      "text": "L’[arbre à cames](camshaft). Chacune de ses cames pousse une soupape vers le bas, et un [ressort](valve-spring) la referme. La [courroie crantée](timing-belt) le fait tourner exactement deux fois moins vite que le vilebrequin\u00a0: une ouverture pour deux tours."
     },
     "turns": {
       "title": "Chacun son tour",
@@ -79,11 +79,11 @@
     "distributor": {
       "title": "Le chef d’orchestre",
       "question": "Qui choisit le cylindre qui reçoit l’étincelle\u00a0?",
-      "text": "Le rotor de l’allumeur. La haute tension arrive en son centre. En tournant, il la donne à une borne après l’autre, et chaque borne est reliée à une seule bougie."
+      "text": "Le [rotor](distributor-rotor) de l’allumeur. La haute tension arrive en son centre. En tournant, il la donne à une borne après l’autre, et chaque borne est reliée à une seule [bougie](spark-plug)."
     },
     "flywheel": {
       "title": "Entre deux poussées",
-      "text": "Les poussées arrivent par à-coups. Le lourd volant moteur, au bout du vilebrequin, absorbe une part de chacune puis la restitue\u00a0: la rotation devient régulière."
+      "text": "Les poussées arrivent par à-coups. Le lourd [volant moteur](flywheel), au bout du [vilebrequin](crankshaft), absorbe une part de chacune puis la restitue\u00a0: la rotation devient régulière."
     }
   },
   "parts": {

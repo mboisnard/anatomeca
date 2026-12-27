@@ -39,37 +39,37 @@
   "story": {
     "inside": {
       "title": "What moves inside",
-      "text": "Take away the castings and this is what is left. Four pistons go up and down, and connecting rods turn that into the rotation of the crankshaft. Follow the first cylinder, on the belt side."
+      "text": "Take away the castings and this is what is left. Four [pistons](piston) go up and down, and [connecting rods](connecting-rod) turn that into the rotation of the [crankshaft](crankshaft). Follow the first cylinder, on the belt side."
     },
     "air": {
       "title": "The air arrives",
-      "text": "It comes in through the throttle plates, at the top, and four pipes share it between the cylinders. There is no petrol yet: it is sprayed at the very end, just before the inlet valve."
+      "text": "It comes in through the [throttle plates](throttle-body), at the top, and four [pipes](intake-manifold) share it between the cylinders. There is no petrol yet: it is sprayed at the very end, just before the [inlet valve](inlet-valve)."
     },
     "intake": {
       "title": "1. It breathes in",
-      "text": "The piston goes down and leaves an empty space above it. The inlet valve is open, so the mixture of air and petrol rushes in through its port."
+      "text": "The [piston](piston) goes down and leaves an empty space above it. The [inlet valve](inlet-valve) is open, so the mixture of air and petrol rushes in through its port."
     },
     "compression": {
       "title": "2. It squeezes",
       "question": "The valves are shut and the piston comes back up. Where does the mixture go?",
-      "text": "Nowhere: it is trapped. It ends up squeezed into the small space left under the cylinder head, and the energy of the petrol is concentrated there."
+      "text": "Nowhere: it is trapped. It ends up squeezed into the small space left under the [cylinder head](cylinder-head), and the energy of the petrol is concentrated there."
     },
     "spark": {
       "title": "The spark",
-      "text": "The piston reaches the top. A high voltage jumps between the two electrodes of the spark plug, and this spark sets the mixture on fire."
+      "text": "The [piston](piston) reaches the top. A high voltage jumps between the two electrodes of the [spark plug](spark-plug), and this spark sets the mixture on fire."
     },
     "power": {
       "title": "3. It pushes",
       "question": "The mixture burns with both valves shut. What can move?",
-      "text": "Only the piston. The burning gases drive it down, and its rod turns the crankshaft. Of the four strokes, it is the only one that gives power."
+      "text": "Only the [piston](piston). The burning gases drive it down, and its [rod](connecting-rod) turns the [crankshaft](crankshaft). Of the four strokes, it is the only one that gives power."
     },
     "exhaust": {
       "title": "4. It breathes out",
-      "text": "The exhaust valve opens and the piston comes back up. It pushes the burnt gases out through the other port. The inlet valve then opens, and it all starts again."
+      "text": "The [exhaust valve](exhaust-valve) opens and the [piston](piston) comes back up. It pushes the burnt gases out through the other port. The inlet valve then opens, and it all starts again."
     },
     "valves": {
       "title": "Who opens the valves?",
-      "text": "The camshaft. Each of its lobes pushes a valve down, and a spring closes it. The toothed belt makes it turn exactly half as fast as the crankshaft: one opening for two turns."
+      "text": "The [camshaft](camshaft). Each of its lobes pushes a valve down, and a [spring](valve-spring) closes it. The [toothed belt](timing-belt) makes it turn exactly half as fast as the crankshaft: one opening for two turns."
     },
     "turns": {
       "title": "Each cylinder in turn",
@@ -79,11 +79,11 @@
     "distributor": {
       "title": "Who sends the spark",
       "question": "What chooses the cylinder that gets the spark?",
-      "text": "The rotor of the distributor. The high voltage arrives at its centre. As it turns, it hands it to one terminal after the other, and each terminal leads to a single spark plug."
+      "text": "The [rotor](distributor-rotor) of the distributor. The high voltage arrives at its centre. As it turns, it hands it to one terminal after the other, and each terminal leads to a single [spark plug](spark-plug)."
     },
     "flywheel": {
       "title": "Between two pushes",
-      "text": "The pushes come in jolts. The heavy flywheel at the end of the crankshaft takes in part of each one, then gives it back: the rotation becomes smooth."
+      "text": "The pushes come in jolts. The heavy [flywheel](flywheel) at the end of the [crankshaft](crankshaft) takes in part of each one, then gives it back: the rotation becomes smooth."
     }
   },
   "parts": {

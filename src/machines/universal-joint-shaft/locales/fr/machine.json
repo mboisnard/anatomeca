@@ -13,11 +13,11 @@
   "story": {
     "angle": {
       "title": "Tourner en biais",
-      "text": "Le moteur est fixé dans la voiture, et le pont monte et descend avec la route. L’arbre qui les relie doit tourner tout en étant penché\u00a0: c’est le rôle du joint placé à chaque bout."
+      "text": "Le moteur est fixé dans la voiture, et le pont monte et descend avec la route. L’[arbre](propeller-shaft) qui les relie doit tourner tout en étant penché\u00a0: c’est le rôle du joint placé à chaque bout."
     },
     "cross": {
       "title": "Fourches et croisillon",
-      "text": "Chaque arbre se termine par une fourche. Les deux fourches sont à angle droit, et un croisillon les relie. Chacune pivote sur son propre bras du croisillon, et le joint plie tout en tournant."
+      "text": "Chaque arbre se termine par une fourche. Les deux fourches sont à angle droit, et un [croisillon](cross) les relie. Chacune pivote sur son propre bras du croisillon, et le joint plie tout en tournant."
     },
     "uneven": {
       "title": "Un défaut caché",
@@ -27,7 +27,7 @@
     "second-joint": {
       "title": "Le second joint corrige",
       "question": "Comment les roues reçoivent-elles quand même une rotation régulière\u00a0?",
-      "text": "Grâce à un second joint, au même angle, et aux deux fourches de l’arbre penché placées dans le même plan. Il ralentit exactement ce que le premier accélère, et le dernier arbre tourne régulièrement."
+      "text": "Grâce à un second joint, au même angle, et aux deux fourches de l’arbre penché placées dans le même plan. Il ralentit exactement ce que le premier accélère, et le [dernier arbre](output-shaft) tourne régulièrement."
     }
   },
   "parts": {

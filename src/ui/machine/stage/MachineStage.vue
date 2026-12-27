@@ -19,7 +19,7 @@ const emit = defineEmits<{ select: [part: string | null]; readMore: [part: strin
 const { texts: site } = useLanguage();
 const stage = useTemplateRef<HTMLElement>('stage');
 const { driveAngle, running, speed, play, release } = useDrive(machine.drive.cycle, useOnScreen(stage));
-const { index, step, answered, open, close } = useStory(() => machine);
+const { index, step, answered, pointed, open, close } = useStory(() => machine);
 const explosion = ref(0);
 const seeThrough = ref(false);
 const viewReady = ref(false);
@@ -28,7 +28,7 @@ const display = computed(() => ({
   state: { driveAngle: driveAngle.value },
   explosion: explosion.value,
   seeThrough: seeThrough.value,
-  selected,
+  selected: step.value ? pointed.value : selected,
   step: step.value,
 }));
 
@@ -67,6 +67,7 @@ defineExpose({ scrollIntoView });
       v-if="step"
       v-model:speed="speed"
       v-model:answered="answered"
+      v-model:pointed="pointed"
       :story="machine.story"
       :texts="texts.story"
       :index="index"

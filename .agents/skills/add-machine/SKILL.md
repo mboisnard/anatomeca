@@ -34,6 +34,7 @@ address of the page, so it never changes afterwards.
 - **Ask before you show**, at two steps or more, when a visitor can guess from what they have just seen. The text then
   starts with the answer.
 - **`parts` holds what the step names**, and what holds it in place. The rest fades.
+- **Tie a word to its part** with `[words](part-id)` in the text, once per part and three at most: a click shows it alone.
 - **Look at each step** on a computer and at the size of a phone: nothing that the text names is hidden or cut.
 
 ## When the machine does not fit

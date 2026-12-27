@@ -38,3 +38,18 @@ test('a link opens a step, which asks its question before it answers', async ({ 
   await expect(panel).toContainText('Only the piston');
   await expect(panel.getByRole('button', { name: 'Play again' })).toBeVisible();
 });
+
+test('a word of a step shows its part alone, without leaving the step', async ({ page }) => {
+  await openMachine(page, `${MACHINE}#learn-intake`);
+  const panel = page.getByRole('region', { name: 'Learn step by step' });
+  const valve = panel.getByRole('button', { name: 'inlet valve' });
+
+  await valve.click();
+  await expect(valve).toHaveAttribute('aria-pressed', 'true');
+  await expect(page).toHaveURL(/#learn-intake$/);
+  await expectAccessible(page);
+
+  await panel.getByRole('button', { name: 'Next' }).click();
+  await panel.getByRole('button', { name: 'Back' }).click();
+  await expect(valve).toHaveAttribute('aria-pressed', 'false');
+});

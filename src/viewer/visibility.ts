@@ -3,6 +3,7 @@ import type { Step } from '../core/story.ts';
 
 export interface Focus {
   seeThrough: boolean;
+  /** Shown alone, even within a step. */
   selected: string | null;
   /** The step of the scenario on screen. It decides what is seen through and where the camera is. */
   step?: Step | undefined;
@@ -10,8 +11,8 @@ export interface Focus {
 
 /** What the visitor looks at stays solid, the rest turns to glass so that nothing hides it. */
 export function isFaded(machine: Machine, id: string, { seeThrough, selected, step }: Focus): boolean {
-  if (step) return !step.parts.includes(id);
   if (selected !== null) return id !== selected;
+  if (step) return !step.parts.includes(id);
   return seeThrough && isCasing(machine, id);
 }
 
