@@ -1,13 +1,3 @@
-import type { Gear } from './gears.ts';
-
-/** On its way from one gear to another. Both are the same when nothing changes. */
-export interface Shift {
-  from: Gear;
-  to: Gear;
-  /** From 0 to 1. */
-  progress: number;
-}
-
 type Stage = readonly [start: number, end: number];
 
 /** What a change of gear goes through. The order is that of a real gearbox, the lengths let the eye follow. */
@@ -16,9 +6,11 @@ export const STAGES = {
   declutch: [0, 0.1],
   /** The sleeve lets go of the old gear. */
   release: [0.1, 0.25],
+  /** The sleeve of the new gear pushes the ring against its cone. */
+  approach: [0.25, 0.3],
   /** The cones rub, until both sides turn at the same speed. */
-  match: [0.25, 0.6],
-  /** The free wheel turns by the last fraction of a tooth, so that the teeth face the gaps. */
+  match: [0.3, 0.6],
+  /** The free wheel turns by the last fraction of a tooth: the teeth face the gaps. */
   align: [0.6, 0.66],
   /** The sleeve goes over the teeth of the new gear. */
   engage: [0.66, 0.78],

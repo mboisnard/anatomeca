@@ -1,0 +1,358 @@
+{
+  "principle": "Deux arbres portent cinq paires de roues qui ne se quittent jamais. Dans chaque paire, une roue tourne librement autour de son arbre. Un baladeur en bloque une à la fois : les nombres de dents de cette paire fixent alors la vitesse de la voiture et son couple.",
+  "limits": [
+    "C’est la version 002 de la JH1. D’autres versions, montées aussi sur la Twingo, ont d’autres nombres de dents.",
+    "L’embrayage, le levier et son axe, ce qui pousse la roue coulissante de marche arrière, les billes et les verrous des axes, le tube d’huile et la prise du compteur ne sont pas dessinés.",
+    "Le manuel donne les nombres de dents de chaque vitesse et de l’entraînement du différentiel, mais aucune cote. Les formes et les distances sont mesurées sur sa coupe, à l’échelle de ses roulements. Les angles entre les arbres et le contour des carters sont estimés.",
+    "Le moteur garde ici la même vitesse : c’est donc la voiture qui accélère ou ralentit au changement de rapport. Le passage est ralenti pour que l’œil puisse le suivre : il dure trois tours de moteur.",
+    "L’embrayage s’ouvre avant chaque passage et se ferme après. Il faut l’imaginer : seul l’arbre primaire le montre, quand il quitte la vitesse du moteur."
+  ],
+  "drive": "Angle du moteur",
+  "selector": {
+    "label": "Vitesse",
+    "settings": {
+      "neutral": "Point mort",
+      "first": "Première",
+      "second": "Deuxième",
+      "third": "Troisième",
+      "fourth": "Quatrième",
+      "fifth": "Cinquième",
+      "reverse": "Marche arrière"
+    }
+  },
+  "groups": {
+    "input": "L’arbre primaire",
+    "output": "L’arbre secondaire",
+    "synchronisers": "Les baladeurs et synchroniseurs",
+    "selection": "Les fourchettes et la marche arrière",
+    "differential": "Le différentiel",
+    "casing": "Le carter"
+  },
+  "story": {
+    "path": {
+      "title": "Une entrée, une sortie",
+      "text": "Le moteur fait tourner l’[arbre primaire](primary-shaft). Une paire de roues transmet la rotation à l’[arbre secondaire](secondary-shaft), et le [différentiel](differential-ring) la remet aux roues de la voiture. Ici, la troisième."
+    },
+    "always-in-mesh": {
+      "title": "En prise, mais libres",
+      "question": "Au point mort, le moteur tourne, les cinq paires sont en prise et la voiture ne bouge pas. Quelles roues tournent sans tenir leur arbre ?",
+      "text": "Les roues folles des quatre premières vitesses. Elles tournent autour de l’arbre secondaire sans le tenir. Dans la cinquième paire, c’est l’arbre qui tourne dans la roue folle. Passer une vitesse, c’est bloquer une roue folle sur son arbre."
+    },
+    "first": {
+      "title": "La première",
+      "text": "Le [baladeur](first-second-sleeve) glisse sur de petites dents au flanc de la [roue folle](first-secondary) et la lie à l’arbre. 11 dents en entraînent 37. L’arbre tourne 3,4 fois moins vite, avec 3,4 fois plus de couple."
+    },
+    "synchroniser": {
+      "title": "D’abord la même vitesse",
+      "question": "De la première à la deuxième, la roue à verrouiller tourne encore plus vite que l’arbre. Quelle pièce peut la freiner ?",
+      "text": "L’[anneau de synchronisation](synchro-ring). Il tourne avec l’arbre, et le baladeur le pousse sur un cône de la [roue](second-secondary). Les cônes frottent, et ce frottement amène la roue à la vitesse de l’arbre."
+    },
+    "blocker": {
+      "title": "Interdit jusque-là",
+      "text": "Tant que les cônes frottent, l’[anneau](synchro-ring) est entraîné un peu de côté. Ses dents pointues font face à celles du [baladeur](first-second-sleeve) et l’arrêtent. À vitesse égale, plus rien ne le retient : il se recale, et le baladeur entre."
+    },
+    "forks": {
+      "title": "Un seul à la fois",
+      "text": "Une [fourchette](third-fourth-fork), sur un axe qui coulisse, pousse chaque baladeur. Une bille pressée dans une encoche tient l’axe en place. Un verrou entre les axes n’en laisse bouger qu’un : jamais deux vitesses à la fois."
+    },
+    "fifth": {
+      "title": "Plus vite que le moteur",
+      "text": "En cinquième, 41 dents en entraînent 31 : l’arbre secondaire tourne plus vite que le moteur, avec moins de couple. Ici, la [roue folle](fifth-primary) est sur l’arbre primaire, et le [baladeur](fifth-sleeve) travaille tout au bout de la boîte."
+    },
+    "reverse": {
+      "title": "Repartir en arrière",
+      "question": "Le moteur tourne toujours dans le même sens. Quelle roue fait reculer la voiture ?",
+      "text": "La [troisième roue](reverse-idler). Deux roues en prise tournent en sens contraires, une de plus entre elles inverse la sortie. Elle glisse dans des dents droites, taillées autour d’un [baladeur](third-fourth-sleeve). Pas de synchroniseur : la voiture doit être arrêtée."
+    },
+    "differential": {
+      "title": "Deux roues, deux vitesses",
+      "text": "15 dents entraînent les 56 de la [couronne](differential-ring). Elle emporte deux [petits pignons](planet) qui poussent les deux côtés. En ligne droite, ils ne tournent pas sur leur axe. En virage, si : la roue extérieure gagne ce que perd l’intérieure."
+    }
+  },
+  "parts": {
+    "primary-shaft": {
+      "name": "Arbre primaire",
+      "role": "Il tourne avec l’embrayage. Ses roues tournent avec lui, sauf celle de la cinquième.",
+      "simplification": "Sa forme est lue sur la coupe du manuel, qui ne porte aucune cote. L’embrayage, à son extrémité, n’est pas dessiné."
+    },
+    "first-primary": {
+      "name": "Roue menante de première",
+      "role": "Ses 11 dents tournent toujours avec l’arbre primaire. Elles entraînent les 37 dents de la roue folle d’en face.",
+      "simplification": "Sur le véritable arbre, elle ne se retire pas si facilement. Elle est dessinée à part pour montrer quand elle transmet le couple."
+    },
+    "first-secondary": {
+      "name": "Roue folle de première",
+      "role": "Elle tourne librement autour de l’arbre secondaire, toujours en prise. Une fois tenue par le baladeur, elle entraîne l’arbre par ses 37 dents.",
+      "simplification": "L’angle et la hauteur de ses dents sont estimés. Leur nombre est publié."
+    },
+    "second-primary": {
+      "name": "Roue menante de deuxième",
+      "role": "Ses 22 dents tournent toujours avec l’arbre primaire. Elles entraînent les 41 dents de la roue folle d’en face.",
+      "simplification": "Sur le véritable arbre, elle ne se retire pas si facilement. Elle est dessinée à part pour montrer quand elle transmet le couple."
+    },
+    "second-secondary": {
+      "name": "Roue folle de deuxième",
+      "role": "Elle tourne librement autour de l’arbre secondaire, toujours en prise. Une fois tenue par le baladeur, elle entraîne l’arbre par ses 41 dents.",
+      "simplification": "L’angle et la hauteur de ses dents sont estimés. Leur nombre est publié."
+    },
+    "third-primary": {
+      "name": "Roue menante de troisième",
+      "role": "Ses 28 dents tournent toujours avec l’arbre primaire. Elles entraînent les 37 dents de la roue folle d’en face.",
+      "simplification": "Sur le véritable arbre, elle ne se retire pas si facilement. Elle est dessinée à part pour montrer quand elle transmet le couple."
+    },
+    "third-secondary": {
+      "name": "Roue folle de troisième",
+      "role": "Elle tourne librement autour de l’arbre secondaire, toujours en prise. Une fois tenue par le baladeur, elle entraîne l’arbre par ses 37 dents.",
+      "simplification": "L’angle et la hauteur de ses dents sont estimés. Leur nombre est publié."
+    },
+    "fourth-primary": {
+      "name": "Roue menante de quatrième",
+      "role": "Ses 30 dents tournent toujours avec l’arbre primaire. Elles entraînent les 29 dents de la roue folle d’en face.",
+      "simplification": "Sur le véritable arbre, elle ne se retire pas si facilement. Elle est dessinée à part pour montrer quand elle transmet le couple."
+    },
+    "fourth-secondary": {
+      "name": "Roue folle de quatrième",
+      "role": "Elle tourne librement autour de l’arbre secondaire, toujours en prise. Une fois tenue par le baladeur, elle entraîne l’arbre par ses 29 dents.",
+      "simplification": "L’angle et la hauteur de ses dents sont estimés. Leur nombre est publié."
+    },
+    "reverse-primary": {
+      "name": "Roue menante de marche arrière",
+      "role": "Ses 11 dents droites sont assez longues pour que la roue coulissante reste en prise tout au long de sa course.",
+      "simplification": "Que la roue coulissante ne la quitte jamais est lu dans le manuel d’une boîte Renault plus ancienne, et n’est pas confirmé pour celle-ci. Sur le véritable arbre, elle ne se retire pas si facilement. Elle est dessinée à part pour montrer quand elle transmet le couple."
+    },
+    "fifth-primary": {
+      "name": "Roue folle de cinquième",
+      "role": "La seule roue folle de l’arbre primaire. Ses 41 dents tournent toujours avec l’arbre secondaire. Une fois tenue par le baladeur, elle est entraînée par l’arbre primaire.",
+      "simplification": "La bague et les aiguilles sur lesquelles elle tourne sont dessinées avec l’arbre."
+    },
+    "primary-nut": {
+      "name": "Écrou de l’arbre primaire",
+      "role": "Il retient le moyeu de cinquième au bout de l’arbre.",
+      "simplification": "Son filetage n’est pas dessiné."
+    },
+    "primary-rollers": {
+      "name": "Roulement à rouleaux de l’arbre primaire",
+      "role": "Il porte l’arbre du côté du moteur.",
+      "simplification": "Sa taille est lue sur la coupe, et ses rouleaux ne tournent pas ici."
+    },
+    "secondary-shaft": {
+      "name": "Arbre secondaire",
+      "role": "Il porte quatre roues folles et leurs baladeurs. Les 15 dents taillées à son extrémité entraînent le différentiel.",
+      "simplification": "Sa forme est lue sur la coupe du manuel, qui ne porte aucune cote. Les anneaux d’arrêt qui retiennent les roues ne sont pas dessinés."
+    },
+    "fifth-secondary": {
+      "name": "Roue menée de cinquième",
+      "role": "Ses 31 dents tournent toujours avec l’arbre secondaire, et entraînent la roue folle d’en face.",
+      "simplification": "Sa forme est lue sur la coupe du manuel, qui ne porte aucune cote."
+    },
+    "thrust-washers": {
+      "name": "Rondelles d’appui",
+      "role": "Elles séparent deux roues folles qui ne tournent pas à la même vitesse.",
+      "simplification": "Dessinées en une seule bague. La boîte en compte plusieurs, fines."
+    },
+    "secondary-screw": {
+      "name": "Vis de l’arbre secondaire",
+      "role": "Elle maintient la roue de cinquième contre le roulement.",
+      "simplification": "Son filetage n’est pas dessiné."
+    },
+    "secondary-rollers": {
+      "name": "Roulement à rouleaux de l’arbre secondaire",
+      "role": "Il porte l’arbre à côté des dents qui entraînent le différentiel.",
+      "simplification": "Ses rouleaux ne tournent pas ici, et leur nombre est estimé."
+    },
+    "shaft-bearing": {
+      "name": "Roulements à billes des arbres",
+      "role": "Un au bout de chaque arbre, de même taille. Ils empêchent aussi les arbres de glisser.",
+      "simplification": "Leurs billes ne roulent pas ici, et leur nombre est estimé."
+    },
+    "first-second-hub": {
+      "name": "Moyeu de première et deuxième",
+      "role": "Cannelé sur l’arbre secondaire, il tourne toujours avec lui. Le baladeur coulisse le long de ses dents.",
+      "simplification": "Le nombre de ses dents est estimé."
+    },
+    "third-fourth-hub": {
+      "name": "Moyeu de troisième et quatrième",
+      "role": "Cannelé sur l’arbre secondaire, il tourne toujours avec lui. En marche arrière aussi, il reçoit le couple du baladeur.",
+      "simplification": "Le nombre de ses dents est estimé."
+    },
+    "fifth-hub": {
+      "name": "Moyeu de cinquième",
+      "role": "Il tourne avec l’arbre primaire et porte le baladeur de cinquième.",
+      "simplification": "Sa forme est lue sur la coupe du manuel, qui ne porte aucune cote."
+    },
+    "first-second-sleeve": {
+      "name": "Baladeur de première et deuxième",
+      "role": "Poussé par sa fourchette, il lie à l’arbre la roue folle de première ou celle de deuxième.",
+      "simplification": "Le nombre de ses dents intérieures est estimé."
+    },
+    "third-fourth-sleeve": {
+      "name": "Baladeur de troisième et quatrième",
+      "role": "Il lie à l’arbre la roue folle de troisième ou celle de quatrième. Les 39 dents qui l’entourent sont celles de la marche arrière.",
+      "simplification": "Le nombre de ses dents intérieures est estimé."
+    },
+    "fifth-sleeve": {
+      "name": "Baladeur de cinquième",
+      "role": "Il ne sert que d’un côté : il n’y a pas de sixième.",
+      "simplification": "Le nombre de ses dents intérieures est estimé."
+    },
+    "synchro-ring": {
+      "name": "Anneaux de synchronisation",
+      "role": "Un par vitesse, sauf la marche arrière. En frottant sur le cône de la roue, l’anneau l’amène à la vitesse du baladeur, et lui barre le passage jusque-là.",
+      "simplification": "L’angle du cône et le jeu de l’anneau sont estimés. Il est dessiné en bronze, comme dans le brevet : le métal choisi par Renault n’est pas confirmé."
+    },
+    "synchro-key": {
+      "name": "Rouleaux et ressorts",
+      "role": "Trois par moyeu. Ils suivent le baladeur et poussent l’anneau contre son cône, puis s’effacent quand le baladeur continue.",
+      "simplification": "Le manuel montre un rouleau et un clip en perspective. La forme du clip est simplifiée."
+    },
+    "first-second-fork": {
+      "name": "Fourchette de première et deuxième",
+      "role": "Elle coulisse avec son axe et pousse le baladeur qui tourne, par sa gorge.",
+      "simplification": "La place de son axe est estimée d’après des vues en perspective."
+    },
+    "third-fourth-fork": {
+      "name": "Fourchette de troisième et quatrième",
+      "role": "Elle coulisse avec son axe et pousse le baladeur voisin de la marche arrière.",
+      "simplification": "La place de son axe est estimée d’après des vues en perspective. Un bras est plus court, pour laisser passer la roue coulissante."
+    },
+    "fifth-fork": {
+      "name": "Fourchette de cinquième",
+      "role": "Son axe traverse le carter, car la cinquième est à l’extérieur des roulements.",
+      "simplification": "La place de son axe est estimée d’après des vues en perspective."
+    },
+    "reverse-idler": {
+      "name": "Roue coulissante de marche arrière",
+      "role": "Elle coulisse sur son axe et relie les deux arbres. Troisième roue entre eux, elle inverse le sens.",
+      "simplification": "Son nombre de dents et sa course sont estimés. Ils ne changent pas le rapport."
+    },
+    "reverse-shaft": {
+      "name": "Axe de la roue coulissante",
+      "role": "Il ne tourne pas. La roue coulissante tourne et glisse dessus.",
+      "simplification": "Son diamètre est estimé."
+    },
+    "differential-ring": {
+      "name": "Couronne de différentiel",
+      "role": "Ses 56 dents sont entraînées par les 15 de l’arbre secondaire. Cette dernière réduction sert à toutes les vitesses.",
+      "simplification": "L’angle de ses dents est estimé."
+    },
+    "differential-case": {
+      "name": "Boîtier de différentiel",
+      "role": "Il tourne avec la couronne et porte l’axe des deux petits pignons.",
+      "simplification": "Sa forme est lue sur la coupe du manuel, qui ne porte aucune cote. Ses deux fenêtres sont dessinées à l’œil."
+    },
+    "cross-pin": {
+      "name": "Axe de différentiel",
+      "role": "Les petits pignons tournent autour. Il les pousse, et ils poussent les deux côtés.",
+      "simplification": "Sa forme est lue sur la coupe du manuel, qui ne porte aucune cote."
+    },
+    "planet": {
+      "name": "Petits pignons du différentiel",
+      "role": "Ils partagent le couple entre les deux roues de la voiture, et laissent l’une tourner plus vite que l’autre en virage.",
+      "simplification": "Leur nombre de dents est estimé. La vue ne montre la voiture qu’en ligne droite."
+    },
+    "left-side-gear": {
+      "name": "Sortie gauche",
+      "role": "Un pignon d’un côté, un bol de l’autre : la transmission gauche coulisse dans ses trois gorges.",
+      "simplification": "La transmission n’est pas dessinée. Sa forme est lue sur la coupe du manuel, qui ne porte aucune cote."
+    },
+    "right-side-gear": {
+      "name": "Sortie droite",
+      "role": "La transmission droite s’emmanche sur ses cannelures, et une goupille la retient.",
+      "simplification": "La transmission n’est pas dessinée. Sa forme est lue sur la coupe du manuel, qui ne porte aucune cote."
+    },
+    "large-bearing": {
+      "name": "Grand roulement de différentiel",
+      "role": "Il porte le différentiel à côté de sa couronne.",
+      "simplification": "Ses billes ne roulent pas ici, et leur nombre est estimé."
+    },
+    "small-bearing": {
+      "name": "Petit roulement de différentiel",
+      "role": "Il porte l’autre bout du différentiel.",
+      "simplification": "Ses billes ne roulent pas ici, et leur nombre est estimé."
+    },
+    "gear-casing": {
+      "name": "Carter de mécanisme",
+      "role": "Il enferme les roues, et tient les arbres dans sa paroi du bout.",
+      "simplification": "Sa coupe suit le manuel. Son contour autour des arbres et ses nervures sont dessinés à l’œil."
+    },
+    "clutch-casing": {
+      "name": "Carter d’embrayage",
+      "role": "Il est vissé au moteur. Il entoure l’embrayage et porte l’autre bout des arbres.",
+      "simplification": "Sa coupe suit le manuel. Son contour et la place de ses vis sont dessinés à l’œil."
+    },
+    "joint-screws": {
+      "name": "Vis du carter",
+      "role": "Elles tiennent ensemble les deux moitiés du carter.",
+      "simplification": "Leur nombre et leur place sont estimés."
+    },
+    "end-cover": {
+      "name": "Couvercle",
+      "role": "Il ferme le bout de la boîte, autour de la cinquième.",
+      "simplification": "Sa forme est lue sur la coupe du manuel, qui ne porte aucune cote. Le tube d’huile qu’il porte n’est pas dessiné."
+    },
+    "seals": {
+      "name": "Joints à lèvre",
+      "role": "Ils retiennent l’huile là où un arbre qui tourne sort du carter.",
+      "simplification": "Simplifiés. Celui du côté gauche du différentiel n’est pas dessiné."
+    }
+  },
+  "facts": {
+    "firstRatio": "Rapport de première",
+    "fifthRatio": "Rapport de cinquième",
+    "finalRatio": "Rapport du différentiel",
+    "outputPinionTeeth": "Dents de l’arbre secondaire qui entraînent le différentiel",
+    "differentialRingTeeth": "Dents de la couronne de différentiel",
+    "dogTeeth": "Dents saisies par un baladeur sur chaque roue folle",
+    "idlerTeeth": "Dents de la roue coulissante",
+    "sideGearTeeth": "Dents de chaque pignon de sortie du différentiel",
+    "planetTeeth": "Dents de chaque petit pignon du différentiel",
+    "shaftDistance": "De l’arbre primaire à l’arbre secondaire",
+    "differentialDistance": "De l’arbre secondaire au différentiel",
+    "idlerToPrimary": "De la roue coulissante à l’arbre primaire",
+    "idlerToSecondary": "De la roue coulissante à l’arbre secondaire",
+    "firstSecondHub": "Place du moyeu de première et deuxième le long de l’arbre",
+    "thirdFourthHub": "Place du moyeu de troisième et quatrième le long de l’arbre",
+    "fifthHub": "Place du moyeu de cinquième le long de l’arbre",
+    "shaftBearings": "Place des roulements à billes le long des arbres",
+    "crossPin": "Place de l’axe de différentiel le long des arbres",
+    "sleeveTravel": "Course d’un baladeur",
+    "blockedTravel": "Course d’un baladeur avant que l’anneau ne l’arrête",
+    "ringTravel": "Jeu entre un anneau et son cône",
+    "idlerTravel": "Course de la roue coulissante",
+    "shaftBearingBore": "Roulements à billes des arbres, diamètre intérieur",
+    "shaftBearingDiameter": "Roulements à billes des arbres, diamètre extérieur",
+    "shaftBearingWidth": "Roulements à billes des arbres, largeur",
+    "rollerBearingBore": "Roulement à rouleaux de l’arbre secondaire, diamètre intérieur",
+    "rollerBearingDiameter": "Roulement à rouleaux de l’arbre secondaire, diamètre extérieur",
+    "largeBearingBore": "Grand roulement de différentiel, diamètre intérieur",
+    "largeBearingDiameter": "Grand roulement de différentiel, diamètre extérieur",
+    "largeBearingWidth": "Grand roulement de différentiel, largeur",
+    "smallBearingBore": "Petit roulement de différentiel, diamètre intérieur",
+    "smallBearingDiameter": "Petit roulement de différentiel, diamètre extérieur",
+    "smallBearingWidth": "Petit roulement de différentiel, largeur",
+    "helix": "Angle des dents inclinées",
+    "shaftSlope": "Pente de l’arbre primaire à l’arbre secondaire",
+    "differentialSlope": "Pente de l’arbre secondaire au différentiel",
+    "firstPrimaryTeeth": "Première, dents sur l’arbre primaire",
+    "firstSecondaryTeeth": "Première, dents sur l’arbre secondaire",
+    "secondPrimaryTeeth": "Deuxième, dents sur l’arbre primaire",
+    "secondSecondaryTeeth": "Deuxième, dents sur l’arbre secondaire",
+    "thirdPrimaryTeeth": "Troisième, dents sur l’arbre primaire",
+    "thirdSecondaryTeeth": "Troisième, dents sur l’arbre secondaire",
+    "fourthPrimaryTeeth": "Quatrième, dents sur l’arbre primaire",
+    "fourthSecondaryTeeth": "Quatrième, dents sur l’arbre secondaire",
+    "fifthPrimaryTeeth": "Cinquième, dents sur l’arbre primaire",
+    "fifthSecondaryTeeth": "Cinquième, dents sur l’arbre secondaire",
+    "reversePrimaryTeeth": "Marche arrière, dents sur l’arbre primaire",
+    "reverseSecondaryTeeth": "Marche arrière, dents sur l’arbre secondaire"
+  },
+  "proofs": {
+    "teethRatio": "Dents de la roue menée divisées par celles de la roue menante.",
+    "measuredOnSection": "Aucun document ne donne cette cote. Elle est mesurée sur la coupe du manuel, p. 21-1, à l’échelle que donnent les diamètres de ses roulements, publiés par leur fabricant.",
+    "chosenToMesh": "Aucun document ne donne cette distance. Elle est calculée pour que les trois roues engrènent, avec les 27 dents estimées de la roue coulissante et une taille de dent que nous avons choisie, un module de 2,35 mm.",
+    "countedOnDrawing": "Aucun document ne donne ce nombre. Il est compté sur un dessin du manuel, où une partie des dents est cachée.",
+    "coneOnSection": "Aucun document ne donne ce nombre. Les deux nombres suivent l’angle des cônes sur la coupe du manuel.",
+    "tooSmallOnSection": "Trop petit pour être mesuré sur la coupe du manuel. Choisi pour que l’anneau arrête le baladeur, puis le laisse passer.",
+    "readOnDrawing": "Aucun document ne donne cet angle. Il est lu sur des vues du manuel dessinées en perspective."
+  }
+}

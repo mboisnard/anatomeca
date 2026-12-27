@@ -281,6 +281,24 @@ export const sources = {
     access: 'paid',
     reliability: 'A',
   },
+  'ntn-snr-gearbox-bearings': {
+    title: 'Gearbox Catalogue 2014',
+    publisher: 'NTN-SNR',
+    year: 2014,
+    language: 'en',
+    url: 'https://www.ntn-snr.com/sites/default/files/2017-03/Gearbox%20Catalogue%202014_MULTILANGUAGES.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
+  'us-patent-2221893': {
+    title: 'US 2,221,893, Transmission synchronizer (S. O. White, Borg-Warner)',
+    publisher: 'United States Patent Office',
+    year: 1940,
+    language: 'en',
+    url: 'https://patents.google.com/patent/US2221893A/en',
+    access: 'free',
+    reliability: 'A',
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;
