@@ -2,7 +2,7 @@ import type { Part } from '../../core/machine.ts';
 import { cite } from '../../sources.ts';
 import type { FactId } from './facts.ts';
 
-export const groups = ['bottom-end', 'head', 'timing', 'accessories'] as const;
+export const groups = ['bottom-end', 'head', 'ignition', 'timing', 'accessories'] as const;
 
 type GroupId = (typeof groups)[number];
 
@@ -158,12 +158,37 @@ export const parts = {
     explode: [0, 560, 0],
   },
   'spark-plug': {
-    group: 'head',
+    group: 'ignition',
     roleCitations: [cite('us-army-tm-9-8000', 'p. 15-1'), cite('vw-golf-manual', 'Repair Group 28')],
     facts: ['idleAdvance'],
     furtherReading: cite('ngk-plugs', 'p. 3'),
     material: 'ceramic',
     explode: [0, 190, 150],
+  },
+  'distributor': {
+    group: 'ignition',
+    roleCitations: [cite('us-army-tm-9-8000', 'p. 15-6')],
+    facts: ['distributorPosition', 'distributorLean', 'distributorOffset', 'distributorFirstTerminal'],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 15-1 to 15-17'),
+    material: 'aluminium',
+    casing: true,
+    explode: [260, 150, 260],
+  },
+  'distributor-rotor': {
+    group: 'ignition',
+    roleCitations: [cite('vw-golf-manual', 'Repair Groups 13, 17 and 28'), cite('us-army-tm-9-8000', 'p. 15-6')],
+    facts: [],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 15-6'),
+    material: 'steel',
+    explode: [260, 40, 260],
+  },
+  'ignition-leads': {
+    group: 'ignition',
+    roleCitations: [cite('us-army-tm-9-8000', 'p. 15-6')],
+    facts: [],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 15-6'),
+    material: 'rubber',
+    explode: [60, 330, 260],
   },
   'timing-belt': {
     group: 'timing',
@@ -276,6 +301,14 @@ export const parts = {
     furtherReading: cite('us-army-tm-9-8000', 'p. 9-4'),
     material: 'steel',
     explode: [-190, -60, 480],
+  },
+  'oil-filter': {
+    group: 'accessories',
+    roleCitations: [cite('us-army-tm-9-8000', 'p. 8-6.1'), cite('us-army-tm-9-8000', 'p. 8-7'), cite('fia-a-5096', 'photo D')],
+    facts: ['oilFilterDiameter', 'oilFilterPosition', 'oilFilterOffset'],
+    furtherReading: cite('us-army-tm-9-8000', 'p. 8-7'),
+    material: 'painted-steel',
+    explode: [120, -60, 320],
   },
 } as const satisfies Record<string, Part<FactId, GroupId>>;
 

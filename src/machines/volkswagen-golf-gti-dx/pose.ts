@@ -11,6 +11,8 @@ import {
   coolantPump,
   cylinderPosition,
   CYLINDERS,
+  distributor,
+  distributorAxis,
   intermediateShaft,
   sparkPlugPlacement,
   springSeatHeight,
@@ -29,7 +31,9 @@ import {
   coolantPumpAngle,
   CRANK,
   cylinderAngle,
+  intermediateShaftAngle,
   pistonPinHeight,
+  rotorAngle,
   VALVE_KINDS,
   valveLift,
   type ValveKind,
@@ -54,7 +58,6 @@ const TOOTH_ANGLES = {
 export function pose({ driveAngle }: MachineState): Pose<PartId> {
   const crankshaft = turned(driveAngle);
   const camshaft = camshaftAngle(driveAngle);
-  const intermediate = (driveAngle * sprocketRadius.crankshaft) / sprocketRadius.intermediate;
   const pistons = CYLINDERS.map((cylinder): Placement => ({
     position: [cylinderPosition(cylinder), pistonPinHeight(cylinder, driveAngle), 0],
   }));
@@ -70,7 +73,7 @@ export function pose({ driveAngle }: MachineState): Pose<PartId> {
     'piston-pin': pistons,
     'camshaft': turned(camshaft, [0, camshaftHeight, 0]),
     'camshaft-sprocket': turned(camshaft + TOOTH_ANGLES.camshaft, [beltPlane, camshaftHeight, 0]),
-    'intermediate-shaft': turned(intermediate + TOOTH_ANGLES.intermediate, intermediateShaft),
+    'intermediate-shaft': turned(intermediateShaftAngle(driveAngle) + TOOTH_ANGLES.intermediate, intermediateShaft),
     'tensioner': turned((-driveAngle * sprocketRadius.crankshaft) / facts.tensionerRadius.value, tensioner),
     'timing-belt': beltLinks(TIMING_BELT, driveAngle * sprocketRadius.crankshaft),
     'v-belt': beltLinks(V_BELT, vBeltTravel(driveAngle)),
@@ -80,6 +83,7 @@ export function pose({ driveAngle }: MachineState): Pose<PartId> {
     'exhaust-valve': CYLINDERS.map((cylinder) => valve('exhaust', cylinder, driveAngle)),
     'tappet': VALVES.map(({ kind, cylinder }) => valve(kind, cylinder, driveAngle)),
     'valve-spring': VALVES.map(({ kind, cylinder }) => valveSpring(kind, cylinder, driveAngle)),
+    'distributor-rotor': { position: distributor, rotation: { axis: distributorAxis, angle: rotorAngle(driveAngle) } },
     'spark-plug': CYLINDERS.map(sparkPlugPlacement),
   };
 }

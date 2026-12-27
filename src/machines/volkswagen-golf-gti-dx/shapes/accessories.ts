@@ -1,15 +1,18 @@
+import { hexNut } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
 import {
   boxBetween,
   cylinderX,
+  cylinderY,
   hull,
   turnedX,
+  turnedY,
   union,
   type ProfilePoint,
   type Solid,
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
-import { alternator, coolantPump, vBeltPlane } from '../layout.ts';
+import { alternator, coolantPump, oilFilter, vBeltPlane } from '../layout.ts';
 import { COOLANT_PUMP_PAD } from './castings.ts';
 
 /**
@@ -218,4 +221,28 @@ export function alternatorHousing(): Solid {
       cylinderX(3.5, front - 5, front + 15, { y: 70 }),
     ))
     .translate([...alternator]);
+}
+
+/** The sealed can, screwed under a cast flange that also carries the oil pressure switch. */
+export function oilFilterOnFlange(): Solid {
+  const radius = facts.oilFilterDiameter.value / 2;
+  const [x, , z] = oilFilter;
+  const can = turnedY([
+    [0, -17],
+    [radius - 9, -17],
+    [radius - 3, -14],
+    [radius, -8],
+    [radius, 80],
+    [radius - 2, 86],
+    [0, 86],
+  ]).translate([x, 0, z]);
+  const flange = union(
+    cylinderY(radius - 1, 86, 96, { x, z }),
+    hull(cylinderY(radius - 6, 95, 102, { x, z }), boxBetween([x - 14, 104, 128.2], [x + 24, 140, 134])),
+    cylinderY(11, 96, 152, { x: x - 14, z: 148 }),
+  );
+  const pressureSwitch = union(hexNut(9), cylinderY(6, 5, 20)).translate([x - 14, 152, 148]);
+  const screws = [[-12, 134], [18, 134], [18, 112]].map(([dx = 0, y = 0]) => (
+    hexNut(6).rotate([90, 0, 0]).translate([x + dx, y, 134 + (140 - y) * 0.55])));
+  return union(can, finish('aluminium', flange), finish('steel', pressureSwitch), ...screws);
 }

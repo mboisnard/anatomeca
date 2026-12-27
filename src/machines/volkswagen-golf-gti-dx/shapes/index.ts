@@ -4,7 +4,7 @@ import * as accessories from './accessories.ts';
 import * as bottomEnd from './bottom-end.ts';
 import * as castings from './castings.ts';
 import * as covers from './covers.ts';
-import { sparkPlug } from './ignition.ts';
+import * as ignition from './ignition.ts';
 import * as timing from './timing.ts';
 import * as valvetrain from './valvetrain.ts';
 
@@ -28,7 +28,10 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'inlet-valve': valvetrain.inletValve,
   'exhaust-valve': valvetrain.exhaustValve,
   'camshaft-cover': covers.camshaftCover,
-  'spark-plug': sparkPlug,
+  'spark-plug': ignition.sparkPlug,
+  'distributor': ignition.distributorHousing,
+  'distributor-rotor': ignition.distributorRotor,
+  'ignition-leads': ignition.ignitionLeads,
   'timing-belt': timing.beltLink,
   'crankshaft-sprocket': timing.crankshaftSprocket,
   'camshaft-sprocket': timing.camshaftSprocket,
@@ -38,6 +41,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'v-belt': accessories.vBeltLink,
   'alternator': accessories.alternatorHousing,
   'alternator-rotor': accessories.alternatorRotor,
+  'oil-filter': accessories.oilFilterOnFlange,
   'coolant-pump': accessories.coolantPumpHousing,
   'coolant-pump-impeller': accessories.coolantPumpImpeller,
 };

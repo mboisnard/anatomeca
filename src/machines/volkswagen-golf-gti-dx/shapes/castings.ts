@@ -16,18 +16,22 @@ import {
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import {
+  alongDistributor,
   camshaftHeight,
   coolantPump,
   cylinderPosition,
   CYLINDERS,
   deckHeight,
+  distributor,
   headFace,
   intermediateShaft,
+  oilFilter,
   sparkPlugPlacement,
   springSeatHeight,
   valvePosition,
 } from '../layout.ts';
 import { VALVE_KINDS } from '../motion.ts';
+import { leaned } from './ignition.ts';
 
 /** Outlines come from the photos of the FIA form: only the dimensions read from `facts` are documented. */
 const BORE_RADIUS = facts.bore.value / 2;
@@ -62,8 +66,10 @@ export function block(): Solid {
     boxSkin([0, 8, 0], [ROUGH, 62, 95], 10),
     boxSkin([0, BLOCK_BOTTOM + 6, 0], [ROUGH, 7, 104], 3),
     boxSkin([ROUGH, 62, 0], [6, 122, 106], 4),
-    barSkin([-160, SHAFT_Y, SHAFT_Z], [130, SHAFT_Y, SHAFT_Z], 27),
-    barSkin([100, SHAFT_Y, SHAFT_Z], [100, SHAFT_Y + 45, SHAFT_Z], 25),
+    barSkin([-160, SHAFT_Y, SHAFT_Z], [165, SHAFT_Y, SHAFT_Z], 27),
+    barSkin(alongDistributor(-5), alongDistributor(60), 23),
+    // Where the flange of the oil filter is bolted
+    boxSkin([oilFilter[0], 122, PLATE.face - 20], [26, 24, 20], 8),
     boxSkin([PLATE.x, PLATE.y, PLATE.face - 20], [36, 34, 20], 8),
     // At the back: a ledge, the ribs above it, and two core plugs
     boxSkin([17, 82, -78], [107, 13, 22], 5),
@@ -78,7 +84,7 @@ export function block(): Solid {
   const bays = CYLINDERS.map(cylinderPosition).map((x) => (
     roundedBox([x - 31, BLOCK_BOTTOM - 30, -86], [x + 31, 66, 86], 10)));
 
-  const rough = casting(skin, [[-200, -70, -125], [200, 235, 145]], CELL);
+  const rough = casting(skin, [[-200, -70, -125], [200, 235, 170]], CELL);
   const milled = finish('steel', union(
     ...squareEnds(),
     boxBetween([-300, deckHeight, -200], [300, 300, 200]),
@@ -86,8 +92,8 @@ export function block(): Solid {
     ...CYLINDERS.map((cylinder) => cylinderY(BORE_RADIUS, 0, 300, { x: cylinderPosition(cylinder) })),
     boxBetween([-190, coolantPump[1] - 46, COOLANT_PUMP_PAD], [-100, coolantPump[1] + 44, 200]),
     cylinderX(facts.mainJournalDiameter.value / 2 + 0.3, -300, 300),
-    cylinderX(20.5, -300, 134, { y: SHAFT_Y, z: SHAFT_Z }),
-    cylinderY(16, SHAFT_Y, 200, { x: 100, z: SHAFT_Z }),
+    cylinderX(20.5, -300, 181, { y: SHAFT_Y, z: SHAFT_Z }),
+    leaned(union(cylinderY(16, -20, 107), boxBetween([-28, 55, -25], [56, 107, 69]))).translate([...distributor]),
     ...HEAD_BOLTS.map(({ x, z }) => cylinderY(5.5, deckHeight - 60, 300, { x, z })),
     ...CORE_PLUGS.map((x) => cylinderZ(16, -200, -68, { x, y: 160 })),
     ...REAR_BOSSES.flatMap(([x, y]) => [cylinderZ(14, -200, -101, { x, y }), cylinderZ(5.5, -200, -88, { x, y })]),
@@ -95,7 +101,9 @@ export function block(): Solid {
   ));
   const cast = union(
     ...bays,
-    boxBetween([PLATE.x - 45, PLATE.y - 45, PLATE.face], [PLATE.x + 45, PLATE.y + 45, 200]),
+    boxBetween([PLATE.x - 45, PLATE.y - 45, PLATE.face], [oilFilter[0] + 30, PLATE.y + 45, 200]),
+    // Room for the oil filter beside the distributor
+    cylinderY(facts.oilFilterDiameter.value / 2 + 1.5, -40, 104, { x: oilFilter[0], z: oilFilter[2] }),
     // Room for the bearing caps under the crankshaft
     boxBetween([-300, -200, -51], [300, 0, 51]),
     ...coolantPassages(deckHeight - 25, deckHeight + 5),

@@ -12,6 +12,7 @@ export const CYCLE = 2 * TURN;
 
 export const CRANK = { crankRadius: facts.stroke.value / 2, rodLength: facts.rodLength.value };
 const CAMSHAFT_RATIO = facts.crankshaftSprocketTeeth.value / facts.camshaftSprocketTeeth.value;
+const INTERMEDIATE_RATIO = facts.crankshaftSprocketTeeth.value / facts.intermediateSprocketTeeth.value;
 const FIRING_ANGLES = new Map(firing.points.map(([cylinder, degrees]) => [cylinder, toRadians(degrees)]));
 
 /** A lobe peaks halfway between the opening and the closing of its valve. Angles start when the cylinder fires. */
@@ -28,16 +29,34 @@ const VALVES = {
   },
 };
 
+function firingAngle(cylinder: number): number {
+  const angle = FIRING_ANGLES.get(cylinder);
+  if (angle === undefined) throw new RangeError(`No cylinder ${cylinder}`);
+  return angle;
+}
+
 /** How far a cylinder is in its own cycle: 0 when it fires. Cylinder 1 fires when the drive angle is 0. */
 export function cylinderAngle(cylinder: number, driveAngle: number): number {
-  const firingAngle = FIRING_ANGLES.get(cylinder);
-  if (firingAngle === undefined) throw new RangeError(`No cylinder ${cylinder}`);
-  return driveAngle - firingAngle;
+  return driveAngle - firingAngle(cylinder);
 }
 
 /** From the axis of the crankshaft to the pin of the piston, in millimetres. */
 export function pistonPinHeight(cylinder: number, driveAngle: number): number {
   return sliderHeight(CRANK, cylinderAngle(cylinder, driveAngle));
+}
+
+export function intermediateShaftAngle(driveAngle: number): number {
+  return driveAngle * INTERMEDIATE_RATIO;
+}
+
+/** Where the rotor points, from the front towards the flywheel. It turns clockwise, seen from above. */
+export function rotorAngle(driveAngle: number): number {
+  return toRadians(facts.distributorFirstTerminal.value) - intermediateShaftAngle(driveAngle);
+}
+
+/** Each terminal of the distributor is where the rotor points when its cylinder fires. */
+export function terminalAngle(cylinder: number): number {
+  return rotorAngle(firingAngle(cylinder));
 }
 
 export function camshaftAngle(driveAngle: number): number {
