@@ -12,6 +12,8 @@ interface OpenStory {
   step: ComputedRef<Step | undefined>;
   /** A step that asks a question waits for the visitor before it shows the answer. */
   answered: Ref<boolean>;
+  /** The part that the visitor asked to see alone, from its name in the text. */
+  pointed: Ref<string | null>;
   open: (index: number) => void;
   close: () => void;
 }
@@ -19,11 +21,13 @@ interface OpenStory {
 export function useStory(machine: () => Machine): OpenStory {
   const [route, router] = [useRoute(), useRouter()];
   const answered = ref(false);
+  const pointed = ref<string | null>(null);
   const index = computed(() => machine().story.findIndex(({ id }) => route.hash === PREFIX + id));
   const step = computed(() => machine().story[index.value]);
 
   watch(index, () => {
     answered.value = false;
+    pointed.value = null;
   }, { flush: 'sync' });
 
   function open(next: number): void {
@@ -35,5 +39,5 @@ export function useStory(machine: () => Machine): OpenStory {
     void router.replace({ hash: '' });
   }
 
-  return { index, step, answered, open, close };
+  return { index, step, answered, pointed, open, close };
 }

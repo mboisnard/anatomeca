@@ -5,6 +5,7 @@ import { LANGUAGES } from '../../src/core/text.ts';
 import { catalogue } from '../../src/machines/catalogue.ts';
 import { sources } from '../../src/sources.ts';
 import texts from '../../src/ui/locales/en.json' with { type: 'json' };
+import { linkedWords } from '../../src/ui/machine/story/linked-words.ts';
 
 const [REFERENCE, ...TRANSLATIONS] = LANGUAGES;
 const machines = await Promise.all(catalogue.map(({ load }) => load()));
@@ -79,6 +80,27 @@ test.each(machines.map((machine) => [machine.id, machine] as const))('%s explain
 
   expect({ missing: difference(needed, written), unknown: difference(written, needed) })
     .toEqual({ missing: [], unknown: [] });
+});
+
+/** One text of a file, by its address. */
+function textAt(texts: unknown, keys: readonly string[]): string {
+  const [key, ...rest] = keys;
+  if (key === undefined) return typeof texts === 'string' ? texts : '';
+  return typeof texts === 'object' && texts !== null ? textAt(new Map(Object.entries(texts)).get(key), rest) : '';
+}
+
+/** The parts that a step names, in the order of the alphabet: a language is free to turn its sentence around. */
+function partsNamedBy({ id, story }: Machine, language: string): Record<string, string[]> {
+  const texts = read(filesOf(language)[`${id}/machine`] ?? '');
+  return Object.fromEntries(story.map(({ id: step }) => (
+    [step, linkedWords(textAt(texts, ['story', step, 'text'])).flatMap(({ part }) => part ?? []).sort()])));
+}
+
+test.each(machines.map((machine) => [machine.id, machine] as const))('the steps of %s name parts that exist, the same in every language', (_, machine) => {
+  const expected = partsNamedBy(machine, REFERENCE);
+
+  expect(difference(Object.values(expected).flat(), Object.keys(machine.parts))).toEqual([]);
+  for (const language of TRANSLATIONS) expect(partsNamedBy(machine, language)).toEqual(expected);
 });
 
 test('a document without a link says why', () => {

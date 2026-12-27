@@ -43,6 +43,7 @@ describe.each(machines)('%s', (_, machine) => {
     for (const step of machine.story) {
       expect(solid({ ...NOTHING, step })).toEqual(parts.filter((id) => step.parts.includes(id)));
       expect(pickable({ ...NOTHING, step })).toEqual(solid({ ...NOTHING, step }));
+      for (const selected of parts) expect(solid({ ...NOTHING, step, selected })).toEqual([selected]);
     }
   });
 });

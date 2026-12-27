@@ -40,6 +40,7 @@ interface StepTexts {
   title: string;
   /** Asked before the machine moves, when the visitor can guess the answer. */
   question?: string;
+  /** `[words](part)` lets the visitor see a part from its name. */
   text: string;
 }
 

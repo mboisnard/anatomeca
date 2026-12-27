@@ -26,6 +26,7 @@ named machine to a source the visitor can open. That proof is what this project 
 - **Pick a part** in the 3D view or in the list, and read what it does, what happens without it, its main values with
   their basis, and the best document to go further.
 - **Follow the scenario** of the machine: a few steps with one idea each, in slow motion, close to what they explain.
+  A click on the name of a part shows it alone.
 - **Check** everything on the sources page of the machine: each document, each estimate, what the model leaves out.
 - **Report an error** from any part.
 - **Share** the address of a part or a step.

@@ -84,10 +84,10 @@ export class MachineView {
     this.#shown = display;
     this.#place(display);
     for (const [id, part] of this.#parts) part.faded = isFaded(this.#machine, id, display);
-    this.#fluids.show(display.state, step !== undefined || (seeThrough && selected === null && explosion === 0));
+    this.#fluids.show(display.state, selected === null && (step !== undefined || (seeThrough && explosion === 0)));
     if (explosion !== before.explosion) this.#follow(selected);
     if (step !== before.step) this.#lookAt(step);
-    else if (selected !== before.selected) this.#stage.viewpoint.approach(this.#sphereOf(selected));
+    else if (!step && selected !== before.selected) this.#stage.viewpoint.approach(this.#sphereOf(selected));
     this.#stage.draw();
   }
 

@@ -5,11 +5,13 @@ import type { MachineTexts } from '../../../core/text.ts';
 import { useLanguage } from '../../language/use-language.ts';
 import SourceReference from '../SourceReference.vue';
 import SpeedSlider from '../SpeedSlider.vue';
+import StoryText from './StoryText.vue';
 
 const { story, texts, index } = defineProps<{ story: Story; texts: MachineTexts['story']; index: number }>();
 const emit = defineEmits<{ open: [index: number]; play: []; close: [] }>();
 const speed = defineModel<number>('speed', { required: true });
 const answered = defineModel<boolean>('answered', { required: true });
+const pointed = defineModel<string | null>('pointed', { required: true });
 
 const { texts: site } = useLanguage();
 const step = computed(() => story[index]);
@@ -48,7 +50,7 @@ function goOn(): void {
     <div class="words" aria-live="polite">
       <p v-if="asks" class="question">{{ text.question }}</p>
       <template v-else>
-        <p>{{ text.text }}</p>
+        <StoryText v-model:pointed="pointed" :text="text.text" />
         <details>
           <summary>{{ site.source }}</summary>
           <p v-for="(citation, i) in step.citations" :key="i"><SourceReference :citation="citation" /></p>
