@@ -291,6 +291,20 @@ export const facts = {
     tolerance: 0.01,
     reason: 'partsCataloguesOnly',
   },
+  beltToothWidth: {
+    value: 4.65,
+    unit: 'mm',
+    basis: 'derived',
+    method: 'beltProfile',
+    citations: [cite('iso-5296-1', 'p. 1-2, tables 1 and 2')],
+  },
+  beltToothHeight: {
+    value: 1.91,
+    unit: 'mm',
+    basis: 'derived',
+    method: 'beltProfile',
+    citations: [cite('iso-5296-1', 'p. 1-2, tables 1 and 2')],
+  },
   beltWidth: {
     value: 18,
     unit: 'mm',
@@ -488,10 +502,24 @@ export const facts = {
     reason: 'readOnPhotos',
   },
   distributorOffset: {
-    value: 131.5,
+    value: 129,
     unit: 'mm',
     basis: 'estimated',
     tolerance: 15,
+    reason: 'fitted',
+  },
+  distributorGearTeeth: {
+    value: 13,
+    unit: 'teeth',
+    basis: 'estimated',
+    tolerance: 3,
+    reason: 'distributorGearTeeth',
+  },
+  distributorGearRadius: {
+    value: 13,
+    unit: 'mm',
+    basis: 'estimated',
+    tolerance: 2,
     reason: 'fitted',
   },
   distributorFirstTerminal: {

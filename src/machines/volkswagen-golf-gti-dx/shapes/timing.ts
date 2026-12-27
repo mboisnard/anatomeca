@@ -1,35 +1,66 @@
+import { toDegrees } from '../../../core/angle.ts';
+import { gear } from '../../../modelling/gear.ts';
 import {
   boxBetween,
   cylinderX,
   hull,
   plateX,
-  toothedWheel,
   turnedX,
   union,
   type SidePoint,
   type Solid,
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
-import { beltPlane, camshaftHeight, coolantPump, distributor, intermediateShaft, sprocketRadius, tensioner } from '../layout.ts';
+import {
+  beltPlane,
+  camshaftHeight,
+  coolantPump,
+  distributor,
+  distributorDrive,
+  intermediateShaft,
+  sprocketRadius,
+  tensioner,
+  toothAngles,
+} from '../layout.ts';
 
 const HALF_BELT = facts.beltWidth.value / 2;
-const TOOTH = 3;
+/** Profile of a belt of this pitch, ISO 5296-1: how much a flank leans, and the full height of the belt. */
+const [FLANK, BELT_HEIGHT] = [Math.tan((20 * Math.PI) / 180), 3.6];
+/** From the pitch line down to the foot of the teeth: half of what table 5 leaves between the pitch and the outside. */
+const PITCH_LINE = 0.381;
+/** Between a tooth and its groove. */
+const PLAY = 0.15;
 const [, SHAFT_Y, SHAFT_Z] = intermediateShaft;
 /** The gear that turns the distributor. */
 const [GEAR_X] = distributor;
 
 /** One tooth of the belt and its share of the back, upright, with the pitch line at the origin and the tooth at -z. */
 export function beltLink(): Solid {
-  const half = facts.beltPitch.value / 2 + 0.5;
+  const half = facts.beltPitch.value / 2 + 0.2;
+  const { value: height } = facts.beltToothHeight;
+  const foot = facts.beltToothWidth.value / 2;
+  const top = foot - height * FLANK;
+  const [z, end] = [-PITCH_LINE, -PITCH_LINE - height];
   return union(
-    boxBetween([-HALF_BELT, -half, -0.4], [HALF_BELT, half, 2]),
-    plateX([[-0.3, -2.3], [-0.3, 2.3], [-TOOTH + 0.3, 1.5], [-TOOTH + 0.3, -1.5]], -HALF_BELT, HALF_BELT),
+    boxBetween([-HALF_BELT, -half, z], [HALF_BELT, half, z + BELT_HEIGHT - height]),
+    plateX([[z + 0.1, -foot], [z + 0.1, foot], [z, foot], [end, top], [end, -top], [z, -foot]], -HALF_BELT, HALF_BELT),
   );
 }
 
+/** The gap at the top holds a tooth of the belt. */
 function sprocket(teeth: number, radius: number, hub: number): Solid {
   const [from, to] = [-HALF_BELT - 2, HALF_BELT + 2];
-  return toothedWheel({ teeth, radius: radius - 0.4, depth: TOOTH }, from, to)
+  const outside = radius - PITCH_LINE;
+  const depth = facts.beltToothHeight.value + PLAY;
+  const mouth = facts.beltToothWidth.value / 2 + PLAY;
+  const groove = [[-mouth, 0], [depth * FLANK - mouth, depth], [mouth - depth * FLANK, depth], [mouth, 0]] as const;
+  const outline = Array.from({ length: teeth }, (_, i) => groove.map(([side, down]): SidePoint => {
+    const angle = (i / teeth) * 2 * Math.PI;
+    const [sine, cosine] = [Math.sin(angle), Math.cos(angle)];
+    const height = Math.sqrt(outside ** 2 - mouth ** 2) - down;
+    return [side * cosine + height * sine, height * cosine - side * sine];
+  })).flat();
+  return plateX(outline, from, to)
     .subtract(cylinderX(hub, from - 1, to + 1));
 }
 
@@ -62,7 +93,9 @@ export function camshaftSprocket(): Solid {
 export function intermediateShaftWithSprocket(): Solid {
   const wheel = spokedSprocket(facts.intermediateSprocketTeeth.value, sprocketRadius.intermediate)
     .translate([beltPlane, 0, 0]);
-  const helicalGear = toothedWheel({ teeth: 13, radius: 19, depth: 4 }, GEAR_X - 12, GEAR_X + 12);
+  // When cylinder 1 fires, one of its teeth points to the distributor, at the front
+  const helicalGear = gear(distributorDrive.shaft, GEAR_X - 9, GEAR_X + 9)
+    .rotate([90 - toDegrees(toothAngles.intermediate), 0, 0]);
   return union(wheel, cylinderX(14, beltPlane, 178), cylinderX(20, -180, -150), cylinderX(20, 166, 180), helicalGear);
 }
 

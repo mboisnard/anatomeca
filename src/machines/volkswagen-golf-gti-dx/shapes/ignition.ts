@@ -1,11 +1,12 @@
+import { toDegrees } from '../../../core/angle.ts';
 import { finish } from '../../../modelling/finish.ts';
+import { gear } from '../../../modelling/gear.ts';
 import {
   boxBetween,
   coneX,
   cylinderX,
   cylinderY,
   cylinderZ,
-  toothedWheel,
   turnedY,
   union,
   type Point,
@@ -13,8 +14,8 @@ import {
 } from '../../../modelling/solid.ts';
 import { tube } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
-import { CYLINDERS, distributor, distributorAxis, sparkPlugPlacement } from '../layout.ts';
-import { terminalAngle } from '../motion.ts';
+import { CYLINDERS, distributor, distributorAxis, distributorDrive, sparkPlugPlacement } from '../layout.ts';
+import { rotorAngle, terminalAngle } from '../motion.ts';
 
 /** Along the front axis: the electrodes are at the origin, the terminal at the far end. */
 export function sparkPlug(): Solid {
@@ -83,11 +84,15 @@ export function distributorHousing(): Solid {
 
 /** Around the centre of its gear, already leaning. The arm points to the front. */
 export function distributorRotor(): Solid {
-  const gear = toothedWheel({ teeth: 13, radius: 14, depth: 4 }, -12, 12).rotate([0, 0, 90]);
+  // When cylinder 1 fires, a gap faces the tooth of the intermediate shaft, at the back
+  const gapAtTheBack = -90 + 180 / distributorDrive.distributor.teeth;
+  const wheel = gear(distributorDrive.distributor, -11, 11)
+    .rotate([gapAtTheBack, 0, 90])
+    .rotate([0, -toDegrees(rotorAngle(0)), 0]);
   const arm = union(cylinderY(13, CAP + 5, CAP + 14), boxBetween([-6, CAP + 9, 0], [6, CAP + 15, 20]));
   const contact = boxBetween([-3, CAP + 14, 0], [3, CAP + 16.5, 23]);
   return leaned(
-    union(gear, cylinderY(5.5, -18, CAP + 6), finish('black-plastic', arm), finish('polished-steel', contact)),
+    union(wheel, cylinderY(5.5, -18, CAP + 6), finish('black-plastic', arm), finish('polished-steel', contact)),
   );
 }
 

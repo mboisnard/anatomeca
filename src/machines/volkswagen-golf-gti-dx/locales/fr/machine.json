@@ -202,7 +202,7 @@
     "distributor-rotor": {
       "name": "Rotor d’allumeur",
       "role": "L’arbre intermédiaire le fait tourner deux fois moins vite que le vilebrequin. Quand un cylindre doit s’allumer, son contact passe devant la borne de ce cylindre.",
-      "simplification": "Son sens de rotation vient d’une fiche du moteur 1.8 suivant. La taille des engrenages est estimée, et leurs dents devraient être en hélice."
+      "simplification": "Son sens de rotation vient d’une fiche du moteur 1.8 suivant. La taille et le nombre de dents de sa roue sont estimés. L’inclinaison des dents en découle."
     },
     "ignition-leads": {
       "name": "Fils de bougie",
@@ -213,7 +213,7 @@
       "name": "Courroie de distribution",
       "role": "Ses dents lient le vilebrequin à l’arbre à cames pour que les soupapes s’ouvrent toujours au bon moment. Des fibres de verre l’empêchent de s’étirer.",
       "failure": "Sa rupture peut conduire les pistons à heurter les soupapes. Aucun document trouvé ne dit si c’est le cas sur ce moteur.",
-      "simplification": "La forme exacte des dents est estimée."
+      "simplification": "Le profil des dents est celui de la norme pour ce pas. Aucun document ne dit que Volkswagen l’a suivie."
     },
     "crankshaft-sprocket": {
       "name": "Pignon de vilebrequin",
@@ -228,7 +228,7 @@
     "intermediate-shaft": {
       "name": "Arbre intermédiaire",
       "role": "Entraîné par la courroie, il fait tourner l’allumeur, qui entraîne à son tour la pompe à huile.",
-      "simplification": "Sa position est lue sur des photos. La pompe à huile n’est pas encore dessinée."
+      "simplification": "Sa position est lue sur des photos. Les dents qui entraînent l’allumeur sont en hélice, comme le dit le manuel d’atelier, mais leur nombre est estimé. La pompe à huile n’est pas encore dessinée."
     },
     "tensioner": {
       "name": "Galet tendeur",
@@ -319,6 +319,8 @@
     "idleAdvance": "Avance à l’allumage au ralenti",
     "beltTeeth": "Dents de la courroie",
     "beltPitch": "Distance entre deux dents",
+    "beltToothWidth": "Largeur d’une dent de la courroie à sa base",
+    "beltToothHeight": "Hauteur d’une dent de la courroie",
     "beltWidth": "Largeur de la courroie",
     "crankshaftSprocketTeeth": "Dents du pignon de vilebrequin",
     "camshaftSprocketTeeth": "Dents de la roue d’arbre à cames",
@@ -348,6 +350,8 @@
     "distributorPosition": "Du milieu du moteur à l’engrenage de l’allumeur",
     "distributorLean": "Inclinaison de l’allumeur vers le volant moteur",
     "distributorOffset": "Écart de l’allumeur vers l’avant",
+    "distributorGearTeeth": "Dents de chacune des deux roues qui entraînent l’allumeur",
+    "distributorGearRadius": "Rayon de la roue de l’allumeur",
     "distributorFirstTerminal": "Direction de la borne du cylindre 1, de l’avant vers le volant moteur",
     "oilFilterDiameter": "Diamètre du filtre à huile",
     "oilFilterPosition": "Du milieu du moteur à l’axe du filtre à huile",
@@ -373,6 +377,8 @@
     "coolantPumpPulleyDiameter": "Un catalogue de pièces donne 133\u00a0mm au bord de la poulie. La courroie court un peu plus bas, à une profondeur estimée à 3\u00a0mm.",
     "alternatorPulleyDiameter": "Aucun document ne donne cette cote. Les photos du formulaire FIA la situent vers 64\u00a0mm. La moitié exacte de la poulie de vilebrequin est retenue, pour que l’animation se répète sans saut.",
     "vBeltCatalogues": "Relevé dans des catalogues de pièces en ligne seulement, pour une Golf sans direction assistée ni climatisation. Aucune notice du constructeur consultée ne donne cette cote.",
-    "distributorFirstTerminal": "Aucun document consulté ne montre à quelle borne va chaque fil. Deux bornes font face à l’avant sur les photos."
+    "distributorFirstTerminal": "Aucun document consulté ne montre à quelle borne va chaque fil. Deux bornes font face à l’avant sur les photos.",
+    "beltProfile": "La norme donne cette valeur pour une courroie de même pas, avec des dents de ce type.",
+    "distributorGearTeeth": "Nombre introuvable. Il est le même sur les deux roues, pour que l’allumeur tourne aussi vite que l’arbre intermédiaire."
   }
 }
