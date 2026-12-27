@@ -68,7 +68,6 @@ function neededBy({ groups, parts, facts, phases }: Machine): string[] {
     ...new Set(proofs.map((proof) => `proofs.${proof}`)),
     ...phases ? ['phases.label', 'phases.note'] : [],
     ...Object.keys(phases?.kinds ?? {}).flatMap((kind) => [`phases.kinds.${kind}.name`, `phases.kinds.${kind}.text`]),
-    ...(phases?.chambers ?? []).map((_, i) => `phases.chambers.${i}`),
   ];
 }
 

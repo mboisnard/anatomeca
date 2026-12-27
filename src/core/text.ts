@@ -24,7 +24,6 @@ export interface MachineTexts {
     label: string;
     /** How the view simplifies them. */
     note: string;
-    chambers: readonly string[];
     kinds: Readonly<Record<string, { name: string; text: string }>>;
   };
   parts: Readonly<Record<string, PartTexts>>;

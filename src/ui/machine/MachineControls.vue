@@ -5,6 +5,7 @@ import { useLanguage } from '../use-language.ts';
 
 const { machine, label } = defineProps<{ machine: Machine; label: string }>();
 const running = defineModel<boolean>('running', { required: true });
+const speed = defineModel<number>('speed', { required: true });
 const driveAngle = defineModel<number>('driveAngle', { required: true });
 const explosion = defineModel<number>('explosion', { required: true });
 const seeThrough = defineModel<boolean>('seeThrough', { required: true });
@@ -16,7 +17,6 @@ const hasCasing = computed(() => Object.values(machine.parts).some(({ casing }) 
 const degrees = computed({
   get: () => Math.round((driveAngle.value * 180) / Math.PI),
   set: (value) => {
-    running.value = false;
     driveAngle.value = (value * Math.PI) / 180;
   },
 });
@@ -25,7 +25,23 @@ const degrees = computed({
 <template>
   <div class="machine-controls">
     <button type="button" @click="running = !running">{{ running ? texts.stop : texts.run }}</button>
-    <label :for="`${id}-angle`">
+    <label v-if="running" :for="`${id}-speed`">
+      <span class="ends">
+        <span>{{ texts.slow }}</span>
+        <span>{{ texts.speed }}</span>
+        <span>{{ texts.fast }}</span>
+      </span>
+      <input
+        :id="`${id}-speed`"
+        v-model.number="speed"
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        :aria-label="texts.speed"
+      >
+    </label>
+    <label v-else :for="`${id}-angle`">
       <span>{{ label }} <strong aria-hidden="true">{{ degrees }}°</strong></span>
       <input
         :id="`${id}-angle`"
@@ -63,6 +79,16 @@ const degrees = computed({
   border-top: 1px solid var(--line);
   background: var(--surface);
   font-size: var(--text-small);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.ends span:not(:nth-child(2)) {
+  color: var(--ink-soft);
 }
 
 label {
@@ -104,7 +130,6 @@ input[type='range'] {
 
 @media (width < 48rem) {
   .machine-controls {
-    /* The wider one holds the angle on one line, or the bar would jump while the machine runs */
     grid-template-columns: 3fr 2fr;
   }
 
