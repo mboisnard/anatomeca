@@ -16,6 +16,8 @@ export interface Step<PartId extends string = string> {
   id: string;
   /** The drive angles between which the machine moves, in radians. They can go past the cycle. */
   span: readonly [from: number, to: number];
+  /** The setting that the step opens on, and the one it goes to. The first of the selector when absent. */
+  settings?: readonly [from: string, to: string];
   /** What the step is about: every other part fades. */
   parts: readonly PartId[];
   /** The question of the step is answered by touching one of these parts, all among `parts`. */

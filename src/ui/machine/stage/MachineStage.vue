@@ -19,14 +19,17 @@ const emit = defineEmits<{ select: [part: string | null]; readMore: [part: strin
 
 const { texts: site } = useLanguage();
 const stage = useTemplateRef<HTMLElement>('stage');
-const { driveAngle, running, speed, play, release } = useDrive(machine.drive.cycle, useOnScreen(stage));
+const { driveAngle, running, speed, selection, select, turnTo, place, play, release } = useDrive(
+  { cycle: machine.drive.cycle, selector: machine.selector },
+  useOnScreen(stage),
+);
 const { index, step, answered, mistaken, pointed, open, close, touch } = useStory(() => machine);
 const explosion = ref(0);
 const casings = ref<Casings>('whole');
 const viewReady = ref(false);
 const selectedTexts = computed(() => (selected ? texts.parts[selected] : undefined));
 const display = computed(() => ({
-  state: { driveAngle: driveAngle.value },
+  state: { driveAngle: driveAngle.value, selection: selection.value },
   explosion: explosion.value,
   casings: casings.value,
   selected: step.value ? pointed.value : selected,
@@ -43,13 +46,13 @@ watch([step, viewReady], ([shown, ready], [before]) => {
 });
 
 /** A step that asks something waits at its first image, the others play by themselves. */
-function begin({ id, span }: Step): void {
+function begin(shown: Step): void {
   explosion.value = 0;
   running.value = false;
-  const [from, to] = span;
-  if (texts.story[id]?.question !== undefined) driveAngle.value = from % machine.drive.cycle;
-  else if (prefersStill()) driveAngle.value = to % machine.drive.cycle;
-  else play(span);
+  const { id, span: [from, to], settings } = shown;
+  if (texts.story[id]?.question !== undefined) place(from, settings?.[0]);
+  else if (prefersStill()) place(to, settings?.[1]);
+  else play(shown);
 }
 
 /** A machine is alive when the page opens, unless the visitor asked their system for less motion. */
@@ -65,7 +68,7 @@ function pick(part: string | null): void {
   }
   const waited = !answered.value;
   touch(part);
-  if (waited && answered.value) play(step.value.span);
+  if (waited && answered.value) play(step.value);
 }
 
 function scrollIntoView(): void {
@@ -87,7 +90,7 @@ defineExpose({ scrollIntoView });
       :index="index"
       :mistaken="mistaken"
       @open="open"
-      @play="play(step.span)"
+      @play="play(step)"
       @touch="pick"
       @close="close"
     />
@@ -102,11 +105,14 @@ defineExpose({ scrollIntoView });
       <MachineControls
         v-model:running="running"
         v-model:speed="speed"
-        v-model:drive-angle="driveAngle"
         v-model:explosion="explosion"
         v-model:casings="casings"
         :machine="machine"
-        :label="texts.drive"
+        :texts="texts"
+        :drive-angle="driveAngle"
+        :setting="selection?.to"
+        @turn="turnTo"
+        @select="select"
       />
     </template>
   </div>

@@ -10,6 +10,7 @@ import {
   type Plane,
 } from 'three';
 import type { Part, Placement } from '../core/machine.ts';
+import type { Vector } from '../core/vector.ts';
 import { toMatrix } from './placement.ts';
 import { FADED_LAYER, type Shade } from './surfaces/contact-shade.ts';
 import { createMaterial, isMaterial } from './surfaces/materials.ts';
@@ -58,11 +59,11 @@ export class PartMesh {
 
   /** @param explosion 0 when the machine is assembled, 1 when it is pulled apart */
   place(placements: Placement | readonly Placement[] = AT_REST, explosion: number): void {
-    const { x, y, z } = new Vector3(...this.#part.explode).multiplyScalar(explosion);
-    const moved = new Matrix4().makeTranslation(x, y, z);
     const copies = isList(placements) ? placements : [placements];
-    const matrices = copies.map((placement) => (
-      toMatrix(placement).multiply(this.#toMillimetres).premultiply(moved)));
+    const matrices = copies.map((placement, copy) => {
+      const { x, y, z } = this.shift(explosion, copy);
+      return toMatrix(placement).multiply(this.#toMillimetres).premultiply(new Matrix4().makeTranslation(x, y, z));
+    });
     for (const mesh of this.meshes) {
       matrices.forEach((matrix, i) => {
         mesh.setMatrixAt(i, matrix);
@@ -72,6 +73,13 @@ export class PartMesh {
       mesh.boundingSphere = null;
       mesh.boundingBox = null;
     }
+  }
+
+  /** How far a copy has gone from its place in the machine. */
+  shift(explosion: number, copy = 0): Vector3 {
+    const { explode } = this.#part;
+    const direction = isEach(explode) ? explode[copy] ?? [0, 0, 0] : explode;
+    return new Vector3(...direction).multiplyScalar(explosion);
   }
 
   /** Nearly transparent, for what would hide the others. */
@@ -124,6 +132,10 @@ export class PartMesh {
 
 function isMesh(object: Object3D): object is Mesh {
   return 'isMesh' in object;
+}
+
+function isEach(explode: Part['explode']): explode is readonly Vector[] {
+  return Array.isArray(explode[0]);
 }
 
 function isList(placements: Placement | readonly Placement[]): placements is readonly Placement[] {

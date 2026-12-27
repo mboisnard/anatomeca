@@ -20,6 +20,10 @@ export interface MachineTexts {
   limits: readonly string[];
   /** What the main slider changes. */
   drive: string;
+  selector?: {
+    label: string;
+    settings: Texts;
+  };
   groups: Texts;
   phases?: {
     label: string;

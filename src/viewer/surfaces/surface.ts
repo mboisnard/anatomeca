@@ -71,7 +71,7 @@ const NOISE = /* glsl */ `
 `;
 
 const WEAR = /* glsl */ `
-  float stains = noise(vMillimetres / 19.0) * 0.6 + noise(vMillimetres / 5.3) * 0.4 - 0.5;
+  float stains = (noise(vMillimetres / 19.0) - 0.5) * 0.6 * visible(19.0) + (noise(vMillimetres / 5.3) - 0.5) * 0.4 * visible(5.3);
   diffuseColor.rgb *= 1.0 + stains * grain.z * 0.7;
 `;
 

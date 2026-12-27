@@ -55,10 +55,14 @@
   "units": {
     "mm": "mm",
     "g": "g",
+    "kg": "kg",
     "cm³": "cm³",
     "°": "°",
     "kW": "kW",
+    "N": "N",
     "Nm": "Nm",
+    "bar": "bar",
+    "V": "V",
     "rpm": "rpm",
     "teeth": "teeth",
     "ratio": "to 1"
@@ -71,7 +75,8 @@
   "documentLanguages": {
     "fr": "in French",
     "en": "in English",
-    "de": "in German"
+    "de": "in German",
+    "ja": "in Japanese"
   },
   "sourceNotes": {
     "vw-golf-manual": "Read in an unofficial reproduction, hence without a link. To be confirmed on an original copy."

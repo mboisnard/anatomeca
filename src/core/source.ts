@@ -9,7 +9,7 @@ export interface Source {
   title: string;
   publisher: string;
   year: number | null;
-  language: 'fr' | 'en' | 'de';
+  language: 'fr' | 'en' | 'de' | 'ja';
   /** Null for a document that is cited but has no address its publisher allows. */
   url: string | null;
   access: 'free' | 'paid';

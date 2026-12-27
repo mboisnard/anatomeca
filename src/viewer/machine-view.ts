@@ -59,7 +59,7 @@ export class MachineView {
     this.#machine = machine;
     // Looking at nothing yet, so that the camera goes to the step or the part that the page opens on
     this.#shown = { ...display, step: undefined, selected: null };
-    this.#parts = createParts(machine, models, stage.shade);
+    this.#parts = createParts(machine, models, { state: display.state, shade: stage.shade });
 
     const group = new Group();
     group.rotation.x = -machine.tilt;
@@ -86,7 +86,7 @@ export class MachineView {
     this.#place(display);
     for (const [id, part] of this.#parts) {
       part.faded = isFaded(this.#machine, id, display);
-      part.cut = isCut(this.#machine, id, display) ? this.#cutOf(id, explosion) : null;
+      part.cut = isCut(this.#machine, id, display) ? this.#cutOf(part, explosion) : null;
     }
     const open = step !== undefined || (casings !== 'whole' && explosion === 0);
     this.#fluids.show(display.state, open && selected === null);
@@ -142,11 +142,10 @@ export class MachineView {
   }
 
   /** The cut goes with the part when the machine is pulled apart. */
-  #cutOf(id: string, explosion: number): Plane | null {
-    const { cut, parts } = this.#machine;
-    const part = parts[id];
-    if (!cut || !part) return null;
-    const point = new Vector3(...cut.at).add(new Vector3(...part.explode).multiplyScalar(explosion));
+  #cutOf(part: PartMesh, explosion: number): Plane | null {
+    const { cut } = this.#machine;
+    if (!cut) return null;
+    const point = new Vector3(...cut.at).add(part.shift(explosion));
     return new Plane()
       .setFromNormalAndCoplanarPoint(new Vector3(...cut.towards).normalize().negate(), point)
       .applyMatrix4(this.#group.matrixWorld);
@@ -202,9 +201,13 @@ function sphereAround(objects: readonly Object3D[]): Sphere {
   return box.getBoundingSphere(new Sphere());
 }
 
-function createParts(machine: Machine, models: Object3D, shade: Shade): ReadonlyMap<string, PartMesh> {
+function createParts(
+  machine: Machine,
+  models: Object3D,
+  { state, shade }: { state: MachineState; shade: Shade },
+): ReadonlyMap<string, PartMesh> {
   models.updateMatrixWorld(true);
-  const pose = machine.pose({ driveAngle: 0 });
+  const pose = machine.pose(state);
   return new Map(Object.entries(machine.parts).map(([id, part], i) => {
     const model = models.getObjectByName(id);
     if (!model) throw new Error(`The file of ${machine.id} has no model for ${id}`);

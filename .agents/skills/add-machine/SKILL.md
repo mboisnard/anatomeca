@@ -42,8 +42,13 @@ address of the page, so it never changes afterwards.
 
 ## When the machine does not fit
 
-- **One angle is not enough**, as for the engaged gear of a gearbox: `MachineState` in `src/core/machine.ts` is an object
-  so that a field can be added. Add the field, its control in `src/ui/machine/stage/MachineControls.vue`, and nothing more.
+- **One angle is not enough**, as for the engaged gear of a gearbox: give the machine a `selector`, see
+  `src/core/selector.ts`. The page shows its control, `settings` of a step engages one, and the pose reads
+  `selection`. What changes speed with the gear is named in `ratiosAt` and follows `selection.angles`, never the
+  drive angle times a ratio: it would jump.
+- **It is only back in place after thousands of turns**: `cycle` says so, and the angle slider keeps to two turns.
+- **The copies of a part are placed around a shaft**: `explode` takes a list, one direction for each copy.
 - **Nothing goes back and forth**, as in a turbine: what must be shown is a flow. `flows` in `src/core/story.ts` sends
   drops along a path, `flashes` lights a point. Both only depend on the state of the machine.
-- **Very large or very small**: the view frames any size, but look at the shadows and at the depth.
+- **Very large or very small**: the view frames any size, but look at the shadows and at the depth. Past a few metres,
+  the hatching of a cut is too fine to see.
