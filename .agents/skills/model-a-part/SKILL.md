@@ -58,5 +58,7 @@ there first. When the look of the machine changed, run `node --run pictures`.
 - **A round shape is made of flat faces.** Leave 0.3 mm around what turns inside it.
 - **Two parts that never touch pass the collision test.** What drives another part gets a test that it does: turned alone,
   it runs into it. See `test/machines/volkswagen-golf-gti-dx/shapes.test.ts`, and `src/modelling/gear.ts` for the teeth.
+- **What carries a fluid is followed from one end to the other.** A pipe full of metal passes every other test: run a thin
+  tube along each path of `flows`, and refuse any casting in its way. The same test file shows how.
 - **Triangles are counted with the copies.** A tooth of the belt is drawn 121 times: keep it under a hundred.
 - **A solid that several machines need** goes to `src/modelling`, which knows no machine.
