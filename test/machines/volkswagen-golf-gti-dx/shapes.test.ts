@@ -6,6 +6,7 @@ import type { PartId } from '../../../src/machines/volkswagen-golf-gti-dx/parts.
 import { HEAD_BACK, OUTLET, PLENUM } from '../../../src/machines/volkswagen-golf-gti-dx/passages.ts';
 import { pose } from '../../../src/machines/volkswagen-golf-gti-dx/pose.ts';
 import { shapes } from '../../../src/machines/volkswagen-golf-gti-dx/shapes/index.ts';
+import { SHAFT_JOURNAL } from '../../../src/machines/volkswagen-golf-gti-dx/shapes/timing.ts';
 import { boxBetween, cylinderY, union, type Solid } from '../../../src/modelling/solid.ts';
 import { toMatrix } from '../../../src/viewer/placement.ts';
 
@@ -62,7 +63,7 @@ test('the intermediate shaft slides into the block through its own bearing', () 
   const { teeth, radius, helix } = distributorDrive.shaft;
   const toothHeight = (2 * radius * Math.cos(helix)) / teeth;
 
-  expect(radius + toothHeight).toBeLessThan(20);
+  expect(radius + toothHeight).toBeLessThan(SHAFT_JOURNAL);
 });
 
 /** The air outside a plugged part, then the air caught inside it. Any other pocket would come third. */

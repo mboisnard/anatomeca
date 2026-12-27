@@ -14,7 +14,7 @@ import {
 } from '../../../modelling/solid.ts';
 import { tube } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
-import { CYLINDERS, distributor, distributorAxis, distributorDrive, sparkPlugPlacement } from '../layout.ts';
+import { CYLINDERS, distributor, distributorDrive, onDistributor, sparkPlugPlacement } from '../layout.ts';
 import { rotorAngle, terminalAngle } from '../motion.ts';
 
 /** Along the front axis: the electrodes are at the origin, the terminal at the far end. */
@@ -37,13 +37,15 @@ export function sparkPlug(): Solid {
   return union(finish('steel', shell), insulator, finish('steel', terminal), finish('steel', cylinderZ(1.3, -1.5, 2)));
 }
 
+/** The housing goes into the block after the gear: it is a little wider. */
+export const SHANK = 18.4;
 /** From the gear of the distributor up to its cap, and to the top of the terminals. */
 const CAP = 113;
 const TERMINALS = { distance: 19, top: 168 };
 
 /** Leans a solid drawn upright on the gear of the distributor. */
 export function leaned(solid: Solid): Solid {
-  return solid.rotate([0, 0, -facts.distributorLean.value]);
+  return solid.rotate([0, 0, -facts.distributorLean.value]).rotate([facts.distributorForwardLean.value, 0, 0]);
 }
 
 /** Where a terminal stands around the axis of the distributor. */
@@ -54,7 +56,7 @@ function terminal(cylinder: number): { x: number; z: number } {
 
 /** The housing, its cap with one terminal per cylinder around that of the coil, and the vacuum capsule. */
 export function distributorHousing(): Solid {
-  const housing = turnedY([[6.5, 20], [15.5, 20], [15.5, 62], [28, 72], [28, CAP], [25, CAP], [25, 75], [6.5, 66]]);
+  const housing = turnedY([[6.5, 20], [SHANK, 20], [SHANK, 62], [28, 72], [28, CAP], [25, CAP], [25, 75], [6.5, 66]]);
   const cap = turnedY([
     [25, CAP],
     [31, CAP],
@@ -99,13 +101,7 @@ export function distributorRotor(): Solid {
 /** On the axis of a terminal, at this distance from its top. */
 function aboveTerminal(cylinder: number, distance: number): Point {
   const { x, z } = terminal(cylinder);
-  const height = TERMINALS.top + distance;
-  const [sine, cosine] = distributorAxis;
-  return [
-    distributor[0] + x * cosine + height * sine,
-    distributor[1] - x * sine + height * cosine,
-    distributor[2] + z,
-  ];
+  return onDistributor([x, TERMINALS.top + distance, z]);
 }
 
 /** One lead per cylinder, with a boot at each end. */

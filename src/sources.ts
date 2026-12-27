@@ -146,6 +146,15 @@ export const sources = {
     access: 'paid',
     reliability: 'A',
   },
+  'vw-diesel-data-base': {
+    title: 'Data Base for Light-Weight Automotive Diesel Power Plants, Volume II',
+    publisher: 'Volkswagenwerk AG for the US Department of Transportation',
+    year: 1979,
+    language: 'en',
+    url: 'https://archive.org/details/databaseforlight00wied_0',
+    access: 'free',
+    reliability: 'A',
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

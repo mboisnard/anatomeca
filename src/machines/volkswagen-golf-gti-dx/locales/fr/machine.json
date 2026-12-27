@@ -235,7 +235,7 @@
     "intermediate-shaft": {
       "name": "Arbre intermédiaire",
       "role": "Entraîné par la courroie, il fait tourner l’allumeur, qui entraîne à son tour la pompe à huile.",
-      "simplification": "Sa position est lue sur des photos. Les dents qui entraînent l’allumeur sont en hélice, comme le dit le manuel d’atelier, mais leur nombre est estimé. La pompe à huile n’est pas encore dessinée."
+      "simplification": "Sa place, ses paliers et la place de son engrenage sont mesurés sur des dessins, par Volkswagen, du moteur 1.5 de la même famille. Les dents qui entraînent l’allumeur sont en hélice, comme le dit le manuel d’atelier, mais leur nombre est estimé. La pompe à huile n’est pas encore dessinée."
     },
     "tensioner": {
       "name": "Galet tendeur",
@@ -356,6 +356,7 @@
     "sparkPlugOffset": "Écart des électrodes vers l’avant",
     "distributorPosition": "Du milieu du moteur à l’engrenage de l’allumeur",
     "distributorLean": "Inclinaison de l’allumeur vers le volant moteur",
+    "distributorForwardLean": "Inclinaison de l’allumeur vers l’avant",
     "distributorOffset": "Écart de l’allumeur vers l’avant",
     "distributorGearTeeth": "Dents de chacune des deux roues qui entraînent l’allumeur",
     "distributorGearRadius": "Rayon de la roue de l’allumeur",
@@ -387,6 +388,8 @@
     "intermediateSprocketTeeth": "Nombre introuvable. Choisi pour que l’allumeur tourne deux fois moins vite que le vilebrequin.",
     "fitted": "Aucun document ne donne cette cote. Elle est choisie pour que les pièces voisines s’assemblent sans se toucher.",
     "readOnPhotos": "Aucun document ne donne cette cote. Elle est lue sur les photos du formulaire FIA, à l’échelle du bloc.",
+    "measuredOnSection": "Aucun document ne donne cette cote pour ce moteur. Elle est mesurée sur deux coupes dessinées par Volkswagen du moteur 1.5 de la même famille, à l’échelle de son alésage et de sa course.",
+    "tensionerHeight": "Vue sur une image, par Volkswagen, de cette distribution sur les moteurs à essence de 1979\u00a0: le pli de la courroie, à l’échelle de la distance entre le vilebrequin et l’arbre à cames.",
     "crankshaftPulleyDiameter": "Aucun document ne donne cette cote. Sur les photos du formulaire FIA, cette poulie a la taille de celle de la pompe à eau, à la précision de la lecture.",
     "coolantPumpPulleyDiameter": "Un catalogue de pièces donne 133\u00a0mm au bord de la poulie. La courroie court un peu plus bas, à une profondeur estimée à 3\u00a0mm.",
     "alternatorPulleyDiameter": "Aucun document ne donne cette cote. Les photos du formulaire FIA la situent vers 64\u00a0mm. La moitié exacte de la poulie de vilebrequin est retenue, pour que l’animation se répète sans saut.",

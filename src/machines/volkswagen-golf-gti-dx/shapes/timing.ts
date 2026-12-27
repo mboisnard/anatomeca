@@ -33,6 +33,8 @@ const PLAY = 0.15;
 const [, SHAFT_Y, SHAFT_Z] = intermediateShaft;
 /** The gear that turns the distributor. */
 const [GEAR_X] = distributor;
+/** Radius of the two bearings of the shaft, measured on the section of the related 1.5 litre engine. */
+export const SHAFT_JOURNAL = 21;
 
 /** One tooth of the belt and its share of the back, upright, with the pitch line at the origin and the tooth at -z. */
 export function beltLink(): Solid {
@@ -94,9 +96,15 @@ export function intermediateShaftWithSprocket(): Solid {
   const wheel = spokedSprocket(facts.intermediateSprocketTeeth.value, sprocketRadius.intermediate)
     .translate([beltPlane, 0, 0]);
   // When cylinder 1 fires, one of its teeth points to the distributor, at the front
-  const helicalGear = gear(distributorDrive.shaft, GEAR_X - 9, GEAR_X + 9)
-    .rotate([90 - toDegrees(toothAngles.intermediate), 0, 0]);
-  return union(wheel, cylinderX(14, beltPlane, 178), cylinderX(20, -180, -150), cylinderX(20, 166, 180), helicalGear);
+  const helicalGear = gear(distributorDrive.shaft, GEAR_X - 10, GEAR_X + 10)
+    .rotate([90 + facts.distributorForwardLean.value - toDegrees(toothAngles.intermediate), 0, 0]);
+  const shaft = union(
+    cylinderX(11, beltPlane, 100),
+    cylinderX(SHAFT_JOURNAL, -174, -158),
+    cylinderX(SHAFT_JOURNAL, 98, 116),
+    cylinderX(14.5, 110, GEAR_X + 10),
+  );
+  return union(wheel, shaft, helicalGear);
 }
 
 export function beltTensioner(): Solid {
