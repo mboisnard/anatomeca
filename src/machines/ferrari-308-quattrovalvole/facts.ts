@@ -69,7 +69,7 @@ export const facts = {
     basis: 'published',
     citations: [FORM_BOTTOM_END],
   },
-  /** The least that the form allows, as for the crankshaft and the flywheel. */
+  /** The form gives the least weight of each part: of the crankshaft alone, of the flywheel with its ring gear. */
   rodMass: {
     value: 460,
     unit: 'g',
@@ -88,6 +88,7 @@ export const facts = {
     basis: 'published',
     citations: [FORM_BOTTOM_END],
   },
+  /** The form gives the largest diameter of each kind of valve. */
   inletValveDiameter: {
     value: 29,
     unit: 'mm',
@@ -163,8 +164,9 @@ export const facts = {
 } as const satisfies Record<string, Fact>;
 
 /**
- * When each cylinder fires, in degrees of crankshaft: 1-5-3-7-4-8-2-6, a quarter turn apart. The manual is that of the
- * American version, which has the same bore, stroke and angle between its banks.
+ * When each cylinder fires, in degrees of crankshaft: 1-5-3-7-4-8-2-6. The manual gives the order. The quarter turn
+ * between two cylinders comes from the angle of the banks and from the flat crankshaft of its figure 63. This manual is
+ * that of the American version, which has the same bore, stroke and angle between its banks.
  */
 export const firing: FactTable = {
   citations: [cite('ferrari-308-qv-us-manual', 'p. 14 and 71')],
