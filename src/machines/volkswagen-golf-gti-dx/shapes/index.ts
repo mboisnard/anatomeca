@@ -1,4 +1,5 @@
 import type { Solid } from '../../../modelling/solid.ts';
+import { sparkPlug } from '../../../modelling/spark-plug.ts';
 import type { PartId } from '../parts.ts';
 import * as accessories from './accessories.ts';
 import * as bottomEnd from './bottom-end.ts';
@@ -30,7 +31,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'inlet-valve': valvetrain.inletValve,
   'exhaust-valve': valvetrain.exhaustValve,
   'camshaft-cover': covers.camshaftCover,
-  'spark-plug': ignition.sparkPlug,
+  'spark-plug': sparkPlug,
   'distributor': ignition.distributorHousing,
   'distributor-rotor': ignition.distributorRotor,
   'ignition-leads': ignition.ignitionLeads,

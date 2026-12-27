@@ -28,6 +28,11 @@ request.
 Copy the shape of `volkswagen-golf-gti-dx`, not its content. Name the folder `<maker>-<model>-<variant>`: it is the
 address of the page, so it never changes afterwards.
 
+**Never copy a function of another machine.** When both need it, move it and use it from both: a motion to
+`src/core/mechanisms`, a solid to `src/modelling`. Prove that the first machine did not change: same bytes in `models`.
+For a piston engine, the strokes, the lobes, the rod, the belts, the piston, the valves and the spark plug are there
+already.
+
 ## A good scenario
 
 - **One idea per step**, in the order of cause and effect, with at most 45 words. Each step says something its cited page
