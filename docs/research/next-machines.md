@@ -1,6 +1,6 @@
 # Real machines for the 3D site: source report (every machine after the Volkswagen engine)
 
-Checked on 26 December 2026. "Opened" means the document itself was opened and the figure read in it.
+Checked on 26 December 2026; section 2.14 on 27 December 2026. "Opened" means the document itself was opened and the figure read in it.
 
 ## 0. How to read this report
 
@@ -39,6 +39,7 @@ Checked on 26 December 2026. "Opened" means the document itself was opened and t
 | Aircraft turbine | General Electric J85-GE-13/-17A | A + B, free | blade count per stage |
 | Boat engine | Wärtsilä RTA96C | A, free to read | rod length, firing order |
 | Formula 1 | Honda RA168E (1988) | A, free to read, mostly Japanese | rod length, firing order, crank throws |
+| Modern Volkswagen engine | EA211 1.4 TSI, code CNLA (Jetta Hybrid 2013-2014) | A, free, US road-safety agency; the valve timing has no free official link | rod length, sprocket teeth |
 
 ---
 
@@ -471,6 +472,44 @@ Source: Honda R&D Technical Review vol. 1, 1989, pp. 1-8, table 2, fig. 1 p. 2, 
 - SAE 890877, English, paid, A: https://saemobilus.sae.org/papers/honda-formula-one-turbo-charged-v-6-15l-engine-890877 (page answered; paper not read)
 - FIA 2026 technical rules, English, free, A: https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_21_-_2026-10-19.pdf (answered; issues are replaced often, so record the issue number)
 
+### 2.14 Modern Volkswagen engine: EA211 1.4 TSI, code CNLA (Jetta Hybrid, North America, 2013-2014)
+
+**Why this one.** It is the direct descendant of the first engine of the site: four cylinders in line and a toothed belt. Of the EA211 codes searched, only the CNLA has a published valve timing diagram.
+
+**What it teaches.** Four valves per cylinder, variable timing, direct injection, turbocharging, an exhaust manifold cast into the head. The comparison with the DX is in `first-engine.md`, section 8.
+
+| Figure | Value | Source | Confidence |
+|---|---|---|---|
+| Code and period | CNLA, built from 07/2012 | Spec book p. 18 | C1 |
+| Displacement, bore × stroke | 1,395 cm³, 74.5 × 80.0 mm | Spec book p. 18 | C1 |
+| Compression ratio | 10.5 | Spec book p. 18 | C1 |
+| Firing order | 1-3-4-2 | Spec book p. 18 | C1 |
+| Rod journal | 48.00 mm (−0.022 / −0.042) | Spec book p. 31 | C1 |
+| Piston diameter | 74.42 mm, without coating | Spec book p. 31 | C1 |
+| Valves: head Ø, stem Ø, length | inlet 28.5, 4.973, 110.25 mm; exhaust 25.0, 4.963, 110.09 mm | Spec book p. 42 | C1 |
+| Valve angle | inlet 21°, exhaust 22.4° | SSP 820333 p. 11 | C1 |
+| Valve lift | 9 mm, inlet and exhaust | SSP 820333 p. 14 | C1 |
+| Phasing range | inlet 50°, exhaust 40° of crankshaft | SSP 820333 p. 12 | C1 |
+| Inlet opens / closes, basic position | 22° after TDC / 36° after BDC | SSP 820333 p. 14 | C1 |
+| Exhaust opens / closes, basic position | 25° before BDC / 25° before TDC | SSP 820333 p. 14 | C1 |
+| Lift at which these angles are taken | | | NF |
+| Timing belt | 163 teeth, 20 mm wide | febi 47890, C | C2 |
+| Belt ratio | 2 : 1, as a four-stroke requires | | DER |
+| Sprocket teeth | | | NF |
+| **Rod length** | one maker sells both 140 and 144 mm for this family | FCP Engineering, C | **NF** |
+
+Spec book: Volkswagen of America, *Jetta Hybrid Quick Reference Specification Book*, February 2014, A. SSP 820333: Volkswagen of America, *The 1.4L EA211 Gasoline Engine*, February 2014, A by origin; read on a third-party site, so cite the title only.
+
+**Moving parts and links.** Crank, rod and piston (slider-crank). Belt with three toothed wheels, a tensioner and a guide pulley. Two camshafts with vane adjusters. Roller cam followers. Oil pump on its own chain from the crankshaft. Coolant pump on its own belt from the exhaust camshaft.
+
+**Classic mistake.** Mixing codes. The Audi CUKB has the same bore and stroke but a compression ratio of 10.0, not 10.5 (Audi SSP 920253, p. 3).
+
+**Not ready to model.** The piston motion needs the rod length. What was searched, and two papers that may hold it, are in `first-engine.md`, section 8.
+
+**Visitor links**
+- Jetta Hybrid specification book, English, free, A: https://static.nhtsa.gov/odi/tsbs/2014/MC-10074000-2280.pdf (answered)
+- Audi SSP 920253, for the related CUKB, English, free, A: https://static.nhtsa.gov/odi/tsbs/2015/MC-10124696-9999.pdf (answered); p. 8 shows the belt and the oil pump chain
+
 ---
 
 ## 3. The one table of link types
@@ -575,13 +614,13 @@ The Volkswagen engine is no. 1.
 | 11 | Turbojet, J85 | Easy to animate, good sources, little reuse. |
 | 12 | Ship engine, RTA96C | Reuses the crosshead from no. 10; key dimensions missing. |
 | 13 | Formula 1, RA168E | Good headline data but inner geometry missing, so partly schematic. |
-| hold | Twingo D7F | Cheap to build after no. 1, but no A or B source for its dimensions. Move it to no. 2 or 3 as soon as a Renault manual or measurements are available. |
+| hold | EA211 1.4 TSI, CNLA | Reuses no. 1 almost entirely, but its rod length is missing. Start as soon as it is found or measured. |\n| hold | Twingo D7F | Cheap to build after no. 1, but no A or B source for its dimensions. Move it to no. 2 or 3 as soon as a Renault manual or measurements are available. |
 
 ---
 
 ## 6. Gaps to close before publishing
 
-1. **Rod lengths**: found only for the Ferrari. Missing for GCV160, WLA, R975, RTA96C, K4s, RA168E, D7F. Until found, use a plausible value and say on the page that it is an assumption: it slightly changes the piston motion.
+1. **Rod lengths**: found only for the Ferrari. Missing for GCV160, WLA, R975, RTA96C, K4s, RA168E, D7F, EA211. Until found, use a plausible value and say on the page that it is an assumption: it slightly changes the piston motion.
 2. **Twingo D7F**: no A or B source beyond displacement.
 3. **THM400**: tooth counts and the forward-gear chart rest on one C source; first held and reverse rows are from memory.
 4. **Drive shafts**: no dimensions, ball count or angles from an opened A source.
