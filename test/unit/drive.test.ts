@@ -53,17 +53,56 @@ test('the machine never turns backwards, even when the first image is dated befo
 const selector: Selector = {
   settings: ['off', 'on'],
   passageAngle: Math.PI,
-  ratiosAt: ({ to, progress }) => ({ driven: (to === 'on' ? progress : 1 - progress) / 2 }),
+  anglesIn: (setting, driveAngle) => ({ driven: setting === 'on' ? driveAngle / 2 : 0 }),
+  anglesAfter: (turn, { from, to, angles: { driven = NaN } }) => ({
+    driven: driven + (turn * [from, to].filter((setting) => setting === 'on').length) / 4,
+  }),
 };
 
-test('at rest, a new setting is there at once and moves nothing', () => {
-  const { drive, stop } = driveBy({ cycle: 4 * Math.PI, selector });
+test('at rest, the machine turns until the new setting is there, then stops again', async () => {
+  const { drive, image, stop } = driveBy({ cycle: 4 * Math.PI, selector });
   drive.place(Math.PI, 'on');
 
-  drive.select('off');
-  drive.turnTo(2 * Math.PI);
+  drive.select('off', false);
+  await nextTick();
+  image(3500);
+  expect(drive.selection.value).toMatchObject({ from: 'on', to: 'off' });
+  drive.select('on', false);
+  image(6000);
+  expect(drive.running.value).toBe(true);
+  image(11_000);
 
-  expect(drive.selection.value).toEqual({ from: 'off', to: 'off', progress: 1, angles: { driven: Math.PI / 2 } });
+  expect(drive.running.value).toBe(false);
+  expect(drive.selection.value).toMatchObject({ from: 'on', to: 'on', progress: 1 });
+  expect(drive.driveAngle.value).toBeCloseTo(3 * Math.PI, 9);
+  expect(drive.selection.value?.angles.driven).toBeCloseTo(Math.PI, 9);
+  stop();
+});
+
+test('a visitor who wants no motion gets the new setting at once', () => {
+  const { drive, stop } = driveBy({ cycle: 4 * Math.PI, selector });
+
+  drive.select('on', true);
+
+  expect(drive.running.value).toBe(false);
+  expect(drive.selection.value).toMatchObject({ from: 'on', to: 'on', progress: 1 });
+  expect(drive.driveAngle.value).toBeCloseTo(Math.PI, 9);
+  stop();
+});
+
+test('a machine stopped by hand on its way to a setting runs without end again', async () => {
+  const { drive, image, stop } = driveBy({ cycle: 4 * Math.PI, selector });
+  drive.select('on', false);
+  await nextTick();
+  drive.running.value = false;
+  await nextTick();
+  image(1000);
+
+  drive.running.value = true;
+  await nextTick();
+  image(60_000);
+
+  expect(drive.running.value).toBe(true);
   stop();
 });
 
@@ -77,7 +116,7 @@ test('a step goes from one setting to the next while the machine turns', async (
   expect(drive.selection.value?.progress).toBeCloseTo(0.5, 9);
   image(6000);
 
-  expect(drive.selection.value).toMatchObject({ from: 'off', to: 'on', progress: 1 });
+  expect(drive.selection.value).toMatchObject({ from: 'on', to: 'on', progress: 1 });
   expect(drive.running.value).toBe(false);
   stop();
 });

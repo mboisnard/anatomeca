@@ -1,6 +1,7 @@
 import { onScopeDispose, ref, watch, type Ref } from 'vue';
-import { engage, settle, turnBy, type Selection, type Selector } from '../../../core/selector.ts';
+import type { Selection, Selector } from '../../../core/selector.ts';
 import type { Step } from '../../../core/story.ts';
+import { useSelection } from './use-selection.ts';
 
 const TURN = 2 * Math.PI;
 /** How long a span lasts at the middle speed: long enough to read a line and look up. */
@@ -16,7 +17,11 @@ export interface Drive {
   speed: Ref<number>;
   /** What the visitor chose, for a machine that has a selector. */
   selection: Readonly<Ref<Selection | undefined>>;
-  select: (setting: string) => void;
+  /**
+   * The setting changes while the machine turns. At rest, the machine turns as far as that takes, then stops again.
+   * @param still for a visitor who wants no motion: the change is over at once
+   */
+  select: (setting: string, still: boolean) => void;
   /** Turns the machine to an angle by hand. */
   turnTo: (angle: number) => void;
   /** Puts the machine at an angle, whatever it did before. */
@@ -38,59 +43,55 @@ export function useDrive(
   const driveAngle = ref(0);
   const running = ref(false);
   const speed = ref(MIDDLE_SPEED);
-  const selection = ref(selector && settle(selector, 0));
+  const { selection, choose, follow, reset } = useSelection(selector);
   /** What is left to turn, and how fast compared to a free run. */
   let left = Infinity;
   let pace = 1;
-  let frame = 0;
 
-  function advanceFrom(last: number): void {
-    frame = requestAnimationFrame((now) => {
-      // The browser can date the first image before the moment that asked for it
-      const seconds = Math.max(0, now - last) / 1000;
-      const turn = Math.min(left, seconds * turnsPerSecond(speed.value) * TURN * pace);
-      left -= turn;
-      turnTo(driveAngle.value + turn);
-      driveAngle.value %= cycle;
-      if (left > 0) advanceFrom(now);
-      else running.value = false;
-    });
-  }
-
-  watch(() => running.value && onScreen.value, (moves) => {
-    if (moves) advanceFrom(performance.now());
-    else cancelAnimationFrame(frame);
+  onEachImage(() => running.value && onScreen.value, (seconds) => {
+    const turn = Math.min(left, seconds * turnsPerSecond(speed.value) * TURN * pace);
+    left -= turn;
+    turnTo(driveAngle.value + turn);
+    driveAngle.value %= cycle;
+    if (left <= 0) running.value = false;
   });
-  onScopeDispose(() => {
-    running.value = false;
-    cancelAnimationFrame(frame);
+  // Stopped by hand on its way: it then runs without end again
+  watch(running, (runs) => {
+    if (!runs) release();
   });
 
   function turnTo(angle: number): void {
-    if (selector && selection.value) selection.value = turnBy(selector, selection.value, angle - driveAngle.value);
+    follow(angle - driveAngle.value);
     driveAngle.value = angle;
   }
 
-  /** The change takes place while the machine turns. At rest, there is nothing to see: it is done at once. */
-  function select(setting: string): void {
-    if (!selection.value) return;
-    selection.value = running.value
-      ? engage(selection.value, setting)
-      : { ...selection.value, from: setting, to: setting, progress: 1 };
+  function select(setting: string, still: boolean): void {
+    const needed = choose(setting);
+    if (running.value) {
+      // It was about to stop by itself: not before this change is over
+      if (left < Infinity) left = needed;
+    } else if (still) {
+      turnTo(driveAngle.value + needed);
+      driveAngle.value %= cycle;
+    } else runFor(needed);
   }
 
   function place(angle: number, setting?: string): void {
     driveAngle.value = angle % cycle;
-    selection.value = selector && settle(selector, driveAngle.value, setting);
+    reset(driveAngle.value, setting);
   }
 
   function play({ span: [from, to], settings }: Pick<Step, 'span' | 'settings'>): void {
     place(from, settings?.[0]);
-    left = to - from;
-    // Each span lasts as long as the others, whatever its angle: a spark is over in a few degrees
+    if (settings) choose(settings[1]);
+    runFor(to - from);
+  }
+
+  /** Each span lasts as long as the others, whatever its angle: a spark is over in a few degrees. */
+  function runFor(angle: number): void {
+    left = angle;
     pace = left / (SPAN_SECONDS * turnsPerSecond(MIDDLE_SPEED) * TURN);
     running.value = true;
-    if (settings && settings[0] !== settings[1]) select(settings[1]);
   }
 
   function release(): void {
@@ -99,6 +100,27 @@ export function useDrive(
   }
 
   return { driveAngle, running, speed, selection, select, turnTo, place, play, release };
+}
+
+/** Calls back at each image for as long as it is wanted, with the seconds since the one before. */
+function onEachImage(wanted: () => boolean, advance: (seconds: number) => void): void {
+  let frame = 0;
+
+  function goOnFrom(last: number): void {
+    frame = requestAnimationFrame((now) => {
+      // The browser can date the first image before the moment that asked for it
+      advance(Math.max(0, now - last) / 1000);
+      if (wanted()) goOnFrom(now);
+    });
+  }
+
+  watch(wanted, (starts) => {
+    if (starts) goOnFrom(performance.now());
+    else cancelAnimationFrame(frame);
+  });
+  onScopeDispose(() => {
+    cancelAnimationFrame(frame);
+  });
 }
 
 /** Each step of the slider multiplies the speed, since the eye compares speeds that way. */

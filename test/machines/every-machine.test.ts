@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, inject, test } from 'vitest';
 import type { Part, Placement } from '../../src/core/machine.ts';
-import { settle } from '../../src/core/selector.ts';
+import { engage, settle, turnBy, type Selector } from '../../src/core/selector.ts';
 import type { Source } from '../../src/core/source.ts';
 import type { MachineState } from '../../src/core/state.ts';
 import type { Vector } from '../../src/core/vector.ts';
@@ -94,6 +94,13 @@ describe('a machine of the catalogue', () => {
   });
 });
 
+test('turns every follower smoothly from each setting to any other', () => {
+  const { selector } = machine;
+  const changes = selector?.settings.flatMap((from) => selector.settings.map((to) => ({ selector, from, to }))) ?? [];
+
+  for (const change of changes) expect(change).toSatisfy(isSmooth);
+});
+
 describe('a machine pulled apart', () => {
   const parts = Object.entries(machine.parts).map(([part, { explode }]) => ({ part, ways: waysOf(explode) }));
 
@@ -114,6 +121,17 @@ describe('a machine pulled apart', () => {
     for (const [first = 0, ...others] of distances) for (const other of others) expect(other).toBeCloseTo(first, 6);
   });
 });
+
+/** In steps so small that no follower has the time to turn by a tenth of a radian. */
+function isSmooth({ selector, from, to }: { selector: Selector; from: string; to: string }): boolean {
+  const STEPS = 4000;
+  let selection = engage(settle(selector, 1, from), to);
+  return Array.from({ length: STEPS + 1 }).every(() => {
+    const { angles } = selection;
+    selection = turnBy(selector, selection, selector.passageAngle / STEPS);
+    return Object.entries(selection.angles).every(([name, angle]) => Math.abs(angle - (angles[name] ?? NaN)) < 0.1);
+  }) && selection.from === to && selection.progress === 1;
+}
 
 /** With each of its settings in turn, for a machine that has some. */
 function statesAt(driveAngle: number): readonly MachineState[] {

@@ -10,12 +10,13 @@ const TWO_TURNS = 4 * Math.PI;
 
 const id = useId();
 const reach = Math.min(cycle, TWO_TURNS);
-/** It appears when the machine stops, and stays around the angle where that was. */
-const start = Math.floor(angle.value / reach) * reach;
+/** The turns around the angle where the machine stopped. They only change once it has left them. */
+const start = computed((before = -Infinity): number => (
+  angle.value >= before && angle.value <= before + reach ? before : Math.floor(angle.value / reach) * reach));
 const degrees = computed({
-  get: () => Math.round(toDegrees(angle.value - start)),
+  get: () => Math.round(toDegrees(angle.value - start.value)),
   set: (value) => {
-    angle.value = start + toRadians(value);
+    angle.value = start.value + toRadians(value);
   },
 });
 </script>
