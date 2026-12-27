@@ -1,7 +1,7 @@
 node_modules
 dist
 # Built from src/machines/*/shapes by `node --run models`
-public/models
+/models
 playwright-report
 test-results
 *.tsbuildinfo

@@ -8,7 +8,7 @@ test.use({ contextOptions: { reducedMotion: 'reduce' }, expectedErrors: /Failed 
 
 /** Without its 3D file: the text must stand on its own, and a slow graphics card has no say in it. */
 async function openText(page: Page, address: string): Promise<void> {
-  await page.route('**/models/*.glb', (route) => route.abort());
+  await page.route('**/*.glb', (route) => route.abort());
   await page.goto(address);
   await expect(page.getByRole('status')).toContainText(/cannot be shown|ne peut pas/);
 }
