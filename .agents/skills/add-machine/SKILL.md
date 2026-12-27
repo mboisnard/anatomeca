@@ -39,7 +39,7 @@ address of the page, so it never changes afterwards.
 ## When the machine does not fit
 
 - **One angle is not enough**, as for the engaged gear of a gearbox: `MachineState` in `src/core/machine.ts` is an object
-  so that a field can be added. Add the field, its control in `src/ui/machine/MachineControls.vue`, and nothing more.
+  so that a field can be added. Add the field, its control in `src/ui/machine/stage/MachineControls.vue`, and nothing more.
 - **Nothing goes back and forth**, as in a turbine: what must be shown is a flow. `flows` in `src/core/story.ts` sends
   drops along a path, `flashes` lights a point. Both only depend on the state of the machine.
 - **Very large or very small**: the view frames any size, but look at the shadows and at the depth.

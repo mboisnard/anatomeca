@@ -1,6 +1,7 @@
 import { accessSync, constants, existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { expect, test } from 'vitest';
+import manifest from '../../package.json' with { type: 'json' };
 
 const ROOT = resolve(import.meta.dirname, '../..');
 
@@ -40,9 +41,8 @@ test.each([...documentsOf('skills'), ...documentsOf('agents')])('%s says its nam
 });
 
 test('each command that the instructions give exists', () => {
-  const { scripts } = JSON.parse(read('package.json')) as { scripts: Record<string, string> };
   const instructions = ['AGENTS.md', 'README.md', ...documentsOf('skills'), ...documentsOf('agents')].map(read).join('\n');
   const commands = [...instructions.matchAll(/node --run ([\w:]+)/g)].map(([, command]) => command);
 
-  expect(commands.filter((command) => command !== undefined && !(command in scripts))).toEqual([]);
+  expect(commands.filter((command) => command !== undefined && !(command in manifest.scripts))).toEqual([]);
 });

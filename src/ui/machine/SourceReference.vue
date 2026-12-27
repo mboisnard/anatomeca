@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import type { Citation, Source } from '../../core/source.ts';
 import { sources } from '../../sources.ts';
-import { useLanguage } from '../use-language.ts';
+import { useLanguage } from '../language/use-language.ts';
 
 const { citation } = defineProps<{ citation: Citation }>();
 

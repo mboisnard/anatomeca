@@ -1,4 +1,4 @@
-import { allPaths, languageOf } from '../../src/ui/addresses.ts';
+import { allPaths, languageOf } from '../../src/ui/routing/addresses.ts';
 import { expect, expectAccessible, test } from './page.ts';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });

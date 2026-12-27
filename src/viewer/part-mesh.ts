@@ -1,8 +1,8 @@
 import { InstancedMesh, Matrix4, Vector3, type Mesh, type MeshStandardMaterial, type Object3D } from 'three';
 import type { Part, Placement } from '../core/machine.ts';
-import { FADED_LAYER, type Shade } from './contact-shade.ts';
-import { createMaterial, isMaterial } from './materials.ts';
 import { toMatrix } from './placement.ts';
+import { FADED_LAYER, type Shade } from './surfaces/contact-shade.ts';
+import { createMaterial, isMaterial } from './surfaces/materials.ts';
 
 const SELECTED = 0x1c3fd0;
 const TRANSPARENT = 0.13;

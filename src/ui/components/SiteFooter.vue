@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { REPOSITORY_URL } from '../site.ts';
-import { useLanguage } from '../use-language.ts';
+import { useLanguage } from '../language/use-language.ts';
+import { REPOSITORY_URL } from '../routing/site.ts';
 
 const { texts } = useLanguage();
 </script>

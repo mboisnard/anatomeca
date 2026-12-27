@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import { expect, test } from 'vitest';
-import { between, type Framing } from '../../src/viewer/glide.ts';
+import { between, type Framing } from '../../src/viewer/camera/glide.ts';
 
 function framing(degrees: number, radius: number): Framing {
   const angle = (degrees * Math.PI) / 180;

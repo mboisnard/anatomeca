@@ -1,5 +1,5 @@
 import { catalogue } from '../../src/machines/catalogue.ts';
-import { machinePath } from '../../src/ui/addresses.ts';
+import { machinePath } from '../../src/ui/routing/addresses.ts';
 import { MACHINE, openMachine } from './machine-page.ts';
 import { expect, expectAccessible, test } from './page.ts';
 

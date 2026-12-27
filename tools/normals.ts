@@ -37,13 +37,15 @@ function dot(a: Direction, b: Direction): number {
 }
 
 function faceNormal(positions: Float32Array, triangles: Uint32Array, face: number): Face {
-  const [a, b, c] = [0, 1, 2].map((corner) => {
-    const start = (triangles[face * 3 + corner] ?? 0) * 3;
-    return positions.subarray(start, start + 3) as unknown as Direction;
-  }) as [Direction, Direction, Direction];
+  const [a, b, c] = [cornerAt(0), cornerAt(1), cornerAt(2)];
   const [ux, uy, uz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
   const [vx, vy, vz] = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
   const normal: Direction = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
   const area = Math.hypot(...normal);
   return { unit: area ? [normal[0] / area, normal[1] / area, normal[2] / area] : [0, 0, 0], area };
+
+  function cornerAt(corner: number): Direction {
+    const start = (triangles[face * 3 + corner] ?? 0) * 3;
+    return [positions[start] ?? 0, positions[start + 1] ?? 0, positions[start + 2] ?? 0];
+  }
 }

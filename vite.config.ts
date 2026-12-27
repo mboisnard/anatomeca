@@ -2,8 +2,8 @@ import { writeFileSync } from 'node:fs';
 import vue from '@vitejs/plugin-vue';
 import type {} from 'vite-ssg';
 import { defineConfig } from 'vitest/config';
-import { allPaths } from './src/ui/addresses.ts';
-import { sitemap } from './src/ui/sitemap.ts';
+import { allPaths } from './src/ui/routing/addresses.ts';
+import { sitemap } from './src/ui/routing/sitemap.ts';
 
 const MACHINE_ENTRY = /\/src\/machines\/([^/]+)\/index\.ts$/;
 

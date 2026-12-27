@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
 import { catalogue } from '../../machines/catalogue.ts';
-import { machinePath } from '../addresses.ts';
 import SiteFooter from '../components/SiteFooter.vue';
 import SiteHeader from '../components/SiteHeader.vue';
-import { useLanguage } from '../use-language.ts';
-import { usePageHead } from '../use-page-head.ts';
+import { useLanguage } from '../language/use-language.ts';
+import { machinePath } from '../routing/addresses.ts';
+import { usePageHead } from '../routing/use-page-head.ts';
 
 const IMAGES = `${import.meta.env.BASE_URL}images/`;
 

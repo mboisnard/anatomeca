@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { sitemap } from '../../src/ui/sitemap.ts';
+import { sitemap } from '../../src/ui/routing/sitemap.ts';
 
 test('the sitemap lists each page with its translations', () => {
   const site = 'https://mboisnard.github.io/anatomeca';
