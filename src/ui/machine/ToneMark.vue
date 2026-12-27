@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Tone } from '../../core/machine.ts';
+import type { Tone } from '../../core/story.ts';
 
 const { tone } = defineProps<{ tone: Tone }>();
 </script>

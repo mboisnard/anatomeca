@@ -18,6 +18,7 @@ request.
    2. `motion.ts` and its tests, following `model-a-part`
    3. `layout.ts`, `shapes/`, `parts.ts`, `pose.ts`, `card.ts`, `index.ts`, `locales/`, the line of the catalogue,
       then `node --run pictures`
+   4. `story.ts` and its texts: the scenario that explains the machine. The compiler asks for it.
 4. **Test what its documents allow to prove** in `test/machines/<machine>`: a declared weight, a second table of the same
    motion, a displacement. `test/machines/every-machine.test.ts` already does the rest.
 5. **Start a fresh `fact-checker`** on the whole folder before the page goes live.
@@ -25,10 +26,20 @@ request.
 Copy the shape of `volkswagen-golf-gti-dx`, not its content. Name the folder `<maker>-<model>-<variant>`: it is the
 address of the page, so it never changes afterwards.
 
+## A good scenario
+
+- **One idea per step**, in the order of cause and effect, with at most 45 words. Each step says something its cited page
+  says. Four to ten steps.
+- **Start whole, then go in**: the first step shows what moves, the next ones look at one place.
+- **Ask before you show**, at two steps or more, when a visitor can guess from what they have just seen. The text then
+  starts with the answer.
+- **`parts` holds what the step names**, and what holds it in place. The rest fades.
+- **Look at each step** on a computer and at the size of a phone: nothing that the text names is hidden or cut.
+
 ## When the machine does not fit
 
 - **One angle is not enough**, as for the engaged gear of a gearbox: `MachineState` in `src/core/machine.ts` is an object
   so that a field can be added. Add the field, its control in `src/ui/machine/MachineControls.vue`, and nothing more.
-- **Nothing goes back and forth**, as in a turbine: what must be shown is a flow. That is a new layer of the view: write
-  a decision in `docs/decisions` and ask the maintainer first.
+- **Nothing goes back and forth**, as in a turbine: what must be shown is a flow. `flows` in `src/core/story.ts` sends
+  drops along a path, `flashes` lights a point. Both only depend on the state of the machine.
 - **Very large or very small**: the view frames any size, but look at the shadows and at the depth.

@@ -4,6 +4,7 @@ import { universalJointShaftCard } from './card.ts';
 import { facts } from './facts.ts';
 import { groups, parts } from './parts.ts';
 import { pose } from './pose.ts';
+import { story } from './story.ts';
 
 export const universalJointShaft = defineMachine({
   ...universalJointShaftCard,
@@ -15,6 +16,7 @@ export const universalJointShaft = defineMachine({
   groups,
   parts,
   drive: { cycle: 2 * Math.PI },
+  story,
   tilt: 0,
   pose,
 });

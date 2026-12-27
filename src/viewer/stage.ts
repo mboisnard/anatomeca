@@ -13,6 +13,7 @@ import {
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { ContactShade, type Shade } from './contact-shade.ts';
 import { Effort } from './effort.ts';
+import { glide } from './glide.ts';
 import { ImageQueue } from './image-queue.ts';
 import { createStudio } from './studio.ts';
 
@@ -49,6 +50,7 @@ export class Stage {
   #framed = new Sphere(new Vector3(), 1);
   readonly #effort = new Effort();
   readonly #queue: ImageQueue;
+  #stopGliding: () => void = () => undefined;
   #frame = 0;
   #wanted = false;
   #settled = false;
@@ -72,6 +74,9 @@ export class Stage {
     this.#controls = new OrbitControls(this.camera, canvas);
     this.#controls.enablePan = false;
     this.#controls.addEventListener('change', this.draw);
+    this.#controls.addEventListener('start', () => {
+      this.#stopGliding();
+    });
     // One finger turns the machine sideways and still scrolls the page, two fingers zoom
     canvas.style.touchAction = 'pan-y';
     canvas.addEventListener('keydown', this.#moveWithKeys);
@@ -144,12 +149,34 @@ export class Stage {
     this.draw();
   }
 
+  /** Goes to look at a sphere, from a side of it or from the first one. The visitor can take over at any time. */
+  glideTo(sphere: Sphere, direction = FIRST_LOOK): void {
+    this.#stopGliding();
+    const { center, radius } = this.#framed;
+    const offset = this.camera.position.clone().sub(this.#controls.target);
+    const start = {
+      center: this.#controls.target.clone(),
+      direction: offset.clone().normalize(),
+      radius: radius * (offset.length() / this.#distanceTo(radius)),
+    };
+    const end = { center: sphere.center, direction: direction.clone().normalize(), radius: sphere.radius };
+    this.#controls.minDistance = Math.min(center.distanceTo(sphere.center) + radius, sphere.radius) * 0.35;
+    this.#framed = sphere.clone();
+    this.#stopGliding = glide(start, end, (framing) => {
+      this.#controls.target.copy(framing.center);
+      this.camera.position.copy(framing.direction).setLength(this.#distanceTo(framing.radius)).add(framing.center);
+      this.#controls.update();
+      this.draw();
+    });
+  }
+
   /** What the materials need to darken the hollows. */
   get shade(): Shade {
     return this.#shade.uniforms;
   }
 
   dispose(): void {
+    this.#stopGliding();
     cancelAnimationFrame(this.#frame);
     clearTimeout(this.#settling);
     this.#resizing.disconnect();

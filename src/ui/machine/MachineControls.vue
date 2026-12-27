@@ -2,6 +2,7 @@
 import { computed, useId } from 'vue';
 import type { Machine } from '../../core/machine.ts';
 import { useLanguage } from '../use-language.ts';
+import SpeedSlider from './SpeedSlider.vue';
 
 const { machine, label } = defineProps<{ machine: Machine; label: string }>();
 const running = defineModel<boolean>('running', { required: true });
@@ -25,22 +26,7 @@ const degrees = computed({
 <template>
   <div class="machine-controls">
     <button type="button" @click="running = !running">{{ running ? texts.stop : texts.run }}</button>
-    <label v-if="running" :for="`${id}-speed`">
-      <span class="ends">
-        <span>{{ texts.slow }}</span>
-        <span>{{ texts.speed }}</span>
-        <span>{{ texts.fast }}</span>
-      </span>
-      <input
-        :id="`${id}-speed`"
-        v-model.number="speed"
-        type="range"
-        min="0"
-        max="1"
-        step="0.01"
-        :aria-label="texts.speed"
-      >
-    </label>
+    <SpeedSlider v-if="running" v-model="speed" />
     <label v-else :for="`${id}-angle`">
       <span>{{ label }} <strong aria-hidden="true">{{ degrees }}°</strong></span>
       <input
@@ -79,16 +65,6 @@ const degrees = computed({
   border-top: 1px solid var(--line);
   background: var(--surface);
   font-size: var(--text-small);
-}
-
-.ends {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-xs);
-}
-
-.ends span:not(:nth-child(2)) {
-  color: var(--ink-soft);
 }
 
 label {

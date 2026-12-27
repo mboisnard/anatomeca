@@ -1,5 +1,7 @@
 import type { Fact, FactTable } from './fact.ts';
 import type { Citation, Citations } from './source.ts';
+import type { MachineState } from './state.ts';
+import type { Flash, Flow, Story, Tone } from './story.ts';
 import type { Vector } from './vector.ts';
 
 /** A machine holds no text a visitor reads: those are in its folder `locales`. Millimetres and radians. */
@@ -30,18 +32,8 @@ export interface Part<FactId extends string = string, GroupId extends string = s
   explode: Vector;
 }
 
-/** An object rather than a number, so that a gearbox can add the engaged gear. */
-export interface MachineState {
-  /** Radians. */
-  driveAngle: number;
-}
-
 /** Where each part is. A part that is absent stays where it was modelled, a list places several copies. */
 export type Pose<PartId extends string = string> = Readonly<Partial<Record<PartId, Placement | readonly Placement[]>>>;
-
-/** The state of what fills a chamber. Each tone has one colour, in the 3D view and in the page. */
-export const TONES = ['fresh', 'squeezed', 'burning', 'spent'] as const;
-export type Tone = (typeof TONES)[number];
 
 /** What several chambers do in turn, such as the strokes of an engine. */
 export interface Phases<Kind extends string = string> {
@@ -81,6 +73,11 @@ export interface Machine<PartId extends string = string, FactId extends string =
     cycle: number;
   };
   phases?: Phases;
+  /** What runs through the machine, such as its gases. */
+  flows?: readonly Flow[];
+  flashes?: readonly Flash[];
+  /** The scenario that explains the machine, step by step. */
+  story: Story<PartId>;
   /** How the machine leans once installed, in radians around its main axis. */
   tilt: number;
   pose: (state: MachineState) => Pose<PartId>;

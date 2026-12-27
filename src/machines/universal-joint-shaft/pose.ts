@@ -1,4 +1,5 @@
-import type { MachineState, Placement, Pose } from '../../core/machine.ts';
+import type { Placement, Pose } from '../../core/machine.ts';
+import type { MachineState } from '../../core/state.ts';
 import { cross, rotationTo, scale, type Vector } from '../../core/vector.ts';
 import { inputJoint, outputJoint } from './layout.ts';
 import { pinsAt, SLANTED, STRAIGHT } from './motion.ts';

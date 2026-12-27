@@ -60,9 +60,8 @@ export class PartMesh {
     }
   }
 
-  /** Only the casings fade: they are what hides the others. */
-  set seenThrough(seenThrough: boolean) {
-    const faded = seenThrough && this.#part.casing === true;
+  /** Nearly transparent, for what hides the others. */
+  set faded(faded: boolean) {
     if (faded === this.#faded) return;
     this.#faded = faded;
     for (const mesh of this.meshes) {
@@ -76,7 +75,7 @@ export class PartMesh {
     }
   }
 
-  /** A faded casing lets the clicks through to what it shows. */
+  /** A faded part lets the clicks through to what it shows. */
   get pickable(): boolean {
     return !this.#faded;
   }

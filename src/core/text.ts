@@ -26,11 +26,20 @@ export interface MachineTexts {
     note: string;
     kinds: Readonly<Record<string, { name: string; text: string }>>;
   };
+  /** The steps of the scenario, one idea each. */
+  story: Readonly<Record<string, StepTexts>>;
   parts: Readonly<Record<string, PartTexts>>;
   /** The name of each fact. */
   facts: Texts;
   /** How a value was computed, or why it is an estimate. Several facts can share one. */
   proofs: Texts;
+}
+
+interface StepTexts {
+  title: string;
+  /** Asked before the machine moves, when the visitor can guess the answer. */
+  question?: string;
+  text: string;
 }
 
 export interface PartTexts {
