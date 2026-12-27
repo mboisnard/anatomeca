@@ -19,6 +19,7 @@ const FINISHES: Readonly<Record<Material, Finish>> = {
   'copper': { color: 0xb8704a, metalness: 1, roughness: 0.3, grain: { size: 0.5, height: 0.006, wear: 0.5 } },
   'rubber': { color: 0x1b1c1d, metalness: 0, roughness: 0.82, grain: { size: 0.5, height: 0.03, wear: 0.35 } },
   'black-plastic': { color: 0x1d1e20, metalness: 0, roughness: 0.48, grain: { size: 0.7, height: 0.03, wear: 0.25 } },
+  'blue-plastic': { color: 0x1d3fb0, metalness: 0, roughness: 0.42, grain: { size: 0.7, height: 0.02, wear: 0.2 } },
   'ceramic': { color: 0xeceae4, metalness: 0, roughness: 0.16, grain: { size: 2, height: 0.004, wear: 0.15 } },
   'gasket': { color: 0x6f4d38, metalness: 0.1, roughness: 0.8, grain: { size: 0.5, height: 0.05, wear: 0.6 } },
   'painted-steel': { color: 0x1c1d1f, metalness: 0, roughness: 0.34, grain: { size: 1.6, height: 0.012, wear: 0.4 } },

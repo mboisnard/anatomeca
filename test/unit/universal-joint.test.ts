@@ -1,17 +1,13 @@
 import { expect, test } from 'vitest';
 import { toRadians } from '../../src/core/angle.ts';
 import { drivenPin, speedRatio } from '../../src/core/mechanisms/universal-joint.ts';
-import { cross, type Vector } from '../../src/core/vector.ts';
+import { cross, dot, type Vector } from '../../src/core/vector.ts';
 
 const BEND = toRadians(30);
 const EVERY_5_DEGREES = Array.from({ length: 72 }, (_, i) => toRadians(i * 5));
 
 function drivingPin(angle: number): Vector {
   return [0, Math.cos(angle), Math.sin(angle)];
-}
-
-function dot(a: Vector, b: Vector): number {
-  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
 /** How far a pin has turned around its shaft between two moments. */
@@ -26,13 +22,20 @@ test('at 30° and 1,000 rpm, the driven shaft goes from 866 to 1,155 rpm (TM 9-8
   expect(Math.round(Math.max(...speeds))).toBe(1155);
 });
 
-function fluctuation(degrees: number): number {
-  return speedRatio(toRadians(degrees), 0) - speedRatio(toRadians(degrees), Math.PI / 2);
-}
+test.each([
+  [8, 2],
+  [10, 3],
+  [15, 6.9],
+  [20, 12.4],
+  [25, 19.7],
+  [30, 28.9],
+  [40, 54],
+])('at %s°, the speed varies by %s%% (TM 9-8000, table of fig. 28-3, p. 28-3)', (degrees, percent) => {
+  const bend = toRadians(degrees);
+  const variation = 100 * (speedRatio(bend, 0) - speedRatio(bend, Math.PI / 2));
 
-test('the fluctuation is about 7% at 15° and 30% at 30° (TM 9-8000, p. 28-2)', () => {
-  expect(fluctuation(15)).toBeCloseTo(0.07, 2);
-  expect(fluctuation(30)).toBeCloseTo(0.3, 1);
+  // The table rounds, and is a little off itself
+  expect(Math.abs(variation - percent)).toBeLessThan(1.2);
 });
 
 test('the speed is the one at which the cross really turns the driven fork', () => {

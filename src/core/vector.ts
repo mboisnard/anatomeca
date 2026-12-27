@@ -8,6 +8,14 @@ export function scale([x, y, z]: Vector, factor: number): Vector {
   return [x * factor, y * factor, z * factor];
 }
 
+export function add([ax, ay, az]: Vector, [bx, by, bz]: Vector): Vector {
+  return [ax + bx, ay + by, az + bz];
+}
+
+export function dot([ax, ay, az]: Vector, [bx, by, bz]: Vector): number {
+  return ax * bx + ay * by + az * bz;
+}
+
 export function normalize(vector: Vector): Vector {
   return scale(vector, 1 / Math.hypot(...vector));
 }

@@ -1,60 +1,145 @@
 {
-  "principle": "Quand l’arbre d’entrée tourne à 1\u202f000\u00a0tr/min, l’arbre de transmission, incliné de 30°, passe de 866 à 1\u202f155\u00a0tr/min, deux fois par tour. Un second joint, au même angle, produit la variation inverse : l’arbre de sortie retrouve 1\u202f000\u00a0tr/min.",
+  "principle": "Un joint de cardan laisse tourner un arbre en biais, mais pas à vitesse constante\u00a0: avec 1\u00a0000\u00a0tr/min d’un côté et un angle de 30°, l’autre côté passe de 866 à 1\u00a0155\u00a0tr/min, deux fois par tour. Un second joint, au même angle, supprime la variation. En français, «\u00a0cardan\u00a0» désigne ce joint, et aussi l’arbre qui entraîne une roue avant. Celui-là a des joints homocinétiques, qui gardent à eux seuls une vitesse constante.",
   "limits": [
-    "Dans la langue courante, « changer un cardan » désigne souvent l’arbre d’une roue avant motrice. Ses joints sont d’un autre type, dits homocinétiques. Ils ne sont pas encore montrés ici.",
-    "Le manuel décrit le principe, pas une voiture précise. Les dimensions des pièces sont donc estimées.",
-    "Les vitesses affichées sont celles du manuel. La vue tourne beaucoup plus lentement."
+    "L’arbre de transmission est fait de pièces du catalogue Spicer, série 1310. Leurs dimensions sont converties depuis les pouces. Ce que le catalogue ne donne pas, comme le contour des pièces forgées, est lu sur les photos du fabricant.",
+    "Le tube est bien plus court que dans une voiture. L’angle est celui de l’exemple du manuel, et le plus grand que ces fourches acceptent.",
+    "L’arbre de roue avant n’est pas celui d’une voiture précise. Ses proportions viennent du dessin d’un brevet, sa taille est estimée. Le joint de l’autre bout et les soufflets en caoutchouc ne sont pas dessinés.",
+    "Tout tourne bien plus lentement que les vitesses données dans le texte. La variation est la vraie\u00a0: à cet angle, l’arbre n’a jamais plus de 4° environ d’avance ou de retard, ce qui se voit mal."
   ],
-  "drive": "Angle de l’arbre d’entrée",
+  "drive": "Angle de la fourche d’entrée",
   "groups": {
-    "shafts": "Les arbres",
-    "joints": "Les joints"
+    "shaft": "L’arbre de transmission",
+    "joints": "Les joints de cardan",
+    "wheel": "L’arbre d’une roue avant"
   },
   "story": {
     "angle": {
       "title": "Tourner en biais",
-      "text": "Le moteur est fixé dans la voiture, et le pont monte et descend avec la route. L’[arbre](propeller-shaft) qui les relie doit tourner tout en étant penché\u00a0: c’est le rôle du joint placé à chaque bout."
+      "text": "Le moteur est fixé au châssis, plus haut que le pont, qui monte et descend avec la route. L’[arbre](tube) qui les relie doit tourner alors que son angle change sans cesse\u00a0: c’est le rôle du joint placé à chaque bout."
     },
     "cross": {
-      "title": "Fourches et croisillon",
-      "text": "Chaque arbre se termine par une fourche. Les deux fourches sont à angle droit, et un [croisillon](cross) les relie. Chacune pivote sur son propre bras du croisillon, et le joint plie tout en tournant."
+      "title": "Deux fourches et un croisillon",
+      "question": "Deux fourches à angle droit, qui ne se touchent jamais. Qu’est-ce qui transmet la rotation de l’une à l’autre\u00a0?",
+      "text": "Le [croisillon](cross). Chaque fourche pivote sur deux de ses bras. Le joint peut plier dans toutes les directions, et il tourne quand même."
+    },
+    "needles": {
+      "title": "Quatre petits roulements",
+      "text": "Les fourches pivotent sans arrêt sur le croisillon. Chaque bras tourne donc dans une [cuvette](bearing-cup) garnie de fins rouleaux, les [aiguilles](needles). La graisse qui les sépare entre par le petit graisseur du [croisillon](cross)."
+    },
+    "slip": {
+      "title": "Un arbre qui change de longueur",
+      "question": "Les ressorts de la voiture fléchissent, et le pont avance et recule. Quelle pièce permet à l’arbre de s’allonger\u00a0?",
+      "text": "Celle qui porte des [cannelures](tube-shaft). Ses dents coulissent dans les rainures de la [fourche coulissante](slip-yoke), sur 78\u00a0mm au plus, et la font tourner quand même. Le [capuchon](dust-cap) ferme le bout."
     },
     "uneven": {
       "title": "Un défaut caché",
-      "question": "Le premier arbre tourne à vitesse constante. L’arbre penché fait-il de même\u00a0?",
-      "text": "Non. Il accélère et ralentit deux fois par tour. Avec un angle de 30° et 1\u00a0000 tr/min constants d’un côté, l’autre varie de 866 à 1\u00a0155 tr/min."
+      "question": "La première fourche tourne à 1\u00a0000\u00a0tr/min constants. L’arbre penché fait-il de même\u00a0?",
+      "text": "Non. Dans le quart de tour que vous venez de voir, il est passé de 866 à 1\u00a0155\u00a0tr/min. Dans le suivant, il ralentit de nouveau. Plus l’angle est grand, plus la variation est grande."
     },
     "second-joint": {
       "title": "Le second joint corrige",
-      "question": "Comment les roues reçoivent-elles quand même une rotation régulière\u00a0?",
-      "text": "Grâce à un second joint, au même angle, et aux deux fourches de l’arbre penché placées dans le même plan. Il ralentit exactement ce que le premier accélère, et le [dernier arbre](output-shaft) tourne régulièrement."
+      "question": "La fourche qui entraîne le premier joint finit debout. Comment se tient celle qui entraîne le second\u00a0?",
+      "text": "À plat. La [première](input-yoke) accélère l’arbre pendant que l’[autre](tube-yoke) ralentit d’autant la sortie. Il faut pour cela des angles égaux, et les deux fourches de l’arbre dans un même plan\u00a0: décalées d’un quart de tour, la sortie atteindrait 1\u00a0333\u00a0tr/min."
+    },
+    "other-cardan": {
+      "title": "L’autre «\u00a0cardan\u00a0»",
+      "text": "En français, «\u00a0cardan\u00a0» désigne le joint que vous venez de voir, mais aussi ceci\u00a0: l’[arbre](wheel-shaft) qui entraîne une roue avant. Il n’a pas de croisillon. Une roue qui braque jusqu’à 30° demande une vitesse constante\u00a0: ses joints sont [homocinétiques](outer-race)."
+    },
+    "balls": {
+      "title": "Six billes à la place du croisillon",
+      "question": "La moitié extérieure est devenue transparente. Qu’est-ce qui l’entraîne\u00a0?",
+      "text": "Les six [billes](ball). Chacune est prise dans deux gorges\u00a0: une dans la [noix](inner-race), une dans la moitié extérieure. Ce sont les seuls points par où une moitié entraîne l’autre."
+    },
+    "halfway": {
+      "title": "Toujours à mi-chemin",
+      "text": "La [cage](cage) garde les [billes](ball) dans le plan qui coupe en deux l’angle entre les arbres. Chacune y est aussi loin d’un arbre que de l’autre, et les deux tournent à la même vitesse. Le croisillon, lui, bascule d’avant en arrière."
     }
   },
   "parts": {
-    "input-shaft": {
-      "name": "Arbre d’entrée",
-      "role": "Il arrive de la boîte de vitesses et tourne à vitesse constante. Sa fourche entraîne le premier croisillon.",
-      "simplification": "Dans une voiture, une liaison coulissante laisse aussi l’ensemble changer de longueur. Elle n’est pas dessinée."
+    "input-yoke": {
+      "name": "Fourche d’entrée",
+      "role": "Elle tourne avec l’arbre qui vient de la boîte de vitesses, à vitesse constante, et entraîne le premier croisillon. Ses oreilles demi-rondes laissent sortir l’arbre de transmission une fois les brides retirées.",
+      "simplification": "L’arbre de la boîte, qui remplit son trou cannelé, n’est pas dessiné, son écrou non plus."
     },
-    "propeller-shaft": {
-      "name": "Arbre de transmission",
-      "role": "C’est un tube, bien plus résistant qu’un arbre plein de même masse. Ses deux fourches sont dans le même plan. Décalées d’un quart de tour, elles empêcheraient le second joint de corriger le premier.",
-      "simplification": "Il est bien plus court ici que dans une voiture, et incliné bien davantage, pour que le mouvement se voie."
+    "slip-yoke": {
+      "name": "Fourche coulissante",
+      "role": "Une fourche d’un côté, un manchon cannelé de l’autre. Le reste de l’arbre y coulisse, et la longueur suit le pont.",
+      "simplification": "Les marques de la pièce forgée ne sont pas dessinées. La place du bouchon au fond du manchon vient du catalogue, sa forme est estimée."
     },
-    "output-shaft": {
-      "name": "Arbre de sortie",
-      "role": "Il entraîne le pont arrière. Comme les deux joints ont le même angle, il retrouve à chaque instant la vitesse de l’arbre d’entrée.",
-      "simplification": "La bride qui le fixe au pont n’est pas dessinée."
+    "dust-cap": {
+      "name": "Capuchon du joint coulissant",
+      "role": "Il tient le joint d’étanchéité au bout du manchon. Son graisseur reçoit la graisse des cannelures.",
+      "simplification": "Il est ici d’une seule pièce. Sa taille est estimée d’après la photo."
+    },
+    "tube-shaft": {
+      "name": "Arbre cannelé",
+      "role": "Il coulisse dans la fourche et tourne avec elle. Son autre bout est soudé au tube.",
+      "simplification": "La couleur bleue est celle de la photo du fabricant. La forme des dents est simplifiée, pas leur nombre ni leur diamètre."
+    },
+    "tube": {
+      "name": "Tube",
+      "role": "Il porte la rotation d’un joint à l’autre. Un arbre creux est bien plus résistant qu’un arbre plein de même masse.",
+      "simplification": "Il est coupé à la longueur que demande chaque véhicule. Il est très court ici, pour montrer les deux joints à la fois. Le contour des soudures est estimé."
+    },
+    "tube-yoke": {
+      "name": "Fourche soudée au tube",
+      "role": "Elle entraîne le second croisillon. Elle est dans le même plan que la fourche coulissante\u00a0: c’est ce qui permet au second joint de supprimer la variation du premier.",
+      "simplification": "Les marques de la pièce forgée ne sont pas dessinées, son intérieur est estimé."
+    },
+    "output-yoke": {
+      "name": "Fourche de sortie",
+      "role": "Elle entraîne le pont. Les deux joints ont le même angle, elle est donc à chaque instant à la vitesse de la fourche d’entrée.",
+      "simplification": "L’arbre du pont, qui remplit son trou cannelé, n’est pas dessiné, son écrou non plus."
     },
     "cross": {
       "name": "Croisillon",
-      "role": "Il relie les deux fourches, placées à angle droit. Chacune pivote sur un de ses axes, ce qui laisse passer la rotation malgré l’angle.",
-      "simplification": "Ses proportions sont estimées."
+      "role": "Il relie deux fourches placées à angle droit, et chacune pivote sur deux de ses bras. C’est aussi la réserve de graisse de ses quatre roulements.",
+      "simplification": "La forme de son centre et son graisseur sont lus sur des photos. Seuls les trous des bras sont dessinés, pas les conduits intérieurs."
     },
     "bearing-cup": {
-      "name": "Cuvettes de roulement",
-      "role": "Un roulement à chacun des quatre bouts du croisillon laisse les fourches pivoter.",
-      "simplification": "Ce qui les retient dans les fourches n’est pas dessiné, leurs dimensions sont estimées. Leur couleur sert à les repérer."
+      "name": "Cuvette de roulement",
+      "role": "Elle est tenue dans l’oreille d’une fourche, et tourne autour d’un bras du croisillon sur une rangée d’aiguilles. Son joint garde la graisse et arrête la saleté.",
+      "simplification": "L’épaisseur de sa paroi et le contour du joint sont estimés."
+    },
+    "needles": {
+      "name": "Aiguilles",
+      "role": "De fins rouleaux côte à côte entre la cuvette et le bras du croisillon. La graisse remplit l’espace qui les sépare.",
+      "simplification": "Leur nombre, 29 par cuvette, et leur diamètre sont estimés d’après une photo. Elles suivent le mouvement ensemble, sans que chacune roule sur elle-même."
+    },
+    "snap-ring": {
+      "name": "Circlip",
+      "role": "Il se détend dans une gorge de l’oreille de la fourche, et empêche la cuvette de sortir.",
+      "simplification": "Le pli de ses deux bouts est simplifié."
+    },
+    "strap": {
+      "name": "Bride et ses vis",
+      "role": "Elle tient une cuvette contre la fourche. Retirez-la, et le bout de l’arbre se détache.",
+      "simplification": "La distance entre les vis est publiée, l’épaisseur de la bride est estimée."
+    },
+    "wheel-shaft": {
+      "name": "Arbre",
+      "role": "Il porte la rotation du différentiel à la roue, et suit la suspension et la direction.",
+      "simplification": "Il est plus court que dans une voiture. Les cannelures de son bout gauche reçoivent un second joint, qui n’est pas dessiné."
+    },
+    "inner-race": {
+      "name": "Noix",
+      "role": "Elle tourne avec l’arbre et pousse les billes. Ses six gorges sont des arcs dont le centre est un peu au-delà de celui du joint.",
+      "simplification": "Ses proportions sont lues sur le dessin du brevet."
+    },
+    "cage": {
+      "name": "Cage",
+      "role": "Elle tient les six billes dans un même plan, qui coupe toujours en deux l’angle entre les deux arbres.",
+      "simplification": "Sa couleur la fait ressortir\u00a0: une vraie cage est en acier. Ses proportions sont lues sur le dessin du brevet."
+    },
+    "ball": {
+      "name": "Billes",
+      "role": "Les seuls points par où la moitié intérieure entraîne la moitié extérieure. Elles vont et viennent dans leurs gorges à chaque tour.",
+      "simplification": "Elles suivent exactement leurs gorges, mais ne roulent pas sur elles-mêmes."
+    },
+    "outer-race": {
+      "name": "Bol",
+      "role": "Il entraîne la roue. Ses six gorges sont aussi des arcs, dont le centre est un peu avant celui du joint\u00a0: avec celles de la noix, elles ne laissent à chaque bille qu’une seule place.",
+      "simplification": "Le soufflet en caoutchouc qui le ferme n’est pas dessiné. Le bout qui entre dans le moyeu de la roue est estimé."
     }
   },
   "facts": {
@@ -62,11 +147,49 @@
     "inputSpeed": "Vitesse de l’arbre d’entrée",
     "lowestSpeed": "Vitesse la plus basse de l’arbre de transmission",
     "highestSpeed": "Vitesse la plus haute de l’arbre de transmission",
-    "jointSpacing": "Distance entre les deux joints",
+    "misassembledSpeed": "Vitesse la plus haute de la sortie si les deux fourches de l’arbre étaient décalées d’un quart de tour",
+    "allowedBend": "Angle que le fabricant donne pour cette fourche",
     "crossSpan": "Distance entre les bouts de deux cuvettes opposées",
-    "tubeDiameter": "Diamètre du tube"
+    "cupDiameter": "Diamètre d’une cuvette",
+    "crossMass": "Masse du croisillon avec ses roulements, tel qu’il est vendu",
+    "pinDiameter": "Diamètre d’un bras du croisillon",
+    "needleDiameter": "Diamètre d’une aiguille",
+    "yokeWidth": "Largeur de la fourche, oreilles comprises",
+    "plugDistance": "Du centre du joint au bouchon du manchon",
+    "slipYokeLength": "Du centre du joint au bout des cannelures",
+    "splineDiameter": "Diamètre sur les cannelures",
+    "splines": "Cannelures",
+    "splineLength": "Longueur des cannelures",
+    "slipTravel": "Coulissement total",
+    "slip": "De combien il est sorti ici",
+    "tubeShaftNeck": "Du bout des cannelures à l’évasement",
+    "tubeShaftLength": "Du bout des cannelures à la soudure",
+    "tubeShaftMass": "Masse de l’arbre cannelé",
+    "tubeDiameter": "Diamètre du tube",
+    "tubeWall": "Épaisseur du tube",
+    "tubeLength": "Longueur du tube",
+    "tubeYokeLength": "Du centre du joint à la soudure",
+    "tubeYokeMass": "Masse de la fourche",
+    "endYokeLength": "Du centre du joint au bout du moyeu",
+    "endYokeBore": "Longueur du trou",
+    "endYokeHub": "Diamètre du moyeu",
+    "endYokeSplineDiameter": "Diamètre sur les cannelures du trou",
+    "endYokeSplines": "Cannelures du trou",
+    "endYokeMass": "Masse de la fourche",
+    "strapBoltSpacing": "Distance entre les deux vis d’une bride",
+    "ballSpacing": "Angle entre deux billes",
+    "trackOffsetRatio": "Décalage du centre d’une gorge, comparé à son rayon",
+    "trackRadius": "Rayon des gorges, jusqu’au centre des billes",
+    "ballDiameter": "Diamètre d’une bille",
+    "ballJointDiameter": "Diamètre du bol",
+    "wheelShaftDiameter": "Diamètre de l’arbre sur ses cannelures"
   },
   "proofs": {
-    "noDimension": "Le manuel décrit le principe, sans dimension. Choisie pour que les pièces s’assemblent et tournent sans se toucher."
+    "quarterTurn": "Au plus vite, un joint divise la vitesse par le cosinus de son angle. Si le second le faisait au même moment que le premier, la sortie atteindrait 1\u00a0000 / (cos 30°)², soit 1\u00a0333\u00a0tr/min.",
+    "photo": "Le fabricant ne la publie pas. Lue sur sa photo du joint 5-153X, par rapport au diamètre publié de la cuvette.",
+    "halfway": "Le coulissement dépend de la position du pont. À la moitié de la course que permet le catalogue.",
+    "cutToLength": "Le tube est coupé pour chaque véhicule. Choisie courte, pour que les deux joints se voient de près.",
+    "sixBalls": "Six billes, réparties sur un tour\u00a0: 360 / 6.",
+    "patentDrawing": "Le brevet dessine ce type de joint sans donner sa taille. Proportions lues sur sa figure 23, pour un bol d’environ 90\u00a0mm."
   }
 }
