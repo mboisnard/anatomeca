@@ -144,12 +144,12 @@
     "head-gasket": {
       "name": "Joint de culasse",
       "role": "Serré entre le bloc et la culasse, il retient la pression de la combustion. Ses trous laissent passer l’eau et l’huile d’une pièce à l’autre.",
-      "simplification": "La position des passages d’eau est estimée."
+      "simplification": "Les trous d’eau sont lus sur une photo de la culasse nue. Les trous d’huile, plus petits, ne sont pas dessinés."
     },
     "cylinder-head": {
       "name": "Culasse",
       "role": "Elle ferme le haut des cylindres et forme la chambre de combustion. Elle porte les soupapes, les bougies et l’arbre à cames.",
-      "simplification": "L’extérieur est lu sur des photos. Les conduits d’air et d’eau sont simplifiés."
+      "simplification": "L’extérieur, sa profondeur et le contour des chambres sont lus sur des photos. Les passages d’air et d’eau sont simplifiés."
     },
     "camshaft": {
       "name": "Arbre à cames",
@@ -189,7 +189,7 @@
     "exhaust-manifold": {
       "name": "Collecteur d’échappement",
       "role": "Il rassemble les gaz brûlés des quatre cylindres et les mène au tuyau d’échappement. Des parois lisses et des coudes doux aident les pistons à chasser les gaz.",
-      "simplification": "Son contour est mesuré sur deux photos de la fiche FIA, ses ouvertures et le diamètre de ses deux sorties sont publiés. La façon dont les quatre passages se rejoignent à l’intérieur n’est pas visible : une chambre commune au-dessus des deux sorties est une estimation. L’écran thermique, la jambe de force et le tuyau d’échappement ne sont pas dessinés."
+      "simplification": "Son contour est mesuré sur deux photos de la fiche FIA, ses ouvertures et le diamètre de ses deux sorties sont publiés. La façon dont les quatre passages se rejoignent à l’intérieur n’est pas visible : une chambre commune au-dessus des deux sorties est une estimation. La forme de ses écrous est estimée. L’écran thermique, la jambe de force et le tuyau d’échappement ne sont pas dessinés."
     },
     "throttle-body": {
       "name": "Boîtier de papillons",

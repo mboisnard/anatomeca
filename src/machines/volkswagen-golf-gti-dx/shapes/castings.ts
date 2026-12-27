@@ -42,7 +42,11 @@ const BLOCK_BOTTOM = deckHeight - facts.blockHeight.value;
 const HALF_LENGTH = 187;
 /** A casting comes out longer than the part: milling its ends leaves them flat, up to their edges. */
 const ROUGH = HALF_LENGTH + 4;
-const HEAD_BOLTS = BAYS.flatMap((x) => [-52, 52].map((z) => ({ x, z })));
+/** As far in front of the cylinders as behind: on photo F, the coolant holes surround each bore evenly too. */
+const HEAD_BOLTS = BAYS.flatMap((x) => [-41, 41].map((z) => ({ x, z })));
+const HEAD_FRONT = 58;
+/** The middle and the half of the depth of the head, for the skins drawn from their centre. */
+const DEPTH = { z: (HEAD_BACK + HEAD_FRONT) / 2, half: (HEAD_FRONT - HEAD_BACK) / 2 };
 const [, SHAFT_Y, SHAFT_Z] = intermediateShaft;
 const CELL = 4;
 /** Read on photos C and D of the FIA form. */
@@ -61,7 +65,7 @@ export function block(): Solid {
   const ribs = BAYS.flatMap((x) => [-1, 1].map((side) => boxSkin([x, 22, side * 93], [3.5, 58, 9], 3)));
   const skin = blend(
     14,
-    boxSkin([0, 206, 0], [ROUGH, 15, 72], 5),
+    boxSkin([0, 206, DEPTH.z], [ROUGH, 15, DEPTH.half], 5),
     ...barrels,
     boxSkin([0, 70, 0], [ROUGH, 22, 74], 8),
     boxSkin([0, 8, 0], [ROUGH, 62, 95], 10),
@@ -148,10 +152,12 @@ function squareEnds(): Solid[] {
 }
 
 function coolantPassages(from: number, to: number): Solid[] {
-  const places = CYLINDERS.map(cylinderPosition)
-    .flatMap((x) => [x - 20, x + 20])
-    .flatMap((x) => [{ x, z: -51 }, { x, z: 51 }]);
-  return places.map(({ x, z }) => hull(...[x - 6, x + 6].map((end) => cylinderY(3, from, to, { x: end, z }))));
+  return CYLINDERS.flatMap((cylinder) => [-1, 1].flatMap((side) => [-1, 1].map((depth) => {
+    const x = cylinderPosition(cylinder);
+    // Each slot follows the bore: it is further from the middle where it is nearer to the axis of the cylinder
+    return hull(...[[14, 48.5], [28, 42.5]].map(([across = 0, z = 0]) => (
+      cylinderY(2.8, from, to, { x: x + side * across, z: depth * z }))));
+  })));
 }
 
 /** An oval chamber, as on the photo of the bare head. */
@@ -161,7 +167,7 @@ function chamber(cylinder: number): Solid {
   return hull(
     cylinderY(21, headFace - 1, depth, { x: inlet }),
     cylinderY(18.5, headFace - 1, depth, { x: exhaust }),
-    cylinderY(10, headFace - 1, depth, { x: (inlet + exhaust) / 2, z: 20 }),
+    ...[-22, 22].map((side) => cylinderY(12, headFace - 1, depth, { x: cylinderPosition(cylinder) + side, z: 18 })),
   );
 }
 
@@ -187,16 +193,16 @@ export function cylinderHead(): Solid {
   const base = camshaftHeight - headFace;
   const ports = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.map((kind) => {
     const { x, y } = portCenter(kind, cylinder);
-    return barSkin([valvePosition(kind, cylinder), headFace + 48, -12], [x, y, -74], 21);
+    return barSkin([valvePosition(kind, cylinder), headFace + 48, -12], [x, y, HEAD_BACK + 7], 21);
   }));
   const skin = blend(
     10,
-    boxSkin([0, headFace + 24, 0], [ROUGH, 26, 72], 5),
+    boxSkin([0, headFace + 24, DEPTH.z], [ROUGH, 26, DEPTH.half], 5),
     boxSkin([0, headFace + 72, 6], [ROUGH, 50, 54], 6),
     boxSkin([0, headFace + base - 12, 0], [ROUGH, 14, 56], 4),
-    boxSkin([0, headFace + 58, -76], [ROUGH, 40, 6], 3),
+    boxSkin([0, headFace + 58, HEAD_BACK + 5], [ROUGH, 40, 6], 3),
     // The columns at the front, between the spark plugs
-    ...[-78, 0, 78].map((x) => barSkin([x, headFace + 40, 58], [x, headFace + 86, 58], 13)),
+    ...[-78, 0, 78].map((x) => barSkin([x, headFace + 40, 50], [x, headFace + 86, 50], 13)),
     ...ports,
   );
   const valves = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.flatMap((kind) => {
@@ -223,6 +229,7 @@ export function cylinderHead(): Solid {
     ...valves,
     cylinderX(facts.camJournalDiameter.value / 2 + 0.4, -300, 190, { y: camshaftHeight }),
     ...HEAD_BOLTS.flatMap((at) => [cylinderY(5.5, 0, 500, at), cylinderY(11, headFace + 50, 500, at)]),
+    ...coolantPassages(headFace - 1, headFace + 14),
   ));
   // Room at the front for the caps of the spark plugs
   const wells = CYLINDERS.map((cylinder) => (
@@ -245,6 +252,7 @@ export function headGasket(): Solid {
 }
 
 function roundedPlate(thickness: number): Solid {
-  const corners = [-1, 1].flatMap((dx) => [-1, 1].map((dz) => cylinderY(6, 0, thickness, { x: dx * 180, z: dz * 65 })));
+  const corners = [-180, 180].flatMap((x) => (
+    [HEAD_BACK + 6, HEAD_FRONT - 6].map((z) => cylinderY(6, 0, thickness, { x, z }))));
   return hull(...corners);
 }

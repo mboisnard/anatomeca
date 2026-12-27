@@ -144,12 +144,12 @@
     "head-gasket": {
       "name": "Head gasket",
       "role": "Clamped between the block and the head, it holds the pressure of the combustion. Its holes let coolant and oil pass from one to the other.",
-      "simplification": "The position of the coolant holes is estimated."
+      "simplification": "The coolant holes are read on a photo of the bare head. The smaller oil holes are not drawn."
     },
     "cylinder-head": {
       "name": "Cylinder head",
       "role": "It closes the top of the cylinders and forms the combustion chamber. It carries the valves, the spark plugs and the camshaft.",
-      "simplification": "The outside is read on photos. The air and coolant passages are simplified."
+      "simplification": "The outside, its depth and the outline of the chambers are read on photos. The air and coolant passages are simplified."
     },
     "camshaft": {
       "name": "Camshaft",
@@ -189,7 +189,7 @@
     "exhaust-manifold": {
       "name": "Exhaust manifold",
       "role": "It collects the burnt gases of the four cylinders and leads them to the exhaust pipe. Smooth walls and gentle bends help the pistons push the gases out.",
-      "simplification": "Its outline is measured on two photos of the FIA form, its ports and the diameter of its two outlets are published. How the four passages meet inside is not visible: one chamber above the two outlets is an estimate. The heat shield, the strut and the exhaust pipe are not drawn."
+      "simplification": "Its outline is measured on two photos of the FIA form, its ports and the diameter of its two outlets are published. How the four passages meet inside is not visible: one chamber above the two outlets is an estimate. The shape of its nuts is estimated. The heat shield, the strut and the exhaust pipe are not drawn."
     },
     "throttle-body": {
       "name": "Throttle body",
