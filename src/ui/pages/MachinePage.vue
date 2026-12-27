@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useTemplateRef } from 'vue';
 import type { Machine } from '../../core/machine.ts';
 import type { MachineTexts } from '../../core/text.ts';
 import SiteFooter from '../components/SiteFooter.vue';
@@ -7,6 +7,7 @@ import SiteHeader from '../components/SiteHeader.vue';
 import FactRow from '../machine/FactRow.vue';
 import MachineControls from '../machine/MachineControls.vue';
 import MachineStage from '../machine/MachineStage.vue';
+import PartCard from '../machine/PartCard.vue';
 import PartList from '../machine/PartList.vue';
 import PhaseList from '../machine/PhaseList.vue';
 import SourceList from '../machine/SourceList.vue';
@@ -24,6 +25,9 @@ usePageHead({ title: () => card.value?.name ?? '', description: () => card.value
 
 const { driveAngle, running, speed } = useDrive(machine.drive.cycle);
 const { selected, select } = useSelectedPart(() => machine);
+const selectedTexts = computed(() => (selected.value ? texts.parts[selected.value] : undefined));
+const stage = useTemplateRef('stage');
+const list = useTemplateRef('list');
 const explosion = ref(0);
 const seeThrough = ref(false);
 const display = computed(() => ({
@@ -42,8 +46,14 @@ function start(): void {
 <template>
   <SiteHeader />
   <main>
-    <div class="stage">
+    <div ref="stage" class="stage">
       <MachineStage :machine="machine" :display="display" @ready="start" @select="select" />
+      <PartCard
+        v-if="selected && selectedTexts"
+        :part="selectedTexts"
+        @close="select(null)"
+        @more="list?.scrollTo(selected)"
+      />
       <MachineControls
         v-model:running="running"
         v-model:speed="speed"
@@ -80,7 +90,14 @@ function start(): void {
 
       <h2>{{ site.parts }}</h2>
       <p class="note">{{ site.partsHint }}</p>
-      <PartList :machine="machine" :texts="texts" :selected="selected" @select="select" />
+      <PartList
+        ref="list"
+        :machine="machine"
+        :texts="texts"
+        :selected="selected"
+        @select="select"
+        @show="stage?.scrollIntoView()"
+      />
 
       <h2>{{ site.limits }}</h2>
       <ul>
@@ -139,15 +156,21 @@ ul {
   font-size: var(--text-small);
 }
 
+@media (width >= 60rem) {
+  .part-card {
+    display: none;
+  }
+}
+
 @media (width < 60rem) {
   main {
-    --stage-height: 58svh;
-
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* The first line of the text shows below, so that the visitor knows there is more */
   .stage {
-    height: var(--stage-height);
+    position: static;
+    height: calc(100svh - var(--header-height) - var(--space-xl));
     border-bottom: 1px solid var(--line);
     background: var(--paper);
   }

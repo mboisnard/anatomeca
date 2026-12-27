@@ -33,7 +33,7 @@ export interface MachineTexts {
   proofs: Texts;
 }
 
-interface PartTexts {
+export interface PartTexts {
   name: string;
   role: string;
   /** What happens when it fails or is missing. */
