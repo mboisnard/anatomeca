@@ -4,8 +4,9 @@ import createKernel, { type CrossSection, type Manifold, type Vec2 } from 'manif
 const kernel = await createKernel();
 kernel.setup();
 
-/** Fine enough to look round up close, coarse enough to stay light. */
-const ROUND = { minAngle: 6, minEdgeLength: 0.9 };
+/** How far the flat sides of a circle may stay from the true one, in millimetres: it still looks round up close. */
+const ROUNDNESS = 0.05;
+const SIDES = { least: 8, most: 60 };
 /** A twisted solid is made of slices that turn by this much at most, in degrees. */
 const TWIST_STEP = 9;
 
@@ -23,6 +24,12 @@ export interface Axis {
 
 const { Manifold: Kernel, CrossSection: Section } = kernel;
 
+/** As round for a thin screw as for a wide wheel. A multiple of four, so that a circle reaches its full width. */
+export function sidesOf(radius: number): number {
+  const needed = radius > ROUNDNESS ? Math.PI / Math.acos(1 - ROUNDNESS / radius) : SIDES.least;
+  return Math.min(SIDES.most, Math.max(SIDES.least, 4 * Math.ceil(needed / 4)));
+}
+
 export function union(...solids: Solid[]): Solid {
   return Kernel.union(solids);
 }
@@ -39,7 +46,7 @@ export function boxBetween([x0, y0, z0]: Point, [x1, y1, z1]: Point): Solid {
 export function roundedBox([x0, y0, z0]: Point, [x1, y1, z1]: Point, radius: number): Solid {
   const section = Section.square([z1 - z0 - 2 * radius, y1 - y0 - 2 * radius])
     .translate([z0 + radius, y0 + radius])
-    .offset(radius, 'Round', undefined, ROUND);
+    .offset(radius, 'Round', undefined, sidesOf(radius));
   return alongX(section, x0, x1);
 }
 
@@ -48,29 +55,31 @@ export function cylinderX(radius: number, from: number, to: number, { y = 0, z =
 }
 
 export function coneX([start, end]: readonly [number, number], from: number, to: number, axis: Axis = {}): Solid {
-  return Kernel.cylinder(to - from, start, end, ROUND).rotate([0, 90, 0]).translate([from, axis.y ?? 0, axis.z ?? 0]);
+  return Kernel.cylinder(to - from, start, end, sidesOf(Math.max(start, end)))
+    .rotate([0, 90, 0])
+    .translate([from, axis.y ?? 0, axis.z ?? 0]);
 }
 
 export function cylinderY(radius: number, from: number, to: number, { x = 0, z = 0 } = {}): Solid {
-  return Kernel.cylinder(to - from, radius, radius, ROUND).rotate([-90, 0, 0]).translate([x, from, z]);
+  return Kernel.cylinder(to - from, radius, radius, sidesOf(radius)).rotate([-90, 0, 0]).translate([x, from, z]);
 }
 
 export function cylinderZ(radius: number, from: number, to: number, { x = 0, y = 0 } = {}): Solid {
-  return Kernel.cylinder(to - from, radius, radius, ROUND).translate([x, y, from]);
+  return Kernel.cylinder(to - from, radius, radius, sidesOf(radius)).translate([x, y, from]);
 }
 
 export function coneZ([start, end]: readonly [number, number], from: number, to: number): Solid {
-  return Kernel.cylinder(to - from, start, end, ROUND).translate([0, 0, from]);
+  return Kernel.cylinder(to - from, start, end, sidesOf(Math.max(start, end))).translate([0, 0, from]);
 }
 
 /** A part turned on a lathe around the vertical axis, from its half section. */
 export function turnedY(profile: readonly ProfilePoint[]): Solid {
-  return Kernel.revolve(polygon(profile), ROUND).rotate([-90, 0, 0]);
+  return Kernel.revolve(polygon(profile), sidesOf(widest(profile))).rotate([-90, 0, 0]);
 }
 
 /** A part turned on a lathe around the main axis, from its half section. */
 export function turnedX(profile: readonly ProfilePoint[]): Solid {
-  return Kernel.revolve(polygon(profile), ROUND).rotate([0, 90, 0]);
+  return Kernel.revolve(polygon(profile), sidesOf(widest(profile))).rotate([0, 90, 0]);
 }
 
 /**
@@ -102,6 +111,10 @@ export type Skin = (x: number, y: number, z: number) => number;
 /** A casting: soft skin, made of cells of the given size. Machined faces are then cut out of it. */
 export function casting(skin: Skin, [min, max]: readonly [Point, Point], cell: number): Solid {
   return Kernel.levelSet(([x, y, z]) => -skin(x, y, z), { min: [...min], max: [...max] }, cell).simplify(0.4);
+}
+
+function widest(profile: readonly ProfilePoint[]): number {
+  return Math.max(...profile.map(([radius]) => radius));
 }
 
 /** Accepts an outline drawn in either direction. */
