@@ -3,7 +3,6 @@ import { computed } from 'vue';
 import type { Machine } from '../../../core/machine.ts';
 import type { MachineTexts } from '../../../core/text.ts';
 import { useLanguage } from '../../language/use-language.ts';
-import SourceReference from '../SourceReference.vue';
 
 const { machine, texts, id } = defineProps<{ machine: Machine; texts: MachineTexts; id: string }>();
 
@@ -17,17 +16,9 @@ const format = computed(() => new Intl.NumberFormat(language.value, { maximumFra
     <dt>{{ texts.facts[id] }}</dt>
     <dd class="value">
       {{ format.format(fact.value) }}&nbsp;{{ site.units[fact.unit] }}
+      <!-- A published value goes without saying, the others do not -->
       <span v-if="fact.basis === 'estimated'">± {{ format.format(fact.tolerance) }}</span>
-    </dd>
-    <dd class="proof">
-      <details>
-        <summary :class="fact.basis">{{ site.bases[fact.basis] }}</summary>
-        <p v-if="fact.basis === 'estimated'">{{ texts.proofs[fact.reason] }}</p>
-        <template v-else>
-          <p v-if="fact.basis === 'derived'">{{ texts.proofs[fact.method] }}</p>
-          <p v-for="(citation, i) in fact.citations" :key="i"><SourceReference :citation="citation" /></p>
-        </template>
-      </details>
+      <span v-if="fact.basis !== 'published'" :class="fact.basis">{{ site.bases[fact.basis] }}</span>
     </dd>
   </div>
 </template>
@@ -57,22 +48,8 @@ dd {
   font-weight: 400;
 }
 
-.proof {
-  grid-column: 1 / -1;
-  color: var(--ink-soft);
-}
-
-summary {
-  width: fit-content;
-  cursor: pointer;
-}
-
 .estimated {
   text-decoration: underline dashed;
   text-underline-offset: 0.25em;
-}
-
-p {
-  margin-block: var(--space-2xs);
 }
 </style>

@@ -25,7 +25,7 @@ function describe({ publisher, year, language, access }: Source): string {
 
 <template>
   <ul class="source-list">
-    <li v-for="{ id, source } in cited" :id="id" :key="id">
+    <li v-for="{ id, source } in cited" :key="id">
       <a v-if="source.url" :href="source.url" :hreflang="source.language">{{ source.title }}</a>
       <strong v-else>{{ source.title }}</strong>
       <span>{{ describe(source) }}</span>
@@ -42,15 +42,9 @@ function describe({ publisher, year, language, access }: Source): string {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--text-small);
 }
 
 li {
   display: grid;
-  scroll-margin-block: var(--stage-height, 0) var(--space-m);
-}
-
-span {
-  color: var(--ink-soft);
 }
 </style>

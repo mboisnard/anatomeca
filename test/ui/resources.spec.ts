@@ -69,7 +69,7 @@ test('the page asks for no image while the machine is off screen', async ({ page
   await openMachine(page);
   expect(await isAskingForImages(page)).toBe(true);
 
-  await page.getByRole('heading', { name: 'The documents' }).scrollIntoViewIfNeeded();
+  await page.getByRole('heading', { name: 'About this model' }).scrollIntoViewIfNeeded();
 
   await expect(page.locator('canvas')).not.toBeInViewport();
   await expect.poll(() => isAskingForImages(page), { timeout: 20_000 }).toBe(false);

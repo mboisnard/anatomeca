@@ -3,7 +3,8 @@ import { computed, onMounted, useTemplateRef } from 'vue';
 import type { Story } from '../../../core/story.ts';
 import type { MachineTexts } from '../../../core/text.ts';
 import { useLanguage } from '../../language/use-language.ts';
-import SourceReference from '../SourceReference.vue';
+import DocumentList from '../DocumentList.vue';
+import FoldedSection from '../FoldedSection.vue';
 import SpeedSlider from '../SpeedSlider.vue';
 import StoryText from './StoryText.vue';
 
@@ -51,10 +52,9 @@ function goOn(): void {
       <p v-if="asks" class="question">{{ text.question }}</p>
       <template v-else>
         <StoryText v-model:pointed="pointed" :text="text.text" />
-        <details>
-          <summary>{{ site.source }}</summary>
-          <p v-for="(citation, i) in step.citations" :key="i"><SourceReference :citation="citation" /></p>
-        </details>
+        <FoldedSection :title="site.source">
+          <DocumentList :claims="step.citations.map((citation) => ({ citation }))" />
+        </FoldedSection>
       </template>
     </div>
     <footer>
@@ -110,16 +110,6 @@ p {
 
 .question {
   font-weight: 600;
-}
-
-details {
-  margin-top: var(--space-xs);
-  color: var(--ink-soft);
-  font-size: var(--text-small);
-}
-
-summary {
-  cursor: pointer;
 }
 
 footer {
