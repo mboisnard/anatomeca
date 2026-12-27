@@ -1,6 +1,6 @@
 # Real machines for the 3D site: source report (every machine after the Volkswagen engine)
 
-Checked on 26 December 2026; section 2.14 on 27 December 2026. "Opened" means the document itself was opened and the figure read in it.
+Checked on 26 December 2026; section 2.14 on 27 December 2026, section 2.6 on 28 December 2026. "Opened" means the document itself was opened and the figure read in it.
 
 ## 0. How to read this report
 
@@ -31,7 +31,7 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026. "Opened" means th
 | Electric powertrain | Nissan LEAF 2011-2012 | A, free, US national laboratory | magnet geometry, air gap |
 | Lawn mower engine | Honda GCV160 | A, free, manufacturer | rod length, pulley teeth |
 | Automatic gearbox | GM THM400 / 3L80 | A for ratios; tooth counts rest on one C source that the A ratios corroborate | official per-gear application chart |
-| Ferrari engine | 308 Quattrovalvole, V8 | A, free FIA form, includes rod length | valve angle, belt pulley teeth |
+| Ferrari engine | 308 Quattrovalvole, V8 | A, free FIA form, includes rod length | exhaust timing to confirm, belt pulley teeth, distance between bores |
 | Motorcycle engine | Harley-Davidson WLA 45 | A, free, public domain | rod length, gearbox teeth |
 | Twingo engine | Renault D7F | C only for bore and stroke | nearly everything: do not start yet |
 | Aircraft piston engine | Continental R975-C4 radial | A, free, public domain | master rod length, knuckle pin radius |
@@ -253,13 +253,26 @@ Source F = FIA/FISA homologation form B-241, valid 1 April 1983: https://histori
 | Camshaft drive | toothed belts, direct tappets | F p. 4 | C1 |
 | Crankshaft plane | flat, throws at 180° | see below | DER |
 | Gears | 40/13, 36/17, 32/21, 28/25, 24/29; reverse 38/13; final 65/17; transfer 1.111 | F pp. 6-7 | C1 (first of two gear sets on the form) |
-| Pulley teeth, valve angle | | | NF |
+| Pulley teeth, distance between bores, journal of the rods, height of the piston above its pin | | | NF |
+| Valve angle | **33°30′** in the manual, 46° on the form | U p. 65; F p. 10 | C1, the two disagree |
+| Drive of the camshafts | two belts, each driven by a gear that the crankshaft turns | U p. 65 | C1 |
+| Cylinders on each journal, from the belts | 1-8, 2-7, 3-6, 4-5 | U p. 71, fig. 63 | C1 |
 
-**Crank derivation.** The firing order strictly alternates right and left banks, and each bank fires 1-3-4-2 at equal 180° intervals, exactly like an in-line four. That needs throws at 180°. No opened A document states it in words, so say "calculated from the firing order".
+**American manual.** Source U = Ferrari, *308 quattrovalvole, owner's manual, U.S. version, 1983 models*, English and Italian (A, cite only), opened on 28 December 2026. Same bore, stroke, bank angle, firing order (p. 14 and 71) and inlet timing (p. 13 and 66). Its exhaust opens 50° before BDC and closes 14° after TDC, its compression ratio is 8.6 and its power 169 kW: do not mix the two versions. The timing is set with a clearance of 0.5 mm; a cold engine runs with 0.20 to 0.25 mm at the inlet and 0.35 to 0.40 mm at the exhaust (p. 14).
+
+**European timing to confirm.** Source M could not be opened again on 28 December 2026: the copies found refuse automated reading. `facts.ts` therefore gives the timing as estimated. The exhaust has a tolerance of 4°, which covers the American version. Whoever holds the manual can turn the four angles into published values, from its pages 10 to 12.
+
+**Valve angle.** The section of p. 64 shows about 33° between the two stems, as the text of the manual. The 46° of the form may measure something else.
+
+**Trap.** The left bank is numbered from the other end: cylinder 1 faces cylinder 8, not 5. The motion does not show the mistake, since the crankshaft is flat.
+
+**Crank derivation.** The firing order strictly alternates right and left banks, and each bank fires 1-3-4-2 at equal 180° intervals, exactly like an in-line four. That needs throws at 180°. Fig. 63 of source U draws it that way. No opened A document states it in words, so say "calculated from the firing order".
 
 The earlier two-valve 308 GTB (FIA form 648) has a dry sump. The Quattrovalvole form says wet sump with one pump. Do not mix the two.
 
-**Moving parts and links.** Eight slider-cranks, two rods per crankpin; toothed belts; cams on bucket tappets; gears; clutch.
+**Moving parts and links.** Eight slider-cranks, two rods per crankpin; two gears from the crankshaft, each with its toothed belt; cams on bucket tappets; gears; clutch.
+
+**To draw it.** The section of one bank and the layout of the belts are in source U, p. 64 and 65; the engine is photographed on F p. 11 and 12. The rod of `src/modelling` weighs the 460 g declared when it is about 19 mm wide, with a journal of 43.5 mm, both assumed.
 
 **Classic mistake.** Using an American cross-plane crankshaft (throws at 90°) and its sound for a Ferrari V8.
 
