@@ -4,12 +4,11 @@ import { citationsOf } from '../../core/citations.ts';
 import type { Machine } from '../../core/machine.ts';
 import type { Source } from '../../core/source.ts';
 import { sources } from '../../sources.ts';
-import { LANGUAGE_NAMES, messages, RELIABILITIES } from '../messages.ts';
 import { useLanguage } from '../use-language.ts';
 
 const { machine } = defineProps<{ machine: Machine }>();
 
-const { t } = useLanguage();
+const { texts } = useLanguage();
 const registry: Readonly<Record<string, Source>> = sources;
 const cited = computed(() => [...new Set(citationsOf(machine).map(({ source }) => source))]
   .flatMap((id) => {
@@ -18,7 +17,7 @@ const cited = computed(() => [...new Set(citationsOf(machine).map(({ source }) =
   }));
 
 function describe({ publisher, year, language, access }: Source): string {
-  return [publisher, year, t(LANGUAGE_NAMES[language]), access === 'paid' ? t(messages.paid) : null]
+  return [publisher, year, texts.value.documentLanguages[language], access === 'paid' ? texts.value.paid : null]
     .filter((detail) => detail !== null)
     .join(', ');
 }
@@ -30,8 +29,8 @@ function describe({ publisher, year, language, access }: Source): string {
       <a v-if="source.url" :href="source.url" :hreflang="source.language">{{ source.title }}</a>
       <strong v-else>{{ source.title }}</strong>
       <span>{{ describe(source) }}</span>
-      <span>{{ t(RELIABILITIES[source.reliability]) }}</span>
-      <span v-if="source.note">{{ t(source.note) }}</span>
+      <span>{{ texts.reliabilities[source.reliability] }}</span>
+      <span v-if="texts.sourceNotes[id]">{{ texts.sourceNotes[id] }}</span>
     </li>
   </ul>
 </template>

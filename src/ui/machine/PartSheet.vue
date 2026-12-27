@@ -2,45 +2,51 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import type { Machine } from '../../core/machine.ts';
-import { messages } from '../messages.ts';
+import type { MachineTexts } from '../../core/text.ts';
 import { errorReportUrl, pageUrl } from '../site.ts';
 import { useLanguage } from '../use-language.ts';
 import FactRow from './FactRow.vue';
 import SourceReference from './SourceReference.vue';
 
-const { machine, id } = defineProps<{ machine: Machine; id: string }>();
+const { machine, texts, id } = defineProps<{ machine: Machine; texts: MachineTexts; id: string }>();
 
-const { language, t } = useLanguage();
+const { language, texts: site } = useLanguage();
 const route = useRoute();
 const part = computed(() => machine.parts[id]);
-const facts = computed(() => part.value?.facts.flatMap((factId) => machine.facts[factId] ?? []) ?? []);
+const text = computed(() => texts.parts[id]);
 const reportUrl = computed(() => errorReportUrl({
   address: `${pageUrl(route.path, language.value)}#${id}`,
-  subject: `${machine.name.en}, ${part.value?.name.en ?? id}`,
+  subject: `${machine.id}, ${id}`,
 }));
 </script>
 
 <template>
-  <div v-if="part" class="part-sheet">
-    <p>{{ t(part.role.text) }}</p>
-    <template v-if="part.failure">
-      <h4>{{ t(messages.failure) }}</h4>
-      <p>{{ t(part.failure.text) }}</p>
+  <div v-if="part && text" class="part-sheet">
+    <p>{{ text.role }}</p>
+    <template v-if="text.failure">
+      <h4>{{ site.failure }}</h4>
+      <p>{{ text.failure }}</p>
     </template>
-    <dl v-if="facts.length">
-      <FactRow v-for="fact in facts" :key="fact.label.en" :fact="fact" />
+    <dl v-if="part.facts.length">
+      <FactRow
+        v-for="fact in part.facts"
+        :id="fact"
+        :key="fact"
+        :machine="machine"
+        :texts="texts"
+      />
     </dl>
-    <h4>{{ t(messages.goFurther) }}</h4>
+    <h4>{{ site.goFurther }}</h4>
     <p><SourceReference :citation="part.furtherReading" /></p>
-    <h4>{{ t(messages.simplification) }}</h4>
-    <p>{{ t(part.simplification) }}</p>
-    <h4>{{ t(messages.source) }}</h4>
+    <h4>{{ site.simplification }}</h4>
+    <p>{{ text.simplification }}</p>
+    <h4>{{ site.source }}</h4>
     <ul>
-      <li v-for="(citation, i) in [...part.role.citations, ...part.failure?.citations ?? []]" :key="i">
+      <li v-for="(citation, i) in [...part.roleCitations, ...part.failureCitations ?? []]" :key="i">
         <SourceReference :citation="citation" />
       </li>
     </ul>
-    <p class="report"><a :href="reportUrl">{{ t(messages.reportError) }}</a></p>
+    <p class="report"><a :href="reportUrl">{{ site.reportError }}</a></p>
   </div>
 </template>
 

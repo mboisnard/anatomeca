@@ -1,0 +1,57 @@
+{
+  "tagline": "L’anatomie des machines",
+  "intro": "De vraies machines à démonter et à faire tourner en 3D. Chaque valeur indique d’où elle vient.",
+  "openMachine": "Ouvrir en 3D",
+  "sourceCode": "Code source",
+  "independent": "Projet indépendant, sans lien avec les constructeurs cités.",
+  "language": "Langue",
+  "view": "Vue 3D. Flèches pour tourner, plus et moins pour zoomer.",
+  "loading": "Chargement de la vue 3D…",
+  "noView": "La vue 3D ne peut pas s’afficher ici. Toutes les pièces restent expliquées sur cette page.",
+  "now": "En ce moment",
+  "run": "Faire tourner",
+  "stop": "Arrêter",
+  "explosion": "Éclater",
+  "seeThrough": "Voir à travers",
+  "howItWorks": "Comment ça marche",
+  "parts": "Les pièces",
+  "partsHint": "Touchez une pièce de la vue 3D, ou choisissez-la ici.",
+  "failure": "Quand elle lâche",
+  "reportError": "Signaler une erreur sur cette pièce",
+  "goFurther": "Pour aller plus loin",
+  "simplification": "Ce que le dessin simplifie",
+  "limits": "Ce que le modèle ne montre pas",
+  "sources": "Les documents",
+  "sourcesHint": "Tous les documents cités sur cette page.",
+  "source": "Source",
+  "paid": "payant",
+  "bases": {
+    "published": "Publié",
+    "derived": "Calculé",
+    "estimated": "Estimé"
+  },
+  "units": {
+    "mm": "mm",
+    "g": "g",
+    "cm³": "cm³",
+    "°": "°",
+    "kW": "kW",
+    "Nm": "Nm",
+    "rpm": "tr/min",
+    "teeth": "dents",
+    "ratio": "pour 1"
+  },
+  "reliabilities": {
+    "A": "Constructeur, norme ou manuel officiel",
+    "B": "Éditeur technique, université ou musée",
+    "C": "Site de passionnés"
+  },
+  "documentLanguages": {
+    "fr": "en français",
+    "en": "en anglais",
+    "de": "en allemand"
+  },
+  "sourceNotes": {
+    "vw-golf-manual": "Lu dans une reproduction non officielle, donc sans lien. À confirmer sur un exemplaire d’origine."
+  }
+}

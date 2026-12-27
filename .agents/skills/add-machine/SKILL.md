@@ -16,8 +16,8 @@ request.
 3. **Split the work** in one issue and one pull request each, with the skill `/implement-issue`:
    1. `facts.ts` and the sources, following `add-source`
    2. `motion.ts` and its tests, following `model-a-part`
-   3. `layout.ts`, `shapes/`, `parts.ts`, `pose.ts`, `card.ts`, `index.ts`, the line of the catalogue, then
-      `node --run pictures`
+   3. `layout.ts`, `shapes/`, `parts.ts`, `pose.ts`, `card.ts`, `index.ts`, `locales/`, the line of the catalogue,
+      then `node --run pictures`
 4. **Test what its documents allow to prove** in `test/machines/<machine>`: a declared weight, a second table of the same
    motion, a displacement. `test/machines/every-machine.test.ts` already does the rest.
 5. **Start a fresh `fact-checker`** on the whole folder before the page goes live.

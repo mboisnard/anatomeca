@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { Machine } from '../../core/machine.ts';
+import type { MachineTexts } from '../../core/text.ts';
 import SiteFooter from '../components/SiteFooter.vue';
 import SiteHeader from '../components/SiteHeader.vue';
 import FactRow from '../machine/FactRow.vue';
@@ -13,14 +14,14 @@ import SourceReference from '../machine/SourceReference.vue';
 import StateStrip from '../machine/StateStrip.vue';
 import { useDrive } from '../machine/use-drive.ts';
 import { useSelectedPart } from '../machine/use-selected-part.ts';
-import { messages } from '../messages.ts';
 import { useLanguage } from '../use-language.ts';
 import { usePageHead } from '../use-page-head.ts';
 
-const { machine } = defineProps<{ machine: Machine }>();
+const { machine, texts } = defineProps<{ machine: Machine; texts: MachineTexts }>();
 
-const { t } = useLanguage();
-usePageHead({ title: () => t(machine.name), description: () => t(machine.summary) });
+const { texts: site } = useLanguage();
+const card = computed(() => site.value.cards[machine.id]);
+usePageHead({ title: () => card.value?.name ?? '', description: () => card.value?.summary ?? '' });
 
 const { driveAngle, running } = useDrive(machine.drive.cycle);
 const { selected, select } = useSelectedPart(() => machine);
@@ -32,7 +33,6 @@ const display = computed(() => ({
   seeThrough: seeThrough.value,
   selected: selected.value,
 }));
-const highlights = computed(() => machine.highlights.flatMap((id) => machine.facts[id] ?? []));
 
 /** A machine is alive when the page opens, unless the visitor asked their system for less motion. */
 function start(): void {
@@ -44,7 +44,7 @@ function start(): void {
   <SiteHeader />
   <main>
     <div class="stage">
-      <StateStrip :machine="machine" :state="display.state" />
+      <StateStrip :machine="machine" :texts="texts" :state="display.state" />
       <MachineStage :machine="machine" :display="display" @ready="start" @select="select" />
       <MachineControls
         v-model:running="running"
@@ -52,37 +52,44 @@ function start(): void {
         v-model:explosion="explosion"
         v-model:see-through="seeThrough"
         :machine="machine"
+        :label="texts.drive"
       />
     </div>
     <article>
-      <h1>{{ t(machine.name) }}</h1>
+      <h1>{{ card?.name }}</h1>
       <p v-if="machine.period" class="period">{{ machine.period }}</p>
-      <p>{{ t(machine.summary) }}</p>
+      <p>{{ card?.summary }}</p>
       <p v-for="(citation, i) in machine.summaryCitations" :key="i" class="note">
         <SourceReference :citation="citation" />
       </p>
       <dl>
-        <FactRow v-for="fact in highlights" :key="fact.label.en" :fact="fact" />
+        <FactRow
+          v-for="id in machine.highlights"
+          :id="id"
+          :key="id"
+          :machine="machine"
+          :texts="texts"
+        />
       </dl>
 
-      <h2>{{ t(messages.howItWorks) }}</h2>
-      <p>{{ t(machine.principle.text) }}</p>
-      <p v-for="(citation, i) in machine.principle.citations" :key="i" class="note">
+      <h2>{{ site.howItWorks }}</h2>
+      <p>{{ texts.principle }}</p>
+      <p v-for="(citation, i) in machine.principleCitations" :key="i" class="note">
         <SourceReference :citation="citation" />
       </p>
-      <PhaseList v-if="machine.phases" :phases="machine.phases" />
+      <PhaseList v-if="machine.phases && texts.phases" :phases="machine.phases" :texts="texts.phases" />
 
-      <h2>{{ t(messages.parts) }}</h2>
-      <p class="note">{{ t(messages.partsHint) }}</p>
-      <PartList :machine="machine" :selected="selected" @select="select" />
+      <h2>{{ site.parts }}</h2>
+      <p class="note">{{ site.partsHint }}</p>
+      <PartList :machine="machine" :texts="texts" :selected="selected" @select="select" />
 
-      <h2>{{ t(messages.limits) }}</h2>
+      <h2>{{ site.limits }}</h2>
       <ul>
-        <li v-for="limit in machine.limits" :key="limit.en">{{ t(limit) }}</li>
+        <li v-for="limit in texts.limits" :key="limit">{{ limit }}</li>
       </ul>
 
-      <h2>{{ t(messages.sources) }}</h2>
-      <p class="note">{{ t(messages.sourcesHint) }}</p>
+      <h2>{{ site.sources }}</h2>
+      <p class="note">{{ site.sourcesHint }}</p>
       <SourceList :machine="machine" />
     </article>
   </main>

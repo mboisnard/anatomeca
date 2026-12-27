@@ -4,31 +4,30 @@ import { catalogue } from '../../machines/catalogue.ts';
 import { machinePath } from '../addresses.ts';
 import SiteFooter from '../components/SiteFooter.vue';
 import SiteHeader from '../components/SiteHeader.vue';
-import { messages } from '../messages.ts';
 import { useLanguage } from '../use-language.ts';
 import { usePageHead } from '../use-page-head.ts';
 
 const IMAGES = `${import.meta.env.BASE_URL}images/`;
 
-const { language, t } = useLanguage();
-usePageHead({ title: () => t(messages.tagline), description: () => t(messages.intro) });
+const { language, texts } = useLanguage();
+usePageHead({ title: () => texts.value.tagline, description: () => texts.value.intro });
 </script>
 
 <template>
   <div class="page">
     <SiteHeader />
     <main>
-      <h1>{{ t(messages.tagline) }}</h1>
-      <p class="intro">{{ t(messages.intro) }}</p>
+      <h1>{{ texts.tagline }}</h1>
+      <p class="intro">{{ texts.intro }}</p>
       <ul>
         <li v-for="{ card } in catalogue" :key="card.id">
           <RouterLink :to="machinePath(card.id, language)">
             <img :src="`${IMAGES}${card.id}.webp`" alt="" width="1200" height="800">
             <div>
-              <h2>{{ t(card.name) }}</h2>
+              <h2>{{ texts.cards[card.id]?.name }}</h2>
               <p v-if="card.period" class="period">{{ card.period }}</p>
-              <p>{{ t(card.summary) }}</p>
-              <strong>{{ t(messages.openMachine) }}</strong>
+              <p>{{ texts.cards[card.id]?.summary }}</p>
+              <strong>{{ texts.openMachine }}</strong>
             </div>
           </RouterLink>
         </li>

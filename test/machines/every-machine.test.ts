@@ -33,7 +33,7 @@ describe.each(machines)('%s', (id, card, machine) => {
 
     expect(Object.keys(machine.facts)).toEqual(expect.arrayContaining(parts.flatMap(({ facts }) => facts)));
     expect(Object.keys(machine.facts)).toEqual(expect.arrayContaining([...machine.highlights]));
-    expect(Object.keys(machine.groups)).toEqual(expect.arrayContaining(parts.map(({ group }) => group)));
+    expect(machine.groups).toEqual(expect.arrayContaining(parts.map(({ group }) => group)));
   });
 
   test('rests no published value on enthusiast sites alone', () => {

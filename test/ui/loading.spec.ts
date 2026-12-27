@@ -46,3 +46,20 @@ for (const { card: { id } } of catalogue) {
     expect([...requested]).toEqual([id]);
   });
 }
+
+test('a visitor only downloads the texts of their own language', async ({ page }) => {
+  const [{ card: { id } }] = catalogue as [(typeof catalogue)[number]];
+  const languages = new Set<string>();
+  page.on('request', (request) => {
+    const language = /\/(?:site|machine)-texts-(?:.+-)?([a-z]{2})-.{8}\.js$/.exec(request.url())?.[1];
+    if (language) languages.add(language);
+  });
+
+  await page.goto(`.${machinePath(id, 'fr')}`);
+  await expectRunning(page);
+  expect([...languages]).toEqual(['fr']);
+
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  expect([...languages]).toEqual(['fr', 'en']);
+});

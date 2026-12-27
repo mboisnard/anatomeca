@@ -1,0 +1,287 @@
+{
+  "principle": "Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.",
+  "limits": [
+    "The injection, the exhaust, the distributor and the oil pump are not drawn yet.",
+    "The outline of the large outer parts is read on photos. That of many other parts is estimated. A value marked Estimated is not proven for this engine, and says why."
+  ],
+  "drive": "Crankshaft angle",
+  "groups": {
+    "bottom-end": "The bottom end",
+    "head": "The head and the valves",
+    "timing": "The timing drive",
+    "accessories": "The accessories"
+  },
+  "phases": {
+    "label": "The four strokes",
+    "note": "Pistons 1 and 4 rise together, and so do 2 and 3, but they never fire together: while one burns its mixture, the other draws its own in. So a combustion starts every half turn, in the order 1-3-4-2. Cylinder 1 is on the side of the belt. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.",
+    "chambers": [
+      "Cylinder 1",
+      "Cylinder 2",
+      "Cylinder 3",
+      "Cylinder 4"
+    ],
+    "kinds": {
+      "intake": {
+        "name": "Intake",
+        "text": "The piston goes down with the inlet valve open, and draws in the mixture of air and fuel."
+      },
+      "compression": {
+        "name": "Compression",
+        "text": "Both valves are closed. The piston goes back up and compresses the mixture."
+      },
+      "power": {
+        "name": "Power",
+        "text": "The mixture burns, expands and drives the piston down. It is the only stroke that delivers work."
+      },
+      "exhaust": {
+        "name": "Exhaust",
+        "text": "The exhaust valve is open. The piston goes back up and pushes the burnt gases out."
+      }
+    }
+  },
+  "parts": {
+    "block": {
+      "name": "Cylinder block",
+      "role": "The foundation of the engine. It holds the four cylinders, carries the crankshaft, and lets coolant and oil flow through passages cast into it.",
+      "simplification": "The outer shape is read on photos. The internal coolant and oil passages are not drawn."
+    },
+    "crankshaft": {
+      "name": "Crankshaft",
+      "role": "It turns the up-and-down motion of the pistons into rotation. Its counterweights, opposite each rod journal, balance the moving masses.",
+      "simplification": "The shape of the counterweights is estimated and the oil holes are not drawn."
+    },
+    "main-bearing-caps": {
+      "name": "Main bearing caps",
+      "role": "These five pieces bolted under the block hold the crankshaft. They carry the lower half of the bearings, fed with oil.",
+      "simplification": "The bearing shells are not drawn."
+    },
+    "connecting-rod": {
+      "name": "Connecting rod",
+      "role": "It connects the piston to the crankshaft. Its I-shaped section makes it strong and light, as it must take the thrust of the piston and its changes of direction.",
+      "simplification": "The outline of the beam and of the bolts is estimated."
+    },
+    "piston": {
+      "name": "Piston",
+      "role": "It takes the push of the combustion and passes it to the connecting rod. The bowl in its crown is part of the combustion chamber.",
+      "simplification": "The volume of the bowl is that of the FIA form, its shape is estimated."
+    },
+    "piston-rings": {
+      "name": "Piston rings",
+      "role": "The two upper rings hold the pressure of the combustion. The third one scrapes the oil so that it stays out of the chamber.",
+      "failure": "According to Motorservice, the rings carry away about 70% of the heat taken by the piston. Without them it would seize or melt within minutes.",
+      "simplification": "The height of the grooves is estimated."
+    },
+    "piston-pin": {
+      "name": "Piston pin",
+      "role": "The hinge between the piston and the connecting rod. It goes through both.",
+      "failure": "It breaks by fatigue when it is overloaded.",
+      "simplification": "Its inner diameter is estimated."
+    },
+    "flywheel": {
+      "name": "Flywheel",
+      "role": "Its mass stores the energy of the power strokes and gives it back smoothly. It also carries the clutch.",
+      "simplification": "The number of teeth of the starter ring was not found."
+    },
+    "crankshaft-pulley": {
+      "name": "Crankshaft pulley",
+      "role": "It drives the alternator and the coolant pump through a V-belt.",
+      "simplification": "Its outline is read on photos. Its timing mark is not drawn."
+    },
+    "oil-sump": {
+      "name": "Oil sump",
+      "role": "This tray closes the bottom of the engine and stores its oil.",
+      "simplification": "Its shape is read on photos. The oil pump is not drawn yet."
+    },
+    "head-gasket": {
+      "name": "Head gasket",
+      "role": "Clamped between the block and the head, it holds the pressure of the combustion. Its holes let coolant and oil pass from one to the other.",
+      "simplification": "The position of the coolant holes is estimated."
+    },
+    "cylinder-head": {
+      "name": "Cylinder head",
+      "role": "It closes the top of the cylinders and forms the combustion chamber. It carries the valves, the spark plugs and the camshaft.",
+      "simplification": "The outside is read on photos. The air and coolant passages are simplified."
+    },
+    "camshaft": {
+      "name": "Camshaft",
+      "role": "Each of its eight lobes pushes a valve at the right moment. It turns once while the crankshaft turns twice.",
+      "simplification": "The lobes are drawn from the lift table declared to the FIA. Their width is estimated."
+    },
+    "tappet": {
+      "name": "Tappet",
+      "role": "The link between the cam and the valve. The shim that lies on top sets the clearance between them by its thickness.",
+      "simplification": "Its diameter and height are estimated."
+    },
+    "valve-spring": {
+      "name": "Valve springs",
+      "role": "They close the valve and keep it closed. Each valve has two, one inside the other.",
+      "simplification": "Both springs have the same length here."
+    },
+    "inlet-valve": {
+      "name": "Inlet valve",
+      "role": "It opens to let air and fuel in. Larger than the exhaust valve, it is cooled by the mixture that flows past.",
+      "simplification": "The curve under the head is estimated."
+    },
+    "exhaust-valve": {
+      "name": "Exhaust valve",
+      "role": "It opens to let the burnt gases out. Under intense heat, it can exceed 700 °C.",
+      "simplification": "The curve under the head is estimated."
+    },
+    "camshaft-cover": {
+      "name": "Camshaft cover",
+      "role": "It protects the camshaft and keeps its oil in. The cap is where oil is poured into the engine.",
+      "simplification": "Drawn from the photos of the FIA form. Its function is deduced from its place."
+    },
+    "spark-plug": {
+      "name": "Spark plug",
+      "role": "A spark jumps between its two electrodes and lights the mixture, just before the piston reaches the top.",
+      "simplification": "Usual dimensions of a spark plug, lean read on photos."
+    },
+    "timing-belt": {
+      "name": "Timing belt",
+      "role": "Its teeth tie the camshaft to the crankshaft so that the valves always open at the right moment. Glass fibres keep it from stretching.",
+      "failure": "When it breaks, the pistons can hit the valves. No document found says whether they do in this engine.",
+      "simplification": "The exact shape of the teeth is estimated."
+    },
+    "crankshaft-sprocket": {
+      "name": "Crankshaft sprocket",
+      "role": "It drives the belt. It has half the teeth of the camshaft sprocket, which therefore turns at half its speed.",
+      "simplification": "The number of teeth comes from a parts catalogue."
+    },
+    "camshaft-sprocket": {
+      "name": "Camshaft sprocket",
+      "role": "It turns the camshaft at half the speed of the crankshaft. Marks are used to set its position.",
+      "simplification": "The shape of the spokes is estimated and the marks are not drawn."
+    },
+    "intermediate-shaft": {
+      "name": "Intermediate shaft",
+      "role": "Driven by the belt, it turns the distributor, which in turn drives the oil pump.",
+      "simplification": "Its position is read on photos. The distributor and the oil pump are not drawn yet."
+    },
+    "tensioner": {
+      "name": "Belt tensioner",
+      "role": "It presses on the back of the belt to keep it tight and stop it from slipping on the sprockets.",
+      "simplification": "Its height is read on photos. Its sideways offset is computed so that the belt is exactly tight."
+    },
+    "belt-cover": {
+      "name": "Belt cover",
+      "role": "It shelters the belt. The crankshaft comes out of it to carry the pulley.",
+      "simplification": "Drawn from the photos of the FIA form. Its function is deduced from its place."
+    },
+    "v-belt": {
+      "name": "V-belt",
+      "role": "It passes the rotation of the crankshaft to the alternator and the coolant pump. It has no teeth: it drives the pulleys by its sides, wedged in their groove.",
+      "failure": "A squeal is a sign that it slips. Too tight, it overloads the bearings of the pump and of the alternator.",
+      "simplification": "Its thickness is estimated. The grooves across its back are added so that its motion can be seen."
+    },
+    "alternator": {
+      "name": "Alternator",
+      "role": "It turns part of the rotation of the engine into electricity, to recharge the battery and supply the car. The current is produced in its fixed ring, the stator.",
+      "simplification": "Its outline is read on photos. Its offset to the front is computed so that the belt is exactly tight. The windings, the diodes and the bracket that sets the tension are not drawn."
+    },
+    "alternator-rotor": {
+      "name": "Alternator rotor and its pulley",
+      "role": "This electromagnet turns inside the stator and produces the current there. The fan, behind the pulley, moves the air that cools the alternator.",
+      "simplification": "The inside follows the common design that the manual describes. No document shows that of this engine. The number of blades is estimated."
+    },
+    "coolant-pump": {
+      "name": "Coolant pump",
+      "role": "It moves the coolant between the engine and the radiator. Here the V-belt drives it, not the timing belt.",
+      "failure": "A belt that is too tight overloads its bearings and damages them early.",
+      "simplification": "Its outline is read on photos. The thermostat, the hoses and the seals are not drawn."
+    },
+    "coolant-pump-impeller": {
+      "name": "Coolant pump impeller and its pulley",
+      "role": "The pulley, the shaft and the impeller turn together. The blades of the impeller throw the coolant outward, and so push it into the engine.",
+      "simplification": "The shape of the impeller and the number of its blades are estimated."
+    }
+  },
+  "facts": {
+    "bore": "Bore (diameter of a cylinder)",
+    "stroke": "Stroke (travel of the piston)",
+    "displacement": "Displacement",
+    "compressionRatio": "Compression ratio",
+    "power": "Power, at 5,800 rpm",
+    "torque": "Torque, at 3,500 rpm",
+    "tilt": "Lean to the rear in the car",
+    "rodLength": "Rod length, centre to centre",
+    "rodBigEndBore": "Big-end bore, without shells",
+    "compressionHeight": "Height from the pin to the top of the piston",
+    "pistonDiameter": "Piston diameter",
+    "pistonPinDiameter": "Piston pin diameter",
+    "pistonPinLength": "Piston pin length",
+    "mainJournalDiameter": "Main journal diameter",
+    "rodJournalDiameter": "Rod journal diameter",
+    "boreSpacing": "Distance between cylinders",
+    "deckHeight": "From the crankshaft axis to the top of the block",
+    "computedDisplacement": "Displacement, recomputed",
+    "blockHeight": "Minimum height of the block",
+    "rodMass": "Minimum mass of a rod",
+    "crankshaftMass": "Minimum mass of the bare crankshaft",
+    "flywheelMass": "Minimum mass, with the starter ring",
+    "pistonMass": "Minimum mass of a piston",
+    "gasketThickness": "Thickness of the tightened head gasket",
+    "headHeight": "Minimum height of the cylinder head",
+    "inletValveDiameter": "Largest head diameter",
+    "inletValveLength": "Length",
+    "exhaustValveDiameter": "Largest head diameter",
+    "exhaustValveLength": "Length",
+    "valveStemDiameter": "Stem diameter",
+    "valveSpringDiameter": "Outer diameter of the large spring",
+    "valveSpringWire": "Diameter of its wire",
+    "valveSpringLength": "Largest length of the large inlet spring, under 24.8 kg",
+    "camBaseDiameter": "Base circle of a cam lobe",
+    "camJournalDiameter": "Camshaft bearing diameter",
+    "camLift": "Lift of a cam lobe",
+    "inletOpens": "Opens before top dead centre, measured with 1 mm of clearance",
+    "inletCloses": "Closes after bottom dead centre, measured with 1 mm of clearance",
+    "exhaustOpens": "Opens before bottom dead centre, measured with 1 mm of clearance",
+    "exhaustCloses": "Closes after top dead centre, measured with 1 mm of clearance",
+    "inletClearance": "Warm clearance (0.20 to 0.30)",
+    "exhaustClearance": "Warm clearance (0.40 to 0.50)",
+    "idleAdvance": "Ignition advance at idle",
+    "beltTeeth": "Teeth of the belt",
+    "beltPitch": "Distance between two teeth",
+    "beltWidth": "Width of the belt",
+    "crankshaftSprocketTeeth": "Teeth of the crankshaft sprocket",
+    "camshaftSprocketTeeth": "Teeth of the camshaft sprocket",
+    "intermediateSprocketTeeth": "Teeth of the intermediate shaft sprocket",
+    "inletValveOffset": "From the centre of the cylinder to the inlet valve",
+    "exhaustValveOffset": "From the centre of the cylinder to the exhaust valve",
+    "tappetHeight": "From the back of the cam to the tip of the valve stem",
+    "beltPlane": "From the first cylinder to the middle of the belt",
+    "intermediateShaftHeight": "Height of the intermediate shaft above the crankshaft",
+    "intermediateShaftOffset": "Offset of the intermediate shaft to the front",
+    "tensionerHeight": "Height of the tensioner above the crankshaft",
+    "tensionerRadius": "Radius of the tensioner",
+    "crankshaftPulleyDiameter": "Pulley diameter, where the belt runs",
+    "coolantPumpPulleyDiameter": "Pulley diameter, where the belt runs",
+    "alternatorPulleyDiameter": "Pulley diameter, where the belt runs",
+    "vBeltLength": "Length of the belt",
+    "vBeltWidth": "Width of the belt",
+    "vBeltPlane": "From the first cylinder to the middle of the belt",
+    "alternatorHeight": "Height of its axis above the crankshaft",
+    "coolantPumpDrop": "From the crankshaft axis down to that of the pump",
+    "coolantPumpOffset": "Offset of its axis to the front",
+    "flywheelDiameter": "Flywheel diameter",
+    "springRetainerDepth": "From the tip of the valve stem to the top of the spring",
+    "sparkPlugTilt": "Lean of the spark plug to the front",
+    "sparkPlugHeight": "Height of the electrodes above the gasket",
+    "sparkPlugOffset": "Offset of the electrodes to the front"
+  },
+  "proofs": {
+    "boreSpacing": "A value repeated by enthusiast sites, no document of the manufacturer found.",
+    "deckHeight": "Height of the top of the piston at top dead centre. The FIA form declares a gap of 0.8 mm with the top of the block, but its own chamber volumes bring it close to zero.",
+    "computedDisplacement": "4 × π × bore² ÷ 4 × stroke. It matches the published value.",
+    "partsCataloguesOnly": "Read in online parts catalogues only, no document of the manufacturer found.",
+    "crankshaftSprocketTeeth": "Read in a parts catalogue, for related Volkswagen engines. Nothing proves yet that the DX has the same.",
+    "camshaftSprocketTeeth": "Read in a parts catalogue. Twice the crankshaft sprocket, as a four-stroke engine requires.",
+    "intermediateSprocketTeeth": "Number not found. Chosen so that the distributor turns at half the speed of the crankshaft.",
+    "fitted": "No document gives this dimension. It is chosen so that the parts around it fit without touching.",
+    "readOnPhotos": "No document gives this dimension. It is read on the photos of the FIA form, at the scale of the block.",
+    "crankshaftPulleyDiameter": "No document gives this dimension. On the photos of the FIA form, this pulley is as large as that of the coolant pump, as far as they can be read.",
+    "coolantPumpPulleyDiameter": "A parts catalogue gives 133 mm at the edge of the pulley. The belt runs a little lower, at a depth estimated at 3 mm.",
+    "alternatorPulleyDiameter": "No document gives this dimension. The photos of the FIA form put it near 64 mm. Exactly half of the crankshaft pulley is kept, so that the animation repeats without a jump.",
+    "vBeltCatalogues": "Read in online parts catalogues only, for a Golf without power steering or air conditioning. No document of the manufacturer that we consulted gives this dimension."
+  }
+}

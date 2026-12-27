@@ -1,18 +1,15 @@
 <script setup lang="ts">
 import { RouterLink, useRoute } from 'vue-router';
-import { LANGUAGES, type Language } from '../../core/text.ts';
+import { LANGUAGE_NAMES, LANGUAGES } from '../../core/text.ts';
 import { translatePath } from '../addresses.ts';
-import { messages } from '../messages.ts';
 import { useLanguage } from '../use-language.ts';
 
-const NAMES: Readonly<Record<Language, string>> = { en: 'English', fr: 'Français' };
-
 const route = useRoute();
-const { language, t } = useLanguage();
+const { language, texts } = useLanguage();
 </script>
 
 <template>
-  <nav class="language-selector" :aria-label="t(messages.language)">
+  <nav class="language-selector" :aria-label="texts.language">
     <RouterLink
       v-for="target in LANGUAGES"
       :key="target"
@@ -21,7 +18,7 @@ const { language, t } = useLanguage();
       :hreflang="target"
       :aria-current="target === language ? 'true' : undefined"
     >
-      {{ NAMES[target] }}
+      {{ LANGUAGE_NAMES[target] }}
     </RouterLink>
   </nav>
 </template>

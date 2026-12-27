@@ -1,10 +1,8 @@
 import type { Citations } from './source.ts';
-import type { Text } from './text.ts';
 
 export type Unit = 'mm' | 'g' | 'cm³' | '°' | 'kW' | 'Nm' | 'rpm' | 'teeth' | 'ratio';
 
 interface Statement {
-  label: Text;
   unit: Unit;
   value: number;
 }
@@ -18,7 +16,8 @@ interface PublishedFact extends Statement {
 /** The value is computed from published ones. */
 interface DerivedFact extends Statement {
   basis: 'derived';
-  method: Text;
+  /** Which of the proofs in the texts tells how. */
+  method: string;
   citations: Citations;
 }
 
@@ -26,19 +25,14 @@ interface DerivedFact extends Statement {
 interface EstimatedFact extends Statement {
   basis: 'estimated';
   tolerance: number;
-  reason: Text;
+  /** Which of the proofs in the texts tells why. */
+  reason: string;
 }
 
 export type Fact = PublishedFact | DerivedFact | EstimatedFact;
 
 /** A curve that a document gives point by point. */
 export interface FactTable {
-  label: Text;
   citations: Citations;
   points: readonly (readonly [x: number, y: number])[];
-}
-
-export interface Explanation {
-  text: Text;
-  citations: Citations;
 }

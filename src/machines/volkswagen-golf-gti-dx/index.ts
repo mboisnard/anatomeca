@@ -11,29 +11,13 @@ import { strokes } from './strokes.ts';
 export const volkswagenGolfGtiDx = defineMachine({
   ...volkswagenGolfGtiDxCard,
   summaryCitations: [cite('vw-newsroom-golf-1-gti-vehicle', 'Golf I 1.8 GTI'), cite('vw-golf-manual', 'engine codes')],
-  principle: {
-    text: {
-      fr: 'Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.',
-      en: 'Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.',
-    },
-    citations: [cite('us-army-tm-9-8000', 'p. 2-2 to 2-5')],
-  },
-  limits: [
-    {
-      fr: 'L’injection, l’échappement, l’allumeur et la pompe à huile ne sont pas encore dessinés.',
-      en: 'The injection, the exhaust, the distributor and the oil pump are not drawn yet.',
-    },
-    {
-      fr: 'Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur marquée « Estimé » n’est pas prouvée pour ce moteur, et dit pourquoi.',
-      en: 'The outline of the large outer parts is read on photos. That of many other parts is estimated. A value marked Estimated is not proven for this engine, and says why.',
-    },
-  ],
+  principleCitations: [cite('us-army-tm-9-8000', 'p. 2-2 to 2-5')],
   facts,
   tables: [firing, inletLift, exhaustLift],
   highlights: ['displacement', 'power', 'torque', 'bore', 'stroke', 'compressionRatio'],
   groups,
   parts,
-  drive: { label: { fr: 'Angle du vilebrequin', en: 'Crankshaft angle' }, cycle: CYCLE },
+  drive: { cycle: CYCLE },
   phases: strokes,
   tilt: toRadians(facts.tilt.value),
   pose,

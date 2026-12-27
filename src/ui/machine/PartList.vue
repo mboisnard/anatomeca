@@ -1,18 +1,16 @@
 <script setup lang="ts">
 import { computed, nextTick, useTemplateRef, watch } from 'vue';
 import type { Machine } from '../../core/machine.ts';
-import { useLanguage } from '../use-language.ts';
+import type { MachineTexts } from '../../core/text.ts';
 import PartSheet from './PartSheet.vue';
 
-const { machine, selected } = defineProps<{ machine: Machine; selected: string | null }>();
+const { machine, texts, selected } = defineProps<{ machine: Machine; texts: MachineTexts; selected: string | null }>();
 const emit = defineEmits<{ select: [part: string | null] }>();
 
-const { t } = useLanguage();
 const list = useTemplateRef<HTMLElement>('list');
-const groups = computed(() => Object.entries(machine.groups).map(([id, name]) => ({
+const groups = computed(() => machine.groups.map((id) => ({
   id,
-  name,
-  parts: Object.entries(machine.parts).filter(([, { group }]) => group === id),
+  parts: Object.keys(machine.parts).filter((part) => machine.parts[part]?.group === id),
 })));
 
 watch(() => selected, async (part) => {
@@ -32,16 +30,16 @@ function follow(part: string, { currentTarget }: Event): void {
 <template>
   <div ref="list">
     <section v-for="group in groups" :key="group.id">
-      <h3>{{ t(group.name) }}</h3>
+      <h3>{{ texts.groups[group.id] }}</h3>
       <details
-        v-for="[id, part] in group.parts"
+        v-for="id in group.parts"
         :id="id"
         :key="id"
         :open="id === selected"
         @toggle="follow(id, $event)"
       >
-        <summary>{{ t(part.name) }}</summary>
-        <PartSheet :id="id" :machine="machine" />
+        <summary>{{ texts.parts[id]?.name }}</summary>
+        <PartSheet :id="id" :machine="machine" :texts="texts" />
       </details>
     </section>
   </div>

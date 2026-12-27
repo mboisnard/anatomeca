@@ -14,7 +14,7 @@ named machine to a source the visitor can open. That proof is what this project 
    method shown. `estimated`: our judgement, with its reason and tolerance. The visitor reads which one it is without a
    click.
 4. **No document, no machine.** A machine enters the collection only when enough reliable documents describe it.
-5. **French and English are equals.** The site opens in English, and each page has its French twin with the same depth.
+5. **Every language is an equal.** The site opens in English, and each page says the same in French, with the same depth.
 6. **Smooth on a phone.** The budgets below fail the build.
 
 ## What a visitor does
@@ -70,5 +70,5 @@ Each one ends with something a visitor can observe.
 
 - **Power, consumption or temperature simulation.** Each figure would need its own validation.
 - **An engine builder.** An imaginary engine breaks the first principle.
-- **Sound, augmented reality, accounts, quizzes, a third language.** None serves the first visit.
+- **Sound, augmented reality, accounts, quizzes.** None serves the first visit.
 - **Repair instructions.** The manual gives them, and we link to it.

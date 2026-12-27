@@ -132,7 +132,7 @@ test('a visitor reports an error on the part they read', async ({ page }) => {
   const { pathname, searchParams } = new URL(href ?? '');
 
   expect(pathname).toBe('/mboisnard/anatomeca/issues/new');
-  expect(searchParams.get('title')).toBe('Error: Golf I GTI 1.8 engine, Piston');
+  expect(searchParams.get('title')).toBe('Error: volkswagen-golf-gti-dx, piston');
   expect(searchParams.get('page')).toBe('https://mboisnard.github.io/anatomeca/fr/volkswagen-golf-gti-dx/#piston');
 });
 

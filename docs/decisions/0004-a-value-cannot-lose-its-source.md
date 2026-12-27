@@ -12,9 +12,10 @@ lost its source.
 
 ## The locks
 
-1. **The types** refuse a published value without a citation, an estimate without a reason, a text missing a language.
+1. **The types** refuse a published value without a citation, and an estimate without a reason.
 2. **The lint** refuses a bare number in the layout and the motion of a machine: it must come from the data.
-3. **The tests** refuse an unknown source, a source nobody uses, and a value that rests on a rank C source alone.
+3. **The tests** refuse an unknown source, a source nobody uses, a value that rests on a rank C source alone, and
+   a text that a language lacks.
 4. **A fresh agent** opens the cited page and compares, since no tool knows whether page 12 really says 79.5 mm. The
    pull request quotes the sentence.
 

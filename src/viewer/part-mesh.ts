@@ -21,7 +21,7 @@ export class PartMesh {
 
   constructor(part: Part, model: Object3D, copies: number, shade: Shade) {
     const pieces = [model, ...model.children].filter(isMesh);
-    if (pieces.length === 0) throw new Error(`The model of ${part.name.en} is empty`);
+    if (pieces.length === 0) throw new Error('The model of a part is empty');
     this.#part = part;
     this.#toMillimetres = model.matrixWorld.clone();
     this.meshes = pieces.map(({ geometry, material }) => {

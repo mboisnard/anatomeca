@@ -1,0 +1,287 @@
+{
+  "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
+  "limits": [
+    "L’injection, l’échappement, l’allumeur et la pompe à huile ne sont pas encore dessinés.",
+    "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur marquée « Estimé » n’est pas prouvée pour ce moteur, et dit pourquoi."
+  ],
+  "drive": "Angle du vilebrequin",
+  "groups": {
+    "bottom-end": "Le bas moteur",
+    "head": "La culasse et les soupapes",
+    "timing": "La distribution",
+    "accessories": "Les accessoires"
+  },
+  "phases": {
+    "label": "Les quatre temps",
+    "note": "Les pistons 1 et 4 montent ensemble, comme les 2 et 3, mais ils ne s’allument jamais ensemble : quand l’un brûle son mélange, l’autre aspire le sien. Une combustion démarre ainsi à chaque demi-tour, dans l’ordre 1-3-4-2. Le cylindre 1 est du côté de la courroie. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
+    "chambers": [
+      "Cylindre 1",
+      "Cylindre 2",
+      "Cylindre 3",
+      "Cylindre 4"
+    ],
+    "kinds": {
+      "intake": {
+        "name": "Admission",
+        "text": "Le piston descend, soupape d’admission ouverte, et aspire le mélange d’air et d’essence."
+      },
+      "compression": {
+        "name": "Compression",
+        "text": "Les deux soupapes sont fermées. Le piston remonte et comprime le mélange."
+      },
+      "power": {
+        "name": "Combustion",
+        "text": "Le mélange brûle, se dilate et repousse le piston vers le bas. C’est le seul temps qui fournit un travail."
+      },
+      "exhaust": {
+        "name": "Échappement",
+        "text": "La soupape d’échappement est ouverte. Le piston remonte et chasse les gaz brûlés."
+      }
+    }
+  },
+  "parts": {
+    "block": {
+      "name": "Bloc-cylindres",
+      "role": "C’est la fondation du moteur. Il contient les quatre cylindres, porte le vilebrequin et laisse passer l’eau et l’huile dans des conduits venus de fonderie.",
+      "simplification": "Le contour extérieur est lu sur des photos. Les conduits internes d’eau et d’huile ne sont pas dessinés."
+    },
+    "crankshaft": {
+      "name": "Vilebrequin",
+      "role": "Il transforme le va-et-vient des pistons en rotation. Ses contrepoids, à l’opposé de chaque maneton, équilibrent les masses en mouvement.",
+      "simplification": "La forme des contrepoids est estimée et les perçages d’huile ne sont pas dessinés."
+    },
+    "main-bearing-caps": {
+      "name": "Chapeaux de palier",
+      "role": "Ces cinq pièces boulonnées sous le bloc maintiennent le vilebrequin. Elles portent la moitié basse des coussinets, alimentés en huile.",
+      "simplification": "Les coussinets ne sont pas dessinés."
+    },
+    "connecting-rod": {
+      "name": "Bielle",
+      "role": "Elle relie le piston au vilebrequin. Sa section en I la rend solide et légère, car elle doit encaisser la poussée du piston et ses changements de direction.",
+      "simplification": "Le profil du corps et des vis est estimé."
+    },
+    "piston": {
+      "name": "Piston",
+      "role": "Il reçoit la poussée de la combustion et la transmet à la bielle. Le creux de sa tête fait partie de la chambre de combustion.",
+      "simplification": "Le volume du creux est celui du formulaire FIA, sa forme est estimée."
+    },
+    "piston-rings": {
+      "name": "Segments",
+      "role": "Les deux segments du haut retiennent la pression de la combustion. Le troisième racle l’huile pour qu’elle n’entre pas dans la chambre.",
+      "failure": "Selon Motorservice, les segments évacuent environ 70\u00a0% de la chaleur reçue par le piston. Sans eux, il gripperait ou fondrait en quelques minutes.",
+      "simplification": "La hauteur des gorges est estimée."
+    },
+    "piston-pin": {
+      "name": "Axe de piston",
+      "role": "C’est la charnière entre le piston et la bielle. Il traverse les deux.",
+      "failure": "Il casse par fatigue quand il est surchargé.",
+      "simplification": "Son diamètre intérieur est estimé."
+    },
+    "flywheel": {
+      "name": "Volant moteur",
+      "role": "Sa masse emmagasine l’énergie des temps moteurs et la restitue régulièrement. Il porte aussi l’embrayage.",
+      "simplification": "Le nombre de dents de la couronne de démarrage n’a pas été trouvé."
+    },
+    "crankshaft-pulley": {
+      "name": "Poulie de vilebrequin",
+      "role": "Elle entraîne, par une courroie trapézoïdale, l’alternateur et la pompe à eau.",
+      "simplification": "Son profil est lu sur des photos. Son repère de calage n’est pas dessiné."
+    },
+    "oil-sump": {
+      "name": "Carter d’huile",
+      "role": "Ce bac ferme le bas du moteur et sert de réserve d’huile.",
+      "simplification": "Sa forme est lue sur des photos. La pompe à huile n’est pas encore dessinée."
+    },
+    "head-gasket": {
+      "name": "Joint de culasse",
+      "role": "Serré entre le bloc et la culasse, il retient la pression de la combustion. Ses trous laissent passer l’eau et l’huile d’une pièce à l’autre.",
+      "simplification": "La position des passages d’eau est estimée."
+    },
+    "cylinder-head": {
+      "name": "Culasse",
+      "role": "Elle ferme le haut des cylindres et forme la chambre de combustion. Elle porte les soupapes, les bougies et l’arbre à cames.",
+      "simplification": "L’extérieur est lu sur des photos. Les conduits d’air et d’eau sont simplifiés."
+    },
+    "camshaft": {
+      "name": "Arbre à cames",
+      "role": "Chacun de ses huit lobes pousse une soupape au bon moment. Il fait un tour quand le vilebrequin en fait deux.",
+      "simplification": "Les lobes sont tracés à partir de la table de levée déclarée à la FIA. Leur largeur est estimée."
+    },
+    "tappet": {
+      "name": "Poussoir",
+      "role": "Il fait le lien entre la came et la soupape. La pastille posée dessus règle le jeu entre les deux par son épaisseur.",
+      "simplification": "Son diamètre et sa hauteur sont estimés."
+    },
+    "valve-spring": {
+      "name": "Ressorts de soupape",
+      "role": "Ils referment la soupape et la gardent fermée. Il y en a deux par soupape, l’un dans l’autre.",
+      "simplification": "Les deux ressorts ont ici la même longueur."
+    },
+    "inlet-valve": {
+      "name": "Soupape d’admission",
+      "role": "Elle s’ouvre pour laisser entrer l’air et l’essence. Plus grande que celle d’échappement, elle est refroidie par le mélange qui passe.",
+      "simplification": "L’arrondi sous la tête est estimé."
+    },
+    "exhaust-valve": {
+      "name": "Soupape d’échappement",
+      "role": "Elle s’ouvre pour laisser sortir les gaz brûlés. Exposée à une chaleur intense, elle peut dépasser 700\u00a0°C.",
+      "simplification": "L’arrondi sous la tête est estimé."
+    },
+    "camshaft-cover": {
+      "name": "Couvre-culasse",
+      "role": "Il protège l’arbre à cames et retient l’huile qui le lubrifie. Le bouchon sert à remplir le moteur d’huile.",
+      "simplification": "Dessiné d’après les photos du formulaire FIA. Sa fonction est déduite de sa place."
+    },
+    "spark-plug": {
+      "name": "Bougie",
+      "role": "Une étincelle saute entre ses deux électrodes et enflamme le mélange, juste avant que le piston n’arrive en haut.",
+      "simplification": "Dimensions courantes d’une bougie, inclinaison lue sur des photos."
+    },
+    "timing-belt": {
+      "name": "Courroie de distribution",
+      "role": "Ses dents lient le vilebrequin à l’arbre à cames pour que les soupapes s’ouvrent toujours au bon moment. Des fibres de verre l’empêchent de s’étirer.",
+      "failure": "Sa rupture peut conduire les pistons à heurter les soupapes. Aucun document trouvé ne dit si c’est le cas sur ce moteur.",
+      "simplification": "La forme exacte des dents est estimée."
+    },
+    "crankshaft-sprocket": {
+      "name": "Pignon de vilebrequin",
+      "role": "Il entraîne la courroie. Il a deux fois moins de dents que la roue de l’arbre à cames, qui tourne donc deux fois moins vite.",
+      "simplification": "Le nombre de dents vient d’un catalogue de pièces."
+    },
+    "camshaft-sprocket": {
+      "name": "Roue d’arbre à cames",
+      "role": "Elle fait tourner l’arbre à cames à la moitié de la vitesse du vilebrequin. Des repères servent à la caler.",
+      "simplification": "La forme des bras est estimée et les repères ne sont pas dessinés."
+    },
+    "intermediate-shaft": {
+      "name": "Arbre intermédiaire",
+      "role": "Entraîné par la courroie, il fait tourner l’allumeur, qui entraîne à son tour la pompe à huile.",
+      "simplification": "Sa position est lue sur des photos. L’allumeur et la pompe à huile ne sont pas encore dessinés."
+    },
+    "tensioner": {
+      "name": "Galet tendeur",
+      "role": "Il appuie sur le dos de la courroie pour la garder tendue et l’empêcher de glisser sur les roues dentées.",
+      "simplification": "Sa hauteur est lue sur des photos. Son écart sur le côté est calculé pour que la courroie soit juste tendue."
+    },
+    "belt-cover": {
+      "name": "Carter de distribution",
+      "role": "Il met la courroie à l’abri. Il laisse dépasser le vilebrequin, qui porte la poulie.",
+      "simplification": "Dessiné d’après les photos du formulaire FIA. Sa fonction est déduite de sa place."
+    },
+    "v-belt": {
+      "name": "Courroie trapézoïdale",
+      "role": "Elle transmet la rotation du vilebrequin à l’alternateur et à la pompe à eau. Elle n’a pas de dents\u00a0: elle entraîne les poulies par ses flancs, serrés dans leur gorge.",
+      "failure": "Un couinement signale qu’elle patine. Trop tendue, elle surcharge les paliers de la pompe et de l’alternateur.",
+      "simplification": "Son épaisseur est estimée. Les stries de son dos sont ajoutées pour que l’on voie la courroie avancer."
+    },
+    "alternator": {
+      "name": "Alternateur",
+      "role": "Il transforme une part de la rotation du moteur en électricité, pour recharger la batterie et alimenter la voiture. Le courant naît dans son anneau fixe, le stator.",
+      "simplification": "Son contour est lu sur des photos. Son écart vers l’avant est calculé pour que la courroie soit juste tendue. Les bobinages, les diodes et la patte qui règle la tension ne sont pas dessinés."
+    },
+    "alternator-rotor": {
+      "name": "Rotor d’alternateur et sa poulie",
+      "role": "Cet électroaimant tourne dans le stator et y fait naître le courant. Le ventilateur, derrière la poulie, fait passer l’air qui refroidit l’alternateur.",
+      "simplification": "L’intérieur suit le modèle courant que décrit le manuel. Aucun document ne montre celui de ce moteur. Le nombre de pales est estimé."
+    },
+    "coolant-pump": {
+      "name": "Pompe à eau",
+      "role": "Elle fait circuler le liquide de refroidissement entre le moteur et le radiateur. Ici, la courroie trapézoïdale l’entraîne, et non la courroie de distribution.",
+      "failure": "Une courroie trop tendue surcharge ses paliers et les abîme avant l’heure.",
+      "simplification": "Son contour est lu sur des photos. Le thermostat, les durites et les joints ne sont pas dessinés."
+    },
+    "coolant-pump-impeller": {
+      "name": "Turbine de pompe à eau et sa poulie",
+      "role": "La poulie, l’arbre et la turbine tournent ensemble. Les pales de la turbine chassent le liquide vers l’extérieur, et le poussent ainsi dans le moteur.",
+      "simplification": "La forme de la turbine et le nombre de ses pales sont estimés."
+    }
+  },
+  "facts": {
+    "bore": "Alésage (diamètre d’un cylindre)",
+    "stroke": "Course (trajet du piston)",
+    "displacement": "Cylindrée",
+    "compressionRatio": "Rapport volumétrique",
+    "power": "Puissance, à 5\u00a0800\u00a0tr/min",
+    "torque": "Couple, à 3\u00a0500\u00a0tr/min",
+    "tilt": "Inclinaison vers l’arrière dans la voiture",
+    "rodLength": "Longueur de bielle, d’axe en axe",
+    "rodBigEndBore": "Alésage de la tête de bielle, sans coussinets",
+    "compressionHeight": "Hauteur entre l’axe et le sommet du piston",
+    "pistonDiameter": "Diamètre du piston",
+    "pistonPinDiameter": "Diamètre de l’axe de piston",
+    "pistonPinLength": "Longueur de l’axe de piston",
+    "mainJournalDiameter": "Diamètre des tourillons",
+    "rodJournalDiameter": "Diamètre des manetons",
+    "boreSpacing": "Entraxe des cylindres",
+    "deckHeight": "De l’axe du vilebrequin au haut du bloc",
+    "computedDisplacement": "Cylindrée recalculée",
+    "blockHeight": "Hauteur minimale du bloc",
+    "rodMass": "Masse minimale d’une bielle",
+    "crankshaftMass": "Masse minimale du vilebrequin nu",
+    "flywheelMass": "Masse minimale, avec la couronne de démarrage",
+    "pistonMass": "Masse minimale d’un piston",
+    "gasketThickness": "Épaisseur du joint de culasse serré",
+    "headHeight": "Hauteur minimale de la culasse",
+    "inletValveDiameter": "Diamètre maximal de la tête",
+    "inletValveLength": "Longueur",
+    "exhaustValveDiameter": "Diamètre maximal de la tête",
+    "exhaustValveLength": "Longueur",
+    "valveStemDiameter": "Diamètre de la queue",
+    "valveSpringDiameter": "Diamètre extérieur du grand ressort",
+    "valveSpringWire": "Diamètre de son fil",
+    "valveSpringLength": "Longueur maximale du grand ressort d’admission, sous 24,8\u00a0kg",
+    "camBaseDiameter": "Diamètre du cercle de base d’une came",
+    "camJournalDiameter": "Diamètre des paliers de l’arbre à cames",
+    "camLift": "Levée d’une came",
+    "inletOpens": "Ouverture avant le point mort haut, mesurée avec 1\u00a0mm de jeu",
+    "inletCloses": "Fermeture après le point mort bas, mesurée avec 1\u00a0mm de jeu",
+    "exhaustOpens": "Ouverture avant le point mort bas, mesurée avec 1\u00a0mm de jeu",
+    "exhaustCloses": "Fermeture après le point mort haut, mesurée avec 1\u00a0mm de jeu",
+    "inletClearance": "Jeu à chaud (0,20 à 0,30)",
+    "exhaustClearance": "Jeu à chaud (0,40 à 0,50)",
+    "idleAdvance": "Avance à l’allumage au ralenti",
+    "beltTeeth": "Dents de la courroie",
+    "beltPitch": "Distance entre deux dents",
+    "beltWidth": "Largeur de la courroie",
+    "crankshaftSprocketTeeth": "Dents du pignon de vilebrequin",
+    "camshaftSprocketTeeth": "Dents de la roue d’arbre à cames",
+    "intermediateSprocketTeeth": "Dents de la roue d’arbre intermédiaire",
+    "inletValveOffset": "Du centre du cylindre à la soupape d’admission",
+    "exhaustValveOffset": "Du centre du cylindre à la soupape d’échappement",
+    "tappetHeight": "Du dos de la came au sommet de la queue de soupape",
+    "beltPlane": "Du premier cylindre au milieu de la courroie",
+    "intermediateShaftHeight": "Hauteur de l’arbre intermédiaire au-dessus du vilebrequin",
+    "intermediateShaftOffset": "Écart de l’arbre intermédiaire vers l’avant",
+    "tensionerHeight": "Hauteur du galet tendeur au-dessus du vilebrequin",
+    "tensionerRadius": "Rayon du galet tendeur",
+    "crankshaftPulleyDiameter": "Diamètre de la poulie, là où court la courroie",
+    "coolantPumpPulleyDiameter": "Diamètre de la poulie, là où court la courroie",
+    "alternatorPulleyDiameter": "Diamètre de la poulie, là où court la courroie",
+    "vBeltLength": "Longueur de la courroie",
+    "vBeltWidth": "Largeur de la courroie",
+    "vBeltPlane": "Du premier cylindre au milieu de la courroie",
+    "alternatorHeight": "Hauteur de son axe au-dessus du vilebrequin",
+    "coolantPumpDrop": "De l’axe du vilebrequin à celui de la pompe, vers le bas",
+    "coolantPumpOffset": "Écart de son axe vers l’avant",
+    "flywheelDiameter": "Diamètre du volant moteur",
+    "springRetainerDepth": "Du sommet de la queue de soupape au haut du ressort",
+    "sparkPlugTilt": "Inclinaison de la bougie vers l’avant",
+    "sparkPlugHeight": "Hauteur des électrodes au-dessus du plan de joint",
+    "sparkPlugOffset": "Écart des électrodes vers l’avant"
+  },
+  "proofs": {
+    "boreSpacing": "Valeur répétée par des sites de passionnés, aucun document du constructeur trouvé.",
+    "deckHeight": "Hauteur du sommet du piston au point mort haut. Le formulaire FIA annonce un écart de 0,8 mm avec le haut du bloc, mais ses propres volumes de chambre le ramènent presque à zéro.",
+    "computedDisplacement": "4 × π × alésage² ÷ 4 × course. Elle retombe sur la valeur publiée.",
+    "partsCataloguesOnly": "Relevé dans des catalogues de pièces en ligne seulement, aucun document du constructeur trouvé.",
+    "crankshaftSprocketTeeth": "Relevé dans un catalogue de pièces, pour des moteurs Volkswagen proches. Rien ne prouve encore que c’est aussi celui du DX.",
+    "camshaftSprocketTeeth": "Relevé dans un catalogue de pièces. Le double du pignon de vilebrequin, comme l’exige un moteur à quatre temps.",
+    "intermediateSprocketTeeth": "Nombre introuvable. Choisi pour que l’allumeur tourne deux fois moins vite que le vilebrequin.",
+    "fitted": "Aucun document ne donne cette cote. Elle est choisie pour que les pièces voisines s’assemblent sans se toucher.",
+    "readOnPhotos": "Aucun document ne donne cette cote. Elle est lue sur les photos du formulaire FIA, à l’échelle du bloc.",
+    "crankshaftPulleyDiameter": "Aucun document ne donne cette cote. Sur les photos du formulaire FIA, cette poulie a la taille de celle de la pompe à eau, à la précision de la lecture.",
+    "coolantPumpPulleyDiameter": "Un catalogue de pièces donne 133\u00a0mm au bord de la poulie. La courroie court un peu plus bas, à une profondeur estimée à 3\u00a0mm.",
+    "alternatorPulleyDiameter": "Aucun document ne donne cette cote. Les photos du formulaire FIA la situent vers 64\u00a0mm. La moitié exacte de la poulie de vilebrequin est retenue, pour que l’animation se répète sans saut.",
+    "vBeltCatalogues": "Relevé dans des catalogues de pièces en ligne seulement, pour une Golf sans direction assistée ni climatisation. Aucune notice du constructeur consultée ne donne cette cote."
+  }
+}

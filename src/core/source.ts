@@ -1,5 +1,3 @@
-import type { Text } from './text.ts';
-
 /**
  * A: manufacturer, standard, government or military manual, patent, peer-reviewed paper.
  * B: recognised technical publisher, university, museum.
@@ -16,8 +14,6 @@ export interface Source {
   url: string | null;
   access: 'free' | 'paid';
   reliability: Reliability;
-  /** What the reader must know before trusting it. */
-  note?: Text;
 }
 
 /** The page belongs to the citation, since one document is cited at many pages. */

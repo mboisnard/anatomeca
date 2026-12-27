@@ -28,10 +28,6 @@ export const sources = {
     url: null,
     access: 'paid',
     reliability: 'A',
-    note: {
-      fr: 'Lu dans une reproduction non officielle, donc sans lien. À confirmer sur un exemplaire d’origine.',
-      en: 'Read in an unofficial reproduction, hence without a link. To be confirmed on an original copy.',
-    },
   },
   'vw-newsroom-golf-1-gti': {
     title: 'Engine versions Golf 1 GTI',

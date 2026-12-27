@@ -1,0 +1,52 @@
+{
+  "principle": "When the input shaft turns at 1,000 rpm, the propeller shaft, slanted by 30°, goes from 866 to 1,155 rpm, twice per turn. A second joint, at the same angle, produces the opposite variation: the output shaft is back at 1,000 rpm.",
+  "limits": [
+    "When the front wheels of a car are driven, their shafts use another type of joint, called constant-velocity. It is not shown here yet.",
+    "The manual describes the principle, not a given car. The dimensions of the parts are therefore estimated.",
+    "The speeds shown are those of the manual. The view turns much more slowly."
+  ],
+  "drive": "Angle of the input shaft",
+  "groups": {
+    "shafts": "The shafts",
+    "joints": "The joints"
+  },
+  "parts": {
+    "input-shaft": {
+      "name": "Input shaft",
+      "role": "It comes from the gearbox and turns at a constant speed. Its yoke drives the first cross.",
+      "simplification": "In a car, a slip joint also lets the assembly change length. It is not drawn."
+    },
+    "propeller-shaft": {
+      "name": "Propeller shaft",
+      "role": "A tube, much stronger than a solid shaft of the same weight. Its two yokes are in the same plane. A quarter of a turn apart, they would keep the second joint from correcting the first.",
+      "simplification": "It is much shorter here than in a car, and slanted much more, so that the motion can be seen."
+    },
+    "output-shaft": {
+      "name": "Output shaft",
+      "role": "It drives the rear axle. As both joints have the same angle, it is back at the speed of the input shaft at every moment.",
+      "simplification": "The flange that fixes it to the axle is not drawn."
+    },
+    "cross": {
+      "name": "Cross (journal)",
+      "role": "It joins the two yokes, set at right angles. Each pivots on one of its pins, which lets the rotation through despite the angle.",
+      "simplification": "Its proportions are estimated."
+    },
+    "bearing-cup": {
+      "name": "Bearing cups",
+      "role": "A bearing at each of the four ends of the cross lets the yokes pivot.",
+      "simplification": "What holds them in the yokes is not drawn, their dimensions are estimated. Their colour is there to make them stand out."
+    }
+  },
+  "facts": {
+    "bend": "Angle between two shafts in a row",
+    "inputSpeed": "Speed of the input shaft",
+    "lowestSpeed": "Lowest speed of the propeller shaft",
+    "highestSpeed": "Highest speed of the propeller shaft",
+    "jointSpacing": "Distance between the two joints",
+    "crossSpan": "Distance across two opposite bearing cups",
+    "tubeDiameter": "Diameter of the tube"
+  },
+  "proofs": {
+    "noDimension": "The manual describes the principle, without a dimension. Chosen so that the parts fit and turn without touching."
+  }
+}
