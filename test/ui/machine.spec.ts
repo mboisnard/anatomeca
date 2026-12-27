@@ -27,20 +27,15 @@ async function stillImage(page: Page): Promise<Buffer> {
   return last;
 }
 
+function wordsOf(page: Page): Promise<string> {
+  return page.locator('body').innerText();
+}
+
 test('the machine page is accessible, with a part open', async ({ page }) => {
   await openMachine(page, `${MACHINE}#piston`);
 
   await expect(sheet(page, 'piston')).toHaveAttribute('open');
   await expectAccessible(page);
-});
-
-test('a gauge follows the angle', async ({ page }) => {
-  await openMachine(page, 'fr/universal-joint-shaft/');
-  const gauges = page.getByRole('list', { name: 'En ce moment' }).getByRole('listitem');
-
-  await expect(gauges).toHaveText([/entrée\s*1\s000\str/, /transmission\s*1\s155\str/, /sortie\s*1\s000\str/]);
-  await page.getByLabel('Angle de l’arbre d’entrée').fill('90');
-  await expect(gauges).toHaveText([/entrée\s*1\s000\str/, /transmission\s*866\str/, /sortie\s*1\s000\str/]);
 });
 
 test('a visitor turns the machine by its angle, pulls it apart and sees through it', async ({ page }) => {
@@ -57,29 +52,31 @@ test('a visitor turns the machine by its angle, pulls it apart and sees through 
   expect((await stillImage(page)).equals(seenThrough)).toBe(false);
 });
 
-test('the strokes follow the angle, in words', async ({ page }) => {
-  await openMachine(page);
-  const strokes = page.getByRole('list', { name: 'Right now' }).getByRole('listitem');
-
-  await page.getByLabel('Crankshaft angle').fill('90');
-  await expect(strokes).toHaveText([/1\s*Power/, /2\s*Exhaust/, /3\s*Compression/, /4\s*Intake/]);
-
-  await page.getByLabel('Crankshaft angle').fill('270');
-  await expect(strokes).toHaveText([/1\s*Exhaust/, /2\s*Intake/, /3\s*Power/, /4\s*Compression/]);
-});
-
 test('the machine runs and stops where it is', async ({ page }) => {
   await openMachine(page);
   const angle = page.getByLabel('Crankshaft angle');
   await expect(angle).toHaveValue('0');
 
   await page.getByRole('button', { name: 'Run' }).click();
-  await expect(angle).not.toHaveValue('0');
+  await expect(angle).toBeHidden();
   await page.getByRole('button', { name: 'Stop' }).click();
 
+  await expect(angle).not.toHaveValue('0');
   const stopped = await angle.inputValue();
   await stillImage(page);
   await expect(angle).toHaveValue(stopped);
+});
+
+test('no text changes by itself while the machine runs', async ({ page }) => {
+  await openMachine(page);
+  await page.getByRole('button', { name: 'Run' }).click();
+  await page.getByLabel('Speed').fill('1');
+
+  const before = await wordsOf(page);
+  const image = await page.locator('canvas').screenshot();
+  await expect.poll(async () => (await page.locator('canvas').screenshot()).equals(image)).toBe(false);
+
+  expect(await wordsOf(page)).toBe(before);
 });
 
 test('a click on a part opens its sheet, and the address leads back to it', async ({ page }) => {

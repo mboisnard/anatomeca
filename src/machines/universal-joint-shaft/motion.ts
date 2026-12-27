@@ -26,8 +26,3 @@ export function pinsAt(driveAngle: number): Pins {
 export function propellerSpeed(driveAngle: number): number {
   return facts.inputSpeed.value * speedRatio(BEND, driveAngle);
 }
-
-/** The second joint divides by what the first one multiplied, since both have the same angle. */
-export function outputSpeed(driveAngle: number): number {
-  return propellerSpeed(driveAngle) / speedRatio(BEND, driveAngle);
-}

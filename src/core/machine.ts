@@ -1,4 +1,4 @@
-import type { Fact, FactTable, Unit } from './fact.ts';
+import type { Fact, FactTable } from './fact.ts';
 import type { Citation, Citations } from './source.ts';
 import type { Vector } from './vector.ts';
 
@@ -58,14 +58,6 @@ export interface Phases<Kind extends string = string> {
   }[];
 }
 
-/** A quantity that changes while the machine turns, shown as a number. */
-interface Gauge<PartId extends string = string> {
-  /** The part it measures, which names it. */
-  part: PartId;
-  unit: Unit;
-  valueAt: (state: MachineState) => number;
-}
-
 /** What the home page shows of a machine. Every page of the site carries it: it stays a few lines long. */
 export interface MachineCard {
   id: string;
@@ -89,7 +81,6 @@ export interface Machine<PartId extends string = string, FactId extends string =
     cycle: number;
   };
   phases?: Phases;
-  gauges?: readonly Gauge<PartId>[];
   /** How the machine leans once installed, in radians around its main axis. */
   tilt: number;
   pose: (state: MachineState) => Pose<PartId>;

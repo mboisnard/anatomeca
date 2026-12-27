@@ -11,7 +11,6 @@ import PartList from '../machine/PartList.vue';
 import PhaseList from '../machine/PhaseList.vue';
 import SourceList from '../machine/SourceList.vue';
 import SourceReference from '../machine/SourceReference.vue';
-import StateStrip from '../machine/StateStrip.vue';
 import { useDrive } from '../machine/use-drive.ts';
 import { useSelectedPart } from '../machine/use-selected-part.ts';
 import { useLanguage } from '../use-language.ts';
@@ -23,7 +22,7 @@ const { texts: site } = useLanguage();
 const card = computed(() => site.value.cards[machine.id]);
 usePageHead({ title: () => card.value?.name ?? '', description: () => card.value?.summary ?? '' });
 
-const { driveAngle, running } = useDrive(machine.drive.cycle);
+const { driveAngle, running, speed } = useDrive(machine.drive.cycle);
 const { selected, select } = useSelectedPart(() => machine);
 const explosion = ref(0);
 const seeThrough = ref(false);
@@ -44,10 +43,10 @@ function start(): void {
   <SiteHeader />
   <main>
     <div class="stage">
-      <StateStrip :machine="machine" :texts="texts" :state="display.state" />
       <MachineStage :machine="machine" :display="display" @ready="start" @select="select" />
       <MachineControls
         v-model:running="running"
+        v-model:speed="speed"
         v-model:drive-angle="driveAngle"
         v-model:explosion="explosion"
         v-model:see-through="seeThrough"
