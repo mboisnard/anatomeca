@@ -9,6 +9,7 @@ import {
   cylinderZ,
   hull,
   union,
+  type Skin,
   type Solid,
 } from '../../../modelling/solid.ts';
 import { coilY, smoothLine, tube } from '../../../modelling/tube.ts';
@@ -19,6 +20,8 @@ import { port } from './castings.ts';
 
 /** Outlines come from photos C, D and E of the FIA form. Its drawing I gives the port and the place of the screws. */
 const WALL = 4;
+/** Radius of the inside of a pipe. */
+const PASSAGE = 16;
 const CELL = 5;
 const FLANGE = 10;
 /** The two bores are one above the other, as the height of the body on photo C suggests. */
@@ -34,9 +37,29 @@ function screws(cylinder: number): { x: number; y: number }[] {
 function flange(cylinder: number): Solid {
   const x = valvePosition('inlet', cylinder);
   return hull(
-    cylinderZ(20, HEAD_BACK - FLANGE, HEAD_BACK, { x, y: PORT_HEIGHT - 2 }),
+    cylinderZ(24, HEAD_BACK - FLANGE, HEAD_BACK, { x, y: PORT_HEIGHT - 1 }),
     ...screws(cylinder).map((at) => cylinderZ(9, HEAD_BACK - FLANGE, HEAD_BACK, at)),
   );
+}
+
+/** Where the round pipe starts to take the shape of the port, still on the axis of the pipe. */
+function mouth(cylinder: number): { x: number; y: number; z: number } {
+  return { x: valvePosition('inlet', cylinder), y: PORT_HEIGHT + 9, z: HEAD_BACK - 32 };
+}
+
+/** The passage goes from round to oval without leaving its wall. */
+function intoPort(cylinder: number): Solid {
+  const { x, y, z } = mouth(cylinder);
+  return hull(cylinderZ(PASSAGE, z, z + 1, { x, y }), port('inlet', cylinder, HEAD_BACK - 3, HEAD_BACK + 10));
+}
+
+/** The outside of the pipe follows, and stops at the flange so that the flange stays in sight. */
+function portSkin(cylinder: number): Skin {
+  const { x, y, z } = mouth(cylinder);
+  const radius = facts.inletPortWidth.value / 2;
+  const straight = facts.inletPortHeight.value / 2 - radius;
+  return blend(4, ...[-straight, straight].map((up) => (
+    barSkin([x, y, z], [x, PORT_HEIGHT + up, HEAD_BACK - FLANGE / 2], radius + WALL))));
 }
 
 /** Oval, around both bores. */
@@ -51,24 +74,25 @@ function throttleScrews(): { y: number; z: number }[] {
 export function intakeManifold(): Solid {
   const pipes = CYLINDERS.map((cylinder) => smoothLine(intakePipe(cylinder), 14));
   const { y, z, radius, from, to } = PLENUM;
-  const skin = blend(
-    16,
-    barSkin([from + radius, y, z], [to - radius, y, z], radius),
-    ...pipes.map((through) => pipeSkin(through, [29, 19])),
-  );
+  const chamber = barSkin([from + radius, y, z], [to - radius, y, z], radius);
+  // Each pipe melts into the chamber, not into its neighbours
+  const skin = blend(3, ...CYLINDERS.map((cylinder, i) => (
+    blend(18, chamber, blend(4, pipeSkin((pipes[i] ?? []).slice(0, -1), PASSAGE + WALL), portSkin(cylinder))))));
   const rough = casting(skin, [[from - 10, PORT_HEIGHT - 40, -200], [150, y + 50, HEAD_BACK + 20]], CELL)
     .subtract(boxBetween([-300, 0, HEAD_BACK], [300, 600, 0]).intersect(boxBetween([-300, 0, -200], [300, 340, 0])));
   const inside = union(
     coneX([radius - 12, radius - WALL], from + 12, from + 40, { y, z }),
-    cylinderX(radius - WALL, from + 39, to + 20, { y, z }),
-    ...pipes.map((through) => tube(through, { radius: 16, steps: 16, sides: 16 })),
-    ...CYLINDERS.map((cylinder) => port('inlet', cylinder, HEAD_BACK - 30, HEAD_BACK + 10)),
+    cylinderX(radius - WALL, from + 39, to - WALL, { y, z }),
+    // The bores are taller than the chamber but narrower: metal closes what is left on each side
+    throttleFlange(to - WALL - 1, to + 20, 0),
+    ...pipes.map((through) => tube(through, { radius: PASSAGE, steps: 16, sides: 16 })),
+    ...CYLINDERS.map(intoPort),
   );
   const bolts = CYLINDERS.flatMap(screws);
   const chamberEnd = cylinderX(radius, to - radius, to, { y, z });
-  const body = union(rough, chamberEnd, ...CYLINDERS.map(flange), throttleFlange(to - 2, to + 8, 11))
+  const body = union(rough, chamberEnd, ...CYLINDERS.map(flange), throttleFlange(to - 1 - 2 * WALL, to + 8, 11))
     .subtract(inside)
-    .subtract(union(...bolts.map((at) => cylinderZ(4.2, HEAD_BACK - 40, HEAD_BACK + 1, at))));
+    .subtract(union(...bolts.map((at) => cylinderZ(4.2, HEAD_BACK - FLANGE - 1, HEAD_BACK + 1, at))));
   const nuts = bolts.map((at) => hexNut(8).rotate([-90, 0, 0]).translate([at.x, at.y, HEAD_BACK - FLANGE]));
   return union(body, finish('steel', union(...nuts)));
 }
