@@ -19,8 +19,8 @@ A visitor must be able to open the document at the page you give and read there 
    - `estimated`: everything else, with a `tolerance` and a `reason`, the name of the
      text that says what is missing. Both are under `proofs` in the `locales` of the machine. A parts catalogue for a
      related machine is an estimate.
-5. **Cite the printed page number**, not that of the PDF viewer. One citation per page that carries a part of the
-   statement.
+5. **Cite the printed page number**, not that of the PDF viewer, as the document writes it: `p. 15-6`, `photo D`. One
+   citation per page that carries a part of the statement.
 
 ## What the fact checker caught on the first engine
 
