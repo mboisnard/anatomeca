@@ -1,7 +1,7 @@
 import type { Fact } from '../../core/fact.ts';
 import { cite } from '../../sources.ts';
 
-/** The catalogues give inches: they are turned into millimetres here, and the pounds into grams. */
+/** Dana gives most dimensions in inches and the weights in pounds: they are turned into millimetres and grams here. */
 export const facts = {
   bend: {
     value: 30,

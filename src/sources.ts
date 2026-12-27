@@ -129,7 +129,7 @@ export const sources = {
     reliability: 'B',
   },
   'dana-10-series': {
-    title: 'Spicer 10 Series driveshafts, 1310 to 1550',
+    title: 'Spicer 10 Series driveshafts',
     publisher: 'Dana Corporation',
     year: 2005,
     language: 'en',

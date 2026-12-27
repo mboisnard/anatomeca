@@ -1,7 +1,7 @@
 {
   "principle": "Un joint de cardan laisse tourner un arbre en biais, mais pas à vitesse constante\u00a0: avec 1\u00a0000\u00a0tr/min d’un côté et un angle de 30°, l’autre côté passe de 866 à 1\u00a0155\u00a0tr/min, deux fois par tour. Un second joint, au même angle, supprime la variation. En français, «\u00a0cardan\u00a0» désigne ce joint, et aussi l’arbre qui entraîne une roue avant. Celui-là a des joints homocinétiques, qui gardent à eux seuls une vitesse constante.",
   "limits": [
-    "L’arbre de transmission est fait de pièces du catalogue Spicer, série 1310. Leurs dimensions sont converties depuis les pouces. Ce que le catalogue ne donne pas, comme le contour des pièces forgées, est lu sur les photos du fabricant.",
+    "L’arbre de transmission est fait de pièces du catalogue Spicer, série 1310. La plupart de leurs dimensions sont converties depuis les pouces. Ce que le catalogue ne donne pas, comme le contour des pièces forgées, est lu sur les photos du fabricant.",
     "Le tube est bien plus court que dans une voiture. L’angle est celui de l’exemple du manuel, et le plus grand que ces fourches acceptent.",
     "L’arbre de roue avant n’est pas celui d’une voiture précise. Ses proportions viennent du dessin d’un brevet, sa taille est estimée. Le joint de l’autre bout et les soufflets en caoutchouc ne sont pas dessinés.",
     "Tout tourne bien plus lentement que les vitesses données dans le texte. La variation est la vraie\u00a0: à cet angle, l’arbre n’a jamais plus de 4° environ d’avance ou de retard, ce qui se voit mal."
@@ -29,7 +29,7 @@
     "slip": {
       "title": "Un arbre qui change de longueur",
       "question": "Les ressorts de la voiture fléchissent, et le pont avance et recule. Quelle pièce permet à l’arbre de s’allonger\u00a0?",
-      "text": "Celle qui porte des [cannelures](tube-shaft). Ses dents coulissent dans les rainures de la [fourche coulissante](slip-yoke), sur 78\u00a0mm au plus, et la font tourner quand même. Le [capuchon](dust-cap) ferme le bout."
+      "text": "Celle qui porte des [cannelures](tube-shaft). Ses dents coulissent dans les rainures de la [fourche coulissante](slip-yoke), sur 78\u00a0mm au plus, et les deux tournent quand même ensemble. Le [capuchon](dust-cap) ferme le bout."
     },
     "uneven": {
       "title": "Un défaut caché",
@@ -119,7 +119,7 @@
     "wheel-shaft": {
       "name": "Arbre",
       "role": "Il porte la rotation du différentiel à la roue, et suit la suspension et la direction.",
-      "simplification": "Il est plus court que dans une voiture. Les cannelures de son bout gauche reçoivent un second joint, qui n’est pas dessiné."
+      "simplification": "Il est plus court que dans une voiture, et le nombre de ses cannelures est estimé. Les cannelures de son bout gauche reçoivent un second joint, qui n’est pas dessiné."
     },
     "inner-race": {
       "name": "Noix",
@@ -129,7 +129,7 @@
     "cage": {
       "name": "Cage",
       "role": "Elle tient les six billes dans un même plan, qui coupe toujours en deux l’angle entre les deux arbres.",
-      "simplification": "Sa couleur la fait ressortir\u00a0: une vraie cage est en acier. Ses proportions sont lues sur le dessin du brevet."
+      "simplification": "Sa couleur ne sert qu’à la faire ressortir. Ses proportions sont lues sur le dessin du brevet."
     },
     "ball": {
       "name": "Billes",
