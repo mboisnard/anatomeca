@@ -67,7 +67,7 @@
     "four-valves": {
       "title": "Quatre soupapes par cylindre",
       "question": "Une paire de soupapes est plus large que l’autre. Laquelle laisse entrer le mélange frais ?",
-      "text": "La paire la plus large : les deux [soupapes d’admission](inlet-valve), de 29 mm. En face, les [soupapes d’échappement](exhaust-valve) mesurent 26 mm. « Quattrovalvole » veut dire « quatre soupapes ». La [bougie](spark-plug) est entre elles."
+      "text": "Les deux [soupapes d’admission](inlet-valve), de 29 mm. En face, les [soupapes d’échappement](exhaust-valve) mesurent 26 mm. « Quattrovalvole » veut dire « quatre soupapes ». La [bougie](spark-plug) est entre elles."
     },
     "camshafts": {
       "title": "Deux arbres à cames par rangée",
@@ -76,7 +76,7 @@
     "two-belts": {
       "title": "Une courroie par rangée",
       "question": "Aucune des deux courroies ne touche le vilebrequin. Quelles pièces les entraînent ?",
-      "text": "Ces deux [arbres](timing-shaft). Un pignon au bout du [vilebrequin](crankshaft-gear) les fait tourner, dans l’autre sens. Chacun entraîne la [courroie](timing-belt) de sa rangée, et les arbres à cames tournent finalement deux fois moins vite que le vilebrequin."
+      "text": "Ces deux [arbres](timing-shaft), qu’un pignon du [vilebrequin](crankshaft-gear) fait tourner dans l’autre sens. Chacun entraîne la [courroie](timing-belt) de sa rangée, et les arbres à cames tournent deux fois moins vite que le vilebrequin."
     },
     "air": {
       "title": "Un papillon pour huit",
@@ -85,7 +85,7 @@
     "two-distributors": {
       "title": "Un allumeur par rangée",
       "question": "Chaque rangée a son allumeur, du côté du volant moteur. Qu’est-ce qui le fait tourner ?",
-      "text": "L’[arbre à cames](camshaft) d’admission de chaque rangée. Il fait un tour pendant que chacun de ses quatre cylindres s’allume une fois : juste ce qu’il faut à son [allumeur](distributor-rotor). Quatre [fils](ignition-leads) en partent vers les quatre bougies."
+      "text": "L’[arbre à cames](camshaft) d’admission. Il fait un tour pendant que chacun de ses quatre cylindres s’allume une fois : juste ce qu’il faut à l’[allumeur](distributor-rotor). Quatre [fils](ignition-leads) en partent vers les bougies."
     }
   },
   "parts": {

@@ -70,7 +70,7 @@
     "who-decides": {
       "title": "Who changes gear?",
       "question": "No computer here. Which part knows how fast the truck goes?",
-      "text": "The [governor](governor), turned by the output shaft. The faster it goes, the more its oil pushes the [shift valve](first-second-valve). A spring and the [modulator](modulator), which feels the load, push back. When speed wins, the gear changes."
+      "text": "The [governor](governor), turned by the output shaft. The faster it goes, the more its oil pushes the [shift valve](first-second-valve). A spring and the [modulator](modulator), which feels the load, resist. When speed wins, the gear changes."
     }
   },
   "parts": {
