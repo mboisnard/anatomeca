@@ -1,4 +1,5 @@
 import { finish } from '../../../modelling/finish.ts';
+import { around, ring } from '../../../modelling/round.ts';
 import { cylinderX, plateX, union, type SidePoint, type Solid } from '../../../modelling/solid.ts';
 import { ringWheel, splines, toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { facts } from '../facts.ts';
@@ -6,7 +7,7 @@ import { packs, pistonFace, sets, wheels } from '../layout.ts';
 import { along, pointAt, radiusAt } from '../section.ts';
 import { CASE_TONGUES, RACE_TEETH, SLOTS_END, tongued } from './plates.ts';
 import { JOINTS } from './shafts.ts';
-import { around, bush, ring, socket, turned } from './turned.ts';
+import { bush, socket, turned } from './turned.ts';
 
 const PIN = 4.6;
 const NEEDLE = 0.75;

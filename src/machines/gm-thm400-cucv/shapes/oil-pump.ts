@@ -1,9 +1,10 @@
 import { finish } from '../../../modelling/finish.ts';
+import { around, ring } from '../../../modelling/round.ts';
 import { cylinderX, union, type Solid } from '../../../modelling/solid.ts';
 import { ringWheel, toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { oilPump } from '../layout.ts';
 import { along, radiusAt } from '../section.ts';
-import { around, ring, turned } from './turned.ts';
+import { turned } from './turned.ts';
 
 const [FROM, TO] = [along(953), along(1044)];
 /** Around the large wheel. */

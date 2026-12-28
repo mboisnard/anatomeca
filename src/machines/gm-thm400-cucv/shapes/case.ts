@@ -1,4 +1,5 @@
 import { finish } from '../../../modelling/finish.ts';
+import { around, ring } from '../../../modelling/round.ts';
 import {
   boxBetween,
   cylinderX,
@@ -15,7 +16,7 @@ import { CEILING } from './controls.ts';
 import { PUMP_BOLTS } from './oil-pump.ts';
 import { panBolts, panOutline } from './pan.ts';
 import { CASE_TONGUES, SLOTS_END, tongued } from './plates.ts';
-import { around, bush, plateY, ring, turned } from './turned.ts';
+import { bush, plateY, turned } from './turned.ts';
 
 const { joint, servo, modulator } = controls;
 /** Where the bell stops above the ground. */

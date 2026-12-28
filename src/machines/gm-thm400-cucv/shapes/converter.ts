@@ -1,9 +1,10 @@
 import { finish } from '../../../modelling/finish.ts';
+import { around, ring } from '../../../modelling/round.ts';
 import { cylinderX, plateX, union, type Solid } from '../../../modelling/solid.ts';
 import { bladings, type Blading } from '../blades.ts';
 import { along, radiusAt, type DrawnPoint } from '../section.ts';
 import { JOINTS } from './shafts.ts';
-import { around, ring, sheet, socket, turned } from './turned.ts';
+import { sheet, socket, turned } from './turned.ts';
 
 /**
  * Every blade of a wheel, cut to the outline drawn between its shell and its core.

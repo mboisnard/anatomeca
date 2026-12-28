@@ -1,5 +1,6 @@
 import { finish } from './finish.ts';
-import { cylinderX, sphere, union, type Solid } from './solid.ts';
+import { ring } from './round.ts';
+import { sphere, union, type Solid } from './solid.ts';
 
 interface Bearing {
   bore: number;
@@ -22,8 +23,4 @@ export function ballBearing({ bore, diameter, width }: Bearing, balls: number): 
   const spheres = Array.from({ length: balls }, (_, i) => sphere(ball)
     .translate([0, middle, 0]).rotate([(i * 360) / balls, 0, 0]));
   return union(rings, cage, finish('polished-steel', union(...spheres)));
-}
-
-function ring(outside: number, inside: number, from: number, to: number): Solid {
-  return cylinderX(outside, from, to).subtract(cylinderX(inside, from - 1, to + 1));
 }

@@ -1,5 +1,6 @@
 import { ballBearing } from '../../../modelling/ball-bearing.ts';
 import { finish } from '../../../modelling/finish.ts';
+import { ring } from '../../../modelling/round.ts';
 import { cylinderX, turnedX, union, type Solid } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import { along } from './section.ts';
@@ -58,8 +59,4 @@ export function primaryRollers(): Solid {
 export function secondaryRollers(): Solid {
   const [bore, diameter] = [facts.rollerBearingBore.value, facts.rollerBearingDiameter.value];
   return rollerBearing([bore / 2, diameter / 2], along(572), along(572) + facts.shaftBearingWidth.value, 15);
-}
-
-function ring(outside: number, inside: number, from: number, to: number): Solid {
-  return cylinderX(outside, from, to).subtract(cylinderX(inside, from - 1, to + 1));
 }

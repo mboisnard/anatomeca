@@ -1,11 +1,12 @@
 import { finish } from '../../../modelling/finish.ts';
+import { ring } from '../../../modelling/round.ts';
 import { cylinderX, union, type Solid } from '../../../modelling/solid.ts';
 import { splines } from '../../../modelling/toothed-wheel.ts';
 import { packs, pistonFace, springs } from '../layout.ts';
 import { along, pointAt, radiusAt } from '../section.ts';
 import { DRUM_TONGUES, HUB_TEETH, tongued } from './plates.ts';
 import { JOINTS } from './shafts.ts';
-import { coilX, ring, socket, turned } from './turned.ts';
+import { coilX, socket, turned } from './turned.ts';
 
 /** Snap rings hold what is stacked in a housing. */
 function snapRing(from: number, to: number): Solid {
