@@ -53,7 +53,13 @@ export const parts = {
   'crankshaft': {
     group: 'bottom-end',
     roleCitations: [book('p. 3-17'), course('p. 12 and 13')],
-    facts: ['stroke', 'mainJournalDiameter', 'rodJournalDiameter', 'crankshaftGearTeeth', 'crankshaftOilPumpSprocketTeeth'],
+    facts: [
+      'stroke',
+      'mainJournalDiameter',
+      'rodJournalDiameter',
+      'crankshaftGearTeeth',
+      'crankshaftOilPumpSprocketTeeth',
+    ],
     furtherReading: course('p. 12 to 14'),
     material: 'steel',
     explode: [0, -300, 0],
@@ -278,7 +284,15 @@ export const parts = {
   'inlet-valve': {
     group: 'valves',
     roleCitations: [book('p. 2-4'), course('p. 21')],
-    facts: ['inletValveDiameter', 'inletValveLength', 'valveStemDiameter', 'inletValveLean', 'valvePairSpacing', 'inletOpens', 'inletCloses'],
+    facts: [
+      'inletValveDiameter',
+      'inletValveLength',
+      'valveStemDiameter',
+      'inletValveLean',
+      'valvePairSpacing',
+      'inletOpens',
+      'inletCloses',
+    ],
     furtherReading: course('p. 21'),
     material: 'polished-steel',
     explode: alongBanks(430, 8),
@@ -286,7 +300,14 @@ export const parts = {
   'exhaust-valve': {
     group: 'valves',
     roleCitations: [book('p. 2-4'), course('p. 18 and 21')],
-    facts: ['exhaustValveDiameter', 'exhaustValveLength', 'valveStemDiameter', 'exhaustValveLean', 'exhaustOpens', 'exhaustCloses'],
+    facts: [
+      'exhaustValveDiameter',
+      'exhaustValveLength',
+      'valveStemDiameter',
+      'exhaustValveLean',
+      'exhaustOpens',
+      'exhaustCloses',
+    ],
     furtherReading: course('p. 21'),
     material: 'steel',
     explode: alongBanks(430, 8),
@@ -294,7 +315,13 @@ export const parts = {
   'intermediate-gear': {
     group: 'timing',
     roleCitations: [course('p. 31, 34 and 35')],
-    facts: ['intermediateGearTeeth', 'intermediateSprocketTeeth', 'intermediateShaftHeight', 'intermediateShaftOffset', 'timingGearPlane'],
+    facts: [
+      'intermediateGearTeeth',
+      'intermediateSprocketTeeth',
+      'intermediateShaftHeight',
+      'intermediateShaftOffset',
+      'timingGearPlane',
+    ],
     furtherReading: course('p. 31 to 35'),
     material: 'steel',
     explode: [CHAINS.rear, 0, 0],
@@ -401,7 +428,7 @@ export const parts = {
   },
   'right-turbine-housing': {
     group: 'turbochargers',
-    roleCitations: [book('p. 4-46'), course('p. 73 to 75')],
+    roleCitations: [book('p. 4-45 and 4-46'), course('p. 73 to 75')],
     facts: ['turbochargerHeight', 'turbochargerOffset'],
     furtherReading: course('p. 73 to 76'),
     material: 'cast-iron',
@@ -410,7 +437,7 @@ export const parts = {
   },
   'left-turbine-housing': {
     group: 'turbochargers',
-    roleCitations: [book('p. 4-46'), course('p. 73 to 75')],
+    roleCitations: [book('p. 4-45 and 4-46'), course('p. 73 to 75')],
     facts: ['turbochargerHeight', 'turbochargerOffset'],
     furtherReading: course('p. 73 to 76'),
     material: 'cast-iron',
@@ -428,7 +455,7 @@ export const parts = {
   },
   'right-compressor-housing': {
     group: 'turbochargers',
-    roleCitations: [book('p. 4-46'), course('p. 70 and 75')],
+    roleCitations: [book('p. 4-45 and 4-46'), course('p. 70 and 75')],
     facts: ['chargePressure'],
     furtherReading: course('p. 70 and 75'),
     material: 'aluminium',
@@ -437,7 +464,7 @@ export const parts = {
   },
   'left-compressor-housing': {
     group: 'turbochargers',
-    roleCitations: [book('p. 4-46'), course('p. 70 and 75')],
+    roleCitations: [book('p. 4-45 and 4-46'), course('p. 70 and 75')],
     facts: ['chargePressure'],
     furtherReading: course('p. 70 and 75'),
     material: 'aluminium',
@@ -446,7 +473,7 @@ export const parts = {
   },
   'right-turbocharger-wheels': {
     group: 'turbochargers',
-    roleCitations: [book('p. 4-46'), course('p. 73 to 75')],
+    roleCitations: [book('p. 4-45 and 4-46'), course('p. 73 to 75')],
     facts: ['turbineDiameter', 'compressorDiameter', 'chargePressure'],
     furtherReading: course('p. 73 to 75'),
     material: 'steel',
@@ -454,7 +481,7 @@ export const parts = {
   },
   'left-turbocharger-wheels': {
     group: 'turbochargers',
-    roleCitations: [book('p. 4-46'), course('p. 73 to 75')],
+    roleCitations: [book('p. 4-45 and 4-46'), course('p. 73 to 75')],
     facts: ['turbineDiameter', 'compressorDiameter', 'chargePressure'],
     furtherReading: course('p. 73 to 75'),
     material: 'steel',
@@ -498,7 +525,7 @@ export const parts = {
   },
   'charge-air-cooler': {
     group: 'air',
-    roleCitations: [book('p. 4-48'), course('p. 69 and 70')],
+    roleCitations: [course('p. 69 and 70')],
     facts: [],
     furtherReading: course('p. 69'),
     material: 'aluminium',

@@ -38,7 +38,7 @@ export function intermediateGear(): Solid {
   const [from, to] = [gearPlane - GEAR_WIDTH / 2, gearPlane + GEAR_WIDTH / 2];
   const wheel = toothedWheel(timingGears.intermediate, [from, to]);
   const windows = [0, 72, 144, 216, 288].map((degrees) => (
-    cylinderX(9.5, from - 1, to + 1, { y: 39 }).rotate([degrees, 0, 0])));
+    cylinderX(9.5, from - 1, to + 1, { y: 39, sides: 16 }).rotate([degrees, 0, 0])));
   // Two wheels side by side, pushed apart by a spring so that no tooth has any play
   const slit = turnedX([[52, gearPlane - 0.4], [60, gearPlane - 0.4], [60, gearPlane + 0.4], [52, gearPlane + 0.4]]);
   const sprockets = BANKS.map((bank) => chainSprocket({
@@ -74,11 +74,11 @@ export function camshaftAdjuster(): Solid {
     [40, 24],
     [37, 26],
     [12, 26],
-  ]);
+  ], 36);
   const notches = [40, 130, 220, 310].map((degrees) => (
     boxBetween([4, 37.5, -1.5], [30, 50, 1.5]).rotate([degrees, 0, 0])));
   const screws = [0, 90, 180, 270].map((degrees) => (
-    cylinderX(3.6, 25, 27.2, { y: 28 }).rotate([degrees + 20, 0, 0])));
+    cylinderX(3.6, 25, 27.2, { y: 28, sides: 8 }).rotate([degrees + 20, 0, 0])));
   const wheel = chainSprocket({
     teeth: facts.camshaftSprocketTeeth.value,
     radius: sprocketRadius.camshaft,
@@ -87,13 +87,13 @@ export function camshaftAdjuster(): Solid {
   }, -SPROCKET_HALF, SPROCKET_HALF);
   return union(
     wheel,
-    cylinderX(38, -SPROCKET_HALF, 4),
+    cylinderX(37, -SPROCKET_HALF, 4, { sides: 36 }),
     drum.subtract(union(...notches)),
-    cylinderX(16, -9.8, 0),
+    cylinderX(16, -9.8, 0, { sides: 24 }),
     // The valve that sends the oil to one side of the vanes or to the other. It also holds the adjuster
-    finish('steel', union(hexagonX(20, 26, 28.4), cylinderX(12.2, 12, 27))),
+    finish('steel', union(hexagonX(20, 26, 28.4), cylinderX(12.2, 12, 27, { sides: 24 }))),
     finish('steel', union(...screws)),
-  ).subtract(cylinderX(11.95, -20, 1));
+  ).subtract(cylinderX(12, -20, 1, { sides: 24 }));
 }
 
 /** Half the height of a link and what is left before its back. */

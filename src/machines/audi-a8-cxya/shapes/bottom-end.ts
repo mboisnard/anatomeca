@@ -93,13 +93,13 @@ export function connectingRod(): Solid {
     length: facts.rodLength.value,
     width: ROD_WIDTH - 0.5,
     bigEndDiameter: facts.rodJournalDiameter.value + 3,
-    journalDiameter: facts.rodJournalDiameter.value,
+    journalDiameter: facts.rodJournalDiameter.value + 0.7,
     pinDiameter: facts.pistonPinDiameter.value,
   });
 }
 
 /** Around a piston, that is there eight times: it still looks round. */
-const SIDES = 40;
+const SIDES = 28;
 const RINGS = [
   { top: CROWN - 5, height: 1.3 },
   { top: CROWN - 11, height: 1.4 },
@@ -114,7 +114,7 @@ function valvePockets(): Solid[] {
     const turn = (valveLean(kind) * 180) / Math.PI;
     // Where the axis of the valve meets the top of the piston
     const [, middle] = fromTip(kind, -(up - facts.deckHeight.value) / Math.cos(valveLean(kind)));
-    return [-1, 1].map((end) => cylinderY(radius, 0, 20)
+    return [-1, 1].map((end) => cylinderY(radius, 0, 20, { sides: 14 })
       .rotate([turn, 0, 0])
       .translate([(end * facts.valvePairSpacing.value) / 2, CROWN - 0.8, middle]));
   });
@@ -123,7 +123,7 @@ function valvePockets(): Solid[] {
 /** The skirt is only there on the two sides that push on the cylinder. */
 export function piston(): Solid {
   const sides = [-1, 1].map((side) => boxBetween([side * 38 - 9.5, -30, -34], [side * 38 + 9.5, 4, 34]));
-  const dish = turnedY([[0, CROWN - 2], [22, CROWN - 2], [30, CROWN + 0.1], [30, CROWN + 1], [0, CROWN + 1]], 24);
+  const dish = turnedY([[0, CROWN - 2], [22, CROWN - 2], [30, CROWN + 0.1], [30, CROWN + 1], [0, CROWN + 1]], 14);
   return ringedPiston({
     diameter: facts.bore.value - 0.6,
     crown: CROWN,
@@ -149,7 +149,9 @@ export function mainBearingShells(): Solid {
   const outer = MAIN_RADIUS + SHELL.thickness;
   const halves = boxBetween([-300, -0.15, -60], [300, 0.15, 60]);
   return union(...BEARINGS.map((x) => (
-    cylinderX(outer, x - SHELL.half, x + SHELL.half).subtract(cylinderX(MAIN_RADIUS + 0.15, x - 20, x + 20)))))
+    cylinderX(outer, x - SHELL.half, x + SHELL.half, { sides: 40 }).subtract(
+      cylinderX(MAIN_RADIUS + 0.15, x - 20, x + 20, { sides: 40 }),
+    ))))
     .subtract(halves);
 }
 
@@ -162,13 +164,13 @@ export function mainBearingCaps(): Solid {
       boxBetween([from, -34, -CAP.half], [to, -0.2, CAP.half]),
       boxBetween([from, CAP.bottom, -58], [to, CAP.bottom + 1, 58]),
     );
-    const seats = CAP.bolts.map((z) => cylinderY(8.6, CAP.bottom - 1, -38, { x, z }));
+    const seats = CAP.bolts.map((z) => cylinderY(8.6, CAP.bottom - 1, -38, { x, z, sides: 12 }));
     const heads = CAP.bolts.flatMap((z) => [
-      cylinderY(8.2, -40.5, -37.9, { x, z }),
-      cylinderY(5.8, -49, -40, { x, z }),
+      cylinderY(8.2, -40.5, -37.9, { x, z, sides: 12 }),
+      cylinderY(5.8, -49, -40, { x, z, sides: 6 }),
     ]);
     return cap
-      .subtract(union(cylinderX(MAIN_RADIUS + SHELL.thickness + 0.1, x - 20, x + 20), ...seats))
+      .subtract(union(cylinderX(MAIN_RADIUS + SHELL.thickness + 0.1, x - 20, x + 20, { sides: 40 }), ...seats))
       .add(finish('steel', union(...heads)));
   }));
 }
@@ -202,5 +204,5 @@ export function vibrationDamper(): Solid {
 /** What the transverse bolts hold the caps with, from the outside of the block. */
 export function crossBolts(wall: number): Solid[] {
   return BEARINGS.flatMap((x) => [-1, 1].map((side) => (
-    cylinderZ(7.5, side > 0 ? wall : -wall - 6, side > 0 ? wall + 6 : -wall, { x, y: -20 }))));
+    cylinderZ(7.5, side > 0 ? wall : -wall - 6, side > 0 ? wall + 6 : -wall, { x, y: -20, sides: 10 }))));
 }

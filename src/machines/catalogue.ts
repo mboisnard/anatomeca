@@ -1,4 +1,5 @@
 import type { Machine, MachineCard } from '../core/machine.ts';
+import { audiA8CxyaCard } from './audi-a8-cxya/card.ts';
 import { ferrari308QuattrovalvoleCard } from './ferrari-308-quattrovalvole/card.ts';
 import { gmThm400CucvCard } from './gm-thm400-cucv/card.ts';
 import { nissanLeafEm61Card } from './nissan-leaf-em61/card.ts';
@@ -19,6 +20,7 @@ export const catalogue: readonly CatalogueEntry[] = [
     card: ferrari308QuattrovalvoleCard,
     load: async () => (await import('./ferrari-308-quattrovalvole/index.ts')).ferrari308Quattrovalvole,
   },
+  { card: audiA8CxyaCard, load: async () => (await import('./audi-a8-cxya/index.ts')).audiA8Cxya },
   { card: renaultTwingoJh1Card, load: async () => (await import('./renault-twingo-jh1/index.ts')).renaultTwingoJh1 },
   { card: gmThm400CucvCard, load: async () => (await import('./gm-thm400-cucv/index.ts')).gmThm400Cucv },
   { card: nissanLeafEm61Card, load: async () => (await import('./nissan-leaf-em61/index.ts')).nissanLeafEm61 },

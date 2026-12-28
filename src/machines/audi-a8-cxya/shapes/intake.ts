@@ -33,7 +33,7 @@ import { onBank, onSide } from './on-bank.ts';
 
 /** Drawn after the figures of p. 69 to 72 of the course. */
 const WALL = 2.6;
-const SIDES = 20;
+const SIDES = 16;
 const GAP = 0.05;
 
 function pipe(through: readonly Point[], radius: number, steps: number): Solid {
@@ -233,7 +233,7 @@ function intakeManifold(bank: Bank): Solid {
     ...[-1, 1].map(
       (side) => cylinderZ(INLET_PORT.radius + 6, face, face + 9, { x: x + side * INLET_PORT.along, y: INLET_PORT.up }),
     ),
-    ...[-1, 1].map((side) => cylinderZ(6, face, face + 9, { x: x + side * 32, y: INLET_PORT.up + 14 })),
+    ...[-1, 1].map((side) => cylinderZ(6, face, face + 9, { x: x + side * 32, y: INLET_PORT.up + 14, sides: 10 })),
   ));
   const mouths = ways.map(([[x] = [0]]) => hull(
     ...[-1, 1].map((side) => (
@@ -258,12 +258,12 @@ function intakeManifold(bank: Bank): Solid {
     ...ribs,
     ...plates,
     ...necks,
-    ...ways.map((way) => tube(way, { radius: PIPE.runner + WALL, steps: 12, sides: 16 })),
+    ...ways.map((way) => tube(way, { radius: PIPE.runner + WALL, steps: 9, sides: 12 })),
   ).subtract(union(
     hull(cylinderX(radius, from + 18, to - 10, at), cylinderX(radius - 8, to, to + 1, at)),
     coneX([THROTTLE.radius, radius], THROTTLE.to - 1, from + 18.1, at),
     ...mouths,
-    ...ways.map((way) => tube(way, { radius: PIPE.runner, steps: 12, sides: 16 })),
+    ...ways.map((way) => tube(way, { radius: PIPE.runner, steps: 9, sides: 12 })),
   )).add(union(...screws)));
 }
 

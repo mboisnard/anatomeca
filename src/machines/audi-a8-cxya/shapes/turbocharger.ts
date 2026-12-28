@@ -29,8 +29,8 @@ import { onSide } from './on-bank.ts';
  * Outlines follow the section of p. 75 of the course and the figures of p. 70 and 74. A turbocharger is drawn along
  * its axis, with its manifold below and the outside of the engine at +z.
  */
-const CELL = 4.5;
-const SOFT = 0.8;
+const CELL = 5;
+const SOFT = 1;
 const WALL = 4;
 /** Between a wheel and what surrounds it: more than in the real one, so that the eye sees it. */
 const CLEARANCE = 0.6;
@@ -306,7 +306,7 @@ function wheels(bank: Bank): Solid {
   const turned = union(
     finish('machined-aluminium', union(compressorHub, compressorBlades)),
     union(turbineHub, turbineBlades),
-    cylinderX(SHAFT, compressor.from - 13, turbine.from + 2),
+    cylinderX(SHAFT, compressor.from - 13, turbine.from + 2, { sides: 16 }),
   );
   return bank === 'left' ? turned : turned.mirror([0, 0, 1]);
 }
@@ -336,17 +336,23 @@ export function bearingHousing(): Solid {
     [38, to - 5],
     [38, to],
     [0, to],
-  ]);
-  const boss = union(cylinderY(13, 20, 38, { x: -4 }), cylinderY(13, -38, -20, { x: -4 }));
+  ], 36);
+  const boss = union(cylinderY(13, 20, 38, { x: -4, sides: 20 }), cylinderY(13, -38, -20, { x: -4, sides: 20 }));
   const oil = union(
     cylinderY(3, 0, 40, { x: -4 }),
     cylinderY(8, -40, 0, { x: -4 }),
-    turnedX([[0, from + 10], [15, from + 10], [15, to - 12], [0, to - 12]]),
+    turnedX([[0, from + 10], [15, from + 10], [15, to - 12], [0, to - 12]], 16),
     // The coolant goes around, closer to the hot side
-    turnedX([[18.5, to - 24], [25.5, to - 24], [25.5, to - 11], [18.5, to - 11]]),
+    turnedX([[18.5, to - 24], [25.5, to - 24], [25.5, to - 11], [18.5, to - 11]], 20),
   );
-  const bearing = union(cylinderX(SHAFT + 3.4, from + 12, from + 19), cylinderX(SHAFT + 3.4, to - 21, to - 14));
-  const seats = union(cylinderX(15.2, from + 12, from + 19), cylinderX(15.2, to - 21, to - 14));
+  const bearing = union(
+    cylinderX(SHAFT + 3.4, from + 12, from + 19, { sides: 16 }),
+    cylinderX(SHAFT + 3.4, to - 21, to - 14, { sides: 16 }),
+  );
+  const seats = union(
+    cylinderX(15.2, from + 12, from + 19, { sides: 16 }),
+    cylinderX(15.2, to - 21, to - 14, { sides: 16 }),
+  );
   const clamp = turnedX(
     [[38.2, to - 6], [47, to - 6], [47, to + 11], [43.2, to + 11], [43.2, to + 0.1], [38.2, to + 0.1]],
   );
@@ -356,6 +362,6 @@ export function bearingHousing(): Solid {
     .subtract(oil)
     .add(seats)
     .add(finish('brass', bearing))
-    .subtract(cylinderX(SHAFT + 0.2, -100, 100))
+    .subtract(cylinderX(SHAFT + 0.3, -100, 100, { sides: 16 }))
     .add(finish('steel', union(clamp, ...bolts)));
 }

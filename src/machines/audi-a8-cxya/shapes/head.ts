@@ -10,7 +10,6 @@ import {
   lighter,
   roundedBox,
   union,
-  type Point,
   type Skin,
   type Solid,
 } from '../../../modelling/solid.ts';
@@ -26,6 +25,7 @@ import {
   type ValveKind,
 } from '../layout.ts';
 import { valveLean } from '../layout.ts';
+import { aboveValve, inPort, PORTS } from '../ports.ts';
 import { EXHAUST_PORT } from '../turbochargers.ts';
 import { fromTip, rocker, springSeat } from '../valve-gear.ts';
 import { alongWell, INJECTOR, PLUG } from '../wells.ts';
@@ -37,8 +37,8 @@ import { SUPPORT } from './valvetrain.ts';
  * A head stands upright here, with the outside of the engine at +z. Its section is that of p. 81 of the course, its
  * trough that of p. 20 and 62. The camshafts are not in it: they hang in its cover.
  */
-const CELL = 5;
-const SOFT = 1;
+const CELL = 6.5;
+const SOFT = 1.4;
 const SPACING = facts.cylinderSpacing.value;
 const CYLINDERS = [-1.5, -0.5, 0.5, 1.5].map((step) => step * SPACING);
 /** Its front end, then the wall behind the last cylinder, from the middle of the bank. */
@@ -51,7 +51,6 @@ const BOLT = { radius: 5.5, seat: FLOOR + 1 };
 
 const SEATS = { inlet: facts.inletValveDiameter.value / 2, exhaust: facts.exhaustValveDiameter.value / 2 };
 const LENGTHS = { inlet: facts.inletValveLength.value, exhaust: facts.exhaustValveLength.value };
-const PORTS = { inlet: INLET_PORT, exhaust: EXHAUST_PORT };
 
 const VALVES = VALVE_KINDS.flatMap((kind) => CYLINDERS.flatMap((middle) => [-1, 1].map((end) => (
   { kind, middle, end, x: middle + (end * facts.valvePairSpacing.value) / 2 }))));
@@ -64,11 +63,6 @@ function well(from: typeof PLUG, solid: Solid, x: number): Solid {
 function onValve(kind: ValveKind, x: number, solid: Solid): Solid {
   const [up, out] = fromTip(kind, 0);
   return solid.rotate([(valveLean(kind) * 180) / Math.PI, 0, 0]).translate([x, up, out]);
-}
-
-function aboveValve(kind: ValveKind, x: number, height: number): Point {
-  const [up, out] = fromTip(kind, height - LENGTHS[kind]);
-  return [x, up, out];
 }
 
 function skin(rear: number): Skin {
@@ -97,24 +91,16 @@ function skin(rear: number): Skin {
 /** The two valves of a kind share one port, that opens on the side of the head. */
 function ports(): Solid[] {
   return VALVES.map(({ kind, middle, end, x }) => {
-    const { up, out, along, radius } = PORTS[kind];
-    const away = Math.sign(out);
-    function inPort(distance: number): Point {
-      return [middle + end * along, up - (kind === 'inlet' ? distance * 0.5 : distance * 0.2), out - away * distance];
-    }
+    const { along, radius } = PORTS[kind];
+    const inside = middle + end * along;
     return union(
-      drilled([aboveValve(kind, x, 20), inPort(26)], SEATS[kind] - 2.5),
+      drilled([[x, ...aboveValve(kind, 20)], [inside, ...inPort(kind, 26)]], SEATS[kind] - 2.5),
       hull(
-        drilled([inPort(26), inPort(-12)], radius),
-        drilled([[middle, ...inPortMiddle(kind, 14)], [middle, ...inPortMiddle(kind, -12)]], radius),
+        drilled([[inside, ...inPort(kind, 26)], [inside, ...inPort(kind, -12)]], radius),
+        drilled([[middle, ...inPort(kind, 14)], [middle, ...inPort(kind, -12)]], radius),
       ),
     );
   });
-}
-
-function inPortMiddle(kind: ValveKind, distance: number): readonly [number, number] {
-  const { up, out } = PORTS[kind];
-  return [up - (kind === 'inlet' ? distance * 0.5 : distance * 0.2), out - Math.sign(out) * distance];
 }
 
 /** What the valves, their springs and the supports of the rockers stand in. */
@@ -124,11 +110,11 @@ function valveWays(): Solid[] {
     const face = -LENGTHS[kind];
     const [along, across] = rocker.support;
     return onValve(kind, x, union(
-      cylinderY(13.4, -springSeat, 60),
-      cylinderY(stem / 2 + 0.3, face, 0),
-      cylinderY(SEATS[kind] - 2.5, face, face + 21),
-      cylinderY(SEATS[kind] + 1.2, face - 30, face + 2.6),
-      cylinderY(SUPPORT.radius + 0.15, along + SUPPORT.foot, 60, { z: across }),
+      cylinderY(13.4, -springSeat, 60, { sides: 16 }),
+      cylinderY(stem / 2 + 0.4, face, 0, { sides: 8 }),
+      cylinderY(SEATS[kind] - 2.5, face, face + 21, { sides: 20 }),
+      cylinderY(SEATS[kind] + 1.2, face - 30, face + 2.6, { sides: 24 }),
+      cylinderY(SUPPORT.radius + 0.3, along + SUPPORT.foot, 60, { z: across, sides: 12 }),
     ));
   });
 }
@@ -137,12 +123,16 @@ function valveWays(): Solid[] {
 function chamber(x: number): Solid {
   const roof = hull(
     boxBetween([x - 26, headFace + 11, -4], [x + 26, headFace + 12.5, 5]),
-    cylinderY(41.5, headFace - 1, headFace + 0.4, { x }),
+    cylinderY(41.5, headFace - 1, headFace + 0.4, { x, sides: 36 }),
   );
   return union(
     roof,
-    well(PLUG, union(cylinderY(7.15, -12, 22), cylinderY(PLUG.radius, 20, 260)), x),
-    well(INJECTOR, union(cylinderY(3.7, -12, 40), cylinderY(INJECTOR.radius, 36, 260)), x),
+    well(PLUG, union(cylinderY(7.3, -12, 22, { sides: 16 }), cylinderY(PLUG.radius, 20, 260, { sides: 20 })), x),
+    well(
+      INJECTOR,
+      union(cylinderY(3.8, -12, 40, { sides: 14 }), cylinderY(INJECTOR.radius, 36, 260, { sides: 20 })),
+      x,
+    ),
   );
 }
 
@@ -161,7 +151,7 @@ function trough(): Solid {
   const wells = CYLINDERS.map((x) => hull(
     ...[PLUG, INJECTOR].flatMap((from) => [68, 140].map((distance) => {
       const [, y, z] = alongWell(from, x, distance);
-      return cylinderY(from.radius + 2.4, y - 4, y + 4, { x, z });
+      return cylinderY(from.radius + 2.4, y - 4, y + 4, { x, z, sides: 16 });
     })),
   ));
   const { front, wall, inner, outer } = HEAD;
@@ -185,8 +175,8 @@ function milled(rear: number): Solid {
     ...CYLINDERS.map(chamber),
     trough(),
     ...HEAD_BOLTS.flatMap(({ x, z }) => [
-      cylinderY(BOLT.radius + 0.4, 0, 600, { x, z }),
-      cylinderY(10.4, BOLT.seat, 600, { x, z }),
+      cylinderY(BOLT.radius + 0.4, 0, 600, { x, z, sides: 12 }),
+      cylinderY(10.4, BOLT.seat, 600, { x, z, sides: 14 }),
     ]),
     // The rear bearings of the camshafts come down between the trough and the chains
     ...VALVE_KINDS.map((kind) => {
@@ -199,9 +189,9 @@ function milled(rear: number): Solid {
 
 function bolts(): Solid {
   return finish('steel', union(...HEAD_BOLTS.flatMap(({ x, z }) => [
-    cylinderY(BOLT.radius, deckHeight - 40, BOLT.seat + 1, { x, z }),
-    cylinderY(9.6, BOLT.seat + 0.05, BOLT.seat + 2.5, { x, z }),
-    cylinderY(7, BOLT.seat + 2, BOLT.seat + 10, { x, z }),
+    cylinderY(BOLT.radius, deckHeight - 40, BOLT.seat + 1, { x, z, sides: 12 }),
+    cylinderY(9.6, BOLT.seat + 0.05, BOLT.seat + 2.5, { x, z, sides: 14 }),
+    cylinderY(7, BOLT.seat + 2, BOLT.seat + 10, { x, z, sides: 6 }),
   ])));
 }
 
@@ -232,7 +222,7 @@ export function leftCylinderHead(): Solid {
 export function coolantHoles(x: number, from: number, to: number): Solid[] {
   return [-1, 1].flatMap((along) => [-1, 1].flatMap((side) => [
     hull(...[[16, 55], [24, 52]].map(([aside = 0, out = 0]) => (
-      cylinderY(2.6, from, to, { x: x + along * aside, z: side * out })))),
+      cylinderY(2.6, from, to, { x: x + along * aside, z: side * out, sides: 8 })))),
   ]));
 }
 
@@ -249,10 +239,10 @@ function headGasket(bank: Bank): Solid {
   return onBank(bank, sheet.subtract(union(
     boxBetween([wall + 6, 0, SLOT.inner], [rear - 6, 400, SLOT.outer]),
     ...CYLINDERS.flatMap((x) => [
-      cylinderY(facts.bore.value / 2 + 0.6, 0, 400, { x }),
+      cylinderY(facts.bore.value / 2 + 0.6, 0, 400, { x, sides: 40 }),
       ...coolantHoles(x, deckHeight - 5, headFace + 5),
     ]),
-    ...HEAD_BOLTS.map((at) => cylinderY(BOLT.radius + 0.5, 0, 400, at)),
+    ...HEAD_BOLTS.map((at) => cylinderY(BOLT.radius + 0.5, 0, 400, { ...at, sides: 12 })),
   )));
 }
 
