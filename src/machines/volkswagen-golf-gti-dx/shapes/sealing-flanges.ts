@@ -17,8 +17,8 @@ const LIP = 0.1;
 /** Section: the screws, seen from the end of the engine. */
 const SCREWS = [[-64, 2.6], [64, 2.6], [-64, -43], [64, -43]] as const;
 /**
- * How far each flange stands out of the block: estimated, since the sprocket of the belt is close.
- * The sump is screwed under their feet.
+ * How far each flange stands out of the block: estimated, since the sprocket of the belt is
+ * close to the front one, and the flywheel to the rear one. The sump is screwed under their feet.
  */
 export const FLANGE_DEPTH = { front: 12, rear: 13 };
 const FOOT = { half: 92, height: 8 };
