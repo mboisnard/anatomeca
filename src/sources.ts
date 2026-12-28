@@ -308,6 +308,15 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'us-army-tm-9-2320-289-34': {
+    title: 'TM 9-2320-289-34, Maintenance of the M1008 series trucks',
+    publisher: 'US Departments of the Army and the Air Force, Marine Corps',
+    year: 1989,
+    language: 'en',
+    url: 'https://archive.org/details/0000-00-00-00-us-military-vehicle-manuals-unclassified-and-or-declassified',
+    access: 'free',
+    reliability: 'A',
+  },
   'us-army-tm-9-2320-289-34p': {
     title: 'TM 9-2320-289-34P, Repair parts of the M1008 series trucks',
     publisher: 'US Departments of the Army and the Air Force, Marine Corps',

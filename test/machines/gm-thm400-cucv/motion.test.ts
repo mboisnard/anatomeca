@@ -97,14 +97,17 @@ test('nothing drives the truck in neutral', () => {
   expect(output).toBeCloseTo(0, 9);
 });
 
-/** Patent US 3,321,056, columns 5 and 6. */
+/**
+ * Patent US 3,321,056, columns 5 and 6. It also puts the front band on in second gear. The manuals of the gearbox that
+ * was built only blame that band when a lower range does not hold the truck back: it is left out.
+ */
 test.each([
   ['neutral', []],
   ['first', ['forwardClutch']],
   ['second', ['forwardClutch', 'intermediateClutch']],
   ['third', ['forwardClutch', 'intermediateClutch', 'directClutch']],
   ['reverse', ['directClutch', 'rearBand']],
-] as const)('%s takes the clutches and the band that the patent says', (gear, expected) => {
+] as const)('%s takes the clutches and the rear band that the patent says', (gear, expected) => {
   const shift = shiftOf(settle(selector, 0, gear));
 
   expect(ELEMENTS.filter((element) => applied(element, shift) === 1)).toEqual(expected);

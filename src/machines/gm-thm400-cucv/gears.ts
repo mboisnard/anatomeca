@@ -8,7 +8,7 @@ export interface Members {
   /** What the oil of the converter drives. */
   turbine: number;
   stator: number;
-  /** Both sun wheels are cut on one shaft. */
+  /** Both sun wheels are one part, splined to the sun gear shaft. */
   sun: number;
   /** Of the rear set, at the end of the main shaft. */
   drivenRing: number;
@@ -52,7 +52,10 @@ export function speedsIn(gear: Gear): Members {
   return SPEEDS[gear];
 }
 
-/** The sun drives the front ring backwards. That ring is one with the rear carrier, which the rear set also drives. */
+/**
+ * The sun drives the front ring the other way round. That ring is one with the rear carrier, which the rear set also
+ * drives.
+ */
 function heldCarrierRatio(sunToRing: number): number {
   return -sunToRing * (2 + sunToRing);
 }
