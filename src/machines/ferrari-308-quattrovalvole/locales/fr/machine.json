@@ -1,0 +1,404 @@
+{
+  "principle": "Huit cylindres répètent les mêmes quatre temps : admission, compression, combustion, échappement. Ils forment deux rangées, à 90° l’une de l’autre. L’un d’eux s’allume à chaque quart de tour, une fois à droite, une fois à gauche.",
+  "limits": [
+    "C’est la version européenne, type F 105 A. L’ordre d’allumage, les manetons partagés et la disposition des courroies sont lus dans le manuel de la version américaine, qui a les mêmes alésage, course et angle entre les rangées, mais un autre rapport volumétrique.",
+    "Aucun document trouvé ne donne la distance entre cylindres, la hauteur du bloc, celle du piston au-dessus de son axe, ni la place des roues de la distribution. Elles sont mesurées sur les dessins des deux manuels, à l’échelle de l’alésage, et marquées « estimé ».",
+    "Les dents des engrenages de distribution, des poulies et de leurs courroies sont estimées. Ensemble, elles doivent faire tourner les arbres à cames exactement deux fois moins vite que le vilebrequin, mais d’autres nombres le feraient aussi.",
+    "Ne sont pas dessinés : la boîte de vitesses et le différentiel, logés dans le même carter sous le moteur, la pompe à huile, le démarreur, les bobines d’allumage, les conduites d’essence et d’eau, et le compresseur de climatisation.",
+    "L’extérieur des pièces de fonderie et le trajet des tubes d’échappement sont lus sur les photos du formulaire FIA. La même culasse est dessinée sur les deux rangées, retournée.",
+    "Le trajet de l’air et des gaz et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas : il suit la levée des soupapes. Les documents disent de combien et combien de temps une soupape s’ouvre, la courbe entre les deux est la nôtre.",
+    "La vue en coupe ouvre les pièces telles qu’elles sont dessinées ici. Les passages de l’eau sont simplifiés : leur contour ne prouve rien."
+  ],
+  "drive": "Angle du vilebrequin",
+  "groups": {
+    "bottom-end": "Le bas moteur",
+    "head": "Les culasses et les soupapes",
+    "timing": "La distribution",
+    "intake": "L’admission",
+    "exhaust": "L’échappement",
+    "ignition": "L’allumage",
+    "accessories": "Les accessoires"
+  },
+  "phases": {
+    "label": "Les quatre temps",
+    "note": "Les cylindres 1 à 4 sont dans la rangée de droite, 5 à 8 dans celle de gauche. Le 1 partage son maneton avec le 8, le 2 avec le 7, le 3 avec le 6 et le 4 avec le 5. Une combustion démarre à chaque quart de tour, dans l’ordre 1-5-3-7-4-8-2-6. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
+    "kinds": {
+      "intake": {
+        "name": "Admission",
+        "text": "Le piston descend, les deux soupapes d’admission ouvertes, et aspire le mélange d’air et d’essence."
+      },
+      "compression": {
+        "name": "Compression",
+        "text": "Les quatre soupapes sont fermées. Le piston remonte et comprime le mélange."
+      },
+      "power": {
+        "name": "Combustion",
+        "text": "Le mélange brûle, se dilate et repousse le piston. C’est le seul temps qui fournit un travail."
+      },
+      "exhaust": {
+        "name": "Échappement",
+        "text": "Les deux soupapes d’échappement sont ouvertes. Le piston remonte et chasse les gaz brûlés."
+      }
+    }
+  },
+  "story": {
+    "inside": {
+      "title": "Deux rangées, un seul arbre",
+      "text": "Sans les pièces de fonderie, il reste huit [pistons](piston). Ils forment deux rangées de quatre qui s’écartent, à angle droit. Entre elles, un seul [vilebrequin](crankshaft) reçoit la poussée des huit."
+    },
+    "shared-journal": {
+      "title": "Deux bielles côte à côte",
+      "question": "Le vilebrequin n’a que quatre manetons. Comment huit bielles s’y accrochent-elles ?",
+      "text": "Deux sur chacun. Une [bielle](connecting-rod) de la rangée droite et une de la gauche sont serrées côte à côte sur le même maneton du [vilebrequin](crankshaft). C’est pourquoi une rangée est un peu en avant de l’autre."
+    },
+    "quarter-turn": {
+      "title": "À un quart de tour d’écart",
+      "text": "Un seul maneton, mais deux directions. Quand il pointe vers la rangée droite, ce [piston](piston) est en haut. Un quart de tour plus tard, il pointe vers la gauche, et l’autre piston y arrive. L’angle du V donne ce rythme."
+    },
+    "flat-crankshaft": {
+      "title": "Un vilebrequin plat",
+      "text": "Regardez les quatre manetons du [vilebrequin](crankshaft). Le premier et le dernier sont d’un côté, les deux du milieu de l’autre. Tous sont dans un même plan : c’est ce qu’on appelle un vilebrequin plat."
+    },
+    "firing-order": {
+      "title": "Droite, gauche, droite, gauche",
+      "question": "Un cylindre de la rangée droite vient de s’allumer. De quelle rangée vient la poussée suivante ?",
+      "text": "La gauche. Avec ce vilebrequin, les rangées alternent du début à la fin : 1-5-3-7-4-8-2-6, avec 1 à 4 à droite et 5 à 8 à gauche. Un [piston](piston) est poussé à chaque quart de tour."
+    },
+    "four-valves": {
+      "title": "Quatre soupapes par cylindre",
+      "question": "Chaque cylindre a deux paires de soupapes, de tailles différentes. Lesquelles laissent entrer le mélange frais ?",
+      "text": "La paire la plus large : les deux [soupapes d’admission](inlet-valve), de 29 mm. En face, les deux [soupapes d’échappement](exhaust-valve) mesurent 26 mm. Quatre soupapes se dit « quattro valvole » en italien. Au milieu, il reste la place de la [bougie](spark-plug)."
+    },
+    "camshafts": {
+      "title": "Deux arbres à cames par rangée",
+      "text": "Un [arbre à cames](camshaft) pour l’admission, un pour l’échappement. Chaque came est juste au-dessus de sa soupape et la pousse à travers un [poussoir](tappet), sans levier. Deux cames voisines ouvrent une paire ensemble."
+    },
+    "two-belts": {
+      "title": "Une courroie par rangée",
+      "question": "Aucune des deux courroies ne touche le vilebrequin. Quelles pièces les entraînent ?",
+      "text": "Ces deux [arbres](timing-shaft). Un pignon au bout du [vilebrequin](crankshaft-gear) les fait tourner, dans l’autre sens. Chacun entraîne la [courroie](timing-belt) de sa rangée, et les arbres à cames tournent finalement deux fois moins vite que le vilebrequin."
+    },
+    "air": {
+      "title": "Un papillon pour huit",
+      "text": "L’air entre d’un seul côté, par un unique [papillon](throttle-body). Il remplit une [chambre](plenum) au-dessus du V, puis descend par huit [conduits](intake-manifold), quatre vers chaque rangée. L’essence est pulvérisée au bout, juste avant la culasse."
+    },
+    "two-distributors": {
+      "title": "Un allumeur par rangée",
+      "question": "Chaque rangée a son allumeur, du côté du volant moteur. Qu’est-ce qui le fait tourner ?",
+      "text": "L’[arbre à cames](camshaft) d’admission de chaque rangée. Il fait un tour pendant que chacun de ses quatre cylindres s’allume une fois : juste ce qu’il faut à son [allumeur](distributor-rotor). Quatre [fils](ignition-leads) en partent vers les quatre bougies."
+    }
+  },
+  "parts": {
+    "block": {
+      "name": "Bloc-cylindres",
+      "role": "C’est la fondation du moteur. Il porte les deux rangées de cylindres, à 90° l’une de l’autre, et le vilebrequin au fond du V.",
+      "simplification": "Son contour est mesuré sur les coupes du manuel d’atelier. Les passages d’eau sont simplifiés. Les perçages d’huile ne sont pas dessinés, sauf la longue galerie entre les rangées."
+    },
+    "cylinder-liner": {
+      "name": "Chemise",
+      "role": "C’est le tube où glisse le piston, emmanché dans le bloc. Il est en aluminium lui aussi, sous une fine couche dure de nickel et de silicium.",
+      "simplification": "Ses deux diamètres extérieurs et sa collerette sont publiés. Sa longueur et ses portées sont mesurées sur un dessin."
+    },
+    "crankshaft": {
+      "name": "Vilebrequin",
+      "role": "Il transforme la poussée de huit pistons en rotation. Deux bielles partagent chacun de ses quatre manetons, tous dans un même plan.",
+      "simplification": "Le contour des bras et des contrepoids est estimé, puis ajusté au poids déclaré. Les perçages d’huile ne sont pas dessinés."
+    },
+    "main-bearing-caps": {
+      "name": "Chapeaux de palier",
+      "role": "Cinq pièces boulonnées sous le bloc, qui tiennent le vilebrequin dans ses paliers.",
+      "simplification": "Leur contour est mesuré sur les deux coupes. Les coussinets ne sont pas dessinés."
+    },
+    "connecting-rod": {
+      "name": "Bielle",
+      "role": "Elle relie un piston au vilebrequin. Elle partage son maneton avec une bielle de l’autre rangée, juste à côté.",
+      "simplification": "Le profil du corps et des vis est estimé. Le poids obtenu est proche du poids déclaré."
+    },
+    "piston": {
+      "name": "Piston",
+      "role": "Il reçoit la poussée de la combustion et la transmet à la bielle. Sa tête est légèrement creusée.",
+      "simplification": "Son diamètre et ses gorges sont publiés. Sa hauteur, la profondeur du creux et l’intérieur sont mesurés sur un dessin."
+    },
+    "piston-rings": {
+      "name": "Segments",
+      "role": "Les deux segments du haut retiennent la pression de la combustion. Le troisième racle l’huile pour qu’elle n’entre pas dans la chambre.",
+      "failure": "Selon Motorservice, les segments évacuent environ 70 % de la chaleur reçue par le piston. Sans eux, il gripperait ou fondrait en quelques minutes.",
+      "simplification": "Leur section est simplifiée."
+    },
+    "piston-pin": {
+      "name": "Axe de piston",
+      "role": "C’est la charnière entre le piston et la bielle. Il traverse les deux.",
+      "failure": "Il casse par fatigue quand il est surchargé.",
+      "simplification": "Son diamètre intérieur est estimé. Les joncs qui le retiennent ne sont pas dessinés."
+    },
+    "flywheel": {
+      "name": "Volant moteur",
+      "role": "Sa masse emmagasine l’énergie de chaque poussée et la restitue régulièrement. Il porte aussi l’embrayage.",
+      "simplification": "Son contour est mesuré sur la coupe, puis ajusté au poids déclaré. Le nombre de dents de la couronne de démarrage n’a pas été trouvé."
+    },
+    "lower-housing": {
+      "name": "Carter d’huile et de boîte",
+      "role": "Une seule pièce de fonderie sous le moteur. Un côté contient l’huile, l’autre la boîte de vitesses.",
+      "simplification": "Son contour est mesuré sur les deux coupes. La boîte, le différentiel à côté d’elle et la pompe à huile ne sont pas dessinés. Le nombre de ses ailettes est estimé."
+    },
+    "head-gasket": {
+      "name": "Joint de culasse",
+      "role": "Serré entre le bloc et une culasse, il retient la pression de la combustion. Ses trous laissent passer l’eau.",
+      "simplification": "La place et la taille des trous d’eau sont estimées."
+    },
+    "cylinder-head": {
+      "name": "Culasse",
+      "role": "Il y en a une par rangée. Elle ferme le haut de quatre cylindres et porte leurs seize soupapes, leurs bougies et deux arbres à cames.",
+      "simplification": "Sa hauteur, ses conduits et l’inclinaison des soupapes sont publiés. Son contour est mesuré sur la coupe. La même pièce est dessinée des deux côtés, retournée. Les passages d’eau sont simplifiés."
+    },
+    "camshaft": {
+      "name": "Arbre à cames",
+      "role": "Chacune de ses huit cames pousse une soupape au bon moment. Il y en a deux par culasse, un pour chaque sorte de soupape.",
+      "simplification": "Les cames donnent la levée publiée, entre les angles publiés. La courbe entre les deux est estimée, comme leur largeur. La même pièce est dessinée quatre fois."
+    },
+    "tappet": {
+      "name": "Poussoir",
+      "role": "C’est le godet placé entre une came et sa soupape. La pastille posée dessus règle le jeu entre les deux par son épaisseur.",
+      "simplification": "Son diamètre est publié, sa hauteur est estimée. Le jeu n’est pas dessiné."
+    },
+    "valve-spring": {
+      "name": "Ressorts de soupape",
+      "role": "Ils referment la soupape et la gardent fermée. Il y en a deux par soupape, l’un dans l’autre.",
+      "simplification": "Leurs longueurs sont publiées. Leurs diamètres sont mesurés sur la coupe, leur nombre de spires est estimé."
+    },
+    "inlet-valve": {
+      "name": "Soupape d’admission",
+      "role": "Il y en a deux par cylindre, qui s’ouvrent ensemble pour laisser entrer le mélange. Elles sont plus larges que celles d’échappement.",
+      "simplification": "L’arrondi sous la tête est estimé."
+    },
+    "exhaust-valve": {
+      "name": "Soupape d’échappement",
+      "role": "Il y en a deux par cylindre, qui s’ouvrent ensemble pour laisser sortir les gaz brûlés. Exposée à une chaleur intense, une soupape d’échappement peut dépasser 700 °C.",
+      "simplification": "L’arrondi sous la tête est estimé."
+    },
+    "camshaft-cover": {
+      "name": "Couvre-culasse",
+      "role": "Il protège les deux arbres à cames d’une rangée et retient leur huile. Quatre puits mènent aux bougies.",
+      "simplification": "Son contour est lu sur les coupes et sur des photos. Le bouchon de remplissage n’est pas dessiné. Sa fonction est déduite de sa place."
+    },
+    "crankshaft-gear": {
+      "name": "Pignon de vilebrequin",
+      "role": "Il fait tourner les deux arbres qui entraînent les courroies.",
+      "simplification": "Sa taille est mesurée sur un dessin. Son nombre de dents est estimé."
+    },
+    "timing-shaft": {
+      "name": "Arbre d’entraînement de courroie",
+      "role": "Il y en a un par rangée. Le pignon du vilebrequin le fait tourner, et sa petite poulie tire la courroie.",
+      "simplification": "Le nombre de dents de son engrenage et de sa poulie est estimé. Ses deux roulements ne sont pas dessinés."
+    },
+    "camshaft-pulley": {
+      "name": "Poulie d’arbre à cames",
+      "role": "La courroie la fait tourner, et l’arbre à cames avec elle. Le pion qui les relie se place dans l’un des cinq trous, pour un calage fin.",
+      "simplification": "Son nombre de dents est estimé. Le pion et les repères de calage ne sont pas dessinés."
+    },
+    "timing-belt": {
+      "name": "Courroie de distribution",
+      "role": "Il y en a une par rangée. Ses dents lient les arbres à cames au vilebrequin pour que les soupapes s’ouvrent toujours au bon moment. Des fibres de verre l’empêchent de s’étirer.",
+      "failure": "La rupture d’une courroie de distribution peut conduire les pistons à heurter les soupapes. Aucun document trouvé ne dit si c’est le cas sur ce moteur.",
+      "simplification": "Sa largeur, son nombre de dents et leur pas sont estimés. Le profil des dents est celui de la norme pour ce pas : aucun document ne dit que Ferrari l’a suivie."
+    },
+    "tensioner": {
+      "name": "Galet tendeur",
+      "role": "Il appuie sur le dos de sa courroie pour la garder tendue et l’empêcher de glisser.",
+      "simplification": "Son écart sur le côté est calculé pour que la courroie soit juste tendue. Le bras et le ressort qui le poussent ne sont pas dessinés."
+    },
+    "timing-case": {
+      "name": "Carter de distribution",
+      "role": "Il ferme l’avant du bloc sur les trois engrenages et porte les roulements des deux arbres.",
+      "simplification": "Son contour est estimé d’après la coupe longitudinale."
+    },
+    "belt-cover": {
+      "name": "Carters de courroie",
+      "role": "Ils mettent les deux courroies à l’abri.",
+      "simplification": "Dessinés d’après la coupe et les photos. Leur fonction est déduite de leur place."
+    },
+    "intake-manifold": {
+      "name": "Collecteur d’admission",
+      "role": "Il y en a un par rangée, en alliage léger. Ses quatre conduits amènent l’air de la chambre à la culasse. Il porte les injecteurs.",
+      "simplification": "Les ouvertures côté culasse sont publiées. Le trajet des conduits est mesuré sur la coupe transversale. Seul le bout des injecteurs est dessiné. La même pièce est dessinée des deux côtés, retournée."
+    },
+    "plenum": {
+      "name": "Chambre d’admission",
+      "role": "C’est une boîte au-dessus du V, où puisent les huit conduits.",
+      "simplification": "Sa section est mesurée sur un dessin, sa longueur sur une vue de face. Sa fonction est déduite de sa place."
+    },
+    "throttle-body": {
+      "name": "Boîtier de papillon",
+      "role": "Il règle l’air qui entre, donc la puissance. L’accélérateur fait basculer son papillon : couché en travers, il ferme le passage, dans l’axe, il l’ouvre.",
+      "simplification": "Le papillon est dessiné presque fermé, comme au ralenti. Son diamètre est publié. La forme du boîtier et du levier est estimée."
+    },
+    "right-exhaust-manifold": {
+      "name": "Collecteur d’échappement droit",
+      "role": "Il rassemble les gaz brûlés de quatre cylindres et les mène au tuyau d’échappement. Il est fait de tubes d’acier.",
+      "simplification": "Ses ouvertures et sa sortie sont publiées. Les coudes sont lus sur une photo, dans une seule direction : leur profondeur est estimée."
+    },
+    "left-exhaust-manifold": {
+      "name": "Collecteur d’échappement gauche",
+      "role": "Il rassemble les gaz brûlés de quatre cylindres et les mène au tuyau d’échappement. Il est fait de tubes d’acier.",
+      "simplification": "Ses ouvertures et sa sortie sont publiées. Les coudes sont lus sur une photo, dans une seule direction : leur profondeur est estimée."
+    },
+    "spark-plug": {
+      "name": "Bougie",
+      "role": "Une étincelle saute entre ses deux électrodes et enflamme le mélange. Elle est au milieu des quatre soupapes.",
+      "simplification": "Dimensions courantes d’une bougie. Sa hauteur est mesurée sur la coupe."
+    },
+    "distributor": {
+      "name": "Allumeur",
+      "role": "Il y en a un par rangée. Il reçoit la haute tension et l’envoie à chacune de ses quatre bougies à son tour.",
+      "simplification": "Son contour est mesuré sur la coupe longitudinale. Le mécanisme d’avance et le fil de la bobine ne sont pas dessinés."
+    },
+    "distributor-rotor": {
+      "name": "Rotor d’allumeur",
+      "role": "L’arbre à cames d’admission le fait tourner. Quand un cylindre doit s’allumer, son contact passe devant la borne de ce cylindre.",
+      "simplification": "Sa forme est estimée, comme la direction des bornes."
+    },
+    "ignition-leads": {
+      "name": "Fils de bougie",
+      "role": "Ils portent la haute tension des allumeurs aux bougies.",
+      "simplification": "Leur trajet est estimé. Les gaines qui les tiennent ne sont pas dessinées."
+    },
+    "crankshaft-pulley": {
+      "name": "Poulie de vilebrequin",
+      "role": "Elle entraîne la pompe à eau et l’alternateur par une courroie trapézoïdale. L’anneau lourd, derrière elle, amortit les vibrations du vilebrequin.",
+      "simplification": "Son contour est mesuré sur la coupe longitudinale. Sa deuxième gorge, pour la climatisation, n’est pas dessinée."
+    },
+    "coolant-pump": {
+      "name": "Pompe à eau",
+      "role": "Elle fait circuler le liquide de refroidissement entre le moteur et le radiateur. Elle est boulonnée à l’avant, entre les deux rangées.",
+      "failure": "Une courroie trop tendue surcharge ses paliers et les abîme avant l’heure.",
+      "simplification": "Son contour est estimé d’après une vue de face. Les conduites et le thermostat ne sont pas dessinés."
+    },
+    "coolant-pump-impeller": {
+      "name": "Turbine de pompe à eau et sa poulie",
+      "role": "La poulie, l’arbre et la turbine tournent ensemble. Les pales chassent le liquide vers l’extérieur, et le poussent ainsi dans le moteur.",
+      "simplification": "La forme de la turbine et le nombre de ses pales sont estimés."
+    },
+    "alternator": {
+      "name": "Alternateur",
+      "role": "Il transforme une part de la rotation du moteur en électricité, pour recharger la batterie et alimenter la voiture.",
+      "simplification": "C’est un modèle courant, à la taille lue sur une vue de face. Son support n’est pas dessiné."
+    },
+    "alternator-rotor": {
+      "name": "Rotor d’alternateur et sa poulie",
+      "role": "Cet électroaimant tourne dans le stator et y fait naître le courant. Le ventilateur, derrière la poulie, fait passer l’air qui refroidit l’alternateur.",
+      "simplification": "L’intérieur suit le modèle courant que décrit le manuel. Aucun document ne montre celui de ce moteur."
+    },
+    "v-belt": {
+      "name": "Courroie trapézoïdale",
+      "role": "Elle transmet la rotation du vilebrequin à la pompe à eau et à l’alternateur. Elle n’a pas de dents : elle entraîne les poulies par ses flancs, serrés dans leur gorge.",
+      "failure": "Un couinement signale qu’elle patine. Trop tendue, elle surcharge les paliers de la pompe et de l’alternateur.",
+      "simplification": "Sa section est estimée. Les stries de son dos sont ajoutées pour que l’on voie la courroie avancer."
+    }
+  },
+  "facts": {
+    "displacement": "Cylindrée",
+    "bankAngle": "Angle entre les deux rangées",
+    "power": "Puissance, à 7 000 tr/min",
+    "torque": "Couple, à 5 000 tr/min",
+    "compressionRatio": "Rapport volumétrique",
+    "bore": "Alésage (diamètre d’un cylindre)",
+    "stroke": "Course (trajet du piston)",
+    "rodLength": "Longueur de bielle, d’axe en axe",
+    "rodBigEndBore": "Alésage de la tête de bielle, sans coussinets",
+    "rodWidth": "Largeur de la tête de bielle",
+    "mainJournalDiameter": "Diamètre des tourillons",
+    "rodJournalDiameter": "Diamètre des manetons",
+    "rodJournalWidth": "Largeur d’un maneton, pour deux bielles",
+    "rearJournalWidth": "Largeur du dernier tourillon, côté volant moteur",
+    "pistonDiameter": "Diamètre du piston",
+    "pistonPinDiameter": "Diamètre de l’axe de piston",
+    "linerDiameter": "Diamètre extérieur de la chemise",
+    "linerFlangeDiameter": "Diamètre de la collerette de la chemise",
+    "linerFlangeHeight": "Hauteur de cette collerette",
+    "rodMass": "Masse minimale d’une bielle",
+    "crankshaftMass": "Masse minimale du vilebrequin nu",
+    "flywheelMass": "Masse minimale, avec la couronne de démarrage",
+    "headHeight": "Du joint aux arbres à cames",
+    "inletValveLean": "Inclinaison des soupapes d’admission par rapport au cylindre",
+    "exhaustValveLean": "Inclinaison des soupapes d’échappement par rapport au cylindre",
+    "inletValveDiameter": "Diamètre maximal de la tête",
+    "inletValveLength": "Longueur",
+    "exhaustValveDiameter": "Diamètre maximal de la tête",
+    "exhaustValveLength": "Longueur",
+    "valveStemDiameter": "Diamètre de la queue",
+    "tappetDiameter": "Diamètre du poussoir",
+    "valveSpringLength": "Longueur du ressort extérieur, une fois monté",
+    "innerSpringLength": "Longueur du ressort intérieur, une fois monté",
+    "camJournalDiameter": "Diamètre des paliers de l’arbre à cames",
+    "frontCamJournalWidth": "Largeur du palier côté courroie",
+    "valveLift": "Levée maximale d’une soupape",
+    "timingClearance": "Jeu avec lequel la levée et le calage sont mesurés",
+    "inletOpens": "Ouverture avant le point mort haut, mesurée avec 0,5 mm de jeu",
+    "inletCloses": "Fermeture après le point mort bas, mesurée avec 0,5 mm de jeu",
+    "exhaustOpens": "Ouverture avant le point mort bas, mesurée avec 0,5 mm de jeu",
+    "exhaustCloses": "Fermeture après le point mort haut, mesurée avec 0,5 mm de jeu",
+    "throttleDiameter": "Diamètre du papillon",
+    "inletPortRadius": "Rayon des deux trous ronds d’un conduit d’admission",
+    "inletPortSpacing": "Distance entre ces deux trous",
+    "exhaustPortWidth": "Largeur d’un conduit d’échappement, côté culasse",
+    "exhaustPortRadius": "Rayon de ses bouts ronds",
+    "exhaustManifoldPortWidth": "Largeur d’une ouverture du collecteur",
+    "exhaustManifoldPortRadius": "Rayon de ses bouts ronds",
+    "exhaustOutletDiameter": "Diamètre de la sortie",
+    "boreSpacing": "Entraxe de deux cylindres d’une rangée",
+    "deckHeight": "De l’axe du vilebrequin à la face d’une culasse",
+    "gasketThickness": "Épaisseur du joint de culasse serré",
+    "compressionHeight": "Hauteur entre l’axe et le bord de la tête du piston",
+    "pistonPinLength": "Longueur de l’axe de piston",
+    "valveAxesDrop": "Du joint au point où se croisent les axes des soupapes, vers le bas",
+    "valvePairSpacing": "Distance entre les deux soupapes d’une paire",
+    "headHalfLength": "Demi-longueur d’une culasse",
+    "camBaseDiameter": "Diamètre du cercle de base d’une came",
+    "tappetHeight": "Du dos de la came au sommet de la queue de soupape",
+    "valveSpringDiameter": "Diamètre extérieur du grand ressort",
+    "innerSpringDiameter": "Diamètre extérieur du petit ressort",
+    "springRetainerDepth": "Du sommet de la queue de soupape au haut des ressorts",
+    "sparkPlugHeight": "Hauteur des électrodes au-dessus du joint",
+    "flywheelDiameter": "Diamètre du volant moteur",
+    "beltPitch": "Distance entre deux dents",
+    "beltTeeth": "Dents de chaque courroie",
+    "beltToothWidth": "Largeur d’une dent de la courroie à sa base",
+    "beltToothHeight": "Hauteur d’une dent de la courroie",
+    "beltWidth": "Largeur d’une courroie",
+    "drivePulleyTeeth": "Dents de sa petite poulie",
+    "camshaftPulleyTeeth": "Dents de la poulie",
+    "crankshaftGearTeeth": "Dents du pignon",
+    "timingGearTeeth": "Dents de son engrenage",
+    "timingShaftHeight": "Hauteur de son axe au-dessus du vilebrequin",
+    "timingShaftOffset": "Écart de son axe au milieu du moteur",
+    "timingGearPlane": "Du milieu du moteur aux engrenages",
+    "beltPlane": "Du milieu du moteur aux courroies",
+    "tensionerRadius": "Rayon du galet, jusqu’au milieu de la courroie",
+    "leftTensionerHeight": "Hauteur du galet gauche au-dessus du vilebrequin",
+    "rightTensionerHeight": "Hauteur du galet droit au-dessus du vilebrequin",
+    "crankshaftPulleyDiameter": "Diamètre de la poulie, là où court la courroie",
+    "coolantPumpPulleyDiameter": "Diamètre de la poulie, là où court la courroie",
+    "alternatorPulleyDiameter": "Diamètre de la poulie, là où court la courroie",
+    "vBeltWidth": "Largeur de la courroie",
+    "vBeltPlane": "Du milieu du moteur à cette courroie",
+    "coolantPumpHeight": "Hauteur de son axe au-dessus du vilebrequin",
+    "alternatorDrop": "De l’axe du vilebrequin à celui de l’alternateur, vers le bas",
+    "alternatorOffset": "Écart de son axe du côté de la rangée gauche"
+  },
+  "proofs": {
+    "measuredOnSections": "Aucun document ne donne cette cote. Elle est mesurée sur les coupes du manuel d’atelier, à l’échelle de l’alésage, de la course et de la longueur de bielle.",
+    "measuredOnTimingDrawing": "Aucun document ne donne cette cote. Elle est mesurée sur le dessin de la distribution du manuel américain, à l’échelle des arbres à cames.",
+    "measuredOnBeltDrawing": "Aucun document ne donne cette cote. Elle est mesurée sur la vue de face du manuel américain, à l’échelle de la distance entre le vilebrequin et la pompe à eau.",
+    "pulleysThatRepeat": "Mesuré sur la vue de face du manuel américain, puis arrondi dans la tolérance pour que l’animation se répète sans saut.",
+    "valveAxesDrop": "Le manuel d’atelier donne l’inclinaison des soupapes, pas l’endroit où leurs axes se croisent. Il est mesuré sur sa coupe de la culasse.",
+    "tappetHeight": "C’est ce qui reste entre l’arbre à cames et le sommet de la queue une fois placées les longueurs publiées de la soupape et de la culasse.",
+    "fitted": "Aucun document ne donne cette cote. Elle est choisie pour que les pièces voisines s’assemblent sans se toucher.",
+    "beltPitch": "Aucun document ne le donne. Les poulies mesurées sur les dessins, avec les dents que l’on peut y compter, le situent près de ce pas courant.",
+    "beltTeeth": "Aucun document ne le donne. Une courroie autour des poulies mesurées sur le dessin aurait environ 96 dents.",
+    "beltProfile": "La norme donne cette valeur pour une courroie de même pas, avec des dents de ce type.",
+    "beltWidth": "Mesurée sur la coupe longitudinale du manuel d’atelier, puis arrondie à un pouce, une largeur courante pour ce pas.",
+    "drivePulleyTeeth": "Non publié. Déduit de la taille de la poulie sur le dessin, et de ce qu’il faut pour que les arbres à cames tournent deux fois moins vite que le vilebrequin.",
+    "camshaftPulleyTeeth": "Non publié. Déduit de la taille de la poulie sur le dessin, au pas de la courroie.",
+    "timingGears": "Non publié. Le rapport des deux engrenages, de trois à quatre, découle de la vitesse des arbres à cames et des poulies. Les nombres eux-mêmes sont choisis près de ceux que l’on peut compter sur le dessin."
+  }
+}
