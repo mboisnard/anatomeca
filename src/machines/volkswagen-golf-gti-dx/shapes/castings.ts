@@ -120,7 +120,7 @@ export function block(): Solid {
     roundedBox([x - 31, blockBottom - 30, -86], [x + 31, 66, 86], 10)));
 
   const rough = casting(skin, [[-200, -70, -125], [200, 235, 170]], CELL);
-  const milled = finish('steel', union(
+  const milled = finish('machined-iron', union(
     ...squareEnds(),
     boxBetween([-300, deckHeight, -200], [300, 300, 200]),
     boxBetween([-300, -200, -200], [300, blockBottom, 200]),
