@@ -17,22 +17,24 @@ interface Piston {
   rings: readonly Ring[];
   /** What is taken out of the crown: a bowl, or room for the valves. */
   hollow: Solid;
+  /** Flat faces around it: fewer for a piston that is there in many copies. */
+  sides?: number;
 }
 
 const GROOVE_DEPTH = 3.8;
 
 /** The pin is at the origin, the crown at the top. */
-export function ringedPiston({ diameter, crown, skirt, pinDiameter, rings, hollow }: Piston): Solid {
+export function ringedPiston({ diameter, crown, skirt, pinDiameter, rings, hollow, sides }: Piston): Solid {
   const radius = diameter / 2;
-  const outside = turnedY([[0, -skirt], [radius, -skirt], [radius, crown - 1], [radius - 1, crown], [0, crown]]);
+  const outside = turnedY([[0, -skirt], [radius, -skirt], [radius, crown - 1], [radius - 1, crown], [0, crown]], sides);
   const inside = turnedY([
     [0, -skirt - 1],
     [radius - 4.5, -skirt - 1],
     [radius - 7.5, 8],
     [radius - 13, crown - 14],
     [0, crown - 14],
-  ]);
-  const grooves = rings.map(({ top, height }) => ring(radius + 1, radius - GROOVE_DEPTH, top - height, top));
+  ], sides);
+  const grooves = rings.map(({ top, height }) => ring([radius + 1, radius - GROOVE_DEPTH], [top - height, top], sides));
   const flats = [-1, 1].map((side) => boxBetween([side * 48 - 11, -skirt - 1, -24], [side * 48 + 11, 12, 24]));
   const bosses = pinBosses(crown).intersect(cylinderY(radius - 2, -skirt, crown - 2));
 
@@ -48,15 +50,17 @@ function pinBosses(crown: number): Solid {
   ]));
 }
 
-function ring(outer: number, inner: number, from: number, to: number): Solid {
-  return turnedY([[inner, from], [outer, from], [outer, to], [inner, to]]);
+type Pair = readonly [number, number];
+
+function ring([outer, inner]: Pair, [from, to]: Pair, sides?: number): Solid {
+  return turnedY([[inner, from], [outer, from], [outer, to], [inner, to]], sides);
 }
 
 /** The rings of one piston in its bore, their gaps 120° apart. */
-export function ringSet(bore: number, rings: readonly Ring[]): Solid {
+export function ringSet(bore: number, rings: readonly Ring[], sides?: number): Solid {
   const radius = bore / 2 - 0.1;
   return union(...rings.map(({ top, height }, i) => (
-    ring(radius, radius - 3.4, top - height + 0.15, top - 0.15)
+    ring([radius, radius - 3.4], [top - height + 0.15, top - 0.15], sides)
       .subtract(boxBetween([radius - 6, top - 9, -0.5], [radius + 2, top + 2, 0.5]))
       .rotate([0, i * 120 + 40, 0]))));
 }
