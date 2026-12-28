@@ -28,7 +28,7 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6 and 
 |---|---|---|---|
 | Manual gearbox | Renault JH1-002, Twingo I | A for every tooth count, but no free official link | centre distance, module, differential bevel gears |
 | Cardan / drive shafts | Dana Spicer 1310 propeller shaft (TM 9-8000) + ball joint | A for principle and for the propeller shaft (Army manual, maker's catalogue, patents) | dimensions of the actual Twingo shaft |
-| Electric powertrain | Nissan LEAF 2011-2012 | A, free, US national laboratory | magnet geometry, air gap |
+| Electric powertrain | Nissan LEAF 2011-2012 | A, free, US national laboratory | lengths of the reducer, helix, place of the inverter |
 | Lawn mower engine | Honda GCV160 | A, free, manufacturer | rod length, pulley teeth |
 | Automatic gearbox | GM THM400 / 3L80 | A for ratios; tooth counts rest on one C source that the A ratios corroborate | tooth counts from the maker, sizes of the wheels and of the converter |
 | Ferrari engine | 308 Quattrovalvole, V8 | A, free FIA form, includes rod length | two manuals to confirm on original copies, teeth of the timing gears |
@@ -151,11 +151,12 @@ It also says (p. 28-5) that the cross lies, at those four moments, in the plane 
 | Air gap | 0.495 mm | half the difference of the diameters | DER |
 | Magnets, per pole | one of 28.85 × 3.79 mm, two of 21.3 × 2.29 mm, about 8.35 mm long | McMaster, p. 55 and 60 | C1 |
 | Number of magnets | 432: 18 rows of 3 on 8 poles | length of the rotor; the mass agrees within 1% for a density of 7.6 | DER |
-| Rotor in two halves, turned by | 3.75° | McMaster, p. 55 | C1 |
+| Rotor in two halves, turned by | 3.75° | angle: McMaster, p. 55; halves: photo of ORNL 2012, slide 22 | C1 |
+| V of the small magnets | 127° | McMaster, p. 82 | C1 |
 | Slots: from, to | 132.817 and 172.886 mm across | McMaster, p. 64 | C1 |
 | Coils | 8 per phase over 6 slots, 8 turns, one layer | McMaster, p. 54, 55 and 64 | C1 |
 | Order around the bore | A A −C −C B B −A −A C C −B −B | McMaster, p. 64 | C1 |
-| Water jacket | three channels of 35 × 12.5 mm; 200, 250 and 210 mm | NREL, p. 3 | C1 |
+| Water jacket | about: three channels of 35 × 12.5 mm; 200, 250 and 210 mm | NREL, p. 3 | C1 |
 | Reducer | 17→31, then 17→74 teeth, no planetary set | ORNL 2012, slide 23; ORNL gearing, p. 10 | C1 |
 | Total ratio | 7.9377, as the teeth give | Nissan, press kit 2012 | C1 |
 | Lamination thickness, supply, switching | 0.3 mm, 375 V DC, 5 kHz | ORNL 2013, slide 11 | C1 |
@@ -164,7 +165,8 @@ It also says (p. 28-5) that the cross lies, at those four moments, in the plane 
 | Distances between the shafts | 83 mm ± 3, 123 mm ± 5 | photo of ORNL gearing, p. 11, scaled on the 6207 bearing | estimated |
 | Teeth: parking wheel, side gears, planets | 9 ± 1, 22 ± 5, 12 ± 4 | photo of ORNL 2012, slide 23 | estimated |
 | Helix | 25° ± 8; right-hand on the motor pinion and on the ring gear | same photo | estimated |
-| Angle between the field and the rotor; face widths; place of the inverter on the motor | | | NF |
+| Angle between the field and the rotor | 22.5° ± 11 of the shaft, more or less with the torque | study of Danang, below | estimated |
+| Face widths; place of the inverter on the motor | | | NF |
 
 **Sources.** All of rank A but one, in English, free, and they answered:
 - ORNL 2012: https://www.energy.gov/sites/default/files/2014/03/f10/ape006_burress_2012_p.pdf
@@ -175,7 +177,9 @@ It also says (p. 28-5) that the cross lies, at those four moments, in the plane 
 - McMaster University, thesis of Rong Yang, 2016 (B): https://macsphere.mcmaster.ca/bitstream/11375/20895/2/Yang_Rong_2016December_Ph.D..pdf
 - Nissan, press kit 2012: https://usa.nissannews.com/en-US/releases/us-2012-nissan-leaf-press-kit
 
-**Where the documents disagree.** ORNL counts 20 strands of wire per turn, McMaster 15: leave the number out. McMaster writes that the coils stand 12.35 and 29.15 mm out of the laminations, but the photo of the same page, scaled on the length of the stator, shows about 23 and 53 mm. The gearing report rounds the ratio to 7.93.
+**Where the documents disagree.** ORNL counts 20 strands of wire per turn, McMaster 15: leave the number out. McMaster writes that the coils stand 12.35 and 29.15 mm out of the laminations, but the photo of the same page, scaled on the length of the stator, shows about 23 and 53 mm. McMaster gives 1.8954 kg of magnets on p. 55 and 1.962 kg on p. 82. The gearing report cuts the ratio off at 7.93.
+
+**Angle of the field.** A study of this motor by finite elements finds the greatest torque for a current 35° ahead of the usual reference, which makes about 31° of the shaft between a pole of the rotor and the pole that pulls it. Its model has another winding than the one McMaster describes, so it supports the estimate and proves no value: University of Danang, 2023, p. 4, table 3 (B), https://jst-ud.vn/jst-ud/article/download/8814/6049/18808 (answered).
 
 **Moving parts and links.** Rotor (electromagnetic synchronous link: rotor angle = electrical angle / 4). Two external gear pairs. Differential. Drive shafts. Parking lock.
 
