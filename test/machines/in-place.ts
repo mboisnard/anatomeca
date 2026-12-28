@@ -6,6 +6,9 @@ import { union, type Solid } from '../../src/modelling/solid.ts';
 import { smoothLine, tube } from '../../src/modelling/tube.ts';
 import { toMatrix } from '../../src/viewer/placement.ts';
 
+/** More than the gap left between two parts bolted together, and the thin slice that measures where they touch. */
+const [CLOSER, THIN] = [0.5, 0.1];
+
 /** In degrees around its own axis, then in millimetres along the main axis. */
 interface Push {
   slip?: number;
@@ -29,11 +32,20 @@ export class InPlace<PartId extends string> {
 
   /** Volume where two parts would be in the same place once something pushed the second, in cubic millimetres. */
   overlap([still, pushed]: readonly [PartId, PartId], state: MachineState, push?: Push): number {
-    return this.#placed(still, state).intersect(this.#placed(pushed, state, push)).volume();
+    return this.placed(still, state).intersect(this.placed(pushed, state, push)).volume();
+  }
+
+  /** How much of two parts would touch if the first came this little closer to the second, in square millimetres. */
+  contact([part, support]: readonly [PartId, PartId], [x, y, z]: Vector, state: MachineState): number {
+    const solid = this.placed(part, state);
+    const holder = this.placed(support, state);
+    const [near, nearer] = [CLOSER - THIN, CLOSER].map((by) => (
+      solid.translate([x * by, y * by, z * by]).intersect(holder).volume()));
+    return ((nearer ?? 0) - (near ?? 0)) / THIN;
   }
 
   /** Every copy of a part. */
-  #placed(part: PartId, state: MachineState, push: Push = {}): Solid {
+  placed(part: PartId, state: MachineState, push: Push = {}): Solid {
     const solid = this.#shapes[part]();
     return union(...[this.#pose(state)[part] ?? {}].flat()
       .map((placement) => solid.transform(toMatrix(moved(placement, push)).elements)));

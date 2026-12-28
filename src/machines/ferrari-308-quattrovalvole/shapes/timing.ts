@@ -29,7 +29,7 @@ const BELT = standardBelt({
 const HALF_PULLEY = BELT.width / 2 + 2;
 const HALF_GEAR = 6.5;
 /** What closes the two gears and the front of the block, open towards the block. */
-const CASE = { front: -260, wall: 6, back: -BEARING_END - 1.5 };
+const CASE = { front: -260, wall: 6, back: -BEARING_END - 1.1 };
 
 export function beltLink(): Solid {
   // The tensioner bends the belt backwards: full pieces would run into each other there

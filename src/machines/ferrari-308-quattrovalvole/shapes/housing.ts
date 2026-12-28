@@ -11,6 +11,8 @@ const TOP = BLOCK_FOOT - 0.1;
 const FOOT_TOP = BLOCK_FOOT + 17.2;
 const BOTTOM = -282;
 const WALL = 7;
+/** The timing case stands on the whole width of its own walls. */
+const RIM = 10.5;
 /** Along the engine, and across it. */
 const BODY = { from: -183, to: 219, right: -250, left: 155 };
 /** Between the gears and the oil. */
@@ -25,7 +27,7 @@ function box([x0, y0, z0]: Point, [x1, y1, z1]: Point, radius: number): Solid {
 function front(inset: number): Solid {
   const [z0, z1] = [-CASE_HALF - 3 + inset, CASE_HALF + 3 - inset];
   return hull(
-    boxBetween([-266 + inset, -112 + inset, z0], [-200, TOP + 1, z1]),
+    boxBetween([-264 + inset, -112 + inset, z0], [-200, TOP + 1, z1]),
     boxBetween([-200, -205 + inset, z0], [-170, TOP + 1, z1]),
   );
 }
@@ -71,7 +73,7 @@ export function lowerHousing(): Solid {
     box([from + WALL, BOTTOM + WALL, PARTITION + WALL], [to - WALL, TOP - 14, left - WALL], 8),
     // Open towards the crankshaft. The edge of the block rests all around it
     boxBetween([-206, TOP - 30, -13], [206, TOP + 1, 90]),
-    front(WALL),
+    front(RIM),
   );
   const gears = hull(
     box([from + WALL, BOTTOM + WALL, right + WALL], [to - WALL, TOP - 40 - WALL, PARTITION], 8),

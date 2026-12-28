@@ -50,7 +50,8 @@ export function intakeManifold(): Solid {
     const turn = pipe.at(-3) ?? [x, y, z];
     const lobes = [-along, along].map((side) => cylinderY(radius, y - 9, y + 3, { x: x + side, z }));
     return [
-      tube([[mouthX, top + 9, mouthZ], ...pipe.slice(0, -2)], { radius: PASSAGE, steps: 12, sides: 18 }),
+      // It goes on into the port, which starts level: ending there would leave a wedge of metal between the two
+      tube([[mouthX, top + 9, mouthZ], ...pipe.slice(0, -1)], { radius: PASSAGE, steps: 12, sides: 18 }),
       hull(cylinderY(PASSAGE, turn[1] - 1, turn[1], { x: turn[0], z: turn[2] }), ...lobes),
     ];
   });

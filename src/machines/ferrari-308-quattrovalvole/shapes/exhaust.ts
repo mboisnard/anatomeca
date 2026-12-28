@@ -56,8 +56,8 @@ function collector(bank: Bank, inset: number): Solid {
     return cylinderX(size, ends[0] ?? x, ends[1] ?? x, { y, z });
   }
   const tubes = ROWS[bank].map((cylinder) => exhaustTube(cylinder).at(-1)).filter((end) => end !== undefined);
-  // Outside, a collar covers the end of the tubes
-  const collar = inset > 0 ? 0 : 14;
+  // Outside, a collar covers the end of the tubes. Inside, the passages overlap: no wall is left between them
+  const collar = inset > 0 ? 4 : 14;
   return union(
     hull(
       ...tubes.map(([x, y, z]) => slice(TUBE.outside + 1.5 - inset, [x - direction * collar, y, z], collar + 1)),
