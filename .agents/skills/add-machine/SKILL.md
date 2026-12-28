@@ -9,7 +9,7 @@ One folder in `src/machines/<machine>`, one line in `src/machines/catalogue.ts`.
 the common tests follow by themselves. When something else must change, the architecture is at fault: say it in the pull
 request.
 
-1. **Read** its section in `docs/research/next-machines.md`: the variant to model, the documents found, what is missing.
+1. **Read** its section in `docs/research/next-machines.md` or `iconic-cars.md`: the variant to model, the documents found, what is missing.
 2. **Pick one exact variant**, with its code and years. "A V8" cannot be sourced. A principle that a manual describes is
    fine too, as the universal joint: the page then says that its dimensions are estimated. When the documents do not
    allow to place the moving parts, stop and tell the maintainer: a machine half invented is not published.
