@@ -94,7 +94,7 @@ strong {
 
 /* The same height at every step, or the machine would jump from one to the next */
 .words {
-  height: 8.5rem;
+  height: 9.5rem;
   max-width: 46rem;
   padding: var(--space-xs) 0;
   overflow-y: auto;
