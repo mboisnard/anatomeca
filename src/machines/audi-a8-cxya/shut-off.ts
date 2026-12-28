@@ -64,7 +64,10 @@ function grooveOf(kind: ValveKind, cylinder: number): string {
   return `${kind}-${cylinder}`;
 }
 
-/** The exhaust goes first, both ways: it locks the burnt gas in, then lets it out before fresh air comes. */
+/**
+ * The exhaust goes first: it locks the burnt gas in, as the course says on p. 27. The course does not give the order of
+ * the way back. The exhaust also goes first there, as the burnt gas has to leave before fresh air comes.
+ */
 function slide(before: Selection['angles'], turn: number, shut: boolean): Selection['angles'] {
   const { crankshaft = NaN } = before;
   const after: Record<string, number> = { crankshaft: crankshaft + turn };
