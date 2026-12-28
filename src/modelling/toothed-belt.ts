@@ -16,6 +16,14 @@ export interface BeltProfile {
   pitchLine: number;
 }
 
+/**
+ * A belt of ISO 5296-1 with a pitch of 9.525 mm, from what its table 2 gives. From its pitch line to the foot of the
+ * teeth, there is half of what table 5 leaves between the pitch diameter and the outside of a pulley.
+ */
+export function standardBelt(size: Pick<BeltProfile, 'pitch' | 'width' | 'toothHeight' | 'toothWidth'>): BeltProfile {
+  return { ...size, height: 3.6, flank: (20 * Math.PI) / 180, pitchLine: 0.381 };
+}
+
 /** Between a tooth and its groove. */
 const PLAY = 0.15;
 

@@ -3,10 +3,13 @@ import { toDegrees, toRadians } from '../../../src/core/angle.ts';
 import type { Placement } from '../../../src/core/machine.ts';
 import { strokeAt } from '../../../src/core/mechanisms/four-stroke.ts';
 import { sharedJournals } from '../../../src/machines/ferrari-308-quattrovalvole/facts.ts';
+import { bankLean, bankOf, camshaft, ROWS, valvePoint } from '../../../src/machines/ferrari-308-quattrovalvole/layout.ts';
 import {
-  bankLean,
+  camshaftAngle,
+  camshaftTurn,
   connectingRod,
   cylinderAngle,
+  lobeAngle,
   piston,
   pistonPinHeight,
   valveLift,
@@ -41,7 +44,7 @@ test('one cylinder of each bank pushes at any time', () => {
   for (const driveAngle of EVERY_10_DEGREES) {
     const pushing = CYLINDERS.filter((cylinder) => strokeOf(cylinder, driveAngle) === 'power');
 
-    expect(pushing.map((cylinder) => Math.sign(bankLean(cylinder)))).toEqual([-1, 1]);
+    expect(pushing.map((cylinder) => Math.sign(bankLean(bankOf(cylinder))))).toEqual([-1, 1]);
   }
 });
 
@@ -104,5 +107,30 @@ describe.each([
     const fires = [0, 540, 180, 360, 90, 630, 270, 450][cylinder - 1] ?? NaN;
 
     expect(valveLift(kind, cylinder, toRadians(fires))).toBe(0);
+  });
+});
+
+describe('the camshafts', () => {
+  test('turn half as fast as the crankshaft, against it: a gear stands in between', () => {
+    expect(camshaftAngle(toRadians(720))).toBeCloseTo(toRadians(-360), 9);
+  });
+
+  test('are four times the same part: the lobes of both banks follow each other alike', () => {
+    const [right, left] = [ROWS.right, ROWS.left].map((row) => (
+      row.map((cylinder) => Math.round(toDegrees(lobeAngle(cylinder)) + 720) % 360)));
+
+    expect(right).toEqual([0, 270, 90, 180]);
+    expect(left).toEqual(right);
+  });
+
+  test.each(CYLINDERS)('point the lobes of cylinder %s at its valves when these are the most open', (cylinder) => {
+    for (const [kind, peak] of [['exhaust', 248], ['inlet', 466]] as const) {
+      const fires = [0, 540, 180, 360, 90, 630, 270, 450][cylinder - 1] ?? NaN;
+      const lobe = camshaftTurn(kind, bankOf(cylinder), toRadians(fires + peak)) + lobeAngle(cylinder);
+      const center = pointOf({ position: camshaft(kind, bankOf(cylinder)) });
+      const tappet = pointOf({ position: valvePoint({ kind, cylinder, side: 1 }, 20) });
+
+      expect(distance([center[0] + 20 * Math.cos(lobe), center[1] + 20 * Math.sin(lobe)], tappet)).toBeLessThan(1e-9);
+    }
   });
 });
