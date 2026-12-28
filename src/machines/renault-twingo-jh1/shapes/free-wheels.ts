@@ -1,8 +1,9 @@
+import type { ToothedWheel } from '../../../core/mechanisms/gear-pair.ts';
 import { finish } from '../../../modelling/finish.ts';
 import { cylinderX, turnedX, union, type ProfilePoint, type Solid } from '../../../modelling/solid.ts';
 import { splines, toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { facts } from '../facts.ts';
-import { wheels, type Wheel } from '../layout.ts';
+import { wheels } from '../layout.ts';
 import { along, hubs } from './section.ts';
 import { FIFTH_SPLINES, SMALL_PINION_SHIFT } from './shafts.ts';
 import { dogs, DOGS, turnedBeside } from './teeth.ts';
@@ -17,7 +18,7 @@ export const CONE = { from: 9.9, to: 16.6, start: 27.4, end: 28.3 } as const;
 const GRIP = { from: 17, to: 20.6 } as const;
 
 interface FreeWheel {
-  wheel: Wheel;
+  wheel: ToothedWheel;
   hub: number;
   /** On which side of the hub the wheel is: 1 towards the clutch. */
   side: 1 | -1;

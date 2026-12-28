@@ -1,4 +1,4 @@
-import { fromTriangles, turnedX, union, type Point, type Solid } from '../../../modelling/solid.ts';
+import { fromTriangles, turnedX, union, type Point, type Solid } from './solid.ts';
 
 interface BevelGear {
   teeth: number;
