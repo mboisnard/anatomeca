@@ -1,4 +1,4 @@
-import type { Object3D } from 'three';
+import type { Object3D, Plane } from 'three';
 import type { Machine, Placement, Pose } from '../../core/machine.ts';
 import type { MachineState } from '../../core/state.ts';
 import type { Flow, Step } from '../../core/story.ts';
@@ -30,14 +30,16 @@ export class Fluids {
     ];
   }
 
+  /** @param cut leaves out the streams of the half that is sawn away */
   show(
     { state, step }: { state: MachineState; step?: Step | undefined },
-    { pose, visible }: { pose: Pose; visible: boolean },
+    { pose, visible, cut = null }: { pose: Pose; visible: boolean; cut?: Plane | null },
   ): void {
     for (const fluid of this.#usual) fluid.show(state, visible && !step?.flows);
     const followed = step?.flows ?? this.#usualFlows;
     for (const [flow, stream] of this.#streams) {
       stream.show(state, visible && followed.includes(flow), placementOf(pose, flow.carrier));
+      stream.mesh.material.clippingPlanes = cut && [cut];
     }
   }
 

@@ -40,7 +40,8 @@ already.
 - **Start whole, then go in**: the first step shows what moves, the next ones look at one place.
 - **Ask a question** at two steps or more, when a visitor can guess from what they have just seen. It stays on screen
   above the text, which starts with the answer. A step never waits: it plays as soon as it opens.
-- **`parts` holds what the step names**, and what holds it in place. The rest fades.
+- **`parts` holds what the step names**, and what holds it in place. The rest fades. When it happens inside a part, list
+  that part in `sawn`: the cut of the machine opens it, and what flows on the side taken away goes with it.
 - **Tie a word to its part** with `[words](part-id)` in the text, once per part and three at most: a click shows it alone.
 - **A second subject is a chapter**: give its steps the same `chapter`, its title and its `note` in the texts. It gets a
   button of its own, and is told by itself. `flows` of a step says what it follows, instead of the gases.
