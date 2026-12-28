@@ -66,6 +66,8 @@
     "V": "V",
     "rpm": "tr/min",
     "teeth": "dents",
+    "plates": "disques",
+    "planets": "satellites",
     "ratio": "pour 1"
   },
   "reliabilities": {

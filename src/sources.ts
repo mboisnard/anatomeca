@@ -299,6 +299,33 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'us-army-tm-9-2320-280-34': {
+    title: 'TM 9-2320-280-34, Maintenance of the M998 series trucks',
+    publisher: 'US Departments of the Army, the Air Force and Marine Corps',
+    year: 1996,
+    language: 'en',
+    url: 'https://archive.org/details/0000-00-00-00-us-military-vehicle-manuals-unclassified-and-or-declassified',
+    access: 'free',
+    reliability: 'A',
+  },
+  'us-army-tm-9-2320-289-34p': {
+    title: 'TM 9-2320-289-34P, Repair parts of the M1008 series trucks',
+    publisher: 'US Departments of the Army and the Air Force, Marine Corps',
+    year: 1992,
+    language: 'en',
+    url: 'https://archive.org/details/0000-00-00-00-us-military-vehicle-manuals-unclassified-and-or-declassified',
+    access: 'free',
+    reliability: 'A',
+  },
+  'ate-up-with-motor-simpson': {
+    title: 'Secrets of the Simpson Gearset',
+    publisher: 'Ate Up With Motor',
+    year: 2017,
+    language: 'en',
+    url: 'https://ateupwithmotor.com/terms-technology-definitions/simpson-gearset/view-all/',
+    access: 'free',
+    reliability: 'C',
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;
