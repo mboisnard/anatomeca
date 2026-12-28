@@ -39,6 +39,12 @@ const SPEEDS: Readonly<Record<Gear, Members>> = {
   reverse: { ...PULLING, sun: PULLING.turbine, drivenRing: PULLING.turbine * HELD_CARRIER, outerRace: 0 },
 };
 
+/**
+ * Turns of the engine that bring every part back in place, whatever the gear: they undo the fractions of the teeth and
+ * of the slip. A visitor never sees the end of them: it would take years.
+ */
+export const TURNS = 8000 * 3 ** 5 * 7 * 13 * 67;
+
 export function isGear(setting: string): setting is Gear {
   return GEARS.some((gear) => gear === setting);
 }

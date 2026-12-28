@@ -21,13 +21,30 @@ export interface Gear {
   shift?: number;
 }
 
+/** How a cutter shapes a tooth, in modules below and above the pitch circle, and what it leaves free beside it. */
+interface Cutter {
+  below: number;
+  above: number;
+  /** In millimetres, along the pitch circle. */
+  play: number;
+}
+
 /** A wheel with involute teeth, on the main axis. Halfway between its ends, a tooth points up. */
-export function gear({ teeth, radius, helix = 0, shift = 0 }: Gear, from: number, to: number): Solid {
+export function gear(wheel: Gear, from: number, to: number): Solid {
+  return toothed(wheel, { below: DEDENDUM, above: ADDENDUM, play: BACKLASH }, from, to);
+}
+
+/** What the teeth of a ring wheel leave empty inside it. Halfway between its ends, a gap points up. */
+export function ringTeeth(wheel: Gear, from: number, to: number): Solid {
+  return toothed(wheel, { below: ADDENDUM, above: DEDENDUM, play: -BACKLASH }, from, to);
+}
+
+function toothed({ teeth, radius, helix = 0, shift = 0 }: Gear, cutter: Cutter, from: number, to: number): Solid {
   const module = (2 * radius * Math.cos(helix)) / teeth;
-  const [root, tip] = [radius + (shift - DEDENDUM) * module, radius + (shift + ADDENDUM) * module];
+  const [root, tip] = [radius + (shift - cutter.below) * module, radius + (shift + cutter.above) * module];
   const pressure = Math.atan(Math.tan(PRESSURE_ANGLE) / Math.cos(helix));
   const base = radius * Math.cos(pressure);
-  const halfTooth = (Math.PI / 2 + 2 * shift * Math.tan(PRESSURE_ANGLE)) / teeth - BACKLASH / (2 * radius);
+  const halfTooth = (Math.PI / 2 + 2 * shift * Math.tan(PRESSURE_ANGLE)) / teeth - cutter.play / (2 * radius);
 
   /** Half the angle that the tooth takes at this distance from the axis. */
   function halfAngle(distance: number): number {

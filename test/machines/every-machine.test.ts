@@ -119,6 +119,13 @@ describe('a machine pulled apart', () => {
   });
 
   /** One plane saws all the copies of a part, so it can only follow them if they cross it together. */
+  test('only opens in a step what the step shows and what the cut of the machine saws', () => {
+    for (const { parts, sawn = [] } of machine.story) {
+      expect(parts).toEqual(expect.arrayContaining([...sawn]));
+      expect(machine.cut?.parts ?? []).toEqual(expect.arrayContaining([...sawn]));
+    }
+  });
+
   test('keeps the copies of a sawn part together through the cut', () => {
     const sawn = machine.cut?.parts ?? [];
     const towards = machine.cut?.towards ?? [0, 0, 0];

@@ -1,11 +1,12 @@
 import { finish } from '../../../modelling/finish.ts';
 import { boxBetween, cylinderX, cylinderZ, turnedX, union, type Solid } from '../../../modelling/solid.ts';
+import { splines, toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { facts } from '../facts.ts';
 import { wheels } from '../layout.ts';
 import { CONE } from './free-wheels.ts';
 import { along, hubs } from './section.ts';
 import { HUB_SPLINES } from './shafts.ts';
-import { dogs, DOGS, splines, toothedWheel } from './teeth.ts';
+import { dogs, DOGS } from './teeth.ts';
 
 /** Three keys around each hub push the rings. */
 const KEY_ANGLES = [0, 120, 240] as const;

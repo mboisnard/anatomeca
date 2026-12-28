@@ -64,6 +64,9 @@
     "teeth": "dents",
     "plates": "disques",
     "planets": "satellites",
+    "springs": "ressorts",
+    "blades": "aubes",
+    "needles": "aiguilles",
     "ratio": "pour 1"
   },
   "reliabilities": {

@@ -1,11 +1,11 @@
 import { finish } from '../../../modelling/finish.ts';
 import { boxBetween, cylinderX, cylinderY, cylinderZ, sphere, turnedX, union, type Solid } from '../../../modelling/solid.ts';
+import { splines, toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { facts } from '../facts.ts';
 import { wheels } from '../layout.ts';
 import { bevelGear } from './bevel-gear.ts';
 import { along, planes } from './section.ts';
 import { OUTPUT_SHIFT } from './shafts.ts';
-import { splines, toothedWheel } from './teeth.ts';
 
 /** The cross pin, where the axes of the four small gears meet. */
 const CENTRE = facts.crossPin.value;

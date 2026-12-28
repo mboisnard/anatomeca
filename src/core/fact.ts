@@ -1,6 +1,7 @@
 import type { Citations } from './source.ts';
 
-type Unit = 'mm' | 'g' | 'kg' | 'cm³' | '°' | 'kW' | 'N' | 'Nm' | 'bar' | 'V' | 'rpm' | 'teeth' | 'plates' | 'planets' | 'ratio';
+type Unit = 'mm' | 'g' | 'kg' | 'cm³' | '°' | 'kW' | 'N' | 'Nm' | 'bar' | 'V' | 'rpm' | 'teeth' | 'plates' | 'planets'
+  | 'springs' | 'blades' | 'needles' | 'ratio';
 
 interface Statement {
   unit: Unit;

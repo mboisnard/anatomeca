@@ -1,11 +1,11 @@
 import type { Vector } from '../../../core/vector.ts';
 import { finish } from '../../../modelling/finish.ts';
 import { cylinderX, hull, plateX, turnedX, union, type SidePoint, type Solid } from '../../../modelling/solid.ts';
+import { toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { axes, wheels } from '../layout.ts';
 import { along, hubs } from './section.ts';
 import { SMALL_PINION_SHIFT } from './shafts.ts';
 import { SLEEVE } from './synchronisers.ts';
-import { toothedWheel } from './teeth.ts';
 
 /**
  * The three rods stand side by side under the secondary shaft. The manual only shows them in perspective, p. 21-10 and

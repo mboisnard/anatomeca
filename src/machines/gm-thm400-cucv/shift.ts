@@ -19,6 +19,9 @@ const STANDING_SHIFT = {
   start: [0.6, 1],
 } as const satisfies Record<string, Stage>;
 
+/** The driver moves the lever at the start of a change. */
+export const LEVER: Stage = [0, 0.1];
+
 /** How far the engine turns during a change of gear, in radians. */
 export const SHIFT_ANGLE = 6 * Math.PI;
 
@@ -57,6 +60,13 @@ export function gripAt({ from, to, progress }: Shift, { before, after }: { befor
   }
   return Number(before) * (1 - doneAt(STANDING_SHIFT.release, progress))
     + Number(after) * doneAt(STANDING_SHIFT.apply, progress);
+}
+
+/** The gear that carries the torque at this moment. Between two gears that both need the truck to stand, none does. */
+export function pullingGear({ from, to, progress }: Shift): Gear {
+  if (isPowerShift(from, to)) return progress < POWER_SHIFT.apply[1] ? from : to;
+  if (progress < STANDING_SHIFT.release[1]) return from;
+  return progress < STANDING_SHIFT.apply[0] ? 'neutral' : to;
 }
 
 function legsOf(from: Gear, to: Gear): readonly Leg[] {
