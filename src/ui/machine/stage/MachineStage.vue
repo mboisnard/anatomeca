@@ -22,7 +22,7 @@ const { driveAngle, running, speed, selection, select, turnTo, place, play, rele
   { cycle: machine.drive.cycle, selector: machine.selector },
   useOnScreen(stage),
 );
-const { index, step, answered, mistaken, pointed, open, close, touch } = useStory(() => machine);
+const { index, step, pointed, open, close } = useStory(() => machine);
 const explosion = ref(0);
 const casings = ref<Casings>('whole');
 const viewReady = ref(false);
@@ -44,13 +44,11 @@ watch([step, viewReady], ([shown, ready], [before]) => {
   }
 });
 
-/** A step that asks something waits at its first image, the others play by themselves. */
+/** Each step plays by itself as soon as it opens. */
 function begin(shown: Step): void {
   explosion.value = 0;
   running.value = false;
-  const { id, span: [from, to], settings } = shown;
-  if (texts.story[id]?.question !== undefined) place(from, settings?.[0]);
-  else if (prefersStill()) place(to, settings?.[1]);
+  if (prefersStill()) place(shown.span[1], shown.settings?.[1]);
   else play(shown);
 }
 
@@ -61,13 +59,8 @@ function prefersStill(): boolean {
 
 /** Within the scenario, a touch stays in its step. */
 function pick(part: string | null): void {
-  if (!step.value) {
-    emit('select', part);
-    return;
-  }
-  const waited = !answered.value;
-  touch(part);
-  if (waited && answered.value) play(step.value);
+  if (step.value) pointed.value = part;
+  else emit('select', part);
 }
 
 function scrollIntoView(): void {
@@ -82,15 +75,12 @@ defineExpose({ scrollIntoView });
     <StoryPanel
       v-if="step"
       v-model:speed="speed"
-      v-model:answered="answered"
       v-model:pointed="pointed"
       :story="machine.story"
       :texts="texts"
       :index="index"
-      :mistaken="mistaken"
       @open="open"
       @play="play(step)"
-      @touch="pick"
       @close="close"
     />
     <template v-else>

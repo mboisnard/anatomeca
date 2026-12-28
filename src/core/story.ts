@@ -24,8 +24,6 @@ export interface Step<PartId extends string = string> {
   flows?: readonly Flow<PartId>[];
   /** The part of the scenario that the step belongs to, when a visitor can start there. */
   chapter?: string;
-  /** The question of the step is answered by touching one of these parts, all among `parts`. */
-  answers?: readonly PartId[];
   /** The whole machine when absent. */
   look?: Look;
   citations: Citations;
