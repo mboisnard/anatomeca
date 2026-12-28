@@ -90,7 +90,7 @@ export function currentIn(slot: number, state: MachineState): number {
  * of the rotor and pushes it on. It runs in front of a south pole and pulls it along.
  */
 export function fieldAngle(motorAngle: number): number {
-  return motorAngle - toRadians(facts.fieldLead.value);
+  return motorAngle + toRadians(facts.fieldLead.value) - TURN / facts.poles.value;
 }
 
 /** A north pole of the rotor is at the top when nothing has turned yet. */

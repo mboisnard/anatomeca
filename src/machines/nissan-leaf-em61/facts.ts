@@ -45,7 +45,7 @@ export const facts = {
     basis: 'published',
     citations: [cite('ornl-benchmarking-2013', 'slide 11')],
   },
-  /** As the laboratory received it, with its cables. */
+  /** About, as the laboratory received it, with the cables that its photo shows. */
   motorMass: { value: 56, unit: 'kg', basis: 'published', citations: [MOTOR] },
   reducerMass: { value: 26.8, unit: 'kg', basis: 'published', citations: [REDUCER] },
 
@@ -61,7 +61,10 @@ export const facts = {
   airGap: { value: 0.495, unit: 'mm', basis: 'derived', method: 'halfTheDifference', citations: [DIMENSIONS] },
   laminationThickness: size(0.3, cite('ornl-benchmarking-2013', 'slide 11')),
 
-  /** Across the round ends of a slot: where it starts, near the bore, and where it stops. */
+  /**
+   * Across the stator, where the slots start near the bore, and where their round ends stop. The thesis gives them for
+   * its own model, whose stator is 200 mm across.
+   */
   slotStart: size(132.817, SLOT),
   slotEnd: size(172.886, SLOT),
   /** From the slot where a coil goes in to the one where it comes back. */
@@ -69,7 +72,7 @@ export const facts = {
   /** Past the laminations, towards the reducer. */
   shortCoilEnd: { value: 20, unit: 'mm', basis: 'estimated', tolerance: 8, reason: 'coilEnds' },
   /** On the other side, where the three phases come in. */
-  longCoilEnd: { value: 40, unit: 'mm', basis: 'estimated', tolerance: 12, reason: 'coilEnds' },
+  longCoilEnd: { value: 45, unit: 'mm', basis: 'estimated', tolerance: 16, reason: 'coilEnds' },
 
   magnets: {
     value: 432,
@@ -85,10 +88,10 @@ export const facts = {
   largeMagnetThickness: size(3.79, WINDING),
   smallMagnetWidth: size(21.3, WINDING),
   smallMagnetThickness: size(2.29, WINDING),
-  /** Between the two halves of the rotor. */
-  skew: { value: 3.75, unit: '°', basis: 'published', citations: [WINDING] },
+  /** The thesis gives the angle. The photo of the rotor shows that it comes in one step, between two halves. */
+  skew: { value: 3.75, unit: '°', basis: 'published', citations: [WINDING, RATINGS] },
 
-  /** The coolant goes round the stator in three channels. */
+  /** The coolant goes round the stator in three channels. The laboratory rounds these four sizes. */
   channelWidth: size(35, JACKET),
   channelHeight: size(12.5, JACKET),
   jacketDiameter: size(250, JACKET),
@@ -115,8 +118,8 @@ export const facts = {
   sideGearTeeth: { value: 22, unit: 'teeth', basis: 'estimated', tolerance: 5, reason: 'gearInTheWindow' },
   planetTeeth: { value: 12, unit: 'teeth', basis: 'estimated', tolerance: 4, reason: 'gearInTheWindow' },
 
-  /** From the middle of a pole of the rotor to the nearest pole of the coils that pulls it. */
+  /** From a pole of the rotor forwards to the pole of the coils that pulls it. */
   fieldLead: { value: 22.5, unit: '°', basis: 'estimated', tolerance: 11, reason: 'fieldAngle' },
-  /** What a wheel turns more than the middle of the axle in the bend that we show, and the other wheel less. */
+  /** What a wheel turns more than the middle of the axle in the tight bend that we show, and the other wheel less. */
   bendShare: { value: 0.15, unit: 'ratio', basis: 'estimated', tolerance: 0.1, reason: 'bendWeShow' },
 } as const satisfies Record<string, Fact>;
