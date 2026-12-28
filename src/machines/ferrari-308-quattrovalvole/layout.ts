@@ -129,6 +129,11 @@ export function valvePoint({ kind, cylinder, side }: Valve, fromCamshaft: number
   return inBank(bankOf(cylinder), [x, up, out]);
 }
 
+/** The end of the inlet camshaft of a bank, on the side of the flywheel, that turns its distributor. */
+export function distributorFace(bank: Bank): number {
+  return sideOf(bank) * HALF_WIDTH + facts.headHalfLength.value;
+}
+
 /** The electrodes, on the axis of the cylinder, and the turn that leans a plug drawn towards the left. */
 export function sparkPlugPlacement(cylinder: number): Required<Pick<Placement, 'position' | 'rotation'>> {
   const bank = bankOf(cylinder);
