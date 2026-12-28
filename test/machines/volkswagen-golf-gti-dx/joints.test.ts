@@ -12,7 +12,7 @@ import type { PartId } from '../../../src/machines/volkswagen-golf-gti-dx/parts.
 import { parts } from '../../../src/machines/volkswagen-golf-gti-dx/parts.ts';
 import { pose } from '../../../src/machines/volkswagen-golf-gti-dx/pose.ts';
 import { shapes } from '../../../src/machines/volkswagen-golf-gti-dx/shapes/index.ts';
-import { boxBetween, union } from '../../../src/modelling/solid.ts';
+import { union } from '../../../src/modelling/solid.ts';
 import { airReaches } from './crankcase.ts';
 import { restingShare } from './resting.ts';
 import { placed } from './streams.ts';
@@ -130,23 +130,33 @@ describe('what holds the engine together', () => {
   });
 });
 
-test('the crankcase is closed: with the cylinders plugged, no air comes in around the crankshaft or the sump', () => {
-  const around: readonly PartId[] = [
-    'block',
-    'main-bearing-caps',
-    'crankshaft',
-    'oil-sump',
-    'front-seal-flange',
-    'rear-seal-flange',
-    'intermediate-shaft',
-    'intermediate-shaft-flange',
-    'distributor',
-    'distributor-rotor',
-    'oil-filter',
-  ];
-  const cylindersPlug = boxBetween([-190, deckHeight - 12, -112], [190, deckHeight + 14, 112]);
-  const walls = union(...around.map((part) => placed(part, 0)), cylindersPlug);
-  const room = { min: [-260, -175, -150], max: [235, deckHeight + 12, 215] } as const;
+/** What stands between the inside of the engine, where the oil is, and the air. */
+const WALLS: readonly PartId[] = [
+  'block',
+  'main-bearing-caps',
+  'crankshaft',
+  'oil-sump',
+  'front-seal-flange',
+  'rear-seal-flange',
+  'intermediate-shaft',
+  'intermediate-shaft-flange',
+  'distributor',
+  'distributor-rotor',
+  'oil-filter',
+  'piston',
+  'piston-rings',
+  'head-gasket',
+  'cylinder-head',
+  'inlet-valve',
+  'exhaust-valve',
+  'spark-plug',
+  'camshaft',
+  'camshaft-cover',
+];
+
+test('the crankcase is closed: no air goes from the sump to the outside, not even through the oil returns', () => {
+  const walls = union(...WALLS.map((part) => placed(part, 0)));
+  const room = { min: [-260, -175, -150], max: [235, 425, 215] } as const;
 
   expect(airReaches(walls, room, [0, -80, 0])).toBe(false);
 });

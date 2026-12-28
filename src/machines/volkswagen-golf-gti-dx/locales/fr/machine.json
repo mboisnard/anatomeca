@@ -149,7 +149,7 @@
     "block": {
       "name": "Bloc-cylindres",
       "role": "C’est la fondation du moteur. Il contient les quatre cylindres, porte le vilebrequin et laisse passer l’eau et l’huile dans des conduits venus de fonderie.",
-      "simplification": "Le contour extérieur est lu sur des photos. La galerie d’huile, les perçages des paliers et ceux du filtre sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Le reste du trajet de la pompe au filtre et les retours sont estimés. L’espace de l’eau est mesuré sur les mêmes dessins. Son bord inférieur, ses extrémités et l’arrivée depuis la pompe sont simplifiés."
+      "simplification": "Le contour extérieur est lu sur des photos. La galerie d’huile, les perçages des paliers et ceux du filtre sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Le reste du trajet de la pompe au filtre et les retours sont estimés. L’espace de l’eau est mesuré sur les mêmes dessins. Son bord inférieur, ses extrémités et l’arrivée depuis la pompe sont simplifiés. L’extrémité derrière la courroie est plane, comme dans le catalogue de Volkswagen. Son contour est estimé."
     },
     "crankshaft": {
       "name": "Vilebrequin",
@@ -196,7 +196,7 @@
     "oil-sump": {
       "name": "Carter d’huile",
       "role": "Ce bac ferme le bas du moteur et sert de réserve d’huile.",
-      "simplification": "Sa forme est lue sur des photos. La pompe à huile et sa crépine ne sont pas dessinées\u00a0: aucun document de Volkswagen trouvé ne dit quelle pompe équipe ce moteur, ni sa taille."
+      "simplification": "Sa forme est lue sur des photos. Le catalogue de Volkswagen donne son joint et ses vingt vis. Leur place et l’épaisseur du joint sont estimées. La pompe à huile et sa crépine ne sont pas dessinées\u00a0: aucun document de Volkswagen trouvé ne dit quelle pompe équipe ce moteur, ni sa taille."
     },
     "front-seal-flange": {
       "name": "Flasque d’étanchéité avant",
@@ -221,7 +221,7 @@
     "cylinder-head": {
       "name": "Culasse",
       "role": "Elle ferme le haut des cylindres et forme la chambre de combustion. Elle porte les soupapes, les bougies et l’arbre à cames.",
-      "simplification": "L’extérieur, sa profondeur et le contour des chambres sont lus sur des photos. Les passages d’air sont simplifiés. L’espace de l’eau, autour des soupapes, est réduit à un canal et aux perçages qui y mènent. La galerie d’huile est un perçage vu sur un dessin du moteur diesel 1.5 de la même famille, qui ne le nomme pas. Les perçages qui y mènent vont au plus court."
+      "simplification": "L’extérieur, sa profondeur et le contour des chambres sont lus sur des photos. Les passages d’air sont simplifiés. La hauteur de ses vis et le joint de l’arbre à cames sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. L’autre bout du palier de l’arbre à cames est dessiné fermé, ce qui est estimé. L’espace de l’eau, autour des soupapes, est réduit à un canal et aux perçages qui y mènent. La galerie d’huile est un perçage vu sur un dessin du moteur diesel 1.5 de la même famille, qui ne le nomme pas. Les perçages qui y mènent vont au plus court."
     },
     "camshaft": {
       "name": "Arbre à cames",
@@ -251,12 +251,12 @@
     "camshaft-cover": {
       "name": "Couvre-culasse",
       "role": "Il protège l’arbre à cames et retient l’huile qui le lubrifie. Le bouchon sert à remplir le moteur d’huile.",
-      "simplification": "Dessiné d’après les photos du formulaire FIA. Sa fonction est déduite de sa place."
+      "simplification": "Dessiné d’après les photos du formulaire FIA. Sa fonction est déduite de sa place. Son joint n’est pas dessiné."
     },
     "intake-manifold": {
       "name": "Collecteur d’admission",
       "role": "Il partage l’air entre les quatre cylindres, le plus également possible. Ici il ne transporte que de l’air\u00a0: l’essence est pulvérisée plus loin, dans la culasse, juste avant chaque soupape d’admission.",
-      "simplification": "Son contour est lu sur des photos. L’ouverture de chaque conduit et la place de ses vis viennent du plan de la fiche FIA. La jambe de force, les durites, leurs deux raccords et les injecteurs ne sont pas dessinés."
+      "simplification": "Son contour est lu sur des photos. L’ouverture de chaque conduit et la place de ses vis viennent du plan de la fiche FIA. L’arrondi entre chaque conduit et sa bride est estimé. La jambe de force, les durites, leurs deux raccords et les injecteurs ne sont pas dessinés."
     },
     "exhaust-manifold": {
       "name": "Collecteur d’échappement",
@@ -276,7 +276,7 @@
     "distributor": {
       "name": "Allumeur",
       "role": "Il reçoit la haute tension de la bobine et l’envoie à chaque bougie à son tour. Chaque borne de sa tête est reliée à un cylindre, dans l’ordre d’allumage.",
-      "simplification": "Son contour est lu sur des photos. La bobine, le capteur à effet Hall et le mécanisme d’avance ne sont pas dessinés."
+      "simplification": "Son contour est lu sur des photos. La collerette posée sur le bloc est estimée. La bobine, le capteur à effet Hall, le mécanisme d’avance et la bride qui le maintient ne sont pas dessinés."
     },
     "distributor-rotor": {
       "name": "Rotor d’allumeur",
@@ -312,12 +312,12 @@
     "tensioner": {
       "name": "Galet tendeur",
       "role": "Il appuie sur le dos de la courroie pour la garder tendue et l’empêcher de glisser sur les roues dentées.",
-      "simplification": "Sa hauteur est lue sur des photos. Son écart sur le côté est calculé pour que la courroie soit juste tendue."
+      "simplification": "Sa hauteur et son goujon, vissé dans la culasse, sont mesurés sur un dessin du moteur diesel 1.5 de la même famille. Son écart sur le côté est calculé pour que la courroie soit juste tendue."
     },
     "belt-cover": {
       "name": "Carter de distribution",
       "role": "Il met la courroie à l’abri. Il laisse dépasser le vilebrequin, qui porte la poulie.",
-      "simplification": "Dessiné d’après les photos du formulaire FIA. Sa fonction est déduite de sa place."
+      "simplification": "Son contour est lu sur les photos du formulaire FIA. On y voit son bord contre le moteur, deux vis à l’arrière et un écrou devant le galet tendeur. L’intérieur suit des dessins, par Volkswagen, du moteur diesel 1.5 de la même famille. Les pattes de ses vis sont estimées, et nous ignorons si ce moteur avait une seconde protection derrière la courroie."
     },
     "v-belt": {
       "name": "Courroie trapézoïdale",
@@ -328,7 +328,7 @@
     "alternator": {
       "name": "Alternateur",
       "role": "Il transforme une part de la rotation du moteur en électricité, pour recharger la batterie et alimenter la voiture. Le courant naît dans son anneau fixe, le stator.",
-      "simplification": "Son contour est lu sur des photos. Son écart vers l’avant est calculé pour que la courroie soit juste tendue. Les bobinages, les diodes et la patte qui règle la tension ne sont pas dessinés."
+      "simplification": "Son contour est lu sur des photos. Son écart vers l’avant est calculé pour que la courroie soit juste tendue. Le boulon qui le tient à son bras est estimé. Les bobinages, les diodes et la patte qui règle la tension ne sont pas dessinés."
     },
     "alternator-rotor": {
       "name": "Rotor d’alternateur et sa poulie",
@@ -349,7 +349,7 @@
     "coolant-outlet": {
       "name": "Bride de sortie d’eau",
       "role": "L’eau chaude quitte ici la culasse. Un côté ramène à la pompe, l’autre mène au radiateur.",
-      "simplification": "Sa place et ses deux ouvertures sont lues sur une photo. La forme de son pied et sa profondeur sont estimées. Ses vis et ce qui est monté dessus ne sont pas dessinés."
+      "simplification": "Sa place et ses deux ouvertures sont lues sur une photo. Ses deux vis aussi. La forme de son pied et sa profondeur sont estimées. Ce qui est monté dessus n’est pas dessiné."
     },
     "bypass-hose": {
       "name": "Durite de dérivation",
@@ -471,7 +471,6 @@
     "fitted": "Aucun document ne donne cette cote. Elle est choisie pour que les pièces voisines s’assemblent sans se toucher.",
     "readOnPhotos": "Aucun document ne donne cette cote. Elle est lue sur les photos du formulaire FIA, à l’échelle du bloc.",
     "measuredOnSection": "Aucun document ne donne cette cote pour ce moteur. Elle est mesurée sur deux coupes dessinées par Volkswagen du moteur diesel 1.5 de la même famille, à l’échelle de son alésage et de sa course.",
-    "tensionerHeight": "Vue sur une image, par Volkswagen, de cette distribution sur les moteurs à essence de 1979\u00a0: le pli de la courroie, à l’échelle de la distance entre le vilebrequin et l’arbre à cames.",
     "crankshaftPulleyDiameter": "Aucun document ne donne cette cote. Sur les photos du formulaire FIA, cette poulie a la taille de celle de la pompe à eau, à la précision de la lecture.",
     "coolantPumpPulleyDiameter": "Un catalogue de pièces donne 133\u00a0mm au bord de la poulie. La courroie court un peu plus bas, à une profondeur estimée à 3\u00a0mm.",
     "alternatorPulleyDiameter": "Aucun document ne donne cette cote. Les photos du formulaire FIA la situent vers 64\u00a0mm. La moitié exacte de la poulie de vilebrequin est retenue, pour que l’animation se répète sans saut.",

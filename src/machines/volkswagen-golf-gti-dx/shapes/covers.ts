@@ -2,7 +2,7 @@ import { hexNut } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
 import { boxBetween, cylinderX, cylinderY, hull, pressed, union, type Point, type Solid } from '../../../modelling/solid.ts';
 import { blockBottom, camshaftHeight } from '../layout.ts';
-import { BLOCK_END } from './ends.ts';
+import { BLOCK_END, CAM_SEAL_RING } from './ends.ts';
 import { FLANGE_DEPTH } from './sealing-flanges.ts';
 
 /** The thin covers that close the engine. Their outlines are read on the photos of the FIA form. */
@@ -59,7 +59,7 @@ export function camshaftCover(): Solid {
       pressed(corners(170, top - 10, 33), 10 - inset),
     );
   }
-  const flange = plate([176, 46], 8, seat, seat + 3);
+  const flange = plate([BLOCK_END - 9, 46], 8, seat, seat + 3);
   const ridge = hull(...corners(118, 0, 9).map(([x, , z]) => cylinderY(6, top - 4, top + 3, { x: x + 34, z })));
   const nuts = [-170, -57, 57, 170].flatMap((x) => [-49, 49].map((z) => hexNut(6.5).translate([x, seat + 3, z])));
   const cap = union(
@@ -71,7 +71,7 @@ export function camshaftCover(): Solid {
     .subtract(shell(SHEET))
     .add(union(cap, ...nuts))
     .subtract(boxBetween([-300, 0, -200], [300, seat, 200]))
-    .subtract(cylinderX(15, -300, -160, { y: camshaftHeight }));
+    .subtract(cylinderX(CAM_SEAL_RING.radius + 0.1, -300, -160, { y: camshaftHeight }));
 }
 
 const FILLER = -134;

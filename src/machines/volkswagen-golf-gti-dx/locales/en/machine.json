@@ -149,7 +149,7 @@
     "block": {
       "name": "Cylinder block",
       "role": "The foundation of the engine. It holds the four cylinders, carries the crankshaft, and lets coolant and oil flow through passages cast into it.",
-      "simplification": "The outer shape is read on photos. The oil gallery, the bores of the bearings and those of the filter are measured on drawings of the related 1.5 litre diesel engine. The rest of the way from the pump to the filter, and the returns, are estimated. The space for the coolant is measured on the same drawings. Its lower edge, its ends and the way in from the pump are simplified."
+      "simplification": "The outer shape is read on photos. The oil gallery, the bores of the bearings and those of the filter are measured on drawings of the related 1.5 litre diesel engine. The rest of the way from the pump to the filter, and the returns, are estimated. The space for the coolant is measured on the same drawings. Its lower edge, its ends and the way in from the pump are simplified. The end behind the belt is flat, as in the catalogue of Volkswagen. Its outline is estimated."
     },
     "crankshaft": {
       "name": "Crankshaft",
@@ -196,7 +196,7 @@
     "oil-sump": {
       "name": "Oil sump",
       "role": "This tray closes the bottom of the engine and stores its oil.",
-      "simplification": "Its shape is read on photos. The oil pump and its strainer are not drawn: no Volkswagen document we found says which pump this engine has, nor its size."
+      "simplification": "Its shape is read on photos. The catalogue of Volkswagen gives its gasket and its twenty screws. Their places and the thickness of the gasket are estimated. The oil pump and its strainer are not drawn: no Volkswagen document we found says which pump this engine has, nor its size."
     },
     "front-seal-flange": {
       "name": "Front sealing flange",
@@ -221,7 +221,7 @@
     "cylinder-head": {
       "name": "Cylinder head",
       "role": "It closes the top of the cylinders and forms the combustion chamber. It carries the valves, the spark plugs and the camshaft.",
-      "simplification": "The outside, its depth and the outline of the chambers are read on photos. The air passages are simplified. The space of the coolant, around the valves, is reduced to one channel and the bores that lead to it. The oil gallery is a bore seen on a drawing of the related 1.5 litre diesel engine, which does not name it. The bores that lead to it take the shortest way."
+      "simplification": "The outside, its depth and the outline of the chambers are read on photos. The air passages are simplified. The height of its bolts and the oil seal of the camshaft are measured on drawings of the related 1.5 litre diesel engine. The other end of the camshaft bearing is drawn closed, which is estimated. The space of the coolant, around the valves, is reduced to one channel and the bores that lead to it. The oil gallery is a bore seen on a drawing of the related 1.5 litre diesel engine, which does not name it. The bores that lead to it take the shortest way."
     },
     "camshaft": {
       "name": "Camshaft",
@@ -251,12 +251,12 @@
     "camshaft-cover": {
       "name": "Camshaft cover",
       "role": "It protects the camshaft and keeps its oil in. The cap is where oil is poured into the engine.",
-      "simplification": "Drawn from the photos of the FIA form. Its function is deduced from its place."
+      "simplification": "Drawn from the photos of the FIA form. Its function is deduced from its place. Its gasket is not drawn."
     },
     "intake-manifold": {
       "name": "Intake manifold",
       "role": "It shares the air between the four cylinders, as equally as possible. Here it only carries air: the petrol is sprayed further on, in the cylinder head, just before each inlet valve.",
-      "simplification": "Its outline is read on photos. The opening of each pipe and the place of its screws come from the drawing of the FIA form. The strut, the hoses, their two fittings and the injectors are not drawn."
+      "simplification": "Its outline is read on photos. The opening of each pipe and the place of its screws come from the drawing of the FIA form. The rounding between each pipe and its flange is estimated. The strut, the hoses, their two fittings and the injectors are not drawn."
     },
     "exhaust-manifold": {
       "name": "Exhaust manifold",
@@ -276,7 +276,7 @@
     "distributor": {
       "name": "Distributor",
       "role": "It receives the high voltage of the coil and sends it to each spark plug in turn. Each terminal of its cap is connected to one cylinder, in the firing order.",
-      "simplification": "Its outline is read on photos. The coil, the Hall sender and the advance mechanism are not drawn."
+      "simplification": "Its outline is read on photos. The collar that rests on the block is estimated. The coil, the Hall sender, the advance mechanism and the clamp that holds it are not drawn."
     },
     "distributor-rotor": {
       "name": "Distributor rotor",
@@ -312,12 +312,12 @@
     "tensioner": {
       "name": "Belt tensioner",
       "role": "It presses on the back of the belt to keep it tight and stop it from slipping on the sprockets.",
-      "simplification": "Its height is read on photos. Its sideways offset is computed so that the belt is exactly tight."
+      "simplification": "Its height and its stud, screwed into the cylinder head, are measured on a drawing of the related 1.5 litre diesel engine. Its sideways offset is computed so that the belt is exactly tight."
     },
     "belt-cover": {
       "name": "Belt cover",
       "role": "It shelters the belt. The crankshaft comes out of it to carry the pulley.",
-      "simplification": "Drawn from the photos of the FIA form. Its function is deduced from its place."
+      "simplification": "Its outline is read on the photos of the FIA form. They show its edge against the engine, two screws at the back and a nut in front of the tensioner. Its inside follows drawings by Volkswagen of the related 1.5 litre diesel engine. The lugs of its screws are estimated, and we do not know whether this engine had a second guard behind the belt."
     },
     "v-belt": {
       "name": "V-belt",
@@ -328,7 +328,7 @@
     "alternator": {
       "name": "Alternator",
       "role": "It turns part of the rotation of the engine into electricity, to recharge the battery and supply the car. The current is produced in its fixed ring, the stator.",
-      "simplification": "Its outline is read on photos. Its offset to the front is computed so that the belt is exactly tight. The windings, the diodes and the bracket that sets the tension are not drawn."
+      "simplification": "Its outline is read on photos. Its offset to the front is computed so that the belt is exactly tight. The bolt that holds it to its arm is estimated. The windings, the diodes and the bracket that sets the tension are not drawn."
     },
     "alternator-rotor": {
       "name": "Alternator rotor and its pulley",
@@ -349,7 +349,7 @@
     "coolant-outlet": {
       "name": "Coolant flange",
       "role": "The coolant leaves the cylinder head here, hot. One side leads back to the pump, the other to the radiator.",
-      "simplification": "Its place and its two openings are read on a photo. The shape of its foot and its depth are estimated. Its screws and what is fitted on top of it are not drawn."
+      "simplification": "Its place and its two openings are read on a photo. So are its two screws. The shape of its foot and its depth are estimated. What is fitted on top of it is not drawn."
     },
     "bypass-hose": {
       "name": "Bypass hose",
@@ -471,7 +471,6 @@
     "fitted": "No document gives this dimension. It is chosen so that the parts around it fit without touching.",
     "readOnPhotos": "No document gives this dimension. It is read on the photos of the FIA form, at the scale of the block.",
     "measuredOnSection": "No document gives this dimension for this engine. It is measured on two section drawings by Volkswagen of the related 1.5 litre diesel engine, scaled by its bore and its stroke.",
-    "tensionerHeight": "Seen on a picture by Volkswagen of this drive on the petrol engines of 1979: the bend of the belt, at the scale of the distance between the crankshaft and the camshaft.",
     "crankshaftPulleyDiameter": "No document gives this dimension. On the photos of the FIA form, this pulley is as large as that of the coolant pump, as far as they can be read.",
     "coolantPumpPulleyDiameter": "A parts catalogue gives 133 mm at the edge of the pulley. The belt runs a little lower, at a depth estimated at 3 mm.",
     "alternatorPulleyDiameter": "No document gives this dimension. The photos of the FIA form put it near 64 mm. Exactly half of the crankshaft pulley is kept, so that the animation repeats without a jump.",

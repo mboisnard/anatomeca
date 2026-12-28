@@ -43,7 +43,7 @@ import {
   headOutletBoss,
   outletFoot,
 } from './coolant-spaces.ts';
-import { BLOCK_END, COVER_LUGS } from './ends.ts';
+import { BLOCK_END, CAM_SEAL_RING, COVER_LUGS } from './ends.ts';
 import { leaned, SEAT, SHANK } from './ignition.ts';
 import {
   blockOilBosses,
@@ -225,7 +225,8 @@ export function cylinderHead(): Solid {
   const skin = blend(
     10,
     boxSkin([0, headFace + 24, DEPTH.z], [ROUGH, 26, DEPTH.half], 5),
-    boxSkin([0, headFace + 72, 6], [ROUGH, 50, 54], 6),
+    // Section: its wall passes behind the wells of the bolts
+    boxSkin([0, headFace + 72, 2], [ROUGH, 50, 58], 6),
     boxSkin([0, headFace + base - 12, 0], [ROUGH, 14, 56], 4),
     boxSkin([0, headFace + 58, HEAD_BACK + 5], [ROUGH, 40, 6], 3),
     // The columns between the spark plugs: at the front, two of them bring the oil back
@@ -259,7 +260,9 @@ export function cylinderHead(): Solid {
     ...valves,
     // Closed at the end of the flywheel
     cylinderX(facts.camJournalDiameter.value / 2 + 0.4, -300, CAMSHAFT_HALF_LENGTH + 1, { y: camshaftHeight }),
-    ...HEAD_BOLTS.map((at) => cylinderY(11, HEAD_BOLT_SEAT, 500, at)),
+    // The wells of the last bolts leave a wall at both ends
+    union(...HEAD_BOLTS.map((at) => cylinderY(10.5, HEAD_BOLT_SEAT, 500, at)))
+      .intersect(boxBetween([3 - BLOCK_END, 0, -200], [BLOCK_END - 3, 500, 200])),
     ...headCoolantSpaces(),
     ...headOilDrillings(),
   ));
@@ -282,12 +285,12 @@ function headBolts(): Solid[] {
   ]);
 }
 
-/** Section: the oil seal at the nose of the camshaft, in a ring that stands out of the head. */
+/** Section: the oil seal at the nose of the camshaft, in a ring that stands out of the head and under its cover. */
 function camshaftSeal(): Solid {
   const [from, to] = [-BLOCK_END - 7, -BLOCK_END];
   const [at, ring, lip] = [{ y: camshaftHeight }, 18.5, CAMSHAFT_NOSE + 0.1];
   return union(
-    cylinderX(24, from, to + 3, at).subtract(cylinderX(ring, from - 1, to + 4, at)),
+    cylinderX(CAM_SEAL_RING.radius, from, -CAM_SEAL_RING.inside, at).subtract(cylinderX(ring, from - 1, 0, at)),
     finish('rubber', cylinderX(ring + 0.1, from + 0.5, to, at).subtract(cylinderX(lip, from - 1, to + 1, at))),
   );
 }

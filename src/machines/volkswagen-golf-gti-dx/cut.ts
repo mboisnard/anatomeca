@@ -10,6 +10,8 @@ export const cut: Cut<PartId> = {
     'block',
     'main-bearing-caps',
     'oil-sump',
+    'front-seal-flange',
+    'rear-seal-flange',
     'head-gasket',
     'cylinder-head',
     'camshaft-cover',
