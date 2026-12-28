@@ -1,8 +1,9 @@
+import { hexagonX } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
 import { cylinderX, cylinderY, turnedX, union, type Solid } from '../../../modelling/solid.ts';
+import { splines, toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { wheels } from '../layout.ts';
 import { along, planes } from './section.ts';
-import { hexagonX, splines, toothedWheel } from './teeth.ts';
 
 /** Where a wheel is cut into its shaft, the seam is under its teeth: they are drawn apart to show which one works. */
 const SEATS = { first: 10.4, second: 12, third: 12, fourth: 12, reverse: 8.4 } as const;

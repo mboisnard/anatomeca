@@ -47,11 +47,13 @@ export function tube(through: readonly Point[], { radius, steps, sides }: Tube):
 }
 
 /** A wire wound around the vertical axis, resting on y = 0. */
-export function coilY({ radius, wire, height, turns }: {
+export function coilY({ radius, wire, height, turns, sides = 8 }: {
   radius: number;
   wire: number;
   height: number;
   turns: number;
+  /** Fewer are enough for a thin wire that a machine has by the dozen. */
+  sides?: number;
 }): Solid {
   const steps = Math.round(turns * 18);
   const through = Array.from({ length: steps + 1 }, (_, i): Point => {
@@ -59,5 +61,5 @@ export function coilY({ radius, wire, height, turns }: {
     const middle = radius - wire / 2;
     return [middle * Math.cos(angle), wire / 2 + (height - wire) * (i / steps), middle * Math.sin(angle)];
   });
-  return tube(through, { radius: wire / 2, steps, sides: 8 });
+  return tube(through, { radius: wire / 2, steps, sides });
 }

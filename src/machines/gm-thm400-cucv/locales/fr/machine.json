@@ -1,0 +1,466 @@
+{
+  "principle": "Deux trains de roues restent toujours en prise. Dans chacun, des satellites sur leur porte-satellites tournent entre un planétaire et une couronne. Entraînez un élément, retenez-en un autre, et le troisième tourne à une nouvelle vitesse. Des embrayages et des bandes, serrés par l’huile, choisissent lequel est entraîné et lequel est retenu.",
+  "limits": [
+    "C’est la boîte des camions M1008, dits CUCV. Les rapports viennent du manuel d’un autre véhicule de l’armée, le HMMWV, qui a le même modèle de boîte. Les manuels du M1008 ne les impriment pas.",
+    "Les formes sont mesurées sur la coupe en long d’un brevet GM déposé en 1963, qui montre les mêmes éléments dans le même ordre sans nommer la boîte. La roue libre de deuxième, les roues de la pompe à huile et les commandes suivent le manuel de l’armée, qui les dessine en perspective.",
+    "Le doigt de stationnement, le levier et son axe, le piston de la bande avant, les accumulateurs, le solénoïde de rétrogradage, la valve de passage troisième-deuxième, les canaux d’huile, les tubes extérieurs, la plupart des joints en caoutchouc et les butées, sauf celles des satellites, ne sont pas dessinés.",
+    "Le moteur garde ici la même vitesse, et le glissement du convertisseur ne dépend que du rapport. En réalité, il suit la charge à chaque instant. Le passage est ralenti : il dure trois tours de moteur.",
+    "Les rapports sont ceux de la marche avant normale. Dans les plages basses, une bande s’ajoute pour que le moteur puisse freiner le camion : elle est évoquée, pas montrée. Le brevet serre aussi la bande avant en deuxième normale, alors que l’armée ne la met en cause que pour un manque de frein moteur dans la plage basse."
+  ],
+  "drive": "Angle du moteur",
+  "selector": {
+    "label": "Rapport",
+    "settings": {
+      "neutral": "Point mort",
+      "first": "Première",
+      "second": "Deuxième",
+      "third": "Troisième",
+      "reverse": "Marche arrière"
+    }
+  },
+  "groups": {
+    "converter": "Le convertisseur de couple",
+    "oil": "La pompe à huile",
+    "clutches": "Les embrayages et les bandes",
+    "gears": "Les trains planétaires et les arbres",
+    "controls": "Les commandes",
+    "casing": "Le carter"
+  },
+  "story": {
+    "path": {
+      "title": "Du moteur à la route",
+      "text": "L’huile du [convertisseur](converter-pump) fait tourner l’arbre d’entrée. Des embrayages à [disques](forward-faced-plate) minces choisissent les roues qu’il entraîne. L’[arbre de sortie](output-shaft) mène le couple à la route. Ici, la troisième."
+    },
+    "oil-drive": {
+      "title": "Entraînée par de l’huile",
+      "question": "Le moteur fait tourner la roue à aubes de droite. Quelle pièce l’huile pousse-t-elle ?",
+      "text": "La [turbine](turbine). La [pompe](converter-pump) lance l’huile contre ses aubes, et rien de solide ne les relie. Camion arrêté, la turbine s’arrête, l’huile glisse et le moteur continue : pas besoin de pédale d’embrayage."
+    },
+    "stator": {
+      "title": "Le coup de pouce",
+      "text": "L’huile sort de la turbine à contresens. Le [réacteur](stator), immobile, la redresse, et elle aide la pompe : le couple peut presque doubler. Quand la turbine tourne presque aussi vite que la pompe, le réacteur tourne librement."
+    },
+    "three-members": {
+      "title": "Retenir l’un, entraîner l’autre",
+      "question": "Un planétaire, des satellites sur leur porte-satellites, une couronne. Lequel est immobile ici ?",
+      "text": "Le [planétaire](sun-gear). La [couronne](rear-ring) tourne : les [satellites](rear-planet) marchent autour de lui et emmènent leur [porte-satellites](output-carrier), plus lentement. Retenez un autre élément, et le rapport change."
+    },
+    "plates": {
+      "title": "Serrés par l’huile",
+      "text": "Un disque sur deux tourne avec la turbine, les autres avec le [moyeu](forward-hub). L’huile sous pression pousse le [piston](forward-piston), les disques sont serrés, et tous tournent ensemble. Chaque embrayage de cette boîte serre ainsi ses disques."
+    },
+    "first": {
+      "title": "Première : deux trains",
+      "question": "Le porte-satellites avant voudrait tourner à l’envers. Quelle pièce l’arrête ?",
+      "text": "Ces [rouleaux](low-rollers). Ils roulent dans un sens, se coincent dans l’autre : le porte-satellites s’appuie dessus. Les deux trains ajoutent leurs efforts, et la sortie tourne 2,48 fois moins vite que la turbine."
+    },
+    "second": {
+      "title": "Deuxième : retenir les planétaires",
+      "text": "Un embrayage de plus, lié au carter, prend. Sa [bague](intermediate-race) s’arrête, et ses rouleaux arrêtent les [planétaires](sun-gear). Les rouleaux de la première lâchent d’eux-mêmes : la poussée ne s’interrompt pas. Rapport : 1,48."
+    },
+    "third": {
+      "title": "Troisième : tout ensemble",
+      "text": "L’embrayage direct relie les [planétaires](sun-gear) à la turbine, qui entraîne déjà la [couronne](rear-ring). Deux éléments à la même vitesse emmènent le troisième : l’ensemble tourne d’un bloc, un pour un."
+    },
+    "reverse": {
+      "title": "En marche arrière",
+      "question": "Pour reculer, le porte-satellites avant doit être immobile. Quelle pièce le serre ?",
+      "text": "La [bande arrière](rear-band), serrée par son [piston](rear-servo). La turbine entraîne maintenant les [planétaires](sun-gear). Les satellites avant inversent la rotation, et la sortie recule, 2,08 fois moins vite."
+    },
+    "who-decides": {
+      "title": "Qui change de rapport ?",
+      "question": "Aucun ordinateur ici. Quelle pièce connaît la vitesse du camion ?",
+      "text": "Le [régulateur](governor), que l’arbre de sortie fait tourner. Plus il va vite, plus son huile pousse la [valve](first-second-valve). Un ressort et le [modulateur](modulator), qui sent la charge, résistent. Quand la vitesse l’emporte, le rapport change."
+    }
+  },
+  "parts": {
+    "converter-cover": {
+      "name": "Couvercle du convertisseur",
+      "role": "Vissé au moteur, il tourne toujours à sa vitesse. Fixé à la pompe, il retient l’huile.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "converter-pump": {
+      "name": "Pompe du convertisseur",
+      "role": "Le moteur la fait tourner. Ses aubes chassent l’huile vers l’extérieur, puis contre la turbine. Le tube à l’arrière entraîne la pompe à huile.",
+      "simplification": "Le brevet dessine le contour de ses aubes. Leur nombre et leur courbure sont estimés."
+    },
+    "turbine": {
+      "name": "Turbine",
+      "role": "L’huile pousse ses aubes. Elle fait tourner l’arbre qui entre dans la boîte, sans toucher la pompe.",
+      "simplification": "Le brevet dessine le contour de ses aubes. Leur nombre et leur courbure sont estimés, comme sa vitesse."
+    },
+    "stator": {
+      "name": "Réacteur",
+      "role": "Il remet dans le bon sens l’huile qui sort de la turbine. Une roue libre dans son moyeu le retient quand le camion tire, et le laisse tourner à vitesse stable.",
+      "simplification": "Le nombre et la courbure de ses aubes sont estimés, comme le nombre de ses rouleaux."
+    },
+    "stator-shaft": {
+      "name": "Arbre du réacteur",
+      "role": "Fixé dans la pompe à huile, il ne tourne jamais. Le réacteur s’appuie dessus.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "turbine-shaft": {
+      "name": "Arbre de turbine",
+      "role": "Il transmet le couple de la turbine à la cloche de l’embrayage avant.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet. Le nombre de ses cannelures est le nôtre."
+    },
+    "pump-body": {
+      "name": "Corps de la pompe à huile",
+      "role": "Il loge les deux roues de la pompe à huile. Un croissant entre elles sépare l’huile aspirée de l’huile refoulée.",
+      "simplification": "Ses canaux d’huile ne sont pas dessinés."
+    },
+    "pump-cover": {
+      "name": "Couvercle de la pompe à huile",
+      "role": "Il ferme la pompe et tient l’arbre du réacteur. Son manchon conduit l’huile à l’embrayage avant.",
+      "simplification": "Ses canaux d’huile ne sont pas dessinés, ni la valve qui règle la pression à l’intérieur."
+    },
+    "pump-drive-gear": {
+      "name": "Pompe à huile, petite roue",
+      "role": "Le tube du convertisseur la fait tourner dès que le moteur tourne. Sans elle, aucun embrayage ne tiendrait.",
+      "simplification": "Son nombre de dents est compté sur un dessin."
+    },
+    "pump-driven-gear": {
+      "name": "Pompe à huile, grande roue",
+      "role": "La petite roue l’entraîne de l’intérieur. Les creux entre les dents transportent l’huile.",
+      "simplification": "Son nombre de dents est estimé d’après les quelques-unes que montrent les dessins."
+    },
+    "pump-bolts": {
+      "name": "Vis de la pompe à huile",
+      "role": "Elles fixent la pompe dans le carter.",
+      "simplification": "Leur filetage n’est pas dessiné, leurs rondelles sont omises, et elles sont réparties régulièrement."
+    },
+    "oil-filter": {
+      "name": "Filtre à huile",
+      "role": "La pompe aspire à travers lui l’huile du carter inférieur.",
+      "simplification": "Sa forme est estimée sur un dessin en perspective. Les joints de son tube ne sont pas dessinés."
+    },
+    "forward-housing": {
+      "name": "Cloche de l’embrayage avant",
+      "role": "Elle tourne toujours avec la turbine. Elle porte les disques d’acier de l’embrayage avant.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "forward-piston": {
+      "name": "Piston de l’embrayage avant",
+      "role": "L’huile sous pression le pousse, et il serre les disques les uns contre les autres. Des ressorts le ramènent.",
+      "simplification": "Ses joints en caoutchouc sont omis, et sa course est estimée."
+    },
+    "forward-spring": {
+      "name": "Ressorts de l’embrayage avant",
+      "role": "Seize ressorts ramènent le piston quand l’huile s’en va.",
+      "simplification": "L’épaisseur de son fil et son nombre de spires sont estimés."
+    },
+    "forward-faced-plate": {
+      "name": "Embrayage avant, disques garnis",
+      "role": "Cinq disques à garniture de friction, sur les dents du moyeu. Serrés entre les disques d’acier, ils tournent avec eux.",
+      "simplification": "Son diamètre, son épaisseur et ses 42 dents sont publiés. L’épaisseur de sa garniture est estimée."
+    },
+    "forward-steel-plate": {
+      "name": "Embrayage avant, disques d’acier",
+      "role": "Quatre disques plats qui tournent avec la cloche.",
+      "simplification": "Son épaisseur et son alésage sont publiés. La taille de ses languettes est estimée."
+    },
+    "forward-waved-plate": {
+      "name": "Embrayage avant, disque ondulé",
+      "role": "À côté du piston, il cède comme un ressort : l’embrayage prend en douceur.",
+      "simplification": "Ses ondulations sont trop faibles pour être vues : il est dessiné plat."
+    },
+    "forward-hub": {
+      "name": "Moyeu de l’embrayage avant",
+      "role": "Les disques garnis le font tourner, et il fait tourner l’arbre principal.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "direct-hub": {
+      "name": "Moyeu de l’embrayage direct",
+      "role": "Tenu dans la cloche avant, il tourne toujours avec la turbine. Il porte les disques garnis de l’embrayage direct.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "direct-housing": {
+      "name": "Cloche de l’embrayage direct",
+      "role": "Elle tourne toujours avec les deux planétaires. La retenir, c’est les retenir.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "direct-piston": {
+      "name": "Piston de l’embrayage direct",
+      "role": "Il serre les disques de l’embrayage direct en troisième et en marche arrière.",
+      "simplification": "Ses joints en caoutchouc sont omis, et sa course est estimée."
+    },
+    "direct-spring": {
+      "name": "Ressorts de l’embrayage direct",
+      "role": "Quatorze ressorts ramènent le piston.",
+      "simplification": "L’épaisseur de son fil et son nombre de spires sont estimés."
+    },
+    "direct-faced-plate": {
+      "name": "Embrayage direct, disques garnis",
+      "role": "Cinq disques qui tournent avec la turbine.",
+      "simplification": "Son diamètre, son épaisseur et ses 42 dents sont publiés. L’épaisseur de sa garniture est estimée."
+    },
+    "direct-steel-plate": {
+      "name": "Embrayage direct, disques d’acier",
+      "role": "Cinq disques qui tournent avec les planétaires.",
+      "simplification": "Son épaisseur et son alésage sont publiés. La taille de ses languettes est estimée."
+    },
+    "front-band": {
+      "name": "Bande avant",
+      "role": "Elle retient la cloche de l’embrayage direct quand le conducteur impose un rapport bas, pour que le moteur freine le camion. Dans les rapports montrés ici, elle reste desserrée.",
+      "simplification": "Ses extrémités sont dessinées à l’œil, et le piston qui la serre n’est pas dessiné."
+    },
+    "intermediate-race": {
+      "name": "Bague extérieure de la roue libre intermédiaire",
+      "role": "Ses dents portent les disques garnis de l’embrayage intermédiaire. Une fois retenue par eux, elle empêche, par les rouleaux, les planétaires de tourner à l’envers.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "intermediate-rollers": {
+      "name": "Rouleaux de la roue libre intermédiaire",
+      "role": "Dans un sens ils roulent, dans l’autre ils se coincent. En troisième, ils laissent les planétaires partir vers l’avant.",
+      "simplification": "Leur nombre est estimé. Les petites rampes qui les coincent et leurs ressorts ne sont pas dessinés."
+    },
+    "backing-plate": {
+      "name": "Plateau d’appui",
+      "role": "Retenu dans le carter par un anneau, il encaisse la poussée du piston intermédiaire.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "intermediate-faced-plate": {
+      "name": "Embrayage intermédiaire, disques garnis",
+      "role": "Trois disques sur les dents de la bague. Serrés, ils l’immobilisent sur le carter.",
+      "simplification": "Son diamètre, son épaisseur et ses 47 dents sont publiés. L’épaisseur de sa garniture est estimée."
+    },
+    "intermediate-steel-plate": {
+      "name": "Embrayage intermédiaire, disques d’acier",
+      "role": "Deux disques que les rainures du carter empêchent de tourner.",
+      "simplification": "Son épaisseur et son alésage sont publiés. La taille de ses languettes est estimée."
+    },
+    "intermediate-waved-plate": {
+      "name": "Embrayage intermédiaire, disque ondulé",
+      "role": "Il permet à l’embrayage de prendre en douceur.",
+      "simplification": "Ses ondulations sont trop faibles pour être vues : il est dessiné plat."
+    },
+    "intermediate-piston": {
+      "name": "Piston de l’embrayage intermédiaire",
+      "role": "Il coulisse dans le support central et serre les disques en deuxième et en troisième.",
+      "simplification": "Ses joints en caoutchouc sont omis, et sa course est estimée."
+    },
+    "intermediate-spring": {
+      "name": "Ressorts de l’embrayage intermédiaire",
+      "role": "Trois ressorts ramènent le piston.",
+      "simplification": "L’épaisseur de son fil et son nombre de spires sont estimés."
+    },
+    "centre-support": {
+      "name": "Support central",
+      "role": "Fixé au carter. Le porte-satellites avant tourne autour de lui, et s’appuie dessus en première.",
+      "simplification": "Ses canaux d’huile ne sont pas dessinés. La taille de ses tenons est estimée."
+    },
+    "low-rollers": {
+      "name": "Rouleaux de la roue libre de première",
+      "role": "En première, ils se coincent et empêchent le porte-satellites avant de tourner à l’envers. En deuxième et en troisième, ils le laissent partir.",
+      "simplification": "Leur nombre est estimé. Les petites rampes qui les coincent et leurs ressorts ne sont pas dessinés."
+    },
+    "rear-band": {
+      "name": "Bande arrière",
+      "role": "En marche arrière, elle serre le tambour du porte-satellites avant et l’arrête.",
+      "simplification": "Ses extrémités et ce qui les retient dans le carter sont dessinés à l’œil."
+    },
+    "reaction-carrier": {
+      "name": "Porte-satellites avant",
+      "role": "Il porte les quatre satellites avant. La roue libre de première le retient en première, la bande arrière en marche arrière.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "front-planet": {
+      "name": "Satellites avant",
+      "role": "Quatre roues entre le planétaire et la couronne. Elles tournent sur leur axe et autour du planétaire.",
+      "simplification": "Le nombre et l’angle de leurs dents sont estimés. Leurs 18 aiguilles ne roulent pas ici."
+    },
+    "rear-planet": {
+      "name": "Satellites arrière",
+      "role": "Quatre roues identiques à celles de l’avant. Leur porte-satellites est la sortie de la boîte.",
+      "simplification": "Le nombre et l’angle de leurs dents sont estimés. Leurs 18 aiguilles ne roulent pas ici."
+    },
+    "sun-gear": {
+      "name": "Planétaires",
+      "role": "Les deux planétaires ne font qu’une pièce : ce qui retient l’un retient l’autre.",
+      "simplification": "Le nombre et l’angle de ses dents sont estimés."
+    },
+    "sun-shaft": {
+      "name": "Arbre des planétaires",
+      "role": "Un arbre creux autour de l’arbre principal. Il relie les planétaires à la cloche de l’embrayage direct.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet. De ses deux bagues, la liste des pièces en montre une dans les planétaires : les deux sont dessinées dans l’arbre."
+    },
+    "output-carrier": {
+      "name": "Porte-satellites arrière et couronne avant",
+      "role": "Il porte les quatre satellites arrière, et les dents de la couronne avant sont taillées à l’intérieur. Il fait tourner l’arbre de sortie.",
+      "simplification": "Le nombre de ses dents est estimé. Le doigt qui bloque les bossages de son pourtour au stationnement n’est pas dessiné."
+    },
+    "rear-ring": {
+      "name": "Couronne arrière",
+      "role": "Fixée sur l’arbre principal. Dans les trois rapports avant, le couple entre par elle dans les engrenages.",
+      "simplification": "Le nombre et l’angle de ses dents sont estimés."
+    },
+    "main-shaft": {
+      "name": "Arbre principal",
+      "role": "Il traverse la boîte, de l’embrayage avant à la couronne arrière.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet, qui ne porte aucune cote."
+    },
+    "output-shaft": {
+      "name": "Arbre de sortie",
+      "role": "Il sort le couple vers les roues du camion. Ses petites dents inclinées font tourner le régulateur.",
+      "simplification": "Sa forme est mesurée sur la coupe du brevet. Son extrémité vient du manuel de l’armée, qui ne donne pas sa longueur."
+    },
+    "valve-body": {
+      "name": "Bloc de valves",
+      "role": "Ses canaux conduisent l’huile à l’embrayage qui doit tenir.",
+      "simplification": "Son contour suit le dessin de l’armée, sa taille est estimée. Son labyrinthe de canaux est seulement évoqué, et seules trois de ses valves sont dessinées. Ses onze vis sont placées à l’œil."
+    },
+    "manual-valve": {
+      "name": "Valve manuelle",
+      "role": "Le levier du conducteur la déplace : point mort, marche avant ou marche arrière.",
+      "simplification": "Sa place et sa longueur sont estimées sur des vues en perspective."
+    },
+    "first-second-valve": {
+      "name": "Valve de passage première-deuxième",
+      "role": "Quand la pression du régulateur l’emporte sur le ressort et le modulateur, elle ouvre la voie vers l’embrayage intermédiaire.",
+      "simplification": "Sa place et sa longueur sont estimées sur des vues en perspective."
+    },
+    "second-third-valve": {
+      "name": "Valve de passage deuxième-troisième",
+      "role": "Elle fait de même à une vitesse plus élevée, pour l’embrayage direct.",
+      "simplification": "Sa place et sa longueur sont estimées sur des vues en perspective."
+    },
+    "valve-spring": {
+      "name": "Ressorts des valves de passage",
+      "role": "Ils ramènent les valves vers le rapport inférieur.",
+      "simplification": "Un seul ressort est dessiné par valve. Les vrais partagent la place avec de petits pistons."
+    },
+    "governor": {
+      "name": "Régulateur",
+      "role": "L’arbre de sortie le fait tourner. Ses masselottes s’écartent avec la vitesse, et la pression d’huile qu’il laisse passer dit à quelle allure roule le camion.",
+      "simplification": "Son nombre de dents et sa taille sont estimés. Ses masselottes ne bougent pas ici."
+    },
+    "governor-cover": {
+      "name": "Couvercle du régulateur",
+      "role": "Il ferme le logement du régulateur, sur le côté droit du carter.",
+      "simplification": "Sa taille est estimée."
+    },
+    "modulator": {
+      "name": "Modulateur à dépression",
+      "role": "Il dit combien le conducteur demande : plus il faut de couple, plus les rapports passent tard.",
+      "simplification": "Sa place et sa taille sont estimées, et son intérieur n’est pas dessiné."
+    },
+    "rear-servo": {
+      "name": "Piston de la bande arrière",
+      "role": "En marche arrière, l’huile le pousse vers le haut et il serre la bande.",
+      "simplification": "Ses ressorts ne sont pas dessinés, et sa place est estimée sur des vues en perspective."
+    },
+    "servo-cover": {
+      "name": "Couvercle du piston arrière",
+      "role": "Tenu par six vis, il ferme le cylindre du piston.",
+      "simplification": "Sa taille est estimée."
+    },
+    "case": {
+      "name": "Carter de la boîte",
+      "role": "Une seule pièce de fonderie entoure le convertisseur et la boîte. Ses rainures retiennent les disques d’acier et le support central.",
+      "simplification": "Sa coupe supérieure suit le brevet, et son extérieur un dessin de l’armée sans cotes. Le bas, les côtés, les brides et leurs vis sont estimés. Il est ouvert sous le convertisseur, où un couvercle en tôle le ferme."
+    },
+    "case-rings": {
+      "name": "Anneaux d’arrêt du carter",
+      "role": "Dans leurs gorges, ils maintiennent le plateau d’appui et le support central.",
+      "simplification": "Leur coupe n’est pas dessinée, et la place du second est estimée."
+    },
+    "oil-pan": {
+      "name": "Carter inférieur",
+      "role": "Il contient l’huile que la pompe aspire, et que chaque embrayage rend.",
+      "simplification": "Son contour suit le dessin de l’armée. Sa taille et la place de ses vis sont estimées."
+    },
+    "bell-cover": {
+      "name": "Tôle de fermeture du convertisseur",
+      "role": "Sous le convertisseur, cette tôle ferme le carter. Une fois retirée, elle donne accès aux vis entre le convertisseur et le moteur.",
+      "simplification": "Sa forme est estimée sur un dessin en perspective, et ses six vis sont dessinées par en dessous."
+    }
+  },
+  "facts": {
+    "firstRatio": "Rapport de première",
+    "secondRatio": "Rapport de deuxième",
+    "thirdRatio": "Rapport de troisième",
+    "reverseRatio": "Rapport de marche arrière",
+    "converterRatio": "Couple maximal rendu par le convertisseur, pour 1 du moteur",
+    "converterDiameter": "Diamètre du convertisseur",
+    "pumpBlades": "Aubes de la pompe du convertisseur",
+    "turbineBlades": "Aubes de la turbine",
+    "statorBlades": "Aubes du réacteur",
+    "sunTeeth": "Dents de chaque planétaire",
+    "planetTeeth": "Dents de chaque satellite",
+    "ringTeeth": "Dents de chaque couronne",
+    "planets": "Satellites de chaque train",
+    "planetDistance": "De l’axe des arbres à celui d’un satellite",
+    "helix": "Angle des dents inclinées",
+    "planetNeedles": "Aiguilles dans chaque satellite",
+    "forwardFacedPlates": "Disques garnis de l’embrayage avant",
+    "directFacedPlates": "Disques garnis de l’embrayage direct",
+    "intermediateFacedPlates": "Disques garnis de l’embrayage intermédiaire",
+    "facedPlateDiameter": "Disques garnis avant et directs, diamètre extérieur",
+    "facedPlateTeeth": "Disques garnis avant et directs, dents",
+    "intermediatePlateDiameter": "Disques garnis intermédiaires, diamètre extérieur",
+    "intermediatePlateTeeth": "Disques garnis intermédiaires, dents",
+    "facedPlateThickness": "Épaisseur d’un disque garni",
+    "forwardSteelThickness": "Disques d’acier avant, épaisseur",
+    "forwardWavedThickness": "Disque ondulé avant, épaisseur",
+    "directSteelThickness": "Disques d’acier directs, épaisseur",
+    "intermediateSteelThickness": "Disques d’acier intermédiaires, épaisseur",
+    "intermediateWavedThickness": "Disque ondulé intermédiaire, épaisseur",
+    "steelPlateBore": "Disques d’acier avant et directs, diamètre intérieur",
+    "intermediateSteelBore": "Disques d’acier intermédiaires, diamètre intérieur",
+    "forwardSprings": "Ressorts de l’embrayage avant",
+    "directSprings": "Ressorts de l’embrayage direct",
+    "intermediateSprings": "Ressorts de l’embrayage intermédiaire",
+    "pistonTravel": "Course d’un piston d’embrayage",
+    "oilPumpDriveTeeth": "Pompe à huile, dents de la petite roue",
+    "oilPumpDrivenTeeth": "Pompe à huile, dents de la grande roue",
+    "turbinePulling": "Tours de la turbine pour un du moteur, quand le camion tire",
+    "turbineCruising": "Tours de la turbine pour un du moteur, à vitesse stable",
+    "statorCruising": "Tours du réacteur pour un du moteur, à vitesse stable",
+    "forwardStop": "Place de la butée des disques avant le long des arbres",
+    "directStop": "Place de la butée des disques directs le long des arbres",
+    "intermediateStop": "Place de la butée des disques intermédiaires le long des arbres",
+    "clutchSpringCircle": "Ressorts avant et directs, diamètre de leur cercle",
+    "intermediateSpringCircle": "Ressorts intermédiaires, diamètre de leur cercle",
+    "forwardSpringSeat": "Place de l’appui des ressorts avant le long des arbres",
+    "directSpringSeat": "Place de l’appui des ressorts directs le long des arbres",
+    "intermediateSpringSeat": "Place de l’appui des ressorts intermédiaires le long des arbres",
+    "forwardSpringLength": "Longueur d’un ressort avant au repos",
+    "directSpringLength": "Longueur d’un ressort direct au repos",
+    "intermediateSpringLength": "Longueur d’un ressort intermédiaire au repos",
+    "frontSetPlace": "Place des engrenages avant le long des arbres",
+    "rearSetPlace": "Place des engrenages arrière le long des arbres",
+    "rearDrumDiameter": "Tambour du porte-satellites avant, diamètre",
+    "bandPlay": "Jeu entre la bande arrière et son tambour",
+    "oilPumpModule": "Pompe à huile, taille des dents (module)",
+    "governorPlace": "Place du régulateur le long des arbres",
+    "governorWormDiameter": "Dents qui entraînent le régulateur, diamètre primitif",
+    "governorModule": "Régulateur, taille des dents (module)",
+    "governorWormTeeth": "Dents de l’arbre de sortie qui entraînent le régulateur",
+    "governorTeeth": "Dents du régulateur",
+    "panDepth": "De l’axe des arbres au carter inférieur",
+    "valveDepth": "De l’axe des arbres aux valves",
+    "manualValvePlace": "Place de la valve manuelle le long des arbres",
+    "firstSecondValvePlace": "Place de la valve première-deuxième le long des arbres",
+    "secondThirdValvePlace": "Place de la valve deuxième-troisième le long des arbres",
+    "shiftValveTravel": "Course d’une valve de passage",
+    "manualValveTravel": "Course de la valve manuelle depuis le point mort",
+    "valveSpringSeat": "De l’axe des arbres à l’appui d’un ressort de valve, vers le côté",
+    "valveSpringLength": "Place d’un ressort de valve, valve au repos",
+    "servoPlace": "Place du piston arrière le long des arbres",
+    "servoSide": "De l’axe des arbres au piston arrière, vers le côté",
+    "servoTravel": "Course du piston arrière",
+    "modulatorPlace": "Place du modulateur le long des arbres",
+    "modulatorDepth": "De l’axe des arbres au modulateur"
+  },
+  "proofs": {
+    "teethThatGiveTheRatios": "Seul un site de passionnés donne les dents. Ces nombres donnent les quatre rapports que publie l’armée et laissent la place à quatre satellites, mais d’autres le pourraient.",
+    "slipOfOneMoment": "L’huile glisse plus ou moins à chaque instant, selon la charge et la vitesse. Cette valeur en montre un, aucun document ne la donne.",
+    "measuredOnThePatent": "Aucun document ne donne cette cote. Elle est mesurée sur la coupe du brevet GM, figure 1a, à l’échelle de deux disques dont le diamètre est publié. GM dit ce dessin schématique : la tolérance couvre notre lecture, pas l’écart avec la vraie pièce.",
+    "countedOnTheDrawings": "Aucun document ne donne ce nombre. Il est compté sur un dessin du manuel de l’armée, p. 5-75.",
+    "bladesOfAnotherConverter": "Aucun document ne donne les aubes de ce convertisseur. Le manuel général de l’armée, p. 21-16 et 21-17, en dessine à peu près autant sur un autre.",
+    "leanOnTheDrawings": "Aucun document ne donne cet angle. Il est lu sur des dessins en perspective du manuel de l’armée, qui montrent bien de quel côté penchent les dents.",
+    "seenInPerspective": "Aucun document ne donne cette valeur. Le manuel de l’armée ne montre les commandes qu’en perspective : il dit ce qui est à côté de quoi, la taille et la place sont de nous.",
+    "converterOfAnotherTruck": "Aucun document ne la donne pour ce convertisseur. L’armée donne cette valeur pour le HMMWV, dont la boîte est du même modèle, mais dont le convertisseur peut différer.",
+    "spacedOnTheDrawings": "Aucun document ne donne ce nombre. Aucun dessin ne montre la roue entière : il vient de l’écart entre les dents visibles, sur lequel deux dessins du manuel de l’armée, p. 5-75 et 5-76, ne s’accordent pas."
+  }
+}

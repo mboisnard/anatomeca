@@ -1,10 +1,11 @@
 import { finish } from '../../../modelling/finish.ts';
 import { cylinderX, turnedX, union, type ProfilePoint, type Solid } from '../../../modelling/solid.ts';
+import { splines, toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { facts } from '../facts.ts';
 import { wheels, type Wheel } from '../layout.ts';
 import { along, hubs } from './section.ts';
 import { FIFTH_SPLINES, SMALL_PINION_SHIFT } from './shafts.ts';
-import { dogs, DOGS, splines, toothedWheel, turnedBeside } from './teeth.ts';
+import { dogs, DOGS, turnedBeside } from './teeth.ts';
 
 /** Leaves room for the oil between a free wheel and its shaft. */
 const BORE = 15.15;

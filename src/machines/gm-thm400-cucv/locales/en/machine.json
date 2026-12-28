@@ -1,0 +1,466 @@
+{
+  "principle": "Two sets of wheels always stay in mesh. In each set, planets on a carrier turn between a sun wheel and a ring wheel. Drive one member, hold another, and the third turns at a new speed. Clutches and bands, squeezed by oil, choose which one is driven and which one is held.",
+  "limits": [
+    "This is the gearbox of the M1008 trucks, called CUCV. The ratios come from the manual of another Army truck, the HMMWV, which has the same model of gearbox. The manuals of the M1008 do not print them.",
+    "Shapes are measured on the lengthwise section of a GM patent filed in 1963, which shows the same elements in the same order without naming the gearbox. The one-way clutch of second gear, the wheels of the oil pump and the controls follow the Army manual, which draws them in perspective.",
+    "The parking pawl, the lever and its shaft, the front band piston, the accumulators, the downshift solenoid, the valve of the change from third to second, the oil passages, the outside pipes, most of the rubber seals and the thrust washers, but for those of the planets, are not drawn.",
+    "The engine keeps the same speed here, and the converter jumps from one slip to another with the gear. In reality, the slip follows the load at every moment. A change of gear is slowed down: it takes three turns of the engine.",
+    "The gears are those of the drive range. In the lower ranges, a band is added so that the engine can brake the truck: it is told, not shown. The patent also closes the front band in normal second gear, while the Army only blames it for a lack of braking in the lower range."
+  ],
+  "drive": "Engine angle",
+  "selector": {
+    "label": "Gear",
+    "settings": {
+      "neutral": "Neutral",
+      "first": "First",
+      "second": "Second",
+      "third": "Third",
+      "reverse": "Reverse"
+    }
+  },
+  "groups": {
+    "converter": "The torque converter",
+    "oil": "The oil pump",
+    "clutches": "The clutches and bands",
+    "gears": "The planetary sets and shafts",
+    "controls": "The controls",
+    "casing": "The case"
+  },
+  "story": {
+    "path": {
+      "title": "From the engine to the road",
+      "text": "Oil in the [converter](converter-pump) turns the shaft that enters. Clutches full of thin [plates](forward-faced-plate) choose which wheels it drives. The [output shaft](output-shaft) takes the torque to the road. This is third gear."
+    },
+    "oil-drive": {
+      "title": "Driven by oil",
+      "question": "The engine turns the wheel with blades on the right. Which part does the oil push?",
+      "text": "The [turbine](turbine). The [pump](converter-pump) throws the oil at its blades, and nothing solid joins them. When the truck stops, the turbine stops, the oil slips, and the engine runs on: no clutch pedal is needed."
+    },
+    "stator": {
+      "title": "The extra push",
+      "text": "The oil leaves the turbine backwards. The [stator](stator) stands still and turns it round, so it helps the pump: the torque can almost double. Once the turbine is nearly as fast as the pump, the stator turns freely."
+    },
+    "three-members": {
+      "title": "Hold one, drive another",
+      "question": "A sun wheel, planets on their carrier, a ring wheel. Which one stands still here?",
+      "text": "The [sun wheel](sun-gear). The [ring wheel](rear-ring) turns, so the [planets](rear-planet) walk around it and take their [carrier](output-carrier) along, slower. Hold another member, and the ratio changes."
+    },
+    "plates": {
+      "title": "Squeezed by oil",
+      "text": "Every other plate turns with the turbine, the others with the [hub](forward-hub). Oil under pressure pushes the [piston](forward-piston), the plates are squeezed, and all turn together. Each clutch of this gearbox squeezes its plates this way."
+    },
+    "first": {
+      "title": "First gear: both sets work",
+      "question": "The front carrier would like to turn backwards. Which part stops it?",
+      "text": "These [rollers](low-rollers). They roll one way and jam the other: the front carrier leans on them. Both sets then add their push, and the output turns 2.48 times slower than the turbine."
+    },
+    "second": {
+      "title": "Second gear: hold the sun wheels",
+      "text": "One more clutch takes hold, fixed to the case. Its [race](intermediate-race) stops, and its rollers stop the [sun wheels](sun-gear). The rollers of first gear let go by themselves: the push never breaks. Ratio: 1.48."
+    },
+    "third": {
+      "title": "Third gear: all together",
+      "text": "The direct clutch joins the [sun wheels](sun-gear) to the turbine, which already turns the [ring wheel](rear-ring). Two members at the same speed take the third along: the whole set turns as one block, one to one."
+    },
+    "reverse": {
+      "title": "Going backwards",
+      "question": "To go backwards, the front carrier must stand still. Which part grips it?",
+      "text": "The [rear band](rear-band), closed by its [piston](rear-servo). The turbine now drives the [sun wheels](sun-gear). The front planets reverse the rotation, and the output goes backwards, 2.08 times slower."
+    },
+    "who-decides": {
+      "title": "Who changes gear?",
+      "question": "No computer here. Which part knows how fast the truck goes?",
+      "text": "The [governor](governor), turned by the output shaft. The faster it goes, the more its oil pushes the [shift valve](first-second-valve). A spring and the [modulator](modulator), which feels the load, push back. When speed wins, the gear changes."
+    }
+  },
+  "parts": {
+    "converter-cover": {
+      "name": "Converter cover",
+      "role": "Bolted to the engine, it always turns at its speed. Fixed to the pump, it holds the oil.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "converter-pump": {
+      "name": "Converter pump",
+      "role": "The engine turns it. Its blades throw the oil outwards, then at the turbine. The tube behind it drives the oil pump.",
+      "simplification": "The patent draws the outline of its blades. Their number and their curve are estimated."
+    },
+    "turbine": {
+      "name": "Turbine",
+      "role": "The oil pushes its blades. It turns the shaft that enters the gearbox, without touching the pump.",
+      "simplification": "The patent draws the outline of its blades. Their number and their curve are estimated, and so is its speed."
+    },
+    "stator": {
+      "name": "Stator",
+      "role": "It turns the oil that leaves the turbine back the right way. A one-way clutch in its hub holds it while the truck pulls, and lets it turn at a steady speed.",
+      "simplification": "The number and the curve of its blades are estimated, and so is the number of its rollers."
+    },
+    "stator-shaft": {
+      "name": "Stator shaft",
+      "role": "Fixed in the oil pump, it never turns. The stator leans on it.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "turbine-shaft": {
+      "name": "Turbine shaft",
+      "role": "It takes the torque of the turbine to the housing of the forward clutch.",
+      "simplification": "Its shape is measured on the section of the patent. The number of its splines is ours."
+    },
+    "pump-body": {
+      "name": "Oil pump body",
+      "role": "It holds both wheels of the oil pump. A crescent between them parts the oil drawn in from the oil pushed out.",
+      "simplification": "Its oil passages are not drawn."
+    },
+    "pump-cover": {
+      "name": "Oil pump cover",
+      "role": "It closes the pump and holds the stator shaft. Its sleeve takes the oil to the forward clutch.",
+      "simplification": "Its oil passages are not drawn, nor the valve inside that regulates the pressure."
+    },
+    "pump-drive-gear": {
+      "name": "Oil pump, small wheel",
+      "role": "The tube of the converter turns it as soon as the engine runs. Without it, no clutch would hold.",
+      "simplification": "Its number of teeth is counted on a drawing."
+    },
+    "pump-driven-gear": {
+      "name": "Oil pump, large wheel",
+      "role": "The small wheel drives it from the inside. The gaps between the teeth carry the oil around.",
+      "simplification": "Its number of teeth is estimated from the few that the drawings show."
+    },
+    "pump-bolts": {
+      "name": "Oil pump bolts",
+      "role": "They hold the pump in the case.",
+      "simplification": "Their threads are not drawn, their washers are left out, and they are spaced evenly."
+    },
+    "oil-filter": {
+      "name": "Oil filter",
+      "role": "The pump draws the oil from the pan through it.",
+      "simplification": "Its shape is estimated from a drawing in perspective. The seals of its pipe are not drawn."
+    },
+    "forward-housing": {
+      "name": "Forward clutch housing",
+      "role": "It always turns with the turbine. It carries the steel plates of the forward clutch.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "forward-piston": {
+      "name": "Forward clutch piston",
+      "role": "The oil under pressure pushes it, and it squeezes the plates together. Springs push it back.",
+      "simplification": "Its rubber seals are left out, and its travel is estimated."
+    },
+    "forward-spring": {
+      "name": "Forward clutch springs",
+      "role": "Sixteen springs push the piston back once the oil leaves.",
+      "simplification": "The thickness of its wire and its number of turns are estimated."
+    },
+    "forward-faced-plate": {
+      "name": "Forward clutch, faced plates",
+      "role": "Five plates with a friction lining, on the teeth of the hub. Squeezed between the steel plates, they turn with them.",
+      "simplification": "Its diameter, its thickness and its 42 teeth are published. The thickness of its lining is estimated."
+    },
+    "forward-steel-plate": {
+      "name": "Forward clutch, steel plates",
+      "role": "Four flat plates that turn with the housing.",
+      "simplification": "Its thickness and its bore are published. The size of its tongues is estimated."
+    },
+    "forward-waved-plate": {
+      "name": "Forward clutch, waved plate",
+      "role": "Next to the piston, it gives like a spring: the clutch takes hold gently.",
+      "simplification": "Its waves are too low to be seen: it is drawn flat."
+    },
+    "forward-hub": {
+      "name": "Forward clutch hub",
+      "role": "The faced plates turn it, and it turns the main shaft.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "direct-hub": {
+      "name": "Direct clutch hub",
+      "role": "Held in the forward housing, it always turns with the turbine. It carries the faced plates of the direct clutch.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "direct-housing": {
+      "name": "Direct clutch housing",
+      "role": "It always turns with both sun wheels. Holding it holds them.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "direct-piston": {
+      "name": "Direct clutch piston",
+      "role": "It squeezes the direct plates in third gear and in reverse.",
+      "simplification": "Its rubber seals are left out, and its travel is estimated."
+    },
+    "direct-spring": {
+      "name": "Direct clutch springs",
+      "role": "Fourteen springs push the piston back.",
+      "simplification": "The thickness of its wire and its number of turns are estimated."
+    },
+    "direct-faced-plate": {
+      "name": "Direct clutch, faced plates",
+      "role": "Five plates that turn with the turbine.",
+      "simplification": "Its diameter, its thickness and its 42 teeth are published. The thickness of its lining is estimated."
+    },
+    "direct-steel-plate": {
+      "name": "Direct clutch, steel plates",
+      "role": "Five plates that turn with the sun wheels.",
+      "simplification": "Its thickness and its bore are published. The size of its tongues is estimated."
+    },
+    "front-band": {
+      "name": "Front band",
+      "role": "It holds the direct housing when the driver keeps a lower range, so that the engine brakes the truck. In the gears shown here, it stays loose.",
+      "simplification": "Its ends are drawn by eye, and the piston that closes it is not drawn."
+    },
+    "intermediate-race": {
+      "name": "Outer race of the intermediate one-way clutch",
+      "role": "Its teeth carry the faced plates of the intermediate clutch. Once these hold it, the rollers stop the sun wheels from turning backwards.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "intermediate-rollers": {
+      "name": "Rollers of the intermediate one-way clutch",
+      "role": "One way they roll, the other way they jam. In third gear, they let the sun wheels go forwards.",
+      "simplification": "Their number is estimated. The small ramps that wedge them and their springs are not drawn."
+    },
+    "backing-plate": {
+      "name": "Backing plate",
+      "role": "Held in the case by a ring, it takes the push of the intermediate piston.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "intermediate-faced-plate": {
+      "name": "Intermediate clutch, faced plates",
+      "role": "Three plates on the teeth of the race. Squeezed, they hold it to the case.",
+      "simplification": "Its diameter, its thickness and its 47 teeth are published. The thickness of its lining is estimated."
+    },
+    "intermediate-steel-plate": {
+      "name": "Intermediate clutch, steel plates",
+      "role": "Two plates that the slots of the case keep from turning.",
+      "simplification": "Its thickness and its bore are published. The size of its tongues is estimated."
+    },
+    "intermediate-waved-plate": {
+      "name": "Intermediate clutch, waved plate",
+      "role": "It lets the clutch take hold gently.",
+      "simplification": "Its waves are too low to be seen: it is drawn flat."
+    },
+    "intermediate-piston": {
+      "name": "Intermediate clutch piston",
+      "role": "It slides in the centre support and squeezes the plates in second and third gear.",
+      "simplification": "Its rubber seals are left out, and its travel is estimated."
+    },
+    "intermediate-spring": {
+      "name": "Intermediate clutch springs",
+      "role": "Three springs push the piston back.",
+      "simplification": "The thickness of its wire and its number of turns are estimated."
+    },
+    "centre-support": {
+      "name": "Centre support",
+      "role": "Fixed to the case. The front carrier turns around it, and leans on it in first gear.",
+      "simplification": "Its oil passages are not drawn. The size of its lugs is estimated."
+    },
+    "low-rollers": {
+      "name": "Rollers of the low one-way clutch",
+      "role": "In first gear, they jam and stop the front carrier from turning backwards. In second and third, they let it go.",
+      "simplification": "Their number is estimated. The small ramps that wedge them and their springs are not drawn."
+    },
+    "rear-band": {
+      "name": "Rear band",
+      "role": "In reverse, it squeezes the drum of the front carrier and stops it.",
+      "simplification": "Its ends and what holds them in the case are drawn by eye."
+    },
+    "reaction-carrier": {
+      "name": "Front carrier",
+      "role": "It carries the four front planets. The low one-way clutch holds it in first gear, the rear band in reverse.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "front-planet": {
+      "name": "Front planets",
+      "role": "Four wheels between the sun wheel and the ring wheel. They turn on their pins and around the sun wheel.",
+      "simplification": "The number and the angle of their teeth are estimated. Their 18 needles do not roll here."
+    },
+    "rear-planet": {
+      "name": "Rear planets",
+      "role": "Four wheels like the front ones. Their carrier is the output of the gearbox.",
+      "simplification": "The number and the angle of their teeth are estimated. Their 18 needles do not roll here."
+    },
+    "sun-gear": {
+      "name": "Sun wheels",
+      "role": "Both sun wheels are one part: what holds one holds the other.",
+      "simplification": "The number and the angle of its teeth are estimated."
+    },
+    "sun-shaft": {
+      "name": "Sun wheel shaft",
+      "role": "A hollow shaft around the main one. It joins the sun wheels to the direct clutch housing.",
+      "simplification": "Its shape is measured on the section of the patent. Of its two bushes, the parts list shows one inside the sun wheels: both are drawn in the shaft."
+    },
+    "output-carrier": {
+      "name": "Rear carrier and front ring wheel",
+      "role": "It carries the four rear planets, and the teeth of the front ring wheel are cut inside it. It turns the output shaft.",
+      "simplification": "The number of its teeth is estimated. The pawl that locks the lugs around it when the truck is parked is not drawn."
+    },
+    "rear-ring": {
+      "name": "Rear ring wheel",
+      "role": "Fixed on the main shaft. In the three forward gears, the torque enters the wheels through it.",
+      "simplification": "The number and the angle of its teeth are estimated."
+    },
+    "main-shaft": {
+      "name": "Main shaft",
+      "role": "It runs through the gearbox, from the forward clutch to the rear ring wheel.",
+      "simplification": "Its shape is measured on the section of the patent, which carries no dimension."
+    },
+    "output-shaft": {
+      "name": "Output shaft",
+      "role": "It takes the torque out, to the wheels of the truck. Its small slanted teeth turn the governor.",
+      "simplification": "Its shape is measured on the section of the patent. Its end is drawn from the Army manual, without its length."
+    },
+    "valve-body": {
+      "name": "Valve body",
+      "role": "Its passages lead the oil to the clutch that has to hold.",
+      "simplification": "Its outline follows the Army drawing, its size is estimated. Its maze of passages is only suggested, and only three of its valves are drawn. Its eleven bolts are placed by eye."
+    },
+    "manual-valve": {
+      "name": "Manual valve",
+      "role": "The lever of the driver moves it: neutral, forward or reverse.",
+      "simplification": "Its place and its length are estimated from views in perspective."
+    },
+    "first-second-valve": {
+      "name": "First to second shift valve",
+      "role": "When the pressure of the governor wins over the spring and the modulator, it opens the way to the intermediate clutch.",
+      "simplification": "Its place and its length are estimated from views in perspective."
+    },
+    "second-third-valve": {
+      "name": "Second to third shift valve",
+      "role": "It does the same at a higher speed, for the direct clutch.",
+      "simplification": "Its place and its length are estimated from views in perspective."
+    },
+    "valve-spring": {
+      "name": "Shift valve springs",
+      "role": "They push the valves back towards the lower gear.",
+      "simplification": "Drawn as one spring for each valve. The real ones share the room with small pistons."
+    },
+    "governor": {
+      "name": "Governor",
+      "role": "The output shaft turns it. Its weights fly out with speed, and the oil pressure that it lets through tells how fast the truck goes.",
+      "simplification": "Its number of teeth and its size are estimated. Its weights do not move here."
+    },
+    "governor-cover": {
+      "name": "Governor cover",
+      "role": "It closes the bore of the governor, on the right-hand side of the case.",
+      "simplification": "Its size is estimated."
+    },
+    "modulator": {
+      "name": "Vacuum modulator",
+      "role": "It tells how hard the driver asks: the more torque is needed, the later the gears change.",
+      "simplification": "Its place and its size are estimated, and its inside is not drawn."
+    },
+    "rear-servo": {
+      "name": "Rear band piston",
+      "role": "In reverse, the oil pushes it up and it closes the band.",
+      "simplification": "Its springs are not drawn, and its place is estimated from views in perspective."
+    },
+    "servo-cover": {
+      "name": "Rear piston cover",
+      "role": "Held by six bolts, it closes the cylinder of the piston.",
+      "simplification": "Its size is estimated."
+    },
+    "case": {
+      "name": "Gearbox case",
+      "role": "One casting surrounds the converter and the gearbox. Its slots hold the steel plates and the centre support.",
+      "simplification": "Its upper section follows the patent, its outside a drawing of the Army without dimensions. Its bottom, its sides, its flanges and their bolts are estimated. It is open under the converter, where a sheet cover closes it."
+    },
+    "case-rings": {
+      "name": "Snap rings of the case",
+      "role": "In their grooves, they keep the backing plate and the centre support in place.",
+      "simplification": "Their gap is not drawn, and the place of the second one is estimated."
+    },
+    "oil-pan": {
+      "name": "Oil pan",
+      "role": "It holds the oil that the pump draws in, and that every clutch gives back.",
+      "simplification": "Its outline follows the Army drawing. Its size and the places of its bolts are estimated."
+    },
+    "bell-cover": {
+      "name": "Converter bottom cover",
+      "role": "Under the converter, this sheet closes the case. Taken off, it gives access to the bolts between the converter and the engine.",
+      "simplification": "Its shape is estimated from a drawing in perspective, and its six bolts are drawn from below."
+    }
+  },
+  "facts": {
+    "firstRatio": "Ratio of the first gear",
+    "secondRatio": "Ratio of the second gear",
+    "thirdRatio": "Ratio of the third gear",
+    "reverseRatio": "Ratio of the reverse gear",
+    "converterRatio": "Most torque that the converter gives, for 1 from the engine",
+    "converterDiameter": "Diameter of the converter",
+    "pumpBlades": "Blades of the converter pump",
+    "turbineBlades": "Blades of the turbine",
+    "statorBlades": "Blades of the stator",
+    "sunTeeth": "Teeth of each sun wheel",
+    "planetTeeth": "Teeth of each planet",
+    "ringTeeth": "Teeth of each ring wheel",
+    "planets": "Planets of each set",
+    "planetDistance": "From the shafts to the pin of a planet",
+    "helix": "Angle of the slanted teeth",
+    "planetNeedles": "Needles in each planet",
+    "forwardFacedPlates": "Faced plates of the forward clutch",
+    "directFacedPlates": "Faced plates of the direct clutch",
+    "intermediateFacedPlates": "Faced plates of the intermediate clutch",
+    "facedPlateDiameter": "Forward and direct faced plates, outer diameter",
+    "facedPlateTeeth": "Forward and direct faced plates, teeth",
+    "intermediatePlateDiameter": "Intermediate faced plates, outer diameter",
+    "intermediatePlateTeeth": "Intermediate faced plates, teeth",
+    "facedPlateThickness": "Thickness of a faced plate",
+    "forwardSteelThickness": "Forward steel plates, thickness",
+    "forwardWavedThickness": "Forward waved plate, thickness",
+    "directSteelThickness": "Direct steel plates, thickness",
+    "intermediateSteelThickness": "Intermediate steel plates, thickness",
+    "intermediateWavedThickness": "Intermediate waved plate, thickness",
+    "steelPlateBore": "Forward and direct steel plates, inner diameter",
+    "intermediateSteelBore": "Intermediate steel plates, inner diameter",
+    "forwardSprings": "Springs of the forward clutch",
+    "directSprings": "Springs of the direct clutch",
+    "intermediateSprings": "Springs of the intermediate clutch",
+    "pistonTravel": "Travel of a clutch piston",
+    "oilPumpDriveTeeth": "Oil pump, teeth of the small wheel",
+    "oilPumpDrivenTeeth": "Oil pump, teeth of the large wheel",
+    "turbinePulling": "Turns of the turbine for one of the engine, while the truck pulls",
+    "turbineCruising": "Turns of the turbine for one of the engine, at a steady speed",
+    "statorCruising": "Turns of the stator for one of the engine, at a steady speed",
+    "forwardStop": "Place of the stop of the forward plates along the shafts",
+    "directStop": "Place of the stop of the direct plates along the shafts",
+    "intermediateStop": "Place of the stop of the intermediate plates along the shafts",
+    "clutchSpringCircle": "Forward and direct springs, diameter of their circle",
+    "intermediateSpringCircle": "Intermediate springs, diameter of their circle",
+    "forwardSpringSeat": "Place of the seat of the forward springs along the shafts",
+    "directSpringSeat": "Place of the seat of the direct springs along the shafts",
+    "intermediateSpringSeat": "Place of the seat of the intermediate springs along the shafts",
+    "forwardSpringLength": "Length of a forward spring at rest",
+    "directSpringLength": "Length of a direct spring at rest",
+    "intermediateSpringLength": "Length of an intermediate spring at rest",
+    "frontSetPlace": "Place of the front wheels along the shafts",
+    "rearSetPlace": "Place of the rear wheels along the shafts",
+    "rearDrumDiameter": "Drum of the front carrier, diameter",
+    "bandPlay": "Play between the rear band and its drum",
+    "oilPumpModule": "Oil pump, size of the teeth (module)",
+    "governorPlace": "Place of the governor along the shafts",
+    "governorWormDiameter": "Teeth that turn the governor, pitch diameter",
+    "governorModule": "Governor, size of the teeth (module)",
+    "governorWormTeeth": "Teeth of the output shaft that turn the governor",
+    "governorTeeth": "Teeth of the governor",
+    "panDepth": "From the shafts down to the oil pan",
+    "valveDepth": "From the shafts down to the valves",
+    "manualValvePlace": "Place of the manual valve along the shafts",
+    "firstSecondValvePlace": "Place of the first to second valve along the shafts",
+    "secondThirdValvePlace": "Place of the second to third valve along the shafts",
+    "shiftValveTravel": "Travel of a shift valve",
+    "manualValveTravel": "Travel of the manual valve from neutral",
+    "valveSpringSeat": "From the shafts to the seat of a valve spring, sideways",
+    "valveSpringLength": "Room of a valve spring, valve at rest",
+    "servoPlace": "Place of the rear piston along the shafts",
+    "servoSide": "From the shafts to the rear piston, sideways",
+    "servoTravel": "Travel of the rear piston",
+    "modulatorPlace": "Place of the modulator along the shafts",
+    "modulatorDepth": "From the shafts down to the modulator"
+  },
+  "proofs": {
+    "teethThatGiveTheRatios": "Only an enthusiast site gives the teeth. These numbers give the four ratios that the Army publishes and leave room for four planets, but others could.",
+    "slipOfOneMoment": "The oil slips more or less at every moment, with the load and the speed. This value shows one of them, no document gives it.",
+    "measuredOnThePatent": "No document gives this dimension. It is measured on the section of the GM patent, figure 1a, at the scale of two plates whose diameters are published. GM calls this drawing schematic: the tolerance covers our reading, not the gap to the real part.",
+    "countedOnTheDrawings": "No document gives this number. It is counted on a drawing of the Army manual, p. 5-75.",
+    "bladesOfAnotherConverter": "No document gives the blades of this converter. The Army textbook, p. 21-16 and 21-17, draws about as many on another one.",
+    "leanOnTheDrawings": "No document gives this angle. It is read on drawings of the Army manual in perspective, which do show which way the teeth lean.",
+    "seenInPerspective": "No document gives this value. The Army manual shows the controls in perspective only: what is beside what comes from it, the size and the place are ours.",
+    "converterOfAnotherTruck": "No document gives it for this converter. The Army gives this value for the HMMWV, whose gearbox is the same model, but whose converter may differ.",
+    "spacedOnTheDrawings": "No document gives this number. No drawing shows the whole wheel: it follows from the space between the teeth that show, on which two drawings of the Army manual, p. 5-75 and 5-76, do not agree."
+  }
+}

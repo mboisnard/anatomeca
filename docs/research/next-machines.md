@@ -30,7 +30,7 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6 and 
 | Cardan / drive shafts | Dana Spicer 1310 propeller shaft (TM 9-8000) + ball joint | A for principle and for the propeller shaft (Army manual, maker's catalogue, patents) | dimensions of the actual Twingo shaft |
 | Electric powertrain | Nissan LEAF 2011-2012 | A, free, US national laboratory | magnet geometry, air gap |
 | Lawn mower engine | Honda GCV160 | A, free, manufacturer | rod length, pulley teeth |
-| Automatic gearbox | GM THM400 / 3L80 | A for ratios; tooth counts rest on one C source that the A ratios corroborate | official per-gear application chart |
+| Automatic gearbox | GM THM400 / 3L80 | A for ratios; tooth counts rest on one C source that the A ratios corroborate | tooth counts from the maker, sizes of the wheels and of the converter |
 | Ferrari engine | 308 Quattrovalvole, V8 | A, free FIA form, includes rod length | exhaust timing to confirm, belt pulley teeth, distance between bores |
 | Motorcycle engine | Harley-Davidson WLA 45 | A, free, public domain | rod length, gearbox teeth |
 | Twingo engine | Renault D7F | C only for bore and stroke | nearly everything: do not start yet |
@@ -228,7 +228,7 @@ Sources: ORNL 2012 https://www.energy.gov/sites/default/files/2014/03/f10/ape006
 - **The exact variant.** US Army trucks of the M1008 series (CUCV): "GM THM 400", three-element converter (TM 9-2320-289-20, p. 1-9 and 1-12). Its diesel engine has a vacuum pump for the shift signals. TM 9-2320-289-34, p. 5-20 to 5-130, draws every inner part while it is taken apart; TM 9-2320-289-34P, p. 73 to 79, gives exploded views with quantities. Same address as TM 9-2320-280-34 below.
 - **Still not found**: the speed of the turbine at a given moment, any size of the wheels, the helix, the size of the converter.
 
-The C2 rows come from the Ate Up With Motor article. **TM 9-8000 p. 23-8 does print an official chart, but for a different Simpson gearbox** (two clutches, two bands, one overrunning clutch; approximate ratios 2.45 and 2.2). Do not copy that chart onto the THM400. The tooth counts only rest on a C source: the site gives them as estimated.
+The C2 rows come from the Ate Up With Motor article, and the MEM rows are now settled by the patent. **TM 9-8000 p. 23-8 does print an official chart, but for a different Simpson gearbox** (two clutches, two bands, one overrunning clutch; approximate ratios 2.45 and 2.2). Do not copy that chart onto the THM400. The tooth counts only rest on a C source: the site gives them as estimated.
 
 **Moving parts and links.** Torque converter (hydrodynamic). Two planetary sets. Multi-disc clutches. Band brakes. One-way clutches. Hydraulic pistons.
 
@@ -701,7 +701,7 @@ The Volkswagen engine is no. 1.
 | 4 | Ferrari 308 V8 | Now the best-sourced road engine, rod length included; reuses the Volkswagen piston and cam code directly. |
 | 5 | Nissan LEAF | Free laboratory sources; reuses gears, differential and drive shafts; one new link. |
 | 6 | Honda GCV160 | Simple and familiar, reuses the engine code; needs a rod length first. |
-| 7 | Automatic gearbox, THM400 | Very strong contrast with no. 2; needs the planetary solver and lock states; get an official application chart first. |
+| 7 | Automatic gearbox, THM400 | Very strong contrast with no. 2; needs the planetary solver and lock states. The official application chart was found: see its section. |
 | 8 | Harley-Davidson WLA | Public-domain text and drawings; reuses the V engine and adds chains; needs a rod length. |
 | 9 | Radial engine, R975 | Public-domain manual; spectacular; extends the shared-crankpin code. |
 | 10 | Steam locomotive, K4s | Dimensioned drawings, French reading available, but needs the only numerical linkage solver. |
@@ -717,7 +717,7 @@ The Volkswagen engine is no. 1.
 
 1. **Rod lengths**: found only for the Ferrari. Missing for GCV160, WLA, R975, RTA96C, K4s, RA168E, D7F, EA211; measured on a drawing for the Audi CXYA. Until found, use a plausible value and say on the page that it is an assumption: it slightly changes the piston motion.
 2. **Twingo D7F**: no A or B source beyond displacement.
-3. **THM400**: tooth counts and the forward-gear chart rest on one C source; first held and reverse rows are from memory.
+3. **THM400**: tooth counts rest on one C source, and no document gives the size of a wheel, the helix or the blades of the converter. The application chart is settled by GM patent US 3,321,056.
 4. **Drive shafts**: no dimensions, ball count or angles from an opened A source.
 5. **JH1**: centre distances only measured on a drawing; no module, helix angle or differential teeth. The angle between the three shafts is only visible on views in perspective.
 6. **K4s**: cylinder and wheel sizes from C sources; main rod, eccentric throw, lap and lead missing; combination lever orientation to confirm.

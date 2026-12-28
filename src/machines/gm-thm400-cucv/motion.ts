@@ -1,11 +1,14 @@
 import { carrierTurn } from '../../core/mechanisms/planetary.ts';
 import { settle, type Selection, type Selector } from '../../core/selector.ts';
+import { doneAt } from '../../core/stage.ts';
 import type { MachineState } from '../../core/state.ts';
 import { facts } from './facts.ts';
-import { GEARS, isGear, speedsIn, type Gear, type Members } from './gears.ts';
-import { gripAt, SHIFT_ANGLE, travelOf, type Shift } from './shift.ts';
+import { GEARS, isForward, isGear, speedsIn, TURNS, type Gear, type Members } from './gears.ts';
+import { gripAt, LEVER, SHIFT_ANGLE, travelOf, type Shift } from './shift.ts';
 
-const SET = { sun: facts.sunTeeth.value, planet: facts.planetTeeth.value, ring: facts.ringTeeth.value };
+export const TEETH = { sun: facts.sunTeeth.value, planet: facts.planetTeeth.value, ring: facts.ringTeeth.value };
+
+export const CYCLE = TURNS * 2 * Math.PI;
 
 /** What oil under pressure engages. The front band is missing: it only holds when the driver keeps a lower range. */
 export const ELEMENTS = ['forwardClutch', 'intermediateClutch', 'directClutch', 'rearBand'] as const;
@@ -39,8 +42,8 @@ export const selector: Selector = {
 
 export function turnsAt({ driveAngle, selection = settle(selector, driveAngle) }: MachineState): Turns {
   const turns = anglesOf(selection);
-  const output = carrierTurn(SET, turns.sun, turns.drivenRing);
-  return { ...turns, output, reactionCarrier: carrierTurn(SET, turns.sun, output) };
+  const output = carrierTurn(TEETH, turns.sun, turns.drivenRing);
+  return { ...turns, output, reactionCarrier: carrierTurn(TEETH, turns.sun, output) };
 }
 
 export function shiftOf({ from, to, progress }: Selection): Shift {
@@ -50,6 +53,24 @@ export function shiftOf({ from, to, progress }: Selection): Shift {
 /** How firmly the oil holds a clutch or a band, from 0 to 1. */
 export function applied(element: Element, shift: Shift): number {
   return gripAt(shift, { before: HOLDING[shift.from].includes(element), after: HOLDING[shift.to].includes(element) });
+}
+
+/** How far a shift valve lets the oil through to its clutch, from 0 to 1. In reverse, the manual valve does it. */
+export function valveOpening(element: Element, { from, to, progress }: Shift): number {
+  return gripAt({ from, to, progress }, {
+    before: isForward(from) && HOLDING[from].includes(element),
+    after: isForward(to) && HOLDING[to].includes(element),
+  });
+}
+
+/** Where the lever puts the manual valve: 1 for the forward gears, 0 in neutral, -1 in reverse. */
+export function manualValveAt({ from, to, progress }: Shift): number {
+  return leverIn(from) + (leverIn(to) - leverIn(from)) * doneAt(LEVER, progress);
+}
+
+function leverIn(gear: Gear): number {
+  if (gear === 'reverse') return -1;
+  return isForward(gear) ? 1 : 0;
 }
 
 function turnDuring(member: keyof Members, turn: number, before: Shift, progress: number): number {
