@@ -3,13 +3,25 @@ import { describe, expect, test } from 'vitest';
 import type { Machine, Placement } from '../../src/core/machine.ts';
 import type { Flow, Step } from '../../src/core/story.ts';
 import { catalogue } from '../../src/machines/catalogue.ts';
+import { ChamberGas } from '../../src/viewer/fluids/chamber-gas.ts';
 import { Fluids } from '../../src/viewer/fluids/fluids.ts';
 import { LiquidStream } from '../../src/viewer/fluids/liquid-stream.ts';
 
 const TURN = 2 * Math.PI;
 const PIPE: Flow = { tone: 'oil', path: [[0, 0, 0], [100, 0, 0]], radius: 5, amountAt: () => 1 };
 const color = new Color();
-const COLORS = { air: color, fresh: color, squeezed: color, burning: color, spent: color, oil: color, coolant: color };
+const COLORS = {
+  air: color,
+  fresh: color,
+  squeezed: color,
+  burning: color,
+  spent: color,
+  north: color,
+  south: color,
+  oil: color,
+  coolant: color,
+  current: color,
+};
 
 /** Where the drops are in the machine, those too small to be seen left out. */
 function drops({ mesh }: { mesh: InstancedMesh }): Vector3[] {
@@ -73,6 +85,22 @@ describe('a liquid in its passage', () => {
       expect(y).toBeGreaterThanOrEqual(50);
     }
   });
+});
+
+test('leaves out of a step what belongs to a part that fades', () => {
+  const step = { id: 'step', span: [0, 1], parts: ['ring'], citations: [{ source: 'book', page: 'p. 1' }] } as const;
+  const chamber = { phaseAt: () => 'full', fillAt: () => ({}) } as const;
+  const gas = new ChamberGas({
+    kinds: { full: { tone: 'air' } },
+    citations: step.citations,
+    chambers: [chamber, { ...chamber, within: 'ring' }, { ...chamber, within: 'shaft' }],
+  }, COLORS);
+  const state = { driveAngle: 0 };
+
+  gas.show(state, true, step);
+  expect(gas.meshes.map(({ visible }) => visible)).toEqual([true, true, false]);
+  gas.show(state, true);
+  expect(gas.meshes.map(({ visible }) => visible)).toEqual([true, true, true]);
 });
 
 describe.each(await Promise.all(catalogue.map(async ({ card, load }) => [card.id, await load()] as const)))('%s', (_, machine: Machine) => {

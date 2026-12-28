@@ -50,6 +50,8 @@ export interface Phases<Kind extends string = string> {
     phaseAt: (state: MachineState) => Kind;
     /** Stretches a cylinder of radius 1 and height 1, standing on y = 0, until it fills the chamber. */
     fillAt: (state: MachineState) => Placement;
+    /** The part it belongs to: a step that lets this part fade leaves it out. */
+    within?: string;
   }[];
 }
 
