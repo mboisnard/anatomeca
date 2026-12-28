@@ -142,7 +142,7 @@
     "coolant-thermostat": {
       "title": "Chaud, c’est combien\u00a0?",
       "question": "À quelle température le thermostat commence-t-il à s’ouvrir\u00a0?",
-      "text": "Les documents ne sont pas d’accord\u00a0: 80\u00a0°C sur le diesel frère, 80 ou 87\u00a0°C pour deux pièces vendues pour des diesels, environ 85\u00a0°C dans le manuel d’atelier des Golf à injection. Aucun de ceux que nous avons trouvés ne tranche pour ce moteur."
+      "text": "Les documents ne sont pas d’accord\u00a0: 80\u00a0°C sur le diesel frère, 80 ou 87\u00a0°C pour deux pièces de diesels, environ 85\u00a0°C dans le manuel d’atelier des Golf à injection. Aucun document trouvé ne tranche pour ce moteur."
     }
   },
   "parts": {

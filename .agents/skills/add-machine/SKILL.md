@@ -38,9 +38,8 @@ already.
 - **One idea per step**, in the order of cause and effect, with at most 45 words. Each step says something its cited page
   says. Four to ten steps.
 - **Start whole, then go in**: the first step shows what moves, the next ones look at one place.
-- **Ask before you show**, at two steps or more, when a visitor can guess from what they have just seen. The text then
-  starts with the answer. When the answer is a part, list it in `answers`: the visitor touches it. Leave out a question
-  that several parts of the step could answer.
+- **Ask a question** at two steps or more, when a visitor can guess from what they have just seen. It stays on screen
+  above the text, which starts with the answer. A step never waits: it plays as soon as it opens.
 - **`parts` holds what the step names**, and what holds it in place. The rest fades.
 - **Tie a word to its part** with `[words](part-id)` in the text, once per part and three at most: a click shows it alone.
 - **A second subject is a chapter**: give its steps the same `chapter`, its title and its `note` in the texts. It gets a

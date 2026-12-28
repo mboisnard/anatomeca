@@ -56,39 +56,26 @@ test('a chapter opens at its own first step, says what its sources describe, and
   await expectAccessible(page);
 });
 
-test('a link opens a step, which asks its question before it answers', async ({ page }) => {
+test('a link opens a step, which shows its question with its answer and can be played again', async ({ page }) => {
   await openMachine(page, `${MACHINE}#learn-power`);
   const panel = page.getByRole('region', { name: 'Learn step by step' });
 
   await expect(panel).toContainText('What can it push?');
-  await expect(panel).not.toContainText('Only the piston');
-  await panel.getByRole('button', { name: 'Show me' }).click();
-
   await expect(panel).toContainText('Only the piston');
-  await expect(panel.getByRole('button', { name: 'Play again' })).toBeVisible();
+  await expect(panel.getByRole('button', { name: 'Play again' })).toBeEnabled();
 });
 
-test('a wrong part is named, and the right one answers', async ({ page }) => {
-  await openMachine(page, `${MACHINE}#learn-power`);
-  const panel = page.getByRole('region', { name: 'Learn step by step' });
-  await expect(panel).toContainText('Touch the part in the 3D view.');
-
-  await panel.getByText('Or choose it by name').click();
-  await expectAccessible(page);
-  await panel.getByRole('button', { name: 'Camshaft' }).press('Enter');
-  await expect(panel).toContainText('Not this one: Camshaft');
-
-  await panel.getByRole('button', { name: 'Piston', exact: true }).press('Enter');
-  await expect(panel).toContainText('Only the piston');
-});
-
-test('touching the machine answers, and never leaves the step', async ({ page }) => {
+test('touching the machine shows a part alone, and never leaves the step', async ({ page }) => {
   await openMachine(page, `${MACHINE}#learn-power`);
 
-  // On a piston, on a computer as on a phone
-  await clickAt(page, 0.45, 0.6);
+  const piston = page.getByRole('region', { name: 'Learn step by step' }).getByRole('link', { name: 'piston' });
 
-  await expect(page.getByRole('region', { name: 'Learn step by step' })).toContainText('Only the piston');
+  // Under the rings of the first piston, at the bottom of its stroke. The camera takes a moment to reach it
+  await expect(async () => {
+    await clickAt(page, 0.5, 0.87);
+    await expect(piston).toHaveAttribute('aria-current', 'true', { timeout: 1000 });
+  }).toPass({ timeout: 20_000 });
+
   await expect(page).toHaveURL(/#learn-power$/);
 });
 

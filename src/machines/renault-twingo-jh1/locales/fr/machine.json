@@ -35,7 +35,7 @@
     },
     "always-in-mesh": {
       "title": "En prise, mais libres",
-      "question": "Au point mort, le moteur tourne, les cinq paires sont en prise et la voiture ne bouge pas. Quelles roues tournent sans tenir leur arbre ?",
+      "question": "Au point mort, les cinq paires sont en prise et la voiture ne bouge pas. Quelles roues tournent sans tenir leur arbre ?",
       "text": "Les roues folles des quatre premières vitesses. Elles tournent autour de l’arbre secondaire sans le tenir. Dans la cinquième paire, c’est l’arbre qui tourne dans la roue folle. Passer une vitesse, c’est bloquer une roue folle sur son arbre."
     },
     "first": {

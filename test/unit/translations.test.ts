@@ -64,7 +64,7 @@ function neededBy({ groups, parts, facts, phases, selector, story }: Machine): s
     'principle',
     'drive',
     ...groups.map((group) => `groups.${group}`),
-    ...story.flatMap(({ id, answers }) => ['title', 'text', ...answers ? ['question'] : []].map((key) => `story.${id}.${key}`)),
+    ...story.flatMap(({ id }) => ['title', 'text'].map((key) => `story.${id}.${key}`)),
     ...new Set(story.flatMap(({ chapter }) => (
       chapter === undefined ? [] : [`chapters.${chapter}.title`, `chapters.${chapter}.note`]))),
     ...Object.entries(parts).flatMap(([id, { failureCitations }]) => (

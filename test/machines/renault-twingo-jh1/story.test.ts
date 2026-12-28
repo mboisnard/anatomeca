@@ -14,11 +14,12 @@ function turnsInNeutral(part: PartId): boolean {
 }
 
 /** The fifth free wheel is the exception: its teeth follow the secondary shaft, which stands still with the car. */
-test('the wheels that the scenario asks for in neutral turn, while the car stands still', () => {
-  const { answers = [] } = story.find(({ id }) => id === 'always-in-mesh') ?? {};
-  const free = Object.keys(parts).filter((part) => /^(first|second|third|fourth|fifth)-secondary$/.test(part));
+test('the free wheels that the scenario shows in neutral turn, while the car stands still', () => {
+  const { parts: shown = [] } = story.find(({ id }) => id === 'always-in-mesh') ?? {};
+  const free = Object.keys(parts).filter((part) => /^(first|second|third|fourth)-secondary$/.test(part));
 
-  expect(answers).toEqual(free.filter((part) => part !== 'fifth-secondary'));
-  for (const wheel of answers) expect(wheel).toSatisfy(turnsInNeutral);
+  expect(free).toHaveLength(4);
+  expect(shown).toEqual(expect.arrayContaining(free));
+  for (const wheel of free) expect(wheel).toSatisfy(turnsInNeutral);
   for (const part of CAR) expect(part).not.toSatisfy(turnsInNeutral);
 });

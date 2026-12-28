@@ -54,11 +54,10 @@ describe('a machine of the catalogue', () => {
     const { story, drive, selector } = machine;
 
     expect(new Set(story.map(({ id: step }) => step)).size).toBe(story.length);
-    for (const { span: [from, to], parts, answers = parts, settings = [] } of story) {
+    for (const { span: [from, to], parts, settings = [] } of story) {
       expect(to).toBeGreaterThan(from);
       expect(to - from).toBeLessThanOrEqual(drive.cycle);
       expect(parts).not.toEqual([]);
-      expect(parts).toEqual(expect.arrayContaining([...answers]));
       expect(selector?.settings ?? []).toEqual(expect.arrayContaining([...settings]));
     }
   });

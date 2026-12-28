@@ -28,7 +28,7 @@
     },
     "slip": {
       "title": "Un arbre qui change de longueur",
-      "question": "Les ressorts de la voiture fléchissent, et le pont avance et recule. Quelle pièce permet à l’arbre de s’allonger\u00a0?",
+      "question": "Les ressorts fléchissent, le pont avance et recule. Quelle pièce permet à l’arbre de s’allonger\u00a0?",
       "text": "Celle qui porte des [cannelures](tube-shaft). Ses dents coulissent dans les rainures de la [fourche coulissante](slip-yoke), sur 78\u00a0mm au plus, et les deux tournent quand même ensemble. Le [capuchon](dust-cap) ferme le bout."
     },
     "uneven": {
