@@ -205,7 +205,7 @@ Sources: ORNL 2012 https://www.energy.gov/sites/default/files/2014/03/f10/ape006
 | Planets per carrier | 4, both sets | TM 9-2320-289-34P, p. 74-1, items 26 and 33, A | C1 |
 | Steel plates | forward 4 flat and 1 waved, direct 5 flat, intermediate 2 flat and 1 waved | same, p. 73-1; TM 9-2320-289-34, p. 5-84, 5-94 and 5-106, A | C1 |
 | Needles in each planet | 18 | TM 9-2320-289-34, p. 5-117, A | C1 |
-| Size of the faced plates | outside 5.895 in, 42 teeth (forward and direct); outside 6.56 in, 47 teeth (intermediate) | Raybestos Powertrain catalogue of 7 December 2021, p. 170, under GM numbers 8655619 and 8623151, which are those of the Army's list | C1 |
+| Size of the faced plates | outside 5.895 in, 42 teeth (forward and direct); outside 6.56 in, 47 teeth (intermediate) | Raybestos Powertrain, *Automatic Transmission Parts Catalog*, file dated 7 December 2021, p. 170, A: https://global-uploads.webflow.com/5c5b471f76e86765efb73e1b/61b108204047bb415d557601_2021.12.07%20RPT%20Catalog%20without%20images.pdf (answered). Replacement plates, listed under GM numbers 8655619 and 8623151, which are those of the Army's list | C1 |
 
 **Speed equations to animate** (S = 39, R = 81): 1st = 2 + S/R; 2nd = 1 + S/R; 3rd = 1; reverse = −R/S (DER; same formulas in the C source).
 
@@ -224,7 +224,7 @@ Sources: ORNL 2012 https://www.energy.gov/sites/default/files/2014/03/f10/ape006
 
 - **What links the patent to this gearbox.** Its text does not say "Turbo Hydra-Matic 400". The Buick manual (p. 7D-1 and 7D-2) and the Army manuals show the same elements in the same order. Its one-way brakes are drawn with a sprag for second gear; the Buick and CUCV gearboxes have rollers (TM 9-2320-289-34, p. 5-93), the HMMWV has a sprag (TM 9-2320-280-34, p. 17-26). The ratios come from the HMMWV manual: those of the CUCV do not print them.
 - **The front band.** The patent also applies it in second gear of drive range. The Buick fault table (p. 7D-11) only blames it for a lack of engine braking in L2, as the C source says.
-- **The exact variant.** US Army trucks of the M1008 series (CUCV): "GM THM 400", three-element converter (TM 9-2320-289-20, p. 1-9 and 1-12). Its diesel engine has a vacuum pump for the shift signals. TM 9-2320-289-34, p. 5-72 to 5-130, draws every inner part while it is taken apart; TM 9-2320-289-34P, p. 73 to 79, gives exploded views with quantities. Same address as TM 9-2320-280-34 below.
+- **The exact variant.** US Army trucks of the M1008 series (CUCV): "GM THM 400", three-element converter (TM 9-2320-289-20, p. 1-9 and 1-12). Its diesel engine has a vacuum pump for the shift signals. TM 9-2320-289-34, p. 5-20 to 5-130, draws every inner part while it is taken apart; TM 9-2320-289-34P, p. 73 to 79, gives exploded views with quantities. Same address as TM 9-2320-280-34 below.
 - **Still not found**: the speed of the turbine at a given moment, any size of the wheels, the helix, the size of the converter.
 
 The C2 rows come from the Ate Up With Motor article. **TM 9-8000 p. 23-8 does print an official chart, but for a different Simpson gearbox** (two clutches, two bands, one overrunning clutch; approximate ratios 2.45 and 2.2). Do not copy that chart onto the THM400. The tooth counts only rest on a C source: the site gives them as estimated.
