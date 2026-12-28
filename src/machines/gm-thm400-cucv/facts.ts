@@ -6,7 +6,7 @@ const CLUTCH_PARTS = cite('us-army-tm-9-2320-289-34p', 'p. 73-1');
 const REPAIR = 'us-army-tm-9-2320-289-34';
 const GEAR_PARTS = cite('us-army-tm-9-2320-289-34p', 'p. 74-1');
 
-/** Published for the same gearbox in another truck of the Army, the HMMWV. */
+/** Published for the same model of gearbox in another truck of the Army, the HMMWV. */
 function ratio<Value extends number>(value: Value) {
   return { value, unit: 'ratio', basis: 'published', citations: [RATIOS] } as const satisfies Fact;
 }
