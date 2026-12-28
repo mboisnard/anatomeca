@@ -1,6 +1,6 @@
 # Real machines for the 3D site: source report (every machine after the Volkswagen engine)
 
-Checked on 26 December 2026; section 2.14 on 27 December 2026, section 2.6 on 28 December 2026. "Opened" means the document itself was opened and the figure read in it.
+Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6 and 2.15 on 28 December 2026. "Opened" means the document itself was opened and the figure read in it.
 
 ## 0. How to read this report
 
@@ -40,6 +40,7 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026, section 2.6 on 28
 | Boat engine | Wärtsilä RTA96C | A, free to read | rod length, firing order |
 | Formula 1 | Honda RA168E (1988) | A, free to read, mostly Japanese | rod length, firing order, crank throws |
 | Modern Volkswagen engine | EA211 1.4 TSI, code CNLA (Jetta Hybrid 2013-2014) | A, free, US road-safety agency; the valve timing has no free official link | rod length, sprocket teeth |
+| Modern V8 | Audi 4.0 TFSI, EA825, code CXYA (A8, 2020) | A, free, US road-safety agency | rod length, valve timing and lift, teeth of the gears |
 
 ---
 
@@ -549,6 +550,62 @@ Spec book: Volkswagen of America, *Jetta Hybrid Quick Reference Specification Bo
 
 ---
 
+### 2.15 Modern V8: Audi 4.0 TFSI, EA825, code CXYA (Audi A8, 2020)
+
+**Conclusion.** Good enough to move and to draw. Audi's own course is free on the site of the US road-safety agency. It gives both firing orders, the drive of the camshafts and how four cylinders are shut off. It does not give the rod length, the valve timing or the valve lift: these are estimated below.
+
+**Trap: the cylinder spacing of the course is wrong.** Page 7 says 82.0 mm for a bore of 86.0 mm. The cylinders would run into each other, and p. 8 and 61 show a wall between them. Measured there: 93 mm.
+
+**What it teaches.** Two turbochargers between the banks; four camshafts driven by a gear and two chains, each with its own adjuster; four cylinders shut off at low load by sliding cams; a crankshaft shaped as a cross, unlike that of the Ferrari.
+
+Source K = Audi of America, eSelf-Study Program 920493, *The Audi 4.0l V8 TFSI engine from the EA825 series*, February 2020: https://static.nhtsa.gov/odi/tsbs/2020/MC-10172005-0001.pdf (answered, A).
+
+| Figure | Value | Source | Confidence |
+|---|---|---|---|
+| Bore × stroke, displacement | 86.0 × 86.0 mm, 3,996 cm³ | K p. 7 | C1 |
+| Bank angle, compression | 90°, 11.0 | K p. 7 | C1 |
+| Power, torque | 338 kW at 5,500 rpm; 660 Nm from 1,850 to 4,500 rpm | K p. 7 | C1 |
+| Highest charge pressure | 2.2 bar absolute | K p. 7 | C1 |
+| Weight | engine 231 kg; block with its bearing covers and bolts 39.1 kg | K p. 7 and 8 | C1 |
+| Firing order | 1-3-7-2-6-5-4-8; on four cylinders 1-7-6-4 | K p. 7 and 26 | C1 |
+| Cylinders on each journal, from the front | 1-5, 2-6, 3-7, 4-8 | K p. 12 (text), p. 26 (numbers) | C1 |
+| Shape of the crankshaft | a cross: journals 1 and 4 opposite, 2 and 3 opposite, at right angles | from the firing order; seen on K p. 13 | DER |
+| Direction of rotation | from the right bank (1 to 4) to the left bank; the camshafts turn the other way | from the firing order; arrows of K p. 31 | DER |
+| Rod bearing, piston pin, offset of the pin | 22.3 mm wide; 22 mm; 0.5 mm | K p. 15 and 16 | C1 |
+| Camshaft adjustment | 50° of crankshaft, on all four; at rest, inlet late and exhaust early | K p. 29 and 30 | C1 |
+| Four-cylinder running | from 85 to 220 Nm depending on the speed, not in gears 1 to 3, 300 s at most | K p. 27 | C1 |
+| Oil pump chain | 31 teeth on the crankshaft, 32 on the pump | K p. 48 | C1 |
+| Coating of the cylinders | iron, about 0.15 mm | K p. 9 | C1 |
+| Cylinder spacing | 93 mm ± 1.5, not the 82 mm of p. 7 | measured on K p. 8 and 61 | estimated |
+| Rod length | 155 mm ± 4 | measured on K p. 15 | estimated |
+| Valve lift | 10 mm ± 1.5 | another Audi engine, below | estimated |
+| Valve timing at rest | inlet opens 5° after TDC, closes 67° after BDC; exhaust opens 62° before BDC, closes 5° after TDC; all ± 20° | another Audi engine, below | estimated |
+| Teeth: camshaft sprockets, intermediate gear | 38 (± 1), 73 (± 1) | counted on K p. 30 and 34 | estimated |
+| Teeth: gear of the crankshaft, sprockets of the intermediate gear | 73 (± 2), 19 (± 1) | below | estimated |
+| Main bearings, journals, valves, valve angle, turbochargers, chain pitch | | | NF |
+
+**Rod length.** On the section of p. 15, the red lines of the two bores give the scale, 1.22 to 1.23 pixels per millimetre. The two pins and the crankshaft then give 155 mm; an earlier reading by someone else gave 156 mm. A maker of tuning parts, BAR-TEK (C), lists rods of "155 x 22 mm" for this engine, code CXYA included: https://www.bar-tek.com/detail/019c326445ea72cd9c63a73b3f6274e3 (answered).
+
+**Cylinder spacing.** The edges of the four bores, along their row, fit a view in perspective when they are 93.7 mm apart (p. 61) or 92.4 mm (p. 8). A specialist site (C) gives 93 mm for the V6 EA839, from which this engine comes (K p. 5): https://motor-car.net/vw-engines/item/20039-vw-ea839 (answered).
+
+**Valves.** Audi draws the lift of another engine of the time, the 2.5 TFSI EA855 EVO, in its course 920273, p. 13 (A): inlet 195° and 10.7 mm, exhaust 200° or 270° and 10 mm. Its adjusters rest at the same ends. On that figure, the inlet peaks about 126° after TDC and the exhaust of 200° about 118° before it. The angles count from about 1 mm of lift; a smooth curve that has them leaves the seat about 24° earlier. https://static.nhtsa.gov/odi/tsbs/2017/MC-10127901-9999.pdf (answered)
+
+**Drive of the camshafts.** The camshafts have to turn at half speed. With 38 teeth on the camshafts and 73 on the intermediate gear, 73 teeth on the crankshaft and 19 on the sprockets do it exactly. The visible teeth of both agree: 70 to 72 by their pitch on the figure of p. 13, about 20 on that of p. 34. The camshaft sprockets are not round but slightly three-sided (K p. 32), by about 1% of their radius on the figure of p. 30.
+
+**Not explained.** The section of p. 15 is seen from the front and calls the inner side of the right bank its pressure side. The direction of rotation says the outer side. Do not draw the offset of the pin before this is understood: it is 0.5 mm.
+
+**Relatives, not the same engine.** Porsche's page on the V8 of the Panamera Turbo confirms the bore, the stroke, the 50° and the cylinders that are shut off, up to 250 Nm (A): https://newsroom.porsche.com/en/company/porsche-new-v8-petrol-engines-dynamic-efficiency-12694.html (answered). Its slides show the same block, turbochargers and oil circuit without a dimension. The previous Audi 4.0 (EA824) has 84.5 × 89.0 mm, rod journals of 54 mm and inlet valves of 33.85 mm (Audi A8 specification book, March 2013, p. 82, 90 and 92, A): https://static.nhtsa.gov/odi/tsbs/2013/MC-10123813-9999.pdf (answered). It is a guide for proportions only.
+
+**Searched without success.** The course 920173 on the V6 EA839, to which K refers for the adjusters and the oil pump; a specification book of the A8 after 2018; the papers of Porsche and Audi on this engine.
+
+**Moving parts and links.** Eight slider-cranks, two rods per journal; a gear pair, two chains, four camshafts with vane adjusters; roller cam followers; four pairs of sliding cams on the inlet side and four on the exhaust side; a chain to the oil pump; two turbochargers that turn in opposite directions (K p. 74).
+
+**To draw it.** Section across the engine p. 15; crankshaft p. 13; valve gear p. 21; cams p. 24 to 28; drive of the camshafts p. 26, 31 and 32; intermediate gear p. 34 and 35; oil pump p. 48; turbocharger p. 75. Audi's figures are copyrighted: cite and link only.
+
+**Classic mistake.** Mixing the two generations. The 4.0 TFSI of 2012 fires 1-5-4-8-6-3-7-2 on eight cylinders and 1-4-6-7 on four (Audi, A): https://www.audi-technology-portal.de/en/drivetrain/engine-efficiency-technologies/4.0-tfsi-engine-with-cylinder-on-demand-en (answered).
+
+---
+
 ## 3. The one table of link types
 
 This table decides what the animation core must support. "Law" is what the code computes. TM = TM 9-8000, address in 2.1. FAA = FAA ch. 1, address in 2.9.
@@ -651,13 +708,14 @@ The Volkswagen engine is no. 1.
 | 11 | Turbojet, J85 | Easy to animate, good sources, little reuse. |
 | 12 | Ship engine, RTA96C | Reuses the crosshead from no. 10; key dimensions missing. |
 | 13 | Formula 1, RA168E | Good headline data but inner geometry missing, so partly schematic. |
+| after 4 | Audi 4.0 TFSI, CXYA | A free official course; reuses the V8 of the Ferrari, and adds sliding cams, chains and turbochargers. |
 | hold | EA211 1.4 TSI, CNLA | Reuses no. 1 almost entirely, but its rod length is missing. Start as soon as it is found or measured. |\n| hold | Twingo D7F | Cheap to build after no. 1, but no A or B source for its dimensions. Move it to no. 2 or 3 as soon as a Renault manual or measurements are available. |
 
 ---
 
 ## 6. Gaps to close before publishing
 
-1. **Rod lengths**: found only for the Ferrari. Missing for GCV160, WLA, R975, RTA96C, K4s, RA168E, D7F, EA211. Until found, use a plausible value and say on the page that it is an assumption: it slightly changes the piston motion.
+1. **Rod lengths**: found only for the Ferrari. Missing for GCV160, WLA, R975, RTA96C, K4s, RA168E, D7F, EA211; measured on a drawing for the Audi CXYA. Until found, use a plausible value and say on the page that it is an assumption: it slightly changes the piston motion.
 2. **Twingo D7F**: no A or B source beyond displacement.
 3. **THM400**: tooth counts and the forward-gear chart rest on one C source; first held and reverse rows are from memory.
 4. **Drive shafts**: no dimensions, ball count or angles from an opened A source.
