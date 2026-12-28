@@ -34,6 +34,17 @@ export function slotCurrent(winding: Winding, slot: number, electricalAngle: num
 }
 
 /**
+ * How strong the field is in a tooth of the ring, from -1 to 1: above 0, the tooth is a north pole for what turns
+ * inside. A tooth stands just before the slot of the same number, and the coils of half a wave of slots go round it.
+ */
+export function toothField(winding: Winding, tooth: number, electricalAngle: number): number {
+  const reach = winding.slots / winding.polePairs / 2;
+  const around = Array.from({ length: reach }, (_, i) => slotCurrent(winding, tooth + i, electricalAngle));
+  const strongest = (reach / GROUPS) * 2 * 2;
+  return -around.reduce((sum, current) => sum + current, 0) / strongest;
+}
+
+/**
  * Where the current is the strongest around the ring, in radians from the middle of slot 0. The coils stand still, the
  * place moves on: by one pair of poles for each period of the current. The poles of the field lie halfway between two
  * such places.
