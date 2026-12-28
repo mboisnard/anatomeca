@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { toDegrees, toRadians } from '../../src/core/angle.ts';
 import { leanToBank } from '../../src/core/mechanisms/bank.ts';
 import { beltLinks, beltPath, firstTeeth, pitchRadius, tightenBelt } from '../../src/core/mechanisms/belt.ts';
-import { lobeOutline } from '../../src/core/mechanisms/cam.ts';
+import { arcLift, lobeOutline } from '../../src/core/mechanisms/cam.ts';
 import { crossedHelices } from '../../src/core/mechanisms/crossed-gears.ts';
 import { curveThrough } from '../../src/core/mechanisms/curve.ts';
 import { chamberHeight, rodAngle, rodPlacement, sliderHeight } from '../../src/core/mechanisms/slider-crank.ts';
@@ -75,6 +75,27 @@ describe('cam lobe', () => {
       const reach = Math.max(...outline.map(([x, y]) => x * Math.cos(angle) + y * Math.sin(angle)));
       expect(reach).toBeCloseTo(19 + lift(angle), 2);
     }
+  });
+
+  /**
+   * By hand: the nose is 15 + 8 - 5 = 18 mm away from the shaft, and the flank 45 - 15 = 30. They are 45 - 5 = 40
+   * apart, so the flank ends at acos((40² - 18² - 30²) / (2 x 18 x 30)) = 69.63 degrees, and the nose at 44.68.
+   */
+  describe('made of arcs, 8 mm high', () => {
+    const lift = arcLift({ baseRadius: 15, highest: 8, noseRadius: 5, flankRadius: 45 });
+
+    test.each([[0, 8], [30, 5.588], [60, 0.422], [69.63, 0], [180, 0]])('%s° from its peak, it lifts %s mm', (at, height) => {
+      expect(lift(toRadians(at))).toBeCloseTo(height, 3);
+      expect(lift(toRadians(-at))).toBeCloseTo(height, 3);
+    });
+
+    test('its nose carries on into its flank without a step or a corner', () => {
+      const [before, after] = [44.67, 44.69].map((at) => lift(toRadians(at)));
+      const slopes = [44.6, 44.7].map((at) => (lift(toRadians(at + 0.01)) - lift(toRadians(at))) / toRadians(0.01));
+
+      expect(before).toBeCloseTo(after ?? NaN, 2);
+      expect(slopes[0]).toBeCloseTo(slopes[1] ?? NaN, 1);
+    });
   });
 });
 
