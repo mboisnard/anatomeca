@@ -75,6 +75,7 @@
     "poles": "poles",
     "magnets": "magnets",
     "lobes": "lobes",
+    "links": "links",
     "ratio": "to 1"
   },
   "reliabilities": {

@@ -5,10 +5,12 @@ interface PoppetValve {
   headDiameter: number;
   stemDiameter: number;
   length: number;
+  /** Flat faces around it: fewer for a valve that is there in many copies. */
+  sides?: number;
 }
 
 /** The tip of the stem is at the origin, the head hangs below. */
-export function poppetValve({ headDiameter, stemDiameter, length }: PoppetValve): Solid {
+export function poppetValve({ headDiameter, stemDiameter, length, sides }: PoppetValve): Solid {
   const [head, stem] = [headDiameter / 2, stemDiameter / 2];
   const cone = 1.6;
   return turnedY([
@@ -27,5 +29,5 @@ export function poppetValve({ headDiameter, stemDiameter, length }: PoppetValve)
     [stem, -0.6],
     [stem - 0.6, 0],
     [0, 0],
-  ]);
+  ], sides);
 }
