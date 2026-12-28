@@ -11,6 +11,7 @@ import { settle, type Selection, type Selector } from '../../core/selector.ts';
 import { doneAt } from '../../core/stage.ts';
 import type { MachineState } from '../../core/state.ts';
 import { facts, firing, firingOnFour } from './facts.ts';
+import { VALVE_KINDS, type ValveKind } from './layout.ts';
 import { cylinderAngle } from './motion.ts';
 
 /**
@@ -18,20 +19,17 @@ import { cylinderAngle } from './motion.ts';
  * then follows a round track, which never opens it. A pin enters a groove of the cams, and the turning shaft does the
  * rest, at the end of the time when the valves are shut.
  */
-const VALVE_KINDS = ['inlet', 'exhaust'] as const;
-type ValveKind = (typeof VALVE_KINDS)[number];
-
 const TIMING = {
   inletOpens: facts.inletOpens.value,
   inletCloses: facts.inletCloses.value,
   exhaustOpens: facts.exhaustOpens.value,
   exhaustCloses: facts.exhaustCloses.value,
 };
-const LOBES = smoothLobes(TIMING, facts.valveLift.value);
+export const LOBES = smoothLobes(TIMING, facts.valveLift.value);
 const OPENINGS = openingAngles(TIMING);
 
 const ON_FOUR = firingOnFour.points.map(([cylinder]) => cylinder);
-const SHUT_OFF = firing.points.map(([cylinder]) => cylinder).filter((cylinder) => !ON_FOUR.includes(cylinder));
+export const SHUT_OFF = firing.points.map(([cylinder]) => cylinder).filter((cylinder) => !ON_FOUR.includes(cylinder));
 
 const GROOVE = toRadians(facts.camSlideAngle.value);
 /** What is left of a groove once the computer has rounded its many small turns, in radians. */
@@ -110,10 +108,40 @@ function slidAside(turned: number): number {
   return share < NOTHING ? 0 : Math.min(1, share);
 }
 
+/** The part of a passage during which a pin goes down in its groove, then up again. The cams hardly slide meanwhile. */
+const PIN_MOVES = 0.12;
+
+/** How far the two pins above these cams reach into their groove, from 0 to 1. Each one only pushes one way. */
+export function pinReach(kind: ValveKind, cylinder: number, { driveAngle, selection }: MachineState): PinReach {
+  const { angles } = selection ?? settle(selector, driveAngle);
+  // Up to a groove when the cams are pushed aside, from minus a groove when they are pushed back
+  const turned = wrapAngle(angles[grooveOf(kind, cylinder)] ?? 0, 2 * GROOVE) / GROOVE;
+  const reach = Math.max(0, Math.min(1, Math.abs(turned) / PIN_MOVES, (1 - Math.abs(turned)) / PIN_MOVES));
+  return turned > 0 ? { aside: reach, back: 0 } : { aside: 0, back: reach };
+}
+interface PinReach {
+  aside: number;
+  back: number;
+}
+
+/**
+ * Where the pin is around the cams at each moment of a passage, from 0 to 1, in radians from the peak of their lobes.
+ * The lobes come after the groove: this one ends where the valves start to open.
+ */
+export function grooveAngle(progress: number): number {
+  const openings = VALVE_KINDS.map((kind) => (LOBES[kind].peak - OPENINGS[kind]) / 2);
+  return Math.max(...openings) / 2 + Math.min(...openings) / 2 + ((1 - progress) * GROOVE) / 2;
+}
+
+/** How far the cams have slid then, from 0 to 1. */
+export function slideInGroove(progress: number): number {
+  return doneAt([0, 1], progress);
+}
+
 /** How far these cams have slid along their shaft, from 0 to 1, without a jolt at either end. */
 export function camSlide(kind: ValveKind, cylinder: number, state: MachineState): number {
   const { selection = settle(selector, state.driveAngle) } = state;
-  return doneAt([0, 1], slidAside(selection.angles[grooveOf(kind, cylinder)] ?? 0));
+  return slideInGroove(slidAside(selection.angles[grooveOf(kind, cylinder)] ?? 0));
 }
 
 /** How far the two valves of this kind are open, in millimetres. */

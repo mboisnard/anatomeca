@@ -1,5 +1,6 @@
 import { toRadians } from '../../core/angle.ts';
 import type { Placement } from '../../core/machine.ts';
+import { facing, inBank as leanedPoint } from '../../core/mechanisms/bank.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facts, sharedJournals } from './facts.ts';
 
@@ -47,13 +48,8 @@ export function cylinderPosition(cylinder: number): number {
 }
 
 /** Leans to its bank a point given as if the bank stood upright, with z towards the outside of the engine. */
-export function inBank(bank: Bank, [x, up, out]: Vector): Vector {
-  const lean = Math.abs(bankLean(bank));
-  return [
-    x,
-    up * Math.cos(lean) - out * Math.sin(lean),
-    sideOf(bank) * (up * Math.sin(lean) + out * Math.cos(lean)),
-  ];
+export function inBank(bank: Bank, point: Vector): Vector {
+  return leanedPoint(bankLean(bank), point);
 }
 
 /**
@@ -61,13 +57,7 @@ export function inBank(bank: Bank, [x, up, out]: Vector): Vector {
  * turned by half a turn: what faces the outside still does.
  */
 export function bankPlacement(bank: Bank): Placement {
-  const lean = Math.abs(bankLean(bank));
-  return {
-    position: [sideOf(bank) * HALF_WIDTH, 0, 0],
-    rotation: bank === 'left'
-      ? { axis: [1, 0, 0], angle: lean }
-      : { axis: [0, Math.cos(lean / 2), -Math.sin(lean / 2)], angle: Math.PI },
-  };
+  return facing(sideOf(bank), bankLean(bank), [sideOf(bank) * HALF_WIDTH, 0, 0]);
 }
 
 /** The face of the block, then that of the head, from the axis of the crankshaft along the bank. */

@@ -2,8 +2,8 @@ import { describe, expect, test } from 'vitest';
 import { toDegrees, toRadians } from '../../../src/core/angle.ts';
 import type { Placement } from '../../../src/core/machine.ts';
 import { firing, sharedJournals } from '../../../src/machines/audi-a8-cxya/facts.ts';
+import { bankLean, bankOf } from '../../../src/machines/audi-a8-cxya/layout.ts';
 import {
-  bankLean,
   camshaftAngle,
   connectingRod,
   intermediateGearAngle,
@@ -78,7 +78,7 @@ test.each(CYLINDERS)('the rod of cylinder %s reaches its piston, which stays in 
 
     expect(distance([y + 155 * Math.cos(lean), z + 155 * Math.sin(lean)], pin)).toBeLessThan(1e-9);
     expect(toDegrees(Math.atan2(pin[1], pin[0]))).toBeCloseTo(cylinder <= 4 ? -45 : 45, 9);
-    expect(toDegrees(bankLean(cylinder))).toBeCloseTo(cylinder <= 4 ? -45 : 45, 9);
+    expect(toDegrees(bankLean(bankOf(cylinder)))).toBeCloseTo(cylinder <= 4 ? -45 : 45, 9);
   }
 });
 
