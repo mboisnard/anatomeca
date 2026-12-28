@@ -77,8 +77,8 @@ export function sphere(radius: number): Solid {
 }
 
 /** A part turned on a lathe around the vertical axis, from its half section. */
-export function turnedY(profile: readonly ProfilePoint[]): Solid {
-  return Kernel.revolve(polygon(profile), sidesOf(widest(profile))).rotate([-90, 0, 0]);
+export function turnedY(profile: readonly ProfilePoint[], sides = sidesOf(widest(profile))): Solid {
+  return Kernel.revolve(polygon(profile), sides).rotate([-90, 0, 0]);
 }
 
 /** A part turned on a lathe around the main axis, from its half section. */
