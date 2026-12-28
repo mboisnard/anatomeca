@@ -1,0 +1,559 @@
+{
+  "principle": "Eight cylinders repeat the same four strokes: intake, compression, power, exhaust. The exhaust gases drive two turbochargers, which push more air into the cylinders. At low load, four cylinders are shut off and the four others do the work.",
+  "limits": [
+    "This is the engine with the code CXYA, in the Audi A8. Almost everything comes from one document, a course that Audi of America wrote for its mechanics. It describes how the engine works and gives few sizes: most are measured on its figures, and marked “estimated”.",
+    "The lift of the valves, their size and the moment when they open are not published for this engine. They are those of an older Audi V8, or chosen to fit. The camshafts stay in the position they have when the engine is off, although each one can turn by 50° of crankshaft while it runs.",
+    "The turbochargers make three turns for one of the crankshaft here. It is a speed chosen for the eye: no document found gives the real one. The course says that they turn in opposite directions, but its figures do not agree on which way each one goes. The outlets of the compressors decided.",
+    "The pistons are really set 0.5 mm to one side. The course does not make clear which side that is, so the drawing leaves it out.",
+    "Left out: the air cleaner, the oil cooler and its filter, the coolant pump, the pipes of the coolant and of the oil, the belts and what they drive, the valves that limit the turbochargers, the catalytic converters, the starter and the sensors.",
+    "The pipes of the air and the coolers are placed from views at an angle. They show what follows what, not exact places. The path of the gases, the size of their drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves.",
+    "The cut view opens the parts as they are drawn here. The passages of the coolant are simplified, so their outline proves nothing."
+  ],
+  "drive": "Crankshaft angle",
+  "selector": {
+    "label": "Cylinders that fire",
+    "settings": {
+      "eight": "Eight",
+      "four": "Four"
+    }
+  },
+  "groups": {
+    "bottom-end": "The bottom end",
+    "heads": "The cylinder heads",
+    "valves": "The valves and their cams",
+    "timing": "The timing drive",
+    "turbochargers": "The exhaust and the turbochargers",
+    "air": "The air",
+    "fuel": "The fuel and the spark"
+  },
+  "phases": {
+    "label": "The four strokes",
+    "note": "Cylinders 1 to 4 are on the right bank, 5 to 8 on the left, both counted from the belts. With eight cylinders, one fires every quarter turn, in the order 1-3-7-2-6-5-4-8. With four, one fires every half turn: 1-7-6-4. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.",
+    "kinds": {
+      "intake": {
+        "name": "Intake",
+        "text": "The piston goes down with both inlet valves open. Only air comes in, pushed by a turbocharger."
+      },
+      "compression": {
+        "name": "Compression",
+        "text": "The four valves are closed. The piston goes back up and compresses the air and the fuel."
+      },
+      "power": {
+        "name": "Power",
+        "text": "The mixture burns, expands and drives the piston down. It is the only stroke that delivers work."
+      },
+      "exhaust": {
+        "name": "Exhaust",
+        "text": "Both exhaust valves are open. The piston goes back up and pushes the burnt gases out, towards a turbocharger."
+      },
+      "sealed": {
+        "name": "Shut off",
+        "text": "The four valves stay closed and nothing burns. The piston goes up and down on exhaust gas that is locked in."
+      }
+    }
+  },
+  "chapters": {
+    "air": {
+      "title": "Follow the air",
+      "note": "The course does not give the speed of the turbochargers. They turn slowly here so that the eye can follow them."
+    }
+  },
+  "story": {
+    "inside": {
+      "title": "Eight cylinders, thirty-two valves",
+      "text": "Without its castings, this is what moves. Eight [pistons](piston) in two rows turn one [crankshaft](crankshaft). Above each of them, four valves, an [injector](injector) and a spark plug share very little room."
+    },
+    "hot-side-inside": {
+      "title": "The hot side is inside",
+      "question": "The exhaust comes out between the two rows. What is there to receive it?",
+      "text": "Two turbochargers, one for each row. The [exhaust manifolds](left-exhaust-manifold) lead straight to their [turbines](left-turbine-housing). The way is so short that they answer fast when the driver accelerates."
+    },
+    "crankshaft": {
+      "title": "A quarter turn each",
+      "text": "Each journal of the [crankshaft](crankshaft) carries two [rods](connecting-rod), one from each row. The four journals point four ways, a quarter turn apart. Seen from the front, they form a cross."
+    },
+    "direct-injection": {
+      "title": "Fuel straight into the cylinder",
+      "question": "Only air passes the inlet valves. Where does the petrol come in?",
+      "text": "From the top. The [injector](injector) sprays it right into the cylinder, through seven holes of 0.19 mm, at up to 250 bar. The [spark plug](spark-plug) stands just beside it."
+    },
+    "rollers": {
+      "title": "Rollers under the cams",
+      "text": "A cam does not rub here: it rolls. A small [lever](roller-rocker) rests on a [support](rocker-support) at one end and on its valve at the other. The cam pushes the roller in the middle, and the valve opens."
+    },
+    "chains": {
+      "title": "Two chains, at the back",
+      "question": "Neither chain touches the crankshaft. What turns them?",
+      "text": "The [intermediate gear](intermediate-gear), that a gear of the [crankshaft](crankshaft) drives. It carries two sprockets side by side, one for the [chain](timing-chain) of each row. All of this stands on the side of the gearbox."
+    },
+    "adjusters": {
+      "title": "Valves that change their timing",
+      "text": "Between each chain and its camshaft stands an [adjuster](camshaft-adjuster). Oil under pressure can turn the camshaft inside it by up to 25°, so the valves open sooner or later. They are drawn at rest."
+    },
+    "sliding-cams": {
+      "title": "Cams that step aside",
+      "question": "Beside each lobe of this pair is a round track. What happens when the pair slides?",
+      "text": "The valves stop opening: a round track never pushes. A [pin](actuator-pin) drops into a groove of the [sliding cams](sliding-cams), and the turning shaft does the rest. Cylinders 2, 3, 5 and 8 have them."
+    },
+    "four-cylinders": {
+      "title": "Four work, four rest",
+      "text": "The driver needs little power, so only 1, 7, 6 and 4 fire. The four other [pistons](piston) still move, on exhaust gas that is locked in. Each working cylinder has more to do, which saves fuel."
+    },
+    "air-in": {
+      "title": "One pipe, two turbochargers",
+      "text": "The air comes from the air cleaner, which is not drawn. One [pipe](air-pipe) shares it between the two [compressors](right-compressor-housing), at the front of the V."
+    },
+    "compressor": {
+      "title": "Thrown outwards",
+      "question": "The air enters in the middle of the wheel. Where do its blades send it?",
+      "text": "To the rim. The [wheel](right-turbocharger-wheels) throws it into a channel that widens all the way around, up to the outlet. The pressure reaches 2.2 bar at most, counted from a vacuum."
+    },
+    "cooler": {
+      "title": "Down to the coolers",
+      "text": "Each compressor sends its air to a [cooler](charge-air-cooler), in a front corner of the car. The wide part of the [pipe](left-charge-pipe) muffles the noise. A [pipe across](connecting-pipe) joins both sides and calms the pressure."
+    },
+    "throttle": {
+      "title": "Into the cylinders",
+      "question": "This engine has two throttles. Why not one?",
+      "text": "Each row has its own way in. A [throttle](throttle) stands before each [intake manifold](left-intake-manifold), on the outside of the engine. Four short pipes then lead to the inlet valves."
+    },
+    "two-streams": {
+      "title": "Two streams, kept apart",
+      "text": "Two cylinders share one half of the [manifold](left-exhaust-manifold), two the other half. A wall separates them up to the [turbine](left-turbocharger-wheels). Otherwise, the push of one cylinder would hinder its neighbour."
+    },
+    "turbine": {
+      "title": "The exhaust drives the air",
+      "text": "The exhaust spins the turbine, then leaves at the back. The same [shaft](right-turbocharger-wheels) turns the compressor at its other end. What the engine throws away helps it to breathe. The two shafts turn in opposite directions."
+    }
+  },
+  "parts": {
+    "block": {
+      "name": "Cylinder block",
+      "role": "The foundation of the engine. It holds both rows of cylinders, at 90° from each other. Its walls go down below the crankshaft, which makes it stiff.",
+      "simplification": "Its outline is measured on a section and drawn after pictures. The passages of the coolant are simplified and the oil holes are not drawn. The real cylinders have a layer of iron about 0.15 mm thick, sprayed on the aluminium."
+    },
+    "crankshaft": {
+      "name": "Crankshaft",
+      "role": "It turns the push of eight pistons into rotation. Two rods share each of its four journals. A gear at one end drives the camshafts, a sprocket at the other end the oil pump.",
+      "simplification": "The outline of the webs and of the counterweights is estimated. The oil holes are not drawn. The gear is drawn with straight teeth."
+    },
+    "main-bearing-shells": {
+      "name": "Main bearing shells",
+      "role": "Half rings that line the five bearings of the crankshaft. A thin layer of polymer covers their steel.",
+      "simplification": "Their thickness is estimated. The washers that hold the crankshaft lengthwise, at the fourth bearing, are not drawn."
+    },
+    "main-bearing-caps": {
+      "name": "Main bearing caps",
+      "role": "Five pieces of cast iron that hold the crankshaft under the block. Bolts hold them from below, and others from the sides of the block.",
+      "simplification": "Their outline is measured on a section. Only the heads of the bolts are drawn."
+    },
+    "connecting-rod": {
+      "name": "Connecting rod",
+      "role": "It connects a piston to the crankshaft. It shares its journal with a rod of the other row, right beside it.",
+      "simplification": "Its length is not published. The real one narrows towards the piston, and is broken in two on purpose so that both halves fit exactly: neither is drawn."
+    },
+    "piston": {
+      "name": "Piston",
+      "role": "It takes the push of the combustion and passes it to the connecting rod. Four pockets in its crown leave room for the valves. The two small ones face the other row.",
+      "simplification": "Its height, its dish and its inside are measured on a section or estimated. The real pistons of both rows differ, and stand 0.5 mm to one side: this is not drawn."
+    },
+    "piston-rings": {
+      "name": "Piston rings",
+      "role": "The two upper rings hold the pressure of the combustion. The third one scrapes the oil so that it stays out of the chamber.",
+      "failure": "According to Motorservice, the rings carry away about 70% of the heat taken by the piston. Without them it would seize or melt within minutes.",
+      "simplification": "Their section and their place are estimated. The third ring is really made of three pieces."
+    },
+    "piston-pin": {
+      "name": "Piston pin",
+      "role": "The hinge between the piston and the connecting rod. It goes through both. A hard coating covers its steel.",
+      "simplification": "Its diameter is published. Its length and its bore are estimated. The clips that hold it are not drawn."
+    },
+    "vibration-damper": {
+      "name": "Belt pulley and vibration damper",
+      "role": "A ring inside it slips in thick oil, which dampens the vibrations of the crankshaft. Its grooves drive the belts of the accessories. A single bolt holds it.",
+      "simplification": "Its outline is read on a picture. The ring inside and the belts are not drawn."
+    },
+    "front-cover": {
+      "name": "Front cover",
+      "role": "It closes the front of the block around the crankshaft, with a seal that keeps the oil in, and covers the chain of the oil pump.",
+      "simplification": "Its outline is estimated from one picture. The seal and the tube of the dipstick are not drawn. The number of its screws is estimated."
+    },
+    "timing-cover": {
+      "name": "Timing chain cover",
+      "role": "It closes the back of the block over the gears and the chains, and holds the oil seal of the crankshaft. The gearbox is bolted to its round edge.",
+      "simplification": "Its outline and its ribs are simplified. The number of its lugs is estimated. The speed sensor that it holds is not drawn."
+    },
+    "upper-sump": {
+      "name": "Oil sump, upper part",
+      "role": "A casting of aluminium, bolted under the block. It closes the crankcase and carries the lower part.",
+      "simplification": "Its outline is estimated from one picture. The plate that keeps the oil from splashing is not drawn."
+    },
+    "lower-sump": {
+      "name": "Oil sump, lower part",
+      "role": "A basin of sheet aluminium at the lowest point of the engine. The oil collects there and the pump draws it up. Its plug lets the oil out.",
+      "simplification": "Its depth is estimated. The sensor of the oil level is not drawn."
+    },
+    "right-head-gasket": {
+      "name": "Right head gasket",
+      "role": "Clamped between the block and the head, it holds the pressure of the combustion. It is made of three layers of metal.",
+      "simplification": "It is drawn as one sheet. The place and the size of its coolant holes are estimated."
+    },
+    "left-head-gasket": {
+      "name": "Left head gasket",
+      "role": "Clamped between the block and the head, it holds the pressure of the combustion. It is made of three layers of metal.",
+      "simplification": "It is drawn as one sheet. The place and the size of its coolant holes are estimated."
+    },
+    "right-cylinder-head": {
+      "name": "Right cylinder head",
+      "role": "It closes the top of four cylinders and carries their sixteen valves. The air comes in on the outside, the exhaust leaves on the inside, between the two rows.",
+      "simplification": "Its outline and its ports are measured on a section or estimated. The passages of the coolant are simplified, and those of the oil are not drawn."
+    },
+    "left-cylinder-head": {
+      "name": "Left cylinder head",
+      "role": "It closes the top of four cylinders and carries their sixteen valves. The air comes in on the outside, the exhaust leaves on the inside, between the two rows.",
+      "simplification": "Its outline and its ports are measured on a section or estimated. The passages of the coolant are simplified, and those of the oil are not drawn."
+    },
+    "right-camshaft-housing": {
+      "name": "Right camshaft housing",
+      "role": "The cover of the head. Both camshafts hang under it in five bearings each. The coils, the injectors, the fuel pump and the actuators of the sliding cams are mounted on it.",
+      "simplification": "Its outline is simplified. The oil separator and the sensors are not drawn, and the number of its screws is estimated."
+    },
+    "left-camshaft-housing": {
+      "name": "Left camshaft housing",
+      "role": "The cover of the head. Both camshafts hang under it in five bearings each. The coils, the injectors, the fuel pump and the actuators of the sliding cams are mounted on it.",
+      "simplification": "Its outline is simplified. The oil separator and the sensors are not drawn, and the number of its screws is estimated."
+    },
+    "inlet-camshaft": {
+      "name": "Inlet camshaft",
+      "role": "A shaft that carries the cams of the inlet valves. It turns half as fast as the crankshaft. A small wheel with gaps tells the computer where it is.",
+      "simplification": "The cams really sit on splines, drawn here as a smooth shaft. The shape of the sensor wheel is estimated."
+    },
+    "exhaust-camshaft": {
+      "name": "Exhaust camshaft",
+      "role": "A shaft that carries the cams of the exhaust valves. A cam with four lobes at its end works the fuel pump of its row.",
+      "simplification": "The cams really sit on splines, drawn here as a smooth shaft. The height of the four lobes and the shape of the sensor wheel are estimated."
+    },
+    "fixed-cams": {
+      "name": "Fixed cams",
+      "role": "Two lobes on one sleeve that open a pair of valves together. Cylinders 1, 4, 6 and 7 have them: these never stop.",
+      "simplification": "The shape of the lobes follows from the estimated lift and from the roller. It is the same for the inlet and the exhaust."
+    },
+    "sliding-cams": {
+      "name": "Sliding cams",
+      "role": "A sleeve that can move along its shaft. In one position, its two lobes open the valves. In the other, two round tracks leave them closed, and the cylinder is shut off.",
+      "simplification": "The course shows one groove in the shape of a Y. Here the same sleeve is drawn on all four camshafts, so it carries a second Y for the other direction. The balls that hold it in place are not drawn, and how far it slides is estimated."
+    },
+    "cam-actuator": {
+      "name": "Cam actuator",
+      "role": "The computer sends it a current when a cylinder must stop or start again. It then pushes a pin into the groove of the sliding cams.",
+      "simplification": "Its shape is read on a picture and simplified. Its inside is not drawn."
+    },
+    "actuator-pin": {
+      "name": "Actuator pin",
+      "role": "It holds still in the groove while the cams turn, so the groove pushes them aside. The end of the groove lifts it out. Each pair of cams has two: one for each way.",
+      "simplification": "Its diameter and how deep it goes are estimated."
+    },
+    "roller-rocker": {
+      "name": "Roller lever",
+      "role": "It passes the push of a cam to a valve. A roller in its middle turns with the cam instead of rubbing.",
+      "simplification": "Its size is chosen to fit between the cam and the valve. The needles of the roller are not drawn."
+    },
+    "rocker-support": {
+      "name": "Lever support",
+      "role": "The round tip on which one end of the lever rests and tilts.",
+      "simplification": "Its shape and its size are estimated, and its inside is not drawn."
+    },
+    "valve-spring": {
+      "name": "Valve spring",
+      "role": "It closes the valve and keeps it closed. Each valve has a single one, a plain cylinder.",
+      "simplification": "Its length, its wire and its number of turns are estimated. The seal and the plate under it are not drawn."
+    },
+    "inlet-valve": {
+      "name": "Inlet valve",
+      "role": "Two for each cylinder open together to let the air in. They are larger than the exhaust valves.",
+      "simplification": "Its dimensions are not published for this engine. The plate that holds the spring is drawn with it."
+    },
+    "exhaust-valve": {
+      "name": "Exhaust valve",
+      "role": "Two for each cylinder open together to let the burnt gases out. Its hollow stem holds sodium.",
+      "simplification": "Its dimensions are not published for this engine. The hollow and the sodium are not drawn."
+    },
+    "intermediate-gear": {
+      "name": "Intermediate gear and coolant pump shaft",
+      "role": "A gear of the crankshaft turns it. Its two sprockets drive the chains of the camshafts. Its shaft goes on between the two rows, up to the coolant pump at the front.",
+      "simplification": "Its teeth are counted on a figure. The small gear at the front is estimated, and the coolant pump that it drives is not drawn. Two halves of the real gear are pushed apart so that no tooth has any play: only the slit between them is drawn."
+    },
+    "timing-chain": {
+      "name": "Timing chain",
+      "role": "One for each row. It ties the two camshafts to the crankshaft, so that the valves always open at the right moment.",
+      "simplification": "The distance between its pins is measured on a figure, and its number of links is what the drawing needs. Its links are drawn in the simplest way."
+    },
+    "camshaft-adjuster": {
+      "name": "Camshaft adjuster",
+      "role": "The wheel that the chain turns, and a drum full of oil. The pressure of the oil can turn the camshaft inside it, so its valves open earlier or later.",
+      "simplification": "It is drawn at rest, and never turns the camshaft here. Its vanes and its spring are inside and not drawn. The real wheel is very slightly out of round, on purpose."
+    },
+    "guide-rails": {
+      "name": "Guide rails",
+      "role": "They stand still and keep each chain from swinging, on the side where it pulls.",
+      "simplification": "Their place is read on a figure. Their curve and their thickness are estimated."
+    },
+    "tensioning-rails": {
+      "name": "Tensioning rails",
+      "role": "They press on the slack side of each chain to keep it tight.",
+      "simplification": "Their place is read on a figure. The pistons that push them are not drawn."
+    },
+    "right-chain-cover": {
+      "name": "Right chain case cover",
+      "role": "It closes the chains at the end of the head. It carries the two magnets that steer the oil of the camshaft adjusters.",
+      "simplification": "Its outline is simplified. The magnets are drawn as plain discs."
+    },
+    "left-chain-cover": {
+      "name": "Left chain case cover",
+      "role": "It closes the chains at the end of the head. It carries the two magnets that steer the oil of the camshaft adjusters.",
+      "simplification": "Its outline is simplified. The magnets are drawn as plain discs."
+    },
+    "oil-pump": {
+      "name": "Oil pump",
+      "role": "Its vanes push the oil to the parts that turn. It hangs under the block and draws the oil from the bottom of the sump, through a strainer.",
+      "simplification": "Its outline and its place are read on two figures. Its inside is not drawn."
+    },
+    "oil-pump-sprocket": {
+      "name": "Oil pump sprocket",
+      "role": "A chain from the crankshaft turns it, and the pump with it. It has one tooth more than the sprocket of the crankshaft.",
+      "simplification": "Its number of teeth is published. Its body and its holes are estimated. The shield around it is not drawn."
+    },
+    "oil-pump-chain": {
+      "name": "Oil pump chain",
+      "role": "It drives the oil pump from the front end of the crankshaft.",
+      "simplification": "The distance between its pins is published. Its number of links is what the drawing needs."
+    },
+    "oil-pump-chain-rails": {
+      "name": "Rails of the oil pump chain",
+      "role": "One guides the side that pulls. The other presses on the slack side.",
+      "simplification": "Their place is read on a figure. The spring blade that pushes the upper one is not drawn."
+    },
+    "right-exhaust-manifold": {
+      "name": "Right exhaust manifold",
+      "role": "It leads the exhaust of four cylinders to a turbocharger, in two halves that never meet. Two cylinders share each half.",
+      "simplification": "The way of its pipes follows a section and a picture. Its insulating cover is not drawn, and the number of its nuts is estimated."
+    },
+    "left-exhaust-manifold": {
+      "name": "Left exhaust manifold",
+      "role": "It leads the exhaust of four cylinders to a turbocharger, in two halves that never meet. Two cylinders share each half.",
+      "simplification": "The way of its pipes follows a section and a picture. Its insulating cover is not drawn, and the number of its nuts is estimated."
+    },
+    "right-turbine-housing": {
+      "name": "Right turbine housing",
+      "role": "Two channels side by side lead the exhaust all around the turbine wheel. It then leaves at the back.",
+      "simplification": "Its channels keep the same width all around, while real ones usually narrow. The valve that lets some of the exhaust bypass the turbine, its actuator and the insulating cover are not drawn."
+    },
+    "left-turbine-housing": {
+      "name": "Left turbine housing",
+      "role": "Two channels side by side lead the exhaust all around the turbine wheel. It then leaves at the back.",
+      "simplification": "Its channels keep the same width all around, while real ones usually narrow. The valve that lets some of the exhaust bypass the turbine, its actuator and the insulating cover are not drawn."
+    },
+    "bearing-housing": {
+      "name": "Turbocharger bearing housing",
+      "role": "It carries the shaft between the two wheels. Oil and coolant pass through it.",
+      "simplification": "Its outline is measured on a section. Its inside is simplified, and the pipes of the oil and of the coolant are not drawn."
+    },
+    "right-compressor-housing": {
+      "name": "Right compressor housing",
+      "role": "The air comes in along the shaft. A channel that widens all the way around the wheel collects it and leads it to the outlet, below.",
+      "simplification": "The size of its channel is measured on a section, and how it widens is estimated."
+    },
+    "left-compressor-housing": {
+      "name": "Left compressor housing",
+      "role": "The air comes in along the shaft. A channel that widens all the way around the wheel collects it and leads it to the outlet, below.",
+      "simplification": "The size of its channel is measured on a section, and how it widens is estimated."
+    },
+    "right-turbocharger-wheels": {
+      "name": "Right turbocharger wheels",
+      "role": "Two wheels on one shaft. The exhaust spins the first one, the turbine. At the other end, the compressor sends air to the engine.",
+      "simplification": "Their diameters are measured on a section. The number and the curve of their blades are estimated. They turn far too slowly here."
+    },
+    "left-turbocharger-wheels": {
+      "name": "Left turbocharger wheels",
+      "role": "Two wheels on one shaft. The exhaust spins the first one, the turbine. At the other end, the compressor sends air to the engine.",
+      "simplification": "Their diameters are measured on a section. The number and the curve of their blades are estimated. They turn far too slowly here."
+    },
+    "air-pipe": {
+      "name": "Air pipe",
+      "role": "It leads the air from the air cleaner to both compressors.",
+      "simplification": "Its way is read on views at an angle. The vanes that guide the air at its two ends are not drawn."
+    },
+    "right-charge-pipe": {
+      "name": "Right charge air pipe",
+      "role": "It leads the compressed air to its cooler. Its wide part dampens the noise of the air.",
+      "simplification": "Its way is read on views at an angle. The small holes in its wide part are not drawn."
+    },
+    "left-charge-pipe": {
+      "name": "Left charge air pipe",
+      "role": "It leads the compressed air to its cooler. Its wide part dampens the noise of the air.",
+      "simplification": "Its way is read on views at an angle. The small holes in its wide part are not drawn."
+    },
+    "connecting-pipe": {
+      "name": "Connecting pipe",
+      "role": "It joins the outlets of both compressors. It evens out their pressure, and helps to keep the air from flowing back through them.",
+      "simplification": "Its size is read on a view at an angle."
+    },
+    "charge-air-cooler": {
+      "name": "Charge air cooler",
+      "role": "It cools the air that the compressor has squeezed. The air goes down through flat pipes.",
+      "simplification": "Its size and its place are read on one view at an angle. The number of its pipes is estimated, and plain blocks stand for its fins. The course calls this cooling “indirect” on one page, but shows no other circuit for it."
+    },
+    "right-cold-pipe": {
+      "name": "Right cold air pipe",
+      "role": "It leads the cooled air up to the throttle.",
+      "simplification": "Its way is read on a view at an angle."
+    },
+    "left-cold-pipe": {
+      "name": "Left cold air pipe",
+      "role": "It leads the cooled air up to the throttle.",
+      "simplification": "Its way is read on a view at an angle."
+    },
+    "throttle": {
+      "name": "Throttle",
+      "role": "An electric motor tilts its plate to let more or less air through. Each row of cylinders has its own.",
+      "simplification": "The plate is drawn half open and does not move. The size of the body is estimated."
+    },
+    "right-intake-manifold": {
+      "name": "Right intake manifold",
+      "role": "It is bolted to the outside of the head. It shares the air of its throttle between four cylinders.",
+      "simplification": "Its outline is read on views at an angle, and its inside is estimated. Its connections for vapours are not drawn."
+    },
+    "left-intake-manifold": {
+      "name": "Left intake manifold",
+      "role": "It is bolted to the outside of the head. It shares the air of its throttle between four cylinders.",
+      "simplification": "Its outline is read on views at an angle, and its inside is estimated. Its connections for vapours are not drawn."
+    },
+    "injector": {
+      "name": "Injector",
+      "role": "It sprays the fuel straight into the cylinder, in up to three times. It stands in the middle, right beside the spark plug.",
+      "simplification": "Its length is what the drawing needs. Its seven holes are too small to be drawn. The spray is not drawn either."
+    },
+    "fuel-rail": {
+      "name": "Fuel rail",
+      "role": "A tube full of fuel under high pressure. It feeds the four injectors of its row.",
+      "simplification": "Its size is estimated. Its brackets and its pressure sensor are not drawn."
+    },
+    "fuel-pump": {
+      "name": "High-pressure fuel pump",
+      "role": "One for each row. It raises the fuel to 250 bar at most. The exhaust camshaft drives it.",
+      "simplification": "Its shape is read on a picture, and its size is estimated. Its inside and the pipe that brings the fuel are not drawn."
+    },
+    "pump-tappet": {
+      "name": "Pump tappet",
+      "role": "Its roller follows the cam with four lobes. It pushes the plunger of the fuel pump four times for each turn of the camshaft.",
+      "simplification": "Its size and its travel are estimated. Its spring is not drawn."
+    },
+    "right-fuel-line": {
+      "name": "Right high-pressure line",
+      "role": "A steel tube that leads the fuel from the pump to the rail of its row.",
+      "simplification": "Its way is estimated."
+    },
+    "left-fuel-line": {
+      "name": "Left high-pressure line",
+      "role": "A steel tube that leads the fuel from the pump to the rail of its row.",
+      "simplification": "Its way is estimated."
+    },
+    "spark-plug": {
+      "name": "Spark plug",
+      "role": "A spark jumps between its two electrodes and lights the mixture. It stands in the middle of the cylinder, beside the injector.",
+      "simplification": "Usual dimensions of a spark plug. Its place is measured on a section."
+    },
+    "ignition-coil": {
+      "name": "Ignition coil",
+      "role": "One for each spark plug. It makes the high voltage of the spark, right above the plug.",
+      "simplification": "Its outline is read on a picture. Its inside is not drawn."
+    }
+  },
+  "facts": {
+    "displacement": "Displacement",
+    "bankAngle": "Angle between the two banks",
+    "power": "Power, at 5,500 rpm",
+    "torque": "Torque, from 1,850 to 4,500 rpm",
+    "chargePressure": "Highest pressure of the air, counted from a vacuum",
+    "engineMass": "Mass of the engine",
+    "blockMass": "Mass, with the bearing caps and their bolts",
+    "compressionRatio": "Compression ratio",
+    "bore": "Bore (diameter of a cylinder)",
+    "stroke": "Stroke (travel of the piston)",
+    "cylinderSpacing": "Distance between two cylinders of a bank",
+    "rodLength": "Rod length, centre to centre",
+    "rodBearingWidth": "Width of the bearing of a rod",
+    "pistonPinDiameter": "Piston pin diameter",
+    "pistonOffset": "Offset of the piston, not drawn",
+    "valveLift": "Highest lift of a valve",
+    "inletOpens": "Opens before top dead centre, camshaft at rest",
+    "inletCloses": "Closes after bottom dead centre, camshaft at rest",
+    "exhaustOpens": "Opens before bottom dead centre, camshaft at rest",
+    "exhaustCloses": "Closes after top dead centre, camshaft at rest",
+    "camshaftAdjustment": "How far the oil can turn it, in crankshaft angle",
+    "camSlideAngle": "Turn of the crankshaft while the cams slide",
+    "fourCylinderTorque": "Highest torque on four cylinders",
+    "injectionPressure": "Highest pressure of the fuel",
+    "crankshaftGearTeeth": "Teeth of its gear",
+    "intermediateGearTeeth": "Teeth of the gear",
+    "intermediateSprocketTeeth": "Teeth of each sprocket",
+    "camshaftSprocketTeeth": "Teeth of the wheel",
+    "crankshaftOilPumpSprocketTeeth": "Teeth of the crankshaft sprocket, for the oil pump",
+    "oilPumpSprocketTeeth": "Teeth of the pump sprocket",
+    "deckHeight": "From the crankshaft axis to the face of a head",
+    "gasketThickness": "Thickness of the tightened gasket",
+    "compressionHeight": "Height from the pin to the edge of the crown",
+    "mainJournalDiameter": "Main journal diameter",
+    "rodJournalDiameter": "Rod journal diameter",
+    "camshaftHeight": "From the face of the head to the camshafts",
+    "inletCamshaftOffset": "From the middle of the cylinders to its axis",
+    "exhaustCamshaftOffset": "From the middle of the cylinders to its axis",
+    "inletValveLean": "Lean from the cylinder",
+    "exhaustValveLean": "Lean from the cylinder",
+    "inletValveDiameter": "Head diameter",
+    "exhaustValveDiameter": "Head diameter",
+    "inletValveLength": "Length",
+    "exhaustValveLength": "Length",
+    "valveStemDiameter": "Stem diameter",
+    "valvePairSpacing": "Distance between the two valves of a pair",
+    "valveSpringLength": "Length, once fitted",
+    "camBaseDiameter": "Base circle of a cam",
+    "rollerDiameter": "Diameter of the roller",
+    "rockerLength": "From the support to the valve",
+    "camSlideDistance": "How far the cams slide",
+    "timingChainPitch": "Distance between two pins",
+    "rightTimingChainLinks": "Links of the right chain",
+    "leftTimingChainLinks": "Links of the left chain",
+    "intermediateShaftHeight": "Height of its axis above the crankshaft",
+    "intermediateShaftOffset": "Offset of its axis to the right bank",
+    "timingGearPlane": "From the middle of the engine to the gears",
+    "oilPumpPlane": "From the middle of the engine to this chain",
+    "oilPumpChainPitch": "Distance between two pins",
+    "oilPumpChainLinks": "Links of the chain",
+    "oilPumpDrop": "From the crankshaft axis down to that of the pump",
+    "oilPumpOffset": "Offset of its axis to the left bank",
+    "compressorDiameter": "Diameter of the compressor wheel",
+    "turbineDiameter": "Diameter of the turbine wheel",
+    "turbochargerHeight": "Height of its shaft above the crankshaft",
+    "turbochargerOffset": "Offset of its shaft from the middle of the engine"
+  },
+  "proofs": {
+    "spacingMeasuredOnTheBlock": "The data sheet of the course gives 82 mm, which is less than the bore: the cylinders would run into each other. This value is measured on its pictures of the block, at the scale of the bore.",
+    "rodMeasuredOnTheSection": "Not published. It is measured on the section of p. 15 of the course, at the scale of the bore and of the stroke.",
+    "valvesOfAnotherAudi": "No document found gives it for this engine. It is that of an older Audi V8 of 4 litres with two turbochargers, or close to it.",
+    "slideOfTheCams": "The course shows that the cams slide while the valves are shut, not how far the shaft turns meanwhile. The value is chosen within that time.",
+    "gearOfTheCrankshaft": "Not published. It must turn the camshafts exactly half as fast as the crankshaft, with the teeth counted on the other wheels.",
+    "teethCountedOnTheFigure": "Not published. The teeth are counted on a figure of the course.",
+    "sprocketOfTheIntermediateGear": "Not published. It is half the number of teeth of the camshaft wheel, as the speed of the camshafts requires, and it agrees with its size on the figure.",
+    "measuredOnTheSection": "Not published. It is measured on the section of p. 15 of the course, at the scale of the bore and of the stroke.",
+    "fitted": "No document gives this dimension. It is chosen so that the parts around it fit without touching.",
+    "measuredOnTheCrankshaft": "Not published. It is measured on the pictures of the crankshaft, p. 12 and 13 of the course, at the scale of the stroke and of the cylinders.",
+    "measuredOnTheHead": "Not published. It is measured on the figures of p. 32 and 81 of the course, at the scale of the bore.",
+    "leanOfTheValves": "Not published. It is read on the section of p. 81 of the course, then set so that the valves, their levers and the cams fit.",
+    "measuredOnTheSlidingCams": "Not published. It is measured on the figures of p. 27 and 28 of the course, at the scale of the distance between two valves.",
+    "linksOfTheChains": "Not published. It is the number that goes around the wheels once their places are measured.",
+    "measuredOnTheOilPump": "Not published. It is measured on the figures of p. 48 and 49 of the course, at the scale of the two wheels of its chain.",
+    "measuredOnTheTurbocharger": "Not published. It is measured on the section of p. 75 of the course, at the scale of the distance between the cylinders.",
+    "placeOfTheTurbochargers": "Not published. It is measured on the figure of p. 74 of the course, at the scale of the outlets of the turbines."
+  }
+}

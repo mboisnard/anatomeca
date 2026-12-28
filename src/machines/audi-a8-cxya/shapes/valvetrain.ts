@@ -41,9 +41,9 @@ function valve(headDiameter: number, length: number): Solid {
     [12.6, -springTop + 1.6],
     [6, -springTop + 3.4],
     [3, -springTop + 3.4],
-  ], 20);
+  ], 12);
   return union(
-    poppetValve({ headDiameter, stemDiameter: facts.valveStemDiameter.value, length, sides: 20 }),
+    poppetValve({ headDiameter, stemDiameter: facts.valveStemDiameter.value, length, sides: 12 }),
     plate,
   );
 }
@@ -58,7 +58,7 @@ export function exhaustValve(): Solid {
 
 /** Rests on y = 0. There are thirty-two of them: their wire has four sides. */
 export function valveSpring(): Solid {
-  return coilY({ height: facts.valveSpringLength.value, wire: 3.5, radius: 12.4, turns: 6.5, facets: [8, 4] });
+  return coilY({ height: facts.valveSpringLength.value, wire: 3.5, radius: 12.4, turns: 6.5, facets: [6, 3] });
 }
 
 /** A point drawn from the support, given from the tip of the valve. */
@@ -87,7 +87,7 @@ export function rollerRocker(): Solid {
   ];
   const [inner, outer] = [ROLLER + 0.5, ROLLER + 3];
   // The end that rests on the support, and the one that pushes the valve, join the two cheeks
-  const cup = hull(boxBetween([-inner - 1, 2.4, -6.5], [inner + 1, 7, 6.5])).subtract(sphere(5.2));
+  const cup = hull(boxBetween([-inner - 1, 2.4, -6.5], [inner + 1, 7, 6.5])).subtract(sphere(5.2, 8));
   const foot = plateX([
     [padZ - 5, pad + 1.4],
     [padZ - 2, pad + 0.25],
@@ -99,12 +99,12 @@ export function rollerRocker(): Solid {
   ], -inner - 1, inner + 1);
   const cheeks = [[-outer, -inner], [inner, outer]] as const;
   return union(
-    ...cheeks.map(([from, to]) => plateX(profile, from, to).subtract(sphere(5.2))),
+    ...cheeks.map(([from, to]) => plateX(profile, from, to).subtract(sphere(5.2, 8))),
     cup,
     foot,
     finish('polished-steel', union(
-      cylinderX(rocker.rollerRadius, -ROLLER, ROLLER, { y: pinY, z: pinZ }),
-      cylinderX(3, -outer - 0.4, outer + 0.4, { y: pinY, z: pinZ }),
+      cylinderX(rocker.rollerRadius, -ROLLER, ROLLER, { y: pinY, z: pinZ, sides: 16 }),
+      cylinderX(3, -outer - 0.4, outer + 0.4, { y: pinY, z: pinZ, sides: 8 }),
     )),
   );
 }
@@ -112,12 +112,10 @@ export function rollerRocker(): Solid {
 /** How deep a support stands in the head, from the middle of its round end. */
 export const SUPPORT = { radius: 5.9, foot: -34 };
 export function rockerSupport(): Solid {
-  return union(
-    turnedY(
-      [[0, SUPPORT.foot], [SUPPORT.radius, SUPPORT.foot], [SUPPORT.radius, -8], [3.4, -5.5], [3.4, -2], [0, 0]],
-      16,
-    ),
-    sphere(5).intersect(boxBetween([-6, -4, -6], [6, 6, 6])),
+  const { radius, foot } = SUPPORT;
+  return turnedY(
+    [[0, foot], [radius, foot], [radius, -8], [3.4, -5.5], [3.4, -3.6], [4.9, -1], [4.6, 2], [0, 5]],
+    10,
   );
 }
 
@@ -127,18 +125,22 @@ const BORE = SHAFT + 0.15;
 
 /** Two tracks for each lift: the lobes at their highest point along the stem of the valve, away from the cylinder. */
 function lobe(middle: number): Solid {
-  const outline = rollerCamOutline(rocker, LOBES.inlet.lift, 72);
+  const outline = rollerCamOutline(rocker, LOBES.inlet.lift, 36);
   // The outside of the rocker is at +z when its valve stands upright
   return plateX(outline.map(([along, across]): SidePoint => [across, along]), middle - TRACK, middle + TRACK);
 }
 
 function track(middle: number): Solid {
-  return cylinderX(BASE - 0.05, middle - TRACK - 0.2, middle + TRACK + 0.2);
+  return cylinderX(BASE - 0.05, middle - TRACK - 0.2, middle + TRACK + 0.2, { sides: 26 });
 }
 
 /** On the cylinders that never stop. It is pressed on the splines of the shaft. */
 export function fixedCams(): Solid {
-  return union(lobe(-PAIR), lobe(PAIR), cylinderX(BASE - 1.5, -PAIR, PAIR)).subtract(cylinderX(BORE, -40, 40));
+  return union(
+    lobe(-PAIR),
+    lobe(PAIR),
+    cylinderX(BASE - 1.5, -PAIR, PAIR, { sides: 28 }),
+  ).subtract(cylinderX(BORE, -40, 40, { sides: 24 }));
 }
 
 interface Way {
@@ -151,11 +153,11 @@ interface Way {
 
 /** What a pin cuts in the drum on its way: from one side to the other while the camshaft turns by half a quarter. */
 function groove({ start, side, around }: Way): Solid {
-  const [slices, runIn] = [6, 0.12];
+  const [slices, runIn] = [3, 0.12];
   const steps = Array.from({ length: slices + 3 }, (_, i) => Math.min(1 + runIn, Math.max(-runIn, (i - 1) / slices)));
   const cuts = steps.map((progress): Solid => {
     const along = start - side * SLIDE * slideInGroove(progress);
-    return cylinderY(PIN.radius + 0.35, PIN.inside - 0.6, 24)
+    return cylinderY(PIN.radius + 0.35, PIN.inside - 0.6, 24, { sides: 6 })
       .rotate([(-ACTUATOR_LEAN * 180) / Math.PI, 0, 0])
       .translate([along, 0, 0])
       .rotate([(around * grooveAngle(progress) * 180) / Math.PI, 0, 0]);
@@ -178,9 +180,9 @@ export function slidingCams(): Solid {
     lobe(PAIR),
     track(-PAIR - SLIDE),
     track(PAIR - SLIDE),
-    cylinderX(PIN.inside - 1, -PAIR, PAIR),
+    cylinderX(PIN.inside - 1, -PAIR, PAIR, { sides: 28 }),
     drum,
-  ).subtract(cylinderX(BORE, -40, 40));
+  ).subtract(cylinderX(BORE, -40, 40, { sides: 24 }));
 }
 const DRUM = { radius: 19.4, end: 6.7 };
 
@@ -210,10 +212,12 @@ function pumpCam(): Solid {
 }
 
 function shaft(kind: 'inlet' | 'exhaust'): Solid {
-  const journals = CAM_BEARINGS.map(({ x, half }) => cylinderX(CAM_JOURNAL, x - half + 0.4, x + half - 0.4));
+  const journals = CAM_BEARINGS.map(
+    ({ x, half }) => cylinderX(CAM_JOURNAL, x - half + 0.4, x + half - 0.4, { sides: 28 }),
+  );
   const { front, rear } = CAMSHAFT_ENDS;
   return union(
-    turnedX([[0, front], [SHAFT - 1, front], [SHAFT, front + 1], [SHAFT, rear], [0, rear]]),
+    turnedX([[0, front], [SHAFT - 1, front], [SHAFT, front + 1], [SHAFT, rear], [0, rear]], 24),
     ...journals,
     senderWheel(SENDER[kind]),
     ...kind === 'exhaust' ? [pumpCam()] : [],
@@ -236,13 +240,16 @@ export function camActuator(): Solid {
     boxBetween([-17, seat + 30, -11], [17, seat + 31, 11]),
   );
   const ears = [-27, 27].map(
-    (x) => hull(cylinderY(5.5, seat, seat + 7, { x }), cylinderY(5.5, seat, seat + 7, { x: x * 0.5 })),
+    (x) => hull(
+      cylinderY(5.5, seat, seat + 7, { x, sides: 12 }),
+      cylinderY(5.5, seat, seat + 7, { x: x * 0.5, sides: 12 }),
+    ),
   );
   const ribs = [-12, -6, 0, 6, 12].map((x) => boxBetween([x - 1.2, seat + 9, -14.2], [x + 1.2, seat + 28, 14.2]));
   const plug = hull(...[[20, seat + 24], [20, seat + 40]].map(([x = 0, y = 0]): Solid => (
-    cylinderY(5, y, y + 1, { x }))));
-  const guide = cylinderY(9.5, foot, seat + 5).subtract(union(...[-1, 1].map((side) => (
-    cylinderY(PIN.radius + 0.25, foot - 1, seat, { x: (side * SLIDE) / 2 })))));
+    cylinderY(5, y, y + 1, { x, sides: 12 }))));
+  const guide = cylinderY(9.5, foot, seat + 5, { sides: 20 }).subtract(union(...[-1, 1].map((side) => (
+    cylinderY(PIN.radius + 0.25, foot - 1, seat, { x: (side * SLIDE) / 2, sides: 10 })))));
   return union(body, ...ears, ...ribs, plug, finish('machined-aluminium', guide));
 }
 /** From the axis of the camshaft up to the foot of the guide of the pins, then to the cover it is screwed on. */
@@ -250,5 +257,5 @@ export const ACTUATOR = { foot: 23.5, seat: 40 };
 
 export function actuatorPin(): Solid {
   const tip: Point = [0, 0, 0];
-  return cylinderY(PIN.radius, 0, PIN.length).translate([...tip]);
+  return cylinderY(PIN.radius, 0, PIN.length, { sides: 8 }).translate([...tip]);
 }

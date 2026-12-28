@@ -55,10 +55,15 @@ function bearings(kind: ValveKind): { saddles: Solid[]; caps: Solid[] } {
   const saddles = CAM_BEARINGS.map(({ x, half }) => (
     boxBetween([x - half, y + 0.05, z - 27], [x + half, COVER_TOP - 2, z + 27])));
   const caps = CAM_BEARINGS.map(({ x, half }) => hull(
-    cylinderX(20, x - half, x + half, { y, z }),
+    cylinderX(20, x - half, x + half, { y, z, sides: 24 }),
     boxBetween([x - half, y - 9, z - 25], [x + half, y, z + 25]),
   ).intersect(boxBetween([x - half, y - 40, z - 40], [x + half, y - 0.05, z + 40]))
-    .add(finish('steel', union(...[-19.5, 19.5].map((side) => cylinderY(4.4, y - 13, y - 8, { x, z: z + side }))))));
+    .add(
+      finish(
+        'steel',
+        union(...[-19.5, 19.5].map((side) => cylinderY(4.4, y - 13, y - 8, { x, z: z + side, sides: 6 }))),
+      ),
+    ));
   return { saddles, caps };
 }
 
@@ -72,7 +77,7 @@ function actuatorSeats(bank: Bank): { pads: Solid[]; holes: Solid[] } {
       return solid.rotate([(lean * 180) / Math.PI, 0, 0]).translate([x, y, z]);
     }
     const pad = hull(
-      ...[-27, 27].map((along) => cylinderY(9, ACTUATOR.seat - 7, ACTUATOR.seat - 0.05, { x: along })),
+      ...[-27, 27].map((along) => cylinderY(9, ACTUATOR.seat - 7, ACTUATOR.seat - 0.05, { x: along, sides: 12 })),
       cylinderY(14, ACTUATOR.seat - 7, ACTUATOR.seat - 0.05),
     );
     return { pad: placed(pad), hole: placed(cylinderY(9.8, 0, 60)) };
@@ -95,7 +100,7 @@ function camshaftHousing(bank: Bank): Solid {
   function wellsOf(margin: number, top: number): Solid[] {
     return wells.map(({ x, from }) => hull(...[SEAT - 14, top].map((y) => {
       const [, up, out] = alongWell(from, x, (y - from.up) / Math.cos((from.lean * Math.PI) / 180));
-      return cylinderY(from.radius + margin, up - 0.5, up + 0.5, { x, z: out });
+      return cylinderY(from.radius + margin, up - 0.5, up + 0.5, { x, z: out, sides: 20 });
     })));
   }
   const inside = union(
@@ -108,7 +113,7 @@ function camshaftHousing(bank: Bank): Solid {
   const screws = [-180, -93, 0, 93].flatMap((x) => [HEAD.inner + 7, HEAD.outer - 7].map((z) => (
     socketScrew(5).translate([x, SEAT + 7, z]))));
   const ears = [-180, -93, 0, 93].flatMap((x) => [HEAD.inner + 7, HEAD.outer - 7].map((z) => (
-    cylinderY(7, SEAT, SEAT + 7, { x, z }))));
+    cylinderY(7, SEAT, SEAT + 7, { x, z, sides: 12 }))));
   return onBank(bank, union(
     shell(0),
     upperRoom([HEAD.wall, rear], camshaftHeight, CASE_WALL),
@@ -122,7 +127,7 @@ function camshaftHousing(bank: Bank): Solid {
     .add(union(...supports.flatMap(({ caps }) => caps)))
     .subtract(union(...VALVE_KINDS.map((kind) => {
       const [y, z] = camshaftAxis(kind);
-      return cylinderX(CAM_JOURNAL + 0.15, HEAD.front + 6, rear + 1, { y, z });
+      return cylinderX(CAM_JOURNAL + 0.2, HEAD.front + 6, rear + 1, { y, z, sides: 28 });
     })))
     .add(union(...screws)));
 }

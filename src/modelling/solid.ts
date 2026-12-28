@@ -17,7 +17,12 @@ export type SidePoint = readonly [z: number, y: number];
 /** Around the axis of a turned part: its radius, and the position along the axis. */
 export type ProfilePoint = readonly [radius: number, along: number];
 
-export interface Axis {
+interface Round {
+  /** Flat faces around it: fewer for what is small, hidden, or there in many copies. */
+  sides?: number;
+}
+
+export interface Axis extends Round {
   y?: number;
   z?: number;
 }
@@ -50,30 +55,42 @@ export function roundedBox([x0, y0, z0]: Point, [x1, y1, z1]: Point, radius: num
   return alongX(section, x0, x1);
 }
 
-export function cylinderX(radius: number, from: number, to: number, { y = 0, z = 0 }: Axis = {}): Solid {
-  return coneX([radius, radius], from, to, { y, z });
+export function cylinderX(radius: number, from: number, to: number, axis: Axis = {}): Solid {
+  return coneX([radius, radius], from, to, axis);
 }
 
 export function coneX([start, end]: readonly [number, number], from: number, to: number, axis: Axis = {}): Solid {
-  return Kernel.cylinder(to - from, start, end, sidesOf(Math.max(start, end)))
+  return Kernel.cylinder(to - from, start, end, axis.sides ?? sidesOf(Math.max(start, end)))
     .rotate([0, 90, 0])
     .translate([from, axis.y ?? 0, axis.z ?? 0]);
 }
 
-export function cylinderY(radius: number, from: number, to: number, { x = 0, z = 0 } = {}): Solid {
-  return Kernel.cylinder(to - from, radius, radius, sidesOf(radius)).rotate([-90, 0, 0]).translate([x, from, z]);
+interface Upright extends Round {
+  x?: number;
+  z?: number;
 }
 
-export function cylinderZ(radius: number, from: number, to: number, { x = 0, y = 0 } = {}): Solid {
-  return Kernel.cylinder(to - from, radius, radius, sidesOf(radius)).translate([x, y, from]);
+export function cylinderY(radius: number, from: number, to: number, { x = 0, z = 0, sides }: Upright = {}): Solid {
+  return Kernel.cylinder(to - from, radius, radius, sides ?? sidesOf(radius))
+    .rotate([-90, 0, 0])
+    .translate([x, from, z]);
+}
+
+interface Facing extends Round {
+  x?: number;
+  y?: number;
+}
+
+export function cylinderZ(radius: number, from: number, to: number, { x = 0, y = 0, sides }: Facing = {}): Solid {
+  return Kernel.cylinder(to - from, radius, radius, sides ?? sidesOf(radius)).translate([x, y, from]);
 }
 
 export function coneZ([start, end]: readonly [number, number], from: number, to: number): Solid {
   return Kernel.cylinder(to - from, start, end, sidesOf(Math.max(start, end))).translate([0, 0, from]);
 }
 
-export function sphere(radius: number): Solid {
-  return Kernel.sphere(radius, sidesOf(radius));
+export function sphere(radius: number, sides = sidesOf(radius)): Solid {
+  return Kernel.sphere(radius, sides);
 }
 
 /** A part turned on a lathe around the vertical axis, from its half section. */
@@ -82,8 +99,8 @@ export function turnedY(profile: readonly ProfilePoint[], sides = sidesOf(widest
 }
 
 /** A part turned on a lathe around the main axis, from its half section. */
-export function turnedX(profile: readonly ProfilePoint[]): Solid {
-  return Kernel.revolve(polygon(profile), sidesOf(widest(profile))).rotate([0, 90, 0]);
+export function turnedX(profile: readonly ProfilePoint[], sides = sidesOf(widest(profile))): Solid {
+  return Kernel.revolve(polygon(profile), sides).rotate([0, 90, 0]);
 }
 
 /**
