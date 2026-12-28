@@ -141,23 +141,47 @@ It also says (p. 28-5) that the cross lies, at those four moments, in the plane 
 | Figure | Value | Source | Confidence |
 |---|---|---|---|
 | Motor type | synchronous, magnets inside the rotor | ORNL 2013, slides 10-11 | C1 |
-| Stator slots / rotor poles | 48 / 8 | ORNL 2012, slides 21-23 | C1 |
+| Stator slots / rotor poles | 48 / 8 | ORNL 2012, slide 22; Miller, slide 14 | C1 |
 | Pole pairs | 4 | 8 / 2 | DER |
-| Power, torque, top speed | 80 kW, 280 Nm, 10,390 rpm | ORNL 2012 | C1 |
-| Rotor diameter / stator outer diameter | 129.97 mm / 198.12 mm | ORNL 2012 | C1 |
-| Stack length | 151 mm | ORNL 2013 | C1 |
-| Reducer | 17→31, then 17→74 teeth; total 7.94 (DER) | ORNL 2012; second ORNL report gives 7.93, no planetary set | C1 |
-| Lamination thickness, supply, switching | 0.3 mm, 375 V DC, 5 kHz | ORNL 2013 | C1 |
-| Rotor position sensor | resolver, 10 stator teeth, 4 lobes | ORNL 2013 | C1 |
-| Magnet angles, air gap, turns per coil | | | NF |
+| Power, torque, top speed | 80 kW, 280 Nm, 10,390 rpm | ORNL 2012, slide 22 | C1 |
+| Mass of the motor, of the reducer | about 56 kg, 26.8 kg | ORNL 2013, slide 10; ORNL 2012, slide 23 | C1 |
+| Stator: outer diameter, bore, stack | 198.12, 130.96, 151.38 mm | Miller, slide 14 | C1 |
+| Rotor: diameter, stack, shaft | 129.97, 151.16, 44.45 mm | Miller, slide 14 | C1 |
+| Mass of the rotor, of its magnets | 16.45 kg, 1.895 kg | Miller, slide 14 | C1 |
+| Air gap | 0.495 mm | half the difference of the diameters | DER |
+| Magnets, per pole | one of 28.85 × 3.79 mm, two of 21.3 × 2.29 mm, about 8.35 mm long | McMaster, p. 55 and 60 | C1 |
+| Number of magnets | 432: 18 rows of 3 on 8 poles | length of the rotor; the mass agrees within 1% for a density of 7.6 | DER |
+| Rotor in two halves, turned by | 3.75° | McMaster, p. 55 | C1 |
+| Slots: from, to | 132.817 and 172.886 mm across | McMaster, p. 64 | C1 |
+| Coils | 8 per phase over 6 slots, 8 turns, one layer | McMaster, p. 54, 55 and 64 | C1 |
+| Order around the bore | A A −C −C B B −A −A C C −B −B | McMaster, p. 64 | C1 |
+| Water jacket | three channels of 35 × 12.5 mm; 200, 250 and 210 mm | NREL, p. 3 | C1 |
+| Reducer | 17→31, then 17→74 teeth, no planetary set | ORNL 2012, slide 23; ORNL gearing, p. 10 | C1 |
+| Total ratio | 7.9377, as the teeth give | Nissan, press kit 2012 | C1 |
+| Lamination thickness, supply, switching | 0.3 mm, 375 V DC, 5 kHz | ORNL 2013, slide 11 | C1 |
+| Rotor position sensor | resolver, 10 stator teeth, 4 lobes | ORNL 2013, slide 10 | C1 |
+| Parking lock | a 12-8 switched reluctance motor and an elliptical gear engage a wheel of the motor pinion | ORNL 2012, slide 23 | C1 |
+| Distances between the shafts | 83 mm ± 3, 123 mm ± 5 | photo of ORNL gearing, p. 11, scaled on the 6207 bearing | estimated |
+| Teeth: parking wheel, side gears, planets | 9 ± 1, 22 ± 5, 12 ± 4 | photo of ORNL 2012, slide 23 | estimated |
+| Helix | 25° ± 8; right-hand on the motor pinion and on the ring gear | same photo | estimated |
+| Angle between the field and the rotor; face widths; place of the inverter on the motor | | | NF |
 
-Sources: ORNL 2012 https://www.energy.gov/sites/default/files/2014/03/f10/ape006_burress_2012_p.pdf ; ORNL 2013 https://www.energy.gov/sites/prod/files/2014/03/f13/ape006_burress_2013_o.pdf ; ORNL report § 2.6, pp. 10-11 https://info.ornl.gov/sites/publications/files/Pub46325.pdf (all answered, A, English, free).
+**Sources.** All of rank A but one, in English, free, and they answered:
+- ORNL 2012: https://www.energy.gov/sites/default/files/2014/03/f10/ape006_burress_2012_p.pdf
+- ORNL 2013: https://www.energy.gov/sites/prod/files/2014/03/f13/ape006_burress_2013_o.pdf
+- Miller, also ORNL, 2013: https://www.energy.gov/sites/prod/files/2014/03/f13/ape051_miller_2013_o.pdf
+- ORNL gearing, § 2.6, p. 10-11: https://info.ornl.gov/sites/publications/files/Pub46325.pdf
+- NREL, 2016: https://docs.nlr.gov/docs/fy16osti/64941.pdf (the old address at nrel.gov no longer answers)
+- McMaster University, thesis of Rong Yang, 2016 (B): https://macsphere.mcmaster.ca/bitstream/11375/20895/2/Yang_Rong_2016December_Ph.D..pdf
+- Nissan, press kit 2012: https://usa.nissannews.com/en-US/releases/us-2012-nissan-leaf-press-kit
+
+**Where the documents disagree.** ORNL counts 20 strands of wire per turn, McMaster 15: leave the number out. McMaster writes that the coils stand 12.35 and 29.15 mm out of the laminations, but the photo of the same page, scaled on the length of the stator, shows about 23 and 53 mm. The gearing report rounds the ratio to 7.93.
 
 **Moving parts and links.** Rotor (electromagnetic synchronous link: rotor angle = electrical angle / 4). Two external gear pairs. Differential. Drive shafts. Parking lock.
 
-**Classic mistake.** Showing brushes, a multi-speed gearbox, or a rotor that lags behind the field like an induction motor. This rotor turns at exactly the field speed. Another one: showing coils physically moving.
+**Classic mistake.** Showing brushes that feed the rotor, a multi-speed gearbox, or a rotor that turns slower than the field, like that of an induction motor. This rotor turns at exactly the field speed. The brushes of this reducer only ground a shaft. Another one: showing coils physically moving.
 
-**Visitor links.** The three ORNL documents above. No French A source was found.
+**Visitor links.** The documents above. No French A source was found.
 
 ---
 
