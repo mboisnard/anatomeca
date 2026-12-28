@@ -84,23 +84,29 @@ export function exhaustRunner(bank: Bank, rank: number): Vector[] {
     0: [onHeader(bank, FIRST + 22), onHeader(bank, SECOND), onHeader(bank, THIRD - 40, 2)],
     1: [onHeader(bank, SECOND + 18), onHeader(bank, THIRD - 40, 2)],
     2: [onHeader(bank, THIRD + 10)],
-    3: [onHeader(bank, FOURTH - 20), onHeader(bank, FOURTH - 48, 2)],
+    3: [onHeader(bank, FOURTH - 20, -5), onHeader(bank, FOURTH - 48, -1)],
   };
   return [...start, ...between[rank] ?? [], ...end];
+}
+
+/** A point around the shaft: along the engine, how far from the axis, then the angle from the middle of the engine. */
+function aroundShaft(bank: Bank, [x, distance, degrees]: Vector): Vector {
+  const angle = toRadians(degrees);
+  return besideTurbo(bank, [x, distance * Math.sin(angle), -distance * Math.cos(angle)]);
 }
 
 /** From the foot, around the turbine in one of the two channels, into its blades, then out to the rear. */
 export function throughTurbine(bank: Bank, side: -1 | 1): Vector[] {
   const [front, rear] = TURBO.scrolls;
   const x = side < 0 ? front : rear;
-  const around = [250, 200, 150, 100, 50].map((degrees): Vector => {
-    const angle = toRadians(degrees);
-    return besideTurbo(bank, [x, SCROLL.turbine * Math.sin(angle), -SCROLL.turbine * Math.cos(angle)]);
-  });
+  const throat = side < 0 ? front + 6 : rear - 7;
+  const around = [268, 225, 180, 135, 90, 50].map((degrees) => aroundShaft(bank, [x, SCROLL.turbine, degrees]));
   return [
-    throughFoot(bank, side, 12),
+    throughFoot(bank, side, 5),
     ...around,
-    besideTurbo(bank, [TURBO.turbine.to + 10, 0, 14]),
+    aroundShaft(bank, [throat, 38, 15]),
+    aroundShaft(bank, [throat + 1, 25, -15]),
+    aroundShaft(bank, [TURBO.turbine.to, 19, -60]),
     besideTurbo(bank, [TURBO.exit.x - 20, 0, 18]),
     besideTurbo(bank, [TURBO.exit.x, 0, TURBO.exit.outwards]),
   ];
@@ -115,19 +121,25 @@ export function compressorOutlet(bank: Bank, x: number = TURBO.outlet.x): Vector
 
 /** Through the blades of the compressor, then around it in the channel that grows, down to the outlet. */
 export function throughCompressor(bank: Bank): Vector[] {
-  const x = SCROLL_PLANE;
-  const around = [220, 160, 100, 40, 0].map((degrees): Vector => {
-    const angle = toRadians(degrees);
-    return besideTurbo(bank, [x, SCROLL.compressor * Math.sin(angle), -SCROLL.compressor * Math.cos(angle)]);
-  });
+  const { from, to } = TURBO.compressor;
+  const around = [210, 180, 135, 90, 45, 0].map(
+    (degrees) => aroundShaft(bank, [SCROLL_PLANE, SCROLL.compressor, degrees]),
+  );
   return [
     besideTurbo(bank, [TURBO.inlet.x, 0, 0]),
-    besideTurbo(bank, [TURBO.compressor.from - 14, 0, 14]),
-    besideTurbo(bank, [TURBO.compressor.from - 3, -8, 20]),
+    aroundShaft(bank, [from - 14, 9, 290]),
+    aroundShaft(bank, [from, 14, 285]),
+    aroundShaft(bank, [to - 8, 21, 275]),
+    aroundShaft(bank, [DIFFUSER - 0.4, 28, 265]),
+    aroundShaft(bank, [DIFFUSER, 35, 255]),
+    aroundShaft(bank, [DIFFUSER, 42, 245]),
+    aroundShaft(bank, [DIFFUSER - 7, 47, 228]),
     ...around,
     ...compressorNeck(bank),
   ];
 }
+/** Between the blades and this channel, a narrow gap all around: its middle, along the engine. */
+const DIFFUSER = -29.6;
 /** The plane of the channel around the compressor. */
 export const SCROLL_PLANE = -47;
 

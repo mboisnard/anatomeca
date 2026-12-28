@@ -31,7 +31,7 @@ const CELL = 5.5;
 const SOFT = 2;
 /** Both ends around the crankshaft, and the foot that the sump is bolted to. */
 export const BLOCK = { front: -198, rear: 197, foot: -81 };
-const WALL = { outside: 108, inside: 91 };
+const WALL = { outside: 103, inside: 91 };
 export const FOOT = { half: 144, height: 12 };
 const DECK_HALF = 87;
 /** The top of what closes the V between the banks, under the turbochargers. */
@@ -155,8 +155,8 @@ export function block(): Solid {
     ...jackets(),
     // The oil comes back from the V, and its breather passes there
     hull(
-      boxBetween([-186, 130, -46], [180, 131, 46]),
-      boxBetween([-186, VALLEY.top - 13, -61], [180, VALLEY.top - 12, 61]),
+      boxBetween([-194, 130, -48], [186, 131, 48]),
+      boxBetween([-194, VALLEY.top - 10, -65], [186, VALLEY.top - 9, 65]),
     ),
     boxBetween([room.from - 20, -200, room.inner], [room.to, room.top, room.outer]),
     lowerRoom(rear, CASE.rear + 1),

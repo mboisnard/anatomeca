@@ -206,13 +206,13 @@ function compressorHousing(bank: Bank): Solid {
     boxBetween([JOINTS.compressor, -200, -200], [100, 200, 200]),
   ));
   const diffuser = turnedX([
-    [28, -31],
+    [28, -33],
     [28, JOINTS.compressor + 1],
     [44, JOINTS.compressor + 1],
     [53, -32],
     [50, -44],
     [42, -44],
-    [41, -31],
+    [41, -33],
   ]);
   return inEngine(bank, union(rough, flanges).subtract(outside).subtract(union(
     scrollChannel(),
