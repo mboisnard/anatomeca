@@ -119,6 +119,15 @@ export const parts = {
     material: 'steel',
     explode: [220, -300, 0],
   },
+  'flywheel-housing': {
+    group: 'bottom-end',
+    roleCitations: [workshop('p. B2')],
+    facts: [],
+    furtherReading: book('p. 3-22'),
+    material: 'aluminium',
+    casing: true,
+    explode: [130, 0, 0],
+  },
   'lower-housing': {
     group: 'bottom-end',
     roleCitations: [workshop('p. B1 and B2'), form('p. 5')],

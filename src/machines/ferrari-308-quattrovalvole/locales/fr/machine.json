@@ -136,6 +136,11 @@
       "role": "Sa masse emmagasine l’énergie de chaque poussée et la restitue régulièrement. Il porte aussi l’embrayage.",
       "simplification": "Son contour est mesuré sur la coupe, puis ajusté au poids déclaré. Le nombre de dents de la couronne de démarrage n’a pas été trouvé."
     },
+    "flywheel-housing": {
+      "name": "Cloche du volant moteur",
+      "role": "Elle ferme le bout du bloc autour du vilebrequin, avec un joint qui retient l’huile, et entoure le volant moteur.",
+      "simplification": "Son profil est mesuré sur la coupe longitudinale. Aucun document ne la montre de derrière : son contour rond et ses vis sont estimés, et le joint n’est pas dessiné."
+    },
     "lower-housing": {
       "name": "Carter d’huile et de boîte",
       "role": "Une seule pièce de fonderie sous le moteur. Un côté contient l’huile, l’autre la boîte de vitesses.",

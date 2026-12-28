@@ -80,7 +80,7 @@ export function ignitionLeads(): Solid {
       .rotate([toDegrees(rotation.angle), 0, 0])
       .translate([...position]);
     const { end, socket, way } = leadOf(cylinder, bank);
-    return union(boot, socket, tube([...way, ...end], { radius: 3.5, steps: 26, sides: 6 }));
+    return union(boot, socket, tube([...way, ...end], { radius: 3.5, steps: 34, sides: 5 }));
   }));
 }
 

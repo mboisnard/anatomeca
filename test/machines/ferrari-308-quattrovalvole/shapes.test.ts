@@ -4,8 +4,10 @@ import type { Vector } from '../../../src/core/vector.ts';
 import { facts } from '../../../src/machines/ferrari-308-quattrovalvole/facts.ts';
 import { flows } from '../../../src/machines/ferrari-308-quattrovalvole/gases.ts';
 import type { PartId } from '../../../src/machines/ferrari-308-quattrovalvole/parts.ts';
+import { COLLECTORS, PLENUM, portCenter } from '../../../src/machines/ferrari-308-quattrovalvole/passages.ts';
 import { pose } from '../../../src/machines/ferrari-308-quattrovalvole/pose.ts';
 import { shapes } from '../../../src/machines/ferrari-308-quattrovalvole/shapes/index.ts';
+import { boxBetween, union, type Solid } from '../../../src/modelling/solid.ts';
 import { InPlace, inTheWay } from '../in-place.ts';
 
 /** Grams per cubic centimetre. */
@@ -58,6 +60,40 @@ test.each(flows.map((flow, i) => ({ ...flow, i })))('no casting stands in the wa
   expect(inTheWay(path, castings)).toEqual([]);
 });
 
+/** The air around a part once its openings are plugged, then each volume of air caught inside. */
+function airAround(part: PartId, plugs: readonly Solid[]): number[] {
+  return boxBetween([-450, -350, -450], [450, 600, 450]).subtract(union(inPlace.placed(part, START), ...plugs))
+    .decompose()
+    .map((air) => air.volume())
+    .sort((a, b) => b - a);
+}
+
+test.each([
+  ['left-exhaust-manifold', 5, 135, COLLECTORS.left],
+  ['right-exhaust-manifold', 1, -135, COLLECTORS.right],
+] as const)('the %s does not leak: plugged, it holds one volume', (part, cylinder, lean, { outlet: [x, y, z] }) => {
+  const [, up, out] = portCenter('exhaust', cylinder);
+  const headFace = boxBetween([-250, -10, -30], [250, 0.2, 30]).rotate([lean, 0, 0]).translate([0, up, out]);
+  const outlet = boxBetween([x - 1, y - 60, z - 60], [x + 1, y + 60, z + 60]);
+
+  const [, inside = 0, ...others] = airAround(part, [headFace, outlet]);
+
+  // Four tubes of at least 200 mm
+  expect(inside).toBeGreaterThan(4 * Math.PI * 16 ** 2 * 200);
+  expect(Math.max(0, ...others)).toBeLessThan(100);
+});
+
+test('the intake manifolds do not leak: plugged, they hold eight volumes, one for each cylinder', () => {
+  const [, face] = portCenter('inlet', 1);
+  const headFaces = boxBetween([-250, face - 10, -200], [250, face + 0.3, 200]);
+  const chamber = boxBetween([-250, PLENUM.bottom - 0.5, -200], [250, PLENUM.bottom + 10, 200]);
+
+  const [, ...pipes] = airAround('intake-manifold', [headFaces, chamber]).filter((volume) => volume > 100);
+
+  expect(pipes).toHaveLength(8);
+  expect(Math.min(...pipes)).toBeGreaterThan(Math.PI * 19 ** 2 * 120);
+});
+
 const DOWN: Vector = [0, -1, 0];
 const BACK: Vector = [1, 0, 0];
 /** Square to the side of the left head, towards the engine. */
@@ -68,6 +104,7 @@ test.each<[PartId, PartId, Vector, number]>([
   ['block', 'lower-housing', DOWN, 37_000],
   ['timing-case', 'block', BACK, 3400],
   ['timing-case', 'lower-housing', DOWN, 1600],
+  ['flywheel-housing', 'block', [-1, 0, 0], 20_000],
   ['belt-cover', 'cylinder-head', BACK, 1700],
   ['coolant-pump', 'block', BACK, 5700],
   ['plenum', 'intake-manifold', DOWN, 12_000],
