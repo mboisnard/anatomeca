@@ -1,5 +1,5 @@
 import { hexNut } from '../../../modelling/fasteners.ts';
-import { cylinderX, cylinderY, hull, lighter, union, type Point, type Solid } from '../../../modelling/solid.ts';
+import { cylinderX, cylinderY, hull, lighter, pressed, union, type Point, type Solid } from '../../../modelling/solid.ts';
 import { tube } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
 import { bankOf, ROWS, type Bank } from '../layout.ts';
@@ -26,19 +26,24 @@ function opening(margin: number, from: number, to: number): Solid {
   return hull(...[-along, along].map((x) => cylinderY(radius + margin, from, to, { x })));
 }
 
+/** Round, because the tube leaves it on a slant: a flat end would be open on one side. */
+function elbow(radius: number): Solid {
+  return pressed([[0, ELBOW, 0]], radius);
+}
+
 /** The plate bolted to the head, with its nuts. */
 function flange(cylinder: number): Solid {
   const plate = hull(
     ...[-STUD, STUD].map((x) => cylinderY(9, 0.1, FLANGE, { x })),
     opening(4, 0.1, FLANGE),
   );
-  const cone = hull(opening(2, FLANGE - 1, FLANGE), cylinderY(TUBE.outside, ELBOW - 1, ELBOW + 1));
+  const cone = hull(opening(2, FLANGE - 1, FLANGE), elbow(TUBE.outside));
   const nuts = [-STUD, STUD].map((x) => lighter(hexNut(7.5), 0.4).translate([x, FLANGE, 0]));
   return onPort(cylinder, union(plate, cone, ...nuts));
 }
 
 function mouth(cylinder: number): Solid {
-  return onPort(cylinder, hull(opening(0, -1, 0.2), cylinderY(TUBE.inside, ELBOW - 1, ELBOW + 1)));
+  return onPort(cylinder, hull(opening(0, -1, 0.2), elbow(TUBE.inside)));
 }
 
 /** Nobody looks inside: fewer faces will do there. */

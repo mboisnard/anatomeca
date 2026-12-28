@@ -136,6 +136,11 @@
       "role": "Its mass stores the energy of each push and gives it back smoothly. It also carries the clutch.",
       "simplification": "Its outline is measured on the section, then tuned to the declared weight. The number of teeth of the starter ring was not found."
     },
+    "flywheel-housing": {
+      "name": "Flywheel housing",
+      "role": "It closes the end of the block around the crankshaft, with a seal that keeps the oil in, and surrounds the flywheel.",
+      "simplification": "Its profile is measured on the longitudinal section. No document shows it from behind: its round outline and its bolts are estimated, and the seal is not drawn."
+    },
     "lower-housing": {
       "name": "Oil sump and gearbox housing",
       "role": "One casting under the engine. One side holds the oil, the other the gearbox.",

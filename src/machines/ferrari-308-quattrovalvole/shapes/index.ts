@@ -6,6 +6,7 @@ import { block } from './block.ts';
 import * as bottomEnd from './bottom-end.ts';
 import { camshaftCover } from './covers.ts';
 import * as exhaust from './exhaust.ts';
+import { flywheelHousing } from './flywheel-housing.ts';
 import { cylinderHead, headGasket } from './head.ts';
 import { lowerHousing } from './housing.ts';
 import * as ignition from './ignition.ts';
@@ -34,6 +35,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'piston-rings': light(bottomEnd.pistonRings, LIGHT),
   'piston-pin': bottomEnd.pistonPin,
   'flywheel': light(bottomEnd.flywheel, LIGHT),
+  'flywheel-housing': light(flywheelHousing, LIGHT),
   'lower-housing': light(lowerHousing, LIGHT),
   'cylinder-head': light(cylinderHead, LIGHT),
   'head-gasket': light(headGasket, COARSE),
