@@ -1,5 +1,6 @@
 import { rod } from '../../../modelling/connecting-rod.ts';
 import { crankWeb } from '../../../modelling/crankshaft.ts';
+import { finish } from '../../../modelling/finish.ts';
 import { gear } from '../../../modelling/gear.ts';
 import { hollowPin, ringedPiston, ringSet } from '../../../modelling/piston.ts';
 import {
@@ -79,15 +80,15 @@ export function flywheel(): Solid {
     [radius - 7, from + 19],
     [radius - 7, from + 31],
     [radius - 30, from + 31],
-    [radius - 37, from + 25],
-    [56, from + 7],
-    [13, from + 7],
+    [radius - 37, from + 27.5],
+    [56, from + 9.5],
+    [13, from + 9.5],
   ]);
   const ringGear = gear({ teeth: 131, radius: radius - 2 }, from + 19, from + 28)
     .subtract(cylinderX(radius - 8, from, from + 40));
   const bolts = Array.from({ length: 8 }, (_, i) => (
-    cylinderX(7, from + 6, from + 13, { y: 29 }).rotate([(i / 8) * 360, 0, 0])));
-  return union(disc, ringGear, ...bolts);
+    cylinderX(7, from + 8, from + 15, { y: 29 }).rotate([(i / 8) * 360, 0, 0])));
+  return union(disc, finish('steel', union(ringGear, ...bolts)));
 }
 
 export function connectingRod(): Solid {
@@ -135,11 +136,11 @@ export function pistonPin(): Solid {
 /** Along the bank, from the axis of the crankshaft. */
 export const LINER_FOOT = 84;
 
-/** Pressed into the block from above. It rests on its flange, and touches the coolant above its lower seat. */
+/** Slides into the block from above. It rests on its flange, and touches the coolant above its lower seat. */
 export function cylinderLiner(): Solid {
-  const seat = facts.linerDiameter.value / 2;
-  const flange = facts.linerFlangeDiameter.value / 2;
-  const shoulder = deckHeight - facts.linerFlangeHeight.value;
+  const seat = facts.linerSeatDiameter.value / 2;
+  const flange = facts.linerRecessDiameter.value / 2;
+  const shoulder = deckHeight - facts.linerRecessDepth.value;
   return turnedY([
     [facts.bore.value / 2, LINER_FOOT],
     [seat - 1.4, LINER_FOOT],
@@ -168,7 +169,7 @@ export function mainBearingCaps(): Solid {
       cylinderY(5.5, -49, -34, { x, z: side * CAP.stud }),
     ]);
     const seats = [-1, 1].map((side) => cylinderY(11, CAP.bottom - 1, -34, { x, z: side * CAP.stud }));
-    return cap.subtract(union(cylinderX(MAIN_RADIUS + 0.2, x - 30, x + 30), ...recesses, ...seats)).add(union(...nuts));
+    return cap.subtract(union(cylinderX(MAIN_RADIUS + 0.2, x - 30, x + 30), ...recesses, ...seats)).add(finish('steel', union(...nuts)));
   }));
 }
 

@@ -16,7 +16,7 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6 and 
 - **B**: recognised technical publisher, university or school course, museum.
 - **C**: specialist site or enthusiast community. A figure resting on C alone is flagged.
 
-**Link rule.** Copies of copyrighted manuals on sites that do not appear authorised are cited by title and page, with no link. Three sets of figures below rely on such copies (Renault JH1 manual, Ferrari owner's manual, Buick 1975 manual): they were read there, but the site should cite the document, not the copy.
+**Link rule.** Copies of copyrighted manuals on sites that do not appear authorised are cited by title and page, with no link. Four sets of figures below rely on such copies (Renault JH1 manual, Ferrari owner's and workshop manuals, Buick 1975 manual): they were read there, but the site should cite the document, not the copy.
 
 **Licence remarks are not legal advice.** "Public domain in the US" applies to works of the US federal government (17 U.S.C. § 105). Check the French position before redistributing whole files; linking and quoting figures is not affected.
 
@@ -265,7 +265,8 @@ Source F = FIA/FISA homologation form B-241, valid 1 April 1983: https://histori
 | Crankshaft plane | flat, throws at 180° | see below | DER |
 | Gears | 40/13, 36/17, 32/21, 28/25, 24/29; reverse 38/13; final 65/17; transfer 1.111 | F pp. 6-7 | C1 (first of two gear sets on the form) |
 | Rod width; rod journal, diameter and width | 20.85 to 20.90; 43.619 to 43.637, 42 mm | W p. B18 | C1 |
-| Pin of the piston; liners | 18.494 to 18.500; 87 mm, flange of 93 × 8 mm | W p. B15 and B3 | C1 |
+| Pin of the piston, 0.8 mm off its middle; seat of a liner in the block | 18.494 to 18.500; 87 mm, recess of 93 × 8 mm | W p. B15 and B3 | C1 |
+| Materials | caps of the main bearings in light alloy, flywheel in cast iron, wet liners | F p. 3 | C1 |
 | Lean of the valves from the cylinder | inlet 15°, exhaust 18°30′ | W p. B23 | C1 |
 | Head, from the gasket to the plane of the camshafts | 120.10 to 120.20 mm | W p. B23 | C1 |
 | Teeth of the pulleys, the gears and the belts; distance between bores; height of the piston above its pin | measured, see below | W, U | estimated |
@@ -276,6 +277,8 @@ Source F = FIA/FISA homologation form B-241, valid 1 April 1983: https://histori
 **American manual.** Source U = Ferrari, *308 quattrovalvole, owner's manual, U.S. version, 1983 models*, English and Italian (A, cite only), opened on 28 December 2026. Same bore, stroke, bank angle, firing order (p. 14 and 71) and inlet timing (p. 13 and 66). Its exhaust opens 50° before BDC and closes 14° after TDC, its compression ratio is 8.6 and its power 169 kW: do not mix the two versions. The timing is set with a clearance of 0.5 mm; a cold engine runs with 0.20 to 0.25 mm at the inlet and 0.35 to 0.40 mm at the exhaust (p. 14).
 
 **Workshop manual.** Source W = Ferrari, *308 quattrovalvole / 328 GTB – 328 GTS, workshop manual*, Cat. 550/89, in four languages (A, cite only), opened on 28 December 2026. It covers the European version, F 105 A: compression 9.2, 176.5 kW at 7,000 rpm, 259.9 Nm at 5,000 rpm (p. B1 and B2), and the four angles of the timing (p. B41). They match source M. Its scale drawings are the best found: cross section p. B1, longitudinal section p. B2, crankshaft p. B10, head p. B23, camshaft p. B29.
+
+**Where the manual contradicts itself.** Its drawings show three rings on a piston (W p. B2, B15 and B18), its table lists four (p. B16). Running clearance of a cold engine at the exhaust: 0.30 to 0.35 mm in the text (W p. B30 and B32), 0.35 to 0.40 mm on its fig. 27 and in U p. 14 and 66.
 
 **Measured on the drawings of W and U**, at the scale of the stroke and the bore: 94 mm between bores, block face 208 mm from the crankshaft, crown of the piston 31 mm above its pin. On the drawing of the belts (U p. 65, fig. 57): 20 teeth on the pulleys that drive, about 30 on the camshafts, 9.5 mm between two teeth, which gives belts of 96 teeth. A forum (C) says 27 teeth on the gear of the crankshaft and 36 on the two others: with 20 and 30, the camshafts turn at half speed, as they must.
 

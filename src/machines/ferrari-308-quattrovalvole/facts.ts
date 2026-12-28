@@ -10,7 +10,7 @@ const TIMING = cite('ferrari-308-qv-workshop-manual', 'p. B41');
 
 /**
  * The European version, F 105 A. The American one has another compression and another exhaust timing. Where the
- * workshop manual gives a range, the value is its middle.
+ * workshop manual gives a range and the FIA form no value, the value is the middle of the range.
  */
 export const facts = {
   displacement: {
@@ -111,19 +111,20 @@ export const facts = {
     basis: 'published',
     citations: [cite('ferrari-308-qv-workshop-manual', 'p. B15')],
   },
-  linerDiameter: {
+  /** The seat of a liner in the block: its bore, and the recess for its flange. */
+  linerSeatDiameter: {
     value: 87,
     unit: 'mm',
     basis: 'published',
     citations: [cite('ferrari-308-qv-workshop-manual', 'p. B3')],
   },
-  linerFlangeDiameter: {
+  linerRecessDiameter: {
     value: 93,
     unit: 'mm',
     basis: 'published',
     citations: [cite('ferrari-308-qv-workshop-manual', 'p. B3')],
   },
-  linerFlangeHeight: {
+  linerRecessDepth: {
     value: 8,
     unit: 'mm',
     basis: 'published',
@@ -371,7 +372,7 @@ export const facts = {
     value: 226,
     unit: 'mm',
     basis: 'estimated',
-    tolerance: 4,
+    tolerance: 10,
     reason: 'measuredOnSections',
   },
   camBaseDiameter: {
@@ -389,10 +390,10 @@ export const facts = {
     reason: 'tappetHeight',
   },
   valveSpringDiameter: {
-    value: 28,
+    value: 29,
     unit: 'mm',
     basis: 'estimated',
-    tolerance: 1,
+    tolerance: 1.5,
     reason: 'measuredOnSections',
   },
   innerSpringDiameter: {
@@ -575,7 +576,7 @@ export const facts = {
     value: 168.6,
     unit: 'mm',
     basis: 'estimated',
-    tolerance: 2,
+    tolerance: 5,
     reason: 'measuredOnTimingDrawing',
   },
   alternatorDrop: {

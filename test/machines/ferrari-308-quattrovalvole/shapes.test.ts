@@ -10,17 +10,17 @@ import { shapes } from '../../../src/machines/ferrari-308-quattrovalvole/shapes/
 import { boxBetween, union, type Solid } from '../../../src/modelling/solid.ts';
 import { InPlace, inTheWay } from '../in-place.ts';
 
-/** Grams per cubic centimetre. */
-const STEEL = 7.85;
+/** Grams per cubic centimetre. The form gives the material of each part, p. 3. */
+const [STEEL, CAST_IRON] = [7.85, 7.2];
 const START = { driveAngle: 0 };
 
 /** The FIA form declares three weights: they judge the outlines, which come from drawings. */
 test.each([
-  ['connecting-rod', facts.rodMass.value],
-  ['crankshaft', facts.crankshaftMass.value],
-  ['flywheel', facts.flywheelMass.value],
-] as const)('the %s weighs what Ferrari declared, within a tenth', (part, declared) => {
-  const mass = (shapes[part]().volume() / 1000) * STEEL;
+  ['connecting-rod', facts.rodMass.value, STEEL],
+  ['crankshaft', facts.crankshaftMass.value, STEEL],
+  ['flywheel', facts.flywheelMass.value, CAST_IRON],
+] as const)('the %s weighs what Ferrari declared, within a tenth', (part, declared, density) => {
+  const mass = (shapes[part]().volume() / 1000) * density;
 
   expect(mass / declared).toBeGreaterThan(0.9);
   expect(mass / declared).toBeLessThan(1.1);

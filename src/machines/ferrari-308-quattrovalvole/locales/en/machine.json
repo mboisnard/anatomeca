@@ -1,7 +1,7 @@
 {
   "principle": "Eight cylinders repeat the same four strokes: intake, compression, power, exhaust. They stand in two rows, or banks, at 90° from each other. One of them fires every quarter turn, once on the right bank, once on the left.",
   "limits": [
-    "This is the European version, type F 105 A. The firing order, the shared journals and the layout of the belts are read in the manual of the American version, which has the same bore, stroke and angle between its banks, but another compression ratio.",
+    "This is the European version, type F 105 A. The firing order, the shared journals and the layout of the belts are read in the manual of the American version, which has the same bore, stroke and angle between its banks, but another compression ratio and another exhaust timing.",
     "No document we found gives the distance between cylinders, the height of the block, that of the piston above its pin, or the place of the wheels of the timing drive. They are measured on the drawings of both manuals, at the scale of the bore, and marked “estimated”.",
     "The teeth of the timing gears, of the pulleys and of their belts are estimated. Together they must turn the camshafts exactly half as fast as the crankshaft, but other numbers could do the same.",
     "Left out: the gearbox and the differential, which share the casting under the engine, the oil pump, the starter, the ignition coils, the fuel lines, the coolant pipes, and the compressor of the air conditioning.",
@@ -96,8 +96,8 @@
     },
     "cylinder-liner": {
       "name": "Cylinder liner",
-      "role": "The tube that the piston slides in, pressed into the block. It is made of aluminium too, under a thin hard layer of nickel and silicon.",
-      "simplification": "Its two outer diameters and its flange are published. Its length and the seats around it are measured on a drawing."
+      "role": "The tube that the piston slides in. It can be taken out of the block, and the coolant touches it. It is made of aluminium too, under a hard layer of nickel and silicon.",
+      "simplification": "Its seat in the block is published, and the liner is drawn to fill it. Its length is measured on a drawing."
     },
     "crankshaft": {
       "name": "Crankshaft",
@@ -117,13 +117,13 @@
     "piston": {
       "name": "Piston",
       "role": "It takes the push of the combustion and passes it to the connecting rod. Its crown is a shallow dish.",
-      "simplification": "Its diameter and its grooves are published. Its height, the depth of the dish and the inside are measured on a drawing."
+      "simplification": "Its diameter and its grooves are published. Its height, the depth of the dish and the inside are measured on a drawing. Its pin is drawn in the middle: it is really 0.8 mm to one side."
     },
     "piston-rings": {
       "name": "Piston rings",
       "role": "The two upper rings hold the pressure of the combustion. The third one scrapes the oil so that it stays out of the chamber.",
       "failure": "According to Motorservice, the rings carry away about 70% of the heat taken by the piston. Without them it would seize or melt within minutes.",
-      "simplification": "Their section is simplified."
+      "simplification": "Their section is simplified. The drawings of the manual show three rings, its table lists four: three are drawn."
     },
     "piston-pin": {
       "name": "Piston pin",
@@ -203,7 +203,7 @@
     },
     "timing-belt": {
       "name": "Timing belt",
-      "role": "One for each bank. Its teeth tie the camshafts to the crankshaft, so that the valves always open at the right moment. Glass fibres keep it from stretching.",
+      "role": "One for each bank. Its teeth tie the camshafts to the crankshaft, so that the valves always open at the right moment. Fibres inside, often of glass, keep such a belt from stretching.",
       "failure": "When a timing belt breaks, the pistons can hit the valves. No document found says whether they do in this engine.",
       "simplification": "Its width, its number of teeth and their pitch are estimated. The profile of the teeth is that of the standard for this pitch: no document says that Ferrari followed it."
     },
@@ -270,7 +270,7 @@
     "crankshaft-pulley": {
       "name": "Crankshaft pulley",
       "role": "It drives the coolant pump and the alternator through a V-belt. The heavy ring behind it dampens the vibrations of the crankshaft.",
-      "simplification": "Its outline is measured on the longitudinal section. Its second groove, for the air conditioning, is not drawn."
+      "simplification": "Its outline is measured on the longitudinal section, and the function of its ring is deduced from it. Its second groove, for the air conditioning, is not drawn."
     },
     "coolant-pump": {
       "name": "Coolant pump",
@@ -315,11 +315,11 @@
     "rodJournalDiameter": "Rod journal diameter",
     "rodJournalWidth": "Width of a rod journal, for two rods",
     "rearJournalWidth": "Width of the last main journal, by the flywheel",
-    "pistonDiameter": "Piston diameter",
+    "pistonDiameter": "Piston diameter, near the bottom of the skirt",
     "pistonPinDiameter": "Piston pin diameter",
-    "linerDiameter": "Outer diameter of the liner",
-    "linerFlangeDiameter": "Diameter of the flange of the liner",
-    "linerFlangeHeight": "Height of this flange",
+    "linerSeatDiameter": "Bore of the block that holds the liner",
+    "linerRecessDiameter": "Diameter of the recess for its flange",
+    "linerRecessDepth": "Depth of this recess",
     "rodMass": "Minimum mass of a rod",
     "crankshaftMass": "Minimum mass of the bare crankshaft",
     "flywheelMass": "Minimum mass, with the starter ring",
@@ -357,7 +357,7 @@
     "pistonPinLength": "Piston pin length",
     "valveAxesDrop": "From the gasket down to where the axes of the valves cross",
     "valvePairSpacing": "Distance between the two valves of a pair",
-    "headHalfLength": "Half the length of a head",
+    "headHalfLength": "Half the length of a head, at the height of its camshafts",
     "camBaseDiameter": "Base circle of a cam lobe",
     "tappetHeight": "From the back of the cam to the tip of the valve stem",
     "valveSpringDiameter": "Outer diameter of the outer spring",
