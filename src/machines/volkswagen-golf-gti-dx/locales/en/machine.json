@@ -201,12 +201,12 @@
     "front-seal-flange": {
       "name": "Front sealing flange",
       "role": "It closes the end of the block around the nose of the crankshaft. Its rubber seal lets the shaft turn and keeps the oil inside.",
-      "simplification": "The catalogue of Volkswagen lists it for this engine. Its thickness, its seal and its screws are measured on drawings of the related 1.5 litre diesel engine. Its outline is estimated."
+      "simplification": "The catalogue of Volkswagen lists it for this engine. Its seal and the place of its screws are measured on drawings of the related 1.5 litre diesel engine. Its thickness and its outline are estimated."
     },
     "rear-seal-flange": {
       "name": "Rear sealing flange",
       "role": "It closes the other end of the block, between the crankshaft and the flywheel. It also carries a rubber seal, to keep the oil away from the clutch.",
-      "simplification": "It is seen on the catalogue of Volkswagen and on drawings of the related 1.5 litre diesel engine, where its seal is measured. Its outline is estimated."
+      "simplification": "It is seen on the catalogue of Volkswagen and on drawings of the related 1.5 litre diesel engine, where its seal is measured. Its thickness and its outline are estimated."
     },
     "intermediate-shaft-flange": {
       "name": "Intermediate shaft flange",
@@ -317,7 +317,7 @@
     "belt-cover": {
       "name": "Belt cover",
       "role": "It shelters the belt. The crankshaft comes out of it to carry the pulley.",
-      "simplification": "Its outline is read on the photos of the FIA form. They show its edge against the engine, two screws at the back and a nut in front of the tensioner. Its inside follows drawings by Volkswagen of the related 1.5 litre diesel engine. The lugs of its screws are estimated, and we do not know whether this engine had a second guard behind the belt."
+      "simplification": "Its outline is read on the photos of the FIA form. They show its edge against the engine, two screws at the back and a hump in front of the tensioner. Its inside follows a drawing by Volkswagen of the related 1.5 litre diesel engine. The lugs of its screws are estimated, and we do not know whether this engine had a second guard behind the belt."
     },
     "v-belt": {
       "name": "V-belt",

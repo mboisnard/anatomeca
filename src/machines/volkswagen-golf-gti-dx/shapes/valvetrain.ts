@@ -12,7 +12,7 @@ const STEM_RADIUS = facts.valveStemDiameter.value / 2;
 const LOBE_HALF_WIDTH = 9;
 export const CAMSHAFT_HALF_LENGTH = 178;
 /** In front of its first bearing, where a seal goes around it. */
-export const CAMSHAFT_NOSE = 14;
+export const CAMSHAFT_NOSE = 15.4;
 
 /** The lobes are drawn from the lift table of the FIA form, at the angles of the declared timing. */
 export function camshaft(): Solid {

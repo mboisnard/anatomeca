@@ -63,7 +63,7 @@ const JOINTS: Partial<Record<PartId, Joint>> = {
   'belt-cover': {
     on: ['block', 'cylinder-head'],
     towards: FLYWHEEL_END,
-    exception: { share: 0.35, reason: 'It is wider than the engine behind it: two screws and a nut hold it' },
+    exception: { share: 0.35, reason: 'It is wider than the engine behind it: two screws hold it' },
   },
   'spark-plug': {
     on: ['cylinder-head'],

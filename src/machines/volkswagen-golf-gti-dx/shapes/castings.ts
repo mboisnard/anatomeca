@@ -287,11 +287,11 @@ function headBolts(): Solid[] {
 
 /** Section: the oil seal at the nose of the camshaft, in a ring that stands out of the head and under its cover. */
 function camshaftSeal(): Solid {
-  const [from, to] = [-BLOCK_END - 7, -BLOCK_END];
-  const [at, ring, lip] = [{ y: camshaftHeight }, 18.5, CAMSHAFT_NOSE + 0.1];
+  const [from, to] = [-BLOCK_END - 10, -BLOCK_END];
+  const [at, ring, lip] = [{ y: camshaftHeight }, 23, CAMSHAFT_NOSE + 0.1];
   return union(
     cylinderX(CAM_SEAL_RING.radius, from, -CAM_SEAL_RING.inside, at).subtract(cylinderX(ring, from - 1, 0, at)),
-    finish('rubber', cylinderX(ring + 0.1, from + 0.5, to, at).subtract(cylinderX(lip, from - 1, to + 1, at))),
+    finish('rubber', cylinderX(ring + 0.1, from, to, at).subtract(cylinderX(lip, from - 1, to + 1, at))),
   );
 }
 
