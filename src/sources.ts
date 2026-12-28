@@ -335,6 +335,15 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'audi-ssp-920493': {
+    title: 'eSelf-Study Program 920493, The Audi 4.0l V8 TFSI engine from the EA825 series',
+    publisher: 'Audi of America',
+    year: 2020,
+    language: 'en',
+    url: 'https://static.nhtsa.gov/odi/tsbs/2020/MC-10172005-0001.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;
