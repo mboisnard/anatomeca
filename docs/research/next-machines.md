@@ -579,22 +579,22 @@ Source K = Audi of America, eSelf-Study Program 920493, *The Audi 4.0l V8 TFSI e
 | Cylinder spacing | 93 mm ± 1.5, not the 82 mm of p. 7 | measured on K p. 8 and 61 | estimated |
 | Rod length | 155 mm ± 4 | measured on K p. 15 | estimated |
 | Valve lift | 10 mm ± 1.5 | another Audi engine, below | estimated |
-| Valve timing at rest | inlet opens 5° after TDC, closes 67° after BDC; exhaust opens 62° before BDC, closes 5° after TDC; all ± 20° | another Audi engine, below | estimated |
+| Valve timing at rest | inlet opens 5° after TDC, closes 67° after BDC; exhaust opens 66° before BDC, closes 1° after TDC; all ± 20° | another Audi engine, below | estimated |
 | Teeth: camshaft sprockets, intermediate gear | 38 (± 1), 73 (± 1) | counted on K p. 30 and 34 | estimated |
 | Teeth: gear of the crankshaft, sprockets of the intermediate gear | 73 (± 2), 19 (± 1) | below | estimated |
 | Main bearings, journals, valves, valve angle, turbochargers, chain pitch | | | NF |
 
-**Rod length.** On the section of p. 15, the red lines of the two bores give the scale, 1.22 to 1.23 pixels per millimetre. The two pins and the crankshaft then give 155 mm; an earlier reading by someone else gave 156 mm. A maker of tuning parts, BAR-TEK (C), lists rods of "155 x 22 mm" for this engine, code CXYA included: https://www.bar-tek.com/detail/019c326445ea72cd9c63a73b3f6274e3 (answered).
+**Rod length.** On the section of p. 15, the red lines of the two bores give the scale, 1.22 to 1.23 pixels per millimetre. The two pins and the crankshaft then give 155 mm; two other readings of the same figure gave 154.7 and 156 mm. A maker of tuning parts, BAR-TEK (C), lists rods of "155 x 22 mm" for this engine, code CXYA included: https://www.bar-tek.com/detail/019c326445ea72cd9c63a73b3f6274e3 (answered).
 
 **Cylinder spacing.** The edges of the four bores, along their row, fit a view in perspective when they are 93.7 mm apart (p. 61) or 92.4 mm (p. 8). A specialist site (C) gives 93 mm for the V6 EA839, from which this engine comes (K p. 5): https://motor-car.net/vw-engines/item/20039-vw-ea839 (answered).
 
-**Valves.** Audi draws the lift of another engine of the time, the 2.5 TFSI EA855 EVO, in its course 920273, p. 13 (A): inlet 195° and 10.7 mm, exhaust 200° or 270° and 10 mm. Its adjusters rest at the same ends. On that figure, the inlet peaks about 126° after TDC and the exhaust of 200° about 118° before it. The angles count from about 1 mm of lift; a smooth curve that has them leaves the seat about 24° earlier. https://static.nhtsa.gov/odi/tsbs/2017/MC-10127901-9999.pdf (answered)
+**Valves.** Audi draws the lift of another engine of the time, the 2.5 TFSI EA855 EVO, in its course 920273, p. 13 (A): inlet 195° and 10.7 mm, exhaust 200° or 270° and 10 mm. Its adjusters rest at the same ends. On that figure, the inlet peaks about 126° after TDC and the exhaust of 200° about 122° before it. The angles count from about 1 mm of lift; a smooth curve that has them leaves the seat about 24° earlier. https://static.nhtsa.gov/odi/tsbs/2017/MC-10127901-9999.pdf (answered)
 
 **Drive of the camshafts.** The camshafts have to turn at half speed. With 38 teeth on the camshafts and 73 on the intermediate gear, 73 teeth on the crankshaft and 19 on the sprockets do it exactly. The visible teeth of both agree: 70 to 72 by their pitch on the figure of p. 13, about 20 on that of p. 34. The camshaft sprockets are not round but slightly three-sided (K p. 32), by about 1% of their radius on the figure of p. 30.
 
 **Not explained.** The section of p. 15 is seen from the front and calls the inner side of the right bank its pressure side. The direction of rotation says the outer side. Do not draw the offset of the pin before this is understood: it is 0.5 mm.
 
-**Relatives, not the same engine.** Porsche's page on the V8 of the Panamera Turbo confirms the bore, the stroke, the 50° and the cylinders that are shut off, up to 250 Nm (A): https://newsroom.porsche.com/en/company/porsche-new-v8-petrol-engines-dynamic-efficiency-12694.html (answered). Its slides show the same block, turbochargers and oil circuit without a dimension. The previous Audi 4.0 (EA824) has 84.5 × 89.0 mm, rod journals of 54 mm and inlet valves of 33.85 mm (Audi A8 specification book, March 2013, p. 82, 90 and 92, A): https://static.nhtsa.gov/odi/tsbs/2013/MC-10123813-9999.pdf (answered). It is a guide for proportions only.
+**Relatives, not the same engine.** Porsche's page on the V8 of the Panamera Turbo confirms the bore, the stroke, the 50° and the cylinders that are shut off, up to 250 Nm (A): https://newsroom.porsche.com/en/company/porsche-new-v8-petrol-engines-dynamic-efficiency-12694.html (answered). Porsche's slides on the engines of the Cayenne show the same family, without a dimension of the V8 to draw from (A): https://newsroom.porsche.com/dam/jcr:7962da75-6724-48ee-b1ca-489e3622ef9e/Cayenne_Tech_Powertrain_EN.pdf (answered). The previous Audi 4.0 (EA824) has 84.5 × 89.0 mm, rod journals of 54 mm and inlet valves of 33.85 mm (Audi A8 specification book, March 2013, p. 82, 90 and 92, A): https://static.nhtsa.gov/odi/tsbs/2013/MC-10123813-9999.pdf (answered). It is a guide for proportions only.
 
 **Searched without success.** The course 920173 on the V6 EA839, to which K refers for the adjusters and the oil pump; a specification book of the A8 after 2018; the papers of Porsche and Audi on this engine.
 
@@ -602,7 +602,7 @@ Source K = Audi of America, eSelf-Study Program 920493, *The Audi 4.0l V8 TFSI e
 
 **To draw it.** Section across the engine p. 15; crankshaft p. 13; valve gear p. 21; cams p. 24 to 28; drive of the camshafts p. 26, 31 and 32; intermediate gear p. 34 and 35; oil pump p. 48; turbocharger p. 75. Audi's figures are copyrighted: cite and link only.
 
-**Classic mistake.** Mixing the two generations. The 4.0 TFSI of 2012 fires 1-5-4-8-6-3-7-2 on eight cylinders and 1-4-6-7 on four (Audi, A): https://www.audi-technology-portal.de/en/drivetrain/engine-efficiency-technologies/4.0-tfsi-engine-with-cylinder-on-demand-en (answered).
+**Classic mistake.** Mixing the two generations. The previous 4.0 TFSI fires 1-5-4-8-6-3-7-2 on eight cylinders and 1-4-6-7 on four (Audi, A): https://www.audi-technology-portal.de/en/drivetrain/engine-efficiency-technologies/4.0-tfsi-engine-with-cylinder-on-demand-en (answered).
 
 ---
 

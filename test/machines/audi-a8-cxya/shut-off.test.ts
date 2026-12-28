@@ -52,8 +52,8 @@ test('on four cylinders, one fires at each half turn, in the order of the course
 });
 
 describe('the valves', () => {
-  /** By hand, for cylinder 1: exhaust from 180 - 62 to 360 + 5 degrees, inlet from 360 + 5 to 540 + 67. */
-  test.each([['exhaust', 118, 365], ['inlet', 365, 607]] as const)('%s open from %s to %s degrees', (kind, opens, closes) => {
+  /** By hand, for cylinder 1: exhaust from 180 - 66 to 360 + 1 degrees, inlet from 360 + 5 to 540 + 67. */
+  test.each([['exhaust', 114, 361], ['inlet', 365, 607]] as const)('%s open from %s to %s degrees', (kind, opens, closes) => {
     const lifts = [opens - 1, opens + 4, (opens + closes) / 2, closes - 4, closes + 1].map((degrees) => (
       valveLift(kind, 1, running('eight', toRadians(degrees)))));
 

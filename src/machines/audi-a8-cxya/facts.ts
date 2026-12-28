@@ -133,14 +133,14 @@ export const facts = {
     reason: 'valvesOfAnotherAudi',
   },
   exhaustOpens: {
-    value: 62,
+    value: 66,
     unit: '°',
     basis: 'estimated',
     tolerance: 20,
     reason: 'valvesOfAnotherAudi',
   },
   exhaustCloses: {
-    value: 5,
+    value: 1,
     unit: '°',
     basis: 'estimated',
     tolerance: 20,
