@@ -100,8 +100,7 @@ const SCALE = 73 / 62.5;
 const LEAN = 51;
 
 export function alternatorRotor(): Solid {
-  const rotor = drawRotor(facts.alternatorPulleyDiameter.value, BELT_WIDTH);
-  return rotor;
+  return drawRotor(facts.alternatorPulleyDiameter.value, BELT_WIDTH);
 }
 
 export function alternatorHousing(): Solid {
