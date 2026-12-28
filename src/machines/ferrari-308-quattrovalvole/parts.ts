@@ -39,7 +39,7 @@ export const parts = {
   'block': {
     group: 'bottom-end',
     roleCitations: [book('p. 3-1'), book('p. 3-2'), workshop('p. B1 and B8')],
-    facts: ['bankAngle', 'boreSpacing', 'deckHeight', 'linerDiameter'],
+    facts: ['bankAngle', 'boreSpacing', 'deckHeight', 'linerSeatDiameter'],
     furtherReading: book('p. 3-1'),
     material: 'aluminium',
     casing: true,
@@ -47,8 +47,8 @@ export const parts = {
   },
   'cylinder-liner': {
     group: 'bottom-end',
-    roleCitations: [workshop('p. B3 and B8')],
-    facts: ['bore', 'linerDiameter', 'linerFlangeDiameter', 'linerFlangeHeight'],
+    roleCitations: [workshop('p. B3, B4 and B8'), form('p. 3')],
+    facts: ['bore', 'linerSeatDiameter', 'linerRecessDiameter', 'linerRecessDepth'],
     furtherReading: book('p. 3-2'),
     material: 'machined-aluminium',
     casing: true,
@@ -71,10 +71,10 @@ export const parts = {
   },
   'main-bearing-caps': {
     group: 'bottom-end',
-    roleCitations: [book('p. 3-22'), workshop('p. B1 and B2')],
+    roleCitations: [book('p. 3-22'), form('p. 3'), workshop('p. B1 and B2')],
     facts: ['mainJournalDiameter'],
     furtherReading: book('p. 3-22'),
-    material: 'steel',
+    material: 'aluminium',
     explode: [0, -420, 0],
   },
   'connecting-rod': {
@@ -95,7 +95,7 @@ export const parts = {
   },
   'piston-rings': {
     group: 'bottom-end',
-    roleCitations: [book('p. 3-11')],
+    roleCitations: [book('p. 3-11'), workshop('p. B15 and B16')],
     failureCitations: [cite('motorservice-rings', 'p. 6-7')],
     facts: ['bore'],
     furtherReading: cite('motorservice-rings', 'p. 4-9'),
@@ -113,10 +113,10 @@ export const parts = {
   },
   'flywheel': {
     group: 'bottom-end',
-    roleCitations: [book('p. 3-22')],
+    roleCitations: [book('p. 3-22'), form('p. 3')],
     facts: ['flywheelDiameter', 'flywheelMass'],
     furtherReading: book('p. 3-22'),
-    material: 'steel',
+    material: 'cast-iron',
     explode: [220, -300, 0],
   },
   'flywheel-housing': {
@@ -172,7 +172,7 @@ export const parts = {
   },
   'tappet': {
     group: 'head',
-    roleCitations: [book('p. 3-31'), form('p. 4')],
+    roleCitations: [book('p. 3-31'), american('p. 65'), workshop('p. B30')],
     facts: ['tappetDiameter', 'tappetHeight', 'timingClearance'],
     furtherReading: book('p. 3-31'),
     material: 'steel',
@@ -355,7 +355,7 @@ export const parts = {
   },
   'distributor-rotor': {
     group: 'ignition',
-    roleCitations: [book('p. 15-6'), workshop('p. B2')],
+    roleCitations: [book('p. 15-6'), workshop('p. B1, B2 and C6')],
     facts: [],
     furtherReading: book('p. 15-6'),
     material: 'steel',
@@ -371,7 +371,7 @@ export const parts = {
   },
   'crankshaft-pulley': {
     group: 'accessories',
-    roleCitations: [workshop('p. B2'), american('p. 63')],
+    roleCitations: [book('p. 3-20'), workshop('p. B2'), american('p. 63')],
     facts: ['crankshaftPulleyDiameter', 'vBeltPlane'],
     furtherReading: american('p. 63'),
     material: 'painted-steel',

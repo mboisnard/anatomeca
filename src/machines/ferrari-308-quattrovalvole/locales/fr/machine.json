@@ -1,7 +1,7 @@
 {
   "principle": "Huit cylindres répètent les mêmes quatre temps : admission, compression, combustion, échappement. Ils forment deux rangées, à 90° l’une de l’autre. L’un d’eux s’allume à chaque quart de tour, une fois à droite, une fois à gauche.",
   "limits": [
-    "C’est la version européenne, type F 105 A. L’ordre d’allumage, les manetons partagés et la disposition des courroies sont lus dans le manuel de la version américaine, qui a les mêmes alésage, course et angle entre les rangées, mais un autre rapport volumétrique.",
+    "C’est la version européenne, type F 105 A. L’ordre d’allumage, les manetons partagés et la disposition des courroies sont lus dans le manuel de la version américaine, qui a les mêmes alésage, course et angle entre les rangées, mais un autre rapport volumétrique et un autre calage de l’échappement.",
     "Aucun document trouvé ne donne la distance entre cylindres, la hauteur du bloc, celle du piston au-dessus de son axe, ni la place des roues de la distribution. Elles sont mesurées sur les dessins des deux manuels, à l’échelle de l’alésage, et marquées « estimé ».",
     "Les dents des engrenages de distribution, des poulies et de leurs courroies sont estimées. Ensemble, elles doivent faire tourner les arbres à cames exactement deux fois moins vite que le vilebrequin, mais d’autres nombres le feraient aussi.",
     "Ne sont pas dessinés : la boîte de vitesses et le différentiel, logés dans le même carter sous le moteur, la pompe à huile, le démarreur, les bobines d’allumage, les conduites d’essence et d’eau, et le compresseur de climatisation.",
@@ -67,7 +67,7 @@
     "four-valves": {
       "title": "Quatre soupapes par cylindre",
       "question": "Une paire de soupapes est plus large que l’autre. Laquelle laisse entrer le mélange frais ?",
-      "text": "La paire la plus large : les deux [soupapes d’admission](inlet-valve), de 29 mm. Les [soupapes d’échappement](exhaust-valve) mesurent 26 mm. « Quattro valvole » veut dire « quatre soupapes ». La [bougie](spark-plug) est entre elles."
+      "text": "La paire la plus large : les deux [soupapes d’admission](inlet-valve), de 29 mm. En face, les [soupapes d’échappement](exhaust-valve) mesurent 26 mm. « Quattrovalvole » veut dire « quatre soupapes ». La [bougie](spark-plug) est entre elles."
     },
     "camshafts": {
       "title": "Deux arbres à cames par rangée",
@@ -96,8 +96,8 @@
     },
     "cylinder-liner": {
       "name": "Chemise",
-      "role": "C’est le tube où glisse le piston, emmanché dans le bloc. Il est en aluminium lui aussi, sous une fine couche dure de nickel et de silicium.",
-      "simplification": "Ses deux diamètres extérieurs et sa collerette sont publiés. Sa longueur et ses portées sont mesurées sur un dessin."
+      "role": "C’est le tube où glisse le piston. Il se retire du bloc, et l’eau le touche. Il est en aluminium lui aussi, sous une couche dure de nickel et de silicium.",
+      "simplification": "Son logement dans le bloc est publié, et la chemise est dessinée pour le remplir. Sa longueur est mesurée sur un dessin."
     },
     "crankshaft": {
       "name": "Vilebrequin",
@@ -117,13 +117,13 @@
     "piston": {
       "name": "Piston",
       "role": "Il reçoit la poussée de la combustion et la transmet à la bielle. Sa tête est légèrement creusée.",
-      "simplification": "Son diamètre et ses gorges sont publiés. Sa hauteur, la profondeur du creux et l’intérieur sont mesurés sur un dessin."
+      "simplification": "Son diamètre et ses gorges sont publiés. Sa hauteur, la profondeur du creux et l’intérieur sont mesurés sur un dessin. Son axe est dessiné au milieu : il est en réalité décalé de 0,8 mm."
     },
     "piston-rings": {
       "name": "Segments",
       "role": "Les deux segments du haut retiennent la pression de la combustion. Le troisième racle l’huile pour qu’elle n’entre pas dans la chambre.",
       "failure": "Selon Motorservice, les segments évacuent environ 70 % de la chaleur reçue par le piston. Sans eux, il gripperait ou fondrait en quelques minutes.",
-      "simplification": "Leur section est simplifiée."
+      "simplification": "Leur section est simplifiée. Les dessins du manuel montrent trois segments, son tableau en cite quatre : trois sont dessinés."
     },
     "piston-pin": {
       "name": "Axe de piston",
@@ -203,7 +203,7 @@
     },
     "timing-belt": {
       "name": "Courroie de distribution",
-      "role": "Il y en a une par rangée. Ses dents lient les arbres à cames au vilebrequin pour que les soupapes s’ouvrent toujours au bon moment. Des fibres de verre l’empêchent de s’étirer.",
+      "role": "Il y en a une par rangée. Ses dents lient les arbres à cames au vilebrequin pour que les soupapes s’ouvrent toujours au bon moment. Des fibres, souvent de verre, empêchent ce type de courroie de s’étirer.",
       "failure": "La rupture d’une courroie de distribution peut conduire les pistons à heurter les soupapes. Aucun document trouvé ne dit si c’est le cas sur ce moteur.",
       "simplification": "Sa largeur, son nombre de dents et leur pas sont estimés. Le profil des dents est celui de la norme pour ce pas : aucun document ne dit que Ferrari l’a suivie."
     },
@@ -270,7 +270,7 @@
     "crankshaft-pulley": {
       "name": "Poulie de vilebrequin",
       "role": "Elle entraîne la pompe à eau et l’alternateur par une courroie trapézoïdale. L’anneau lourd, derrière elle, amortit les vibrations du vilebrequin.",
-      "simplification": "Son contour est mesuré sur la coupe longitudinale. Sa deuxième gorge, pour la climatisation, n’est pas dessinée."
+      "simplification": "Son contour est mesuré sur la coupe longitudinale, et la fonction de son anneau en est déduite. Sa deuxième gorge, pour la climatisation, n’est pas dessinée."
     },
     "coolant-pump": {
       "name": "Pompe à eau",
@@ -315,11 +315,11 @@
     "rodJournalDiameter": "Diamètre des manetons",
     "rodJournalWidth": "Largeur d’un maneton, pour deux bielles",
     "rearJournalWidth": "Largeur du dernier tourillon, côté volant moteur",
-    "pistonDiameter": "Diamètre du piston",
+    "pistonDiameter": "Diamètre du piston, près du bas de la jupe",
     "pistonPinDiameter": "Diamètre de l’axe de piston",
-    "linerDiameter": "Diamètre extérieur de la chemise",
-    "linerFlangeDiameter": "Diamètre de la collerette de la chemise",
-    "linerFlangeHeight": "Hauteur de cette collerette",
+    "linerSeatDiameter": "Alésage du bloc qui reçoit la chemise",
+    "linerRecessDiameter": "Diamètre du logement de sa collerette",
+    "linerRecessDepth": "Profondeur de ce logement",
     "rodMass": "Masse minimale d’une bielle",
     "crankshaftMass": "Masse minimale du vilebrequin nu",
     "flywheelMass": "Masse minimale, avec la couronne de démarrage",
@@ -357,7 +357,7 @@
     "pistonPinLength": "Longueur de l’axe de piston",
     "valveAxesDrop": "Du joint au point où se croisent les axes des soupapes, vers le bas",
     "valvePairSpacing": "Distance entre les deux soupapes d’une paire",
-    "headHalfLength": "Demi-longueur d’une culasse",
+    "headHalfLength": "Demi-longueur d’une culasse, à la hauteur des arbres à cames",
     "camBaseDiameter": "Diamètre du cercle de base d’une came",
     "tappetHeight": "Du dos de la came au sommet de la queue de soupape",
     "valveSpringDiameter": "Diamètre extérieur du grand ressort",

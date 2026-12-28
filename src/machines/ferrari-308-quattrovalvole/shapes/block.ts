@@ -172,8 +172,8 @@ function milled(): Solid {
 
 function linerSeats(x: number): Solid {
   return union(
-    cylinderY(facts.linerDiameter.value / 2, 60, deckHeight + 1, { x }),
-    cylinderY(facts.linerFlangeDiameter.value / 2, deckHeight - facts.linerFlangeHeight.value, deckHeight + 1, { x }),
+    cylinderY(facts.linerSeatDiameter.value / 2, 60, deckHeight + 1, { x }),
+    cylinderY(facts.linerRecessDiameter.value / 2, deckHeight - facts.linerRecessDepth.value, deckHeight + 1, { x }),
   );
 }
 
