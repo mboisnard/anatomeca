@@ -60,5 +60,10 @@ there first. When the look of the machine changed, run `node --run pictures`.
   it runs into it. See `test/machines/volkswagen-golf-gti-dx/shapes.test.ts`, and `src/modelling/gear.ts` for the teeth.
 - **What carries a fluid is followed from one end to the other.** A pipe full of metal passes every other test: run a thin
   tube along each path of `flows`, and refuse any casting in its way. The same test file shows how.
-- **Triangles are counted with the copies.** A tooth of the belt is drawn 121 times: keep it under a hundred.
+- **Two passages that meet must overlap.** One that ends on a slant leaves a wedge of metal in the pipe, or a hole to the
+  outside. Plug the pipe in a test: it holds one volume of air. See `test/machines/ferrari-308-quattrovalvole`.
+- **A gap passes the collision test too.** Measure the area where two bolted parts touch, with `contact` of
+  `test/machines/in-place.ts`, then look at the joint from below and from behind.
+- **Triangles are counted with the copies.** A tooth of the belt is drawn 121 times: keep it under a hundred. `lighter`
+  removes faces: use it on the rough skin of a casting, before what is milled in it.
 - **A solid that several machines need** goes to `src/modelling`, which knows no machine.
