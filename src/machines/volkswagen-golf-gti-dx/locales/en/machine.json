@@ -334,7 +334,7 @@
     "coolant-outlet": {
       "name": "Coolant flange",
       "role": "The coolant leaves the cylinder head here, hot. One side leads back to the pump, the other to the radiator.",
-      "simplification": "Its place and its two openings are read on a photo. The shape of its foot and its depth are estimated. Its screws and the temperature sensors are not drawn."
+      "simplification": "Its place and its two openings are read on a photo. The shape of its foot and its depth are estimated. Its screws and what is fitted on top of it are not drawn."
     },
     "bypass-hose": {
       "name": "Bypass hose",

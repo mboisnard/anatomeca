@@ -334,7 +334,7 @@
     "coolant-outlet": {
       "name": "Bride de sortie d’eau",
       "role": "L’eau chaude quitte ici la culasse. Un côté ramène à la pompe, l’autre mène au radiateur.",
-      "simplification": "Sa place et ses deux ouvertures sont lues sur une photo. La forme de son pied et sa profondeur sont estimées. Ses vis et les sondes de température ne sont pas dessinées."
+      "simplification": "Sa place et ses deux ouvertures sont lues sur une photo. La forme de son pied et sa profondeur sont estimées. Ses vis et ce qui est monté dessus ne sont pas dessinés."
     },
     "bypass-hose": {
       "name": "Durite de dérivation",
