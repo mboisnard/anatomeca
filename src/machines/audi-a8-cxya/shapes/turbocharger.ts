@@ -13,6 +13,7 @@ import {
   lighter,
   plateX,
   turnedX,
+  turnedY,
   union,
   type Point,
   type ProfilePoint,
@@ -29,8 +30,8 @@ import { onSide } from './on-bank.ts';
  * Outlines follow the section of p. 75 of the course and the figures of p. 70 and 74. A turbocharger is drawn along
  * its axis, with its manifold below and the outside of the engine at +z.
  */
-const CELL = 5;
-const SOFT = 1;
+const CELL = 6;
+const SOFT = 1.3;
 const WALL = 4;
 /** Between a wheel and what surrounds it: more than in the real one, so that the eye sees it. */
 const CLEARANCE = 0.6;
@@ -93,6 +94,10 @@ function footWays(): Solid[] {
 }
 export const FOOT_WAY = 12;
 
+function ringOf([inner, outer]: ProfilePoint, [from, to]: readonly [number, number]): Solid {
+  return turnedX([[inner, from], [outer, from], [outer, to], [inner, to]]);
+}
+
 function turbineHousing(bank: Bank): Solid {
   const [front, rear] = TURBO.scrolls;
   const skin = blend(
@@ -112,6 +117,14 @@ function turbineHousing(bank: Bank): Solid {
     boxBetween([-20, -200, -200], [JOINTS.turbine + 0.05, 200, 200]),
     boxBetween([exit.x, -200, -200], [200, 200, 200]),
     boxBetween([-20, -200, -200], [200, -foot.below, 200]),
+    // Room for the ring of each clamp
+    ringOf([43.05, 60], [JOINTS.turbine, JOINTS.turbine + 4.8]),
+    turnedY([
+      [foot.radius + 0.05, -foot.below - 1],
+      [foot.radius + 6.4, -foot.below - 1],
+      [foot.radius + 6.4, -foot.below + 6.6],
+      [foot.radius + 0.05, -foot.below + 6.6],
+    ]).translate([foot.x, 0, 0]),
   ));
   return inEngine(bank, union(rough, flanges).subtract(outside).subtract(union(
     ...turbineChannels(),
@@ -354,7 +367,7 @@ export function bearingHousing(): Solid {
     cylinderX(15.2, to - 21, to - 14, { sides: 16 }),
   );
   const clamp = turnedX(
-    [[38.2, to - 6], [47, to - 6], [47, to + 11], [43.2, to + 11], [43.2, to + 0.1], [38.2, to + 0.1]],
+    [[38.2, to - 6], [47, to - 6], [47, to + 4.5], [43.2, to + 4.5], [43.2, to + 0.03], [38.2, to + 0.03]],
   );
   const bolts = [30, 90, 150, 210, 270, 330].map((degrees) => (
     hexNut(5).rotate([0, 0, -90]).translate([from + 6, 52, 0]).rotate([degrees, 0, 0])));

@@ -1,3 +1,4 @@
+import { toRadians } from '../../../core/angle.ts';
 import { hexagonX } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
 import {
@@ -14,7 +15,7 @@ import { smoothLine, tube } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
 import { PUMP_CAM, PUMP_ROLLER } from '../fuel.ts';
 import { camshaftAxis, camshaftHeight, type Bank } from '../layout.ts';
-import { PLUG, PUMP_SEAT, RAIL, railAxis } from '../wells.ts';
+import { INJECTOR, PLUG, PUMP_SEAT, RAIL, railAxis } from '../wells.ts';
 import { COVER_TOP } from './covers.ts';
 import { onBank } from './on-bank.ts';
 
@@ -27,17 +28,21 @@ function alongY(solid: Solid): Solid {
 }
 
 export function sparkPlug(): Solid {
-  const thread = cylinderY(6.9, 2, 21);
-  const shell = union(cylinderY(8.6, 20.5, 26), alongY(hexagonX(16, 26, 36)), cylinderY(8, 36, 40));
+  const thread = cylinderY(6.9, 2, 21, { sides: 16 });
+  const shell = union(
+    cylinderY(8.6, 20.5, 26, { sides: 16 }),
+    alongY(hexagonX(16, 26, 36)),
+    cylinderY(8, 36, 40, { sides: 16 }),
+  );
   const nose = turnedY([[0, -2.5], [1.1, -2.5], [1.1, 0], [3, 3], [3, 4], [0, 4]], 12);
   const earth = union(
     boxBetween([-1.3, -4.6, -5.5], [1.3, -3.4, 1.4]),
     boxBetween([-1.3, -4.6, -6.4], [1.3, 3, -5]),
   );
   return union(thread, shell, earth)
-    .add(finish('ceramic', turnedY([[0, 38], [5, 38], [4.7, 62], [3.6, 63], [0, 63]], 16)))
+    .add(finish('ceramic', turnedY([[0, 38], [5, 38], [4.7, 62], [3.6, 63], [0, 63]], 12)))
     .add(finish('ceramic', nose))
-    .add(finish('steel', cylinderY(2.6, 62, 68)));
+    .add(finish('steel', cylinderY(2.6, 62, 68, { sides: 10 })));
 }
 
 /** From the plug up to the cover, that its head rests on. */
@@ -46,14 +51,14 @@ export function ignitionCoil(): Solid {
   const { foot, head } = COIL;
   const boot = turnedY([[0, foot], [8.6, foot], [9.4, foot + 8], [9.4, head], [0, head]], 20)
     .subtract(cylinderY(5.6, foot - 1, foot + 25));
-  const top = hull(boxBetween([-15, head, -17], [15, head + 16, 9]), boxBetween([-12, head, -30], [12, head + 10, 9]));
-  const plug = boxBetween([-8, head + 4, -42], [8, head + 14, -28]);
+  const top = hull(boxBetween([-15, head, -13], [15, head + 16, 13]), boxBetween([-30, head, -9], [0, head + 10, 9]));
+  const plug = boxBetween([-42, head + 2, -7], [-28, head + 11, 7]);
   return union(boot, top, plug);
 }
 
 /** Its tip has seven holes, that are too small to be seen: 0.19 mm. */
 export function injector(): Solid {
-  const tip = turnedY([[0, 0], [1.6, 0.3], [2.6, 1.5], [3.4, 3], [3.4, 37], [0, 37]], 16);
+  const tip = turnedY([[0, 0], [1.6, 0.3], [2.6, 1.5], [3.4, 3], [3.4, 37], [0, 37]], 12);
   const { distance, radius } = RAIL;
   const body = turnedY([
     [0, 36],
@@ -67,7 +72,7 @@ export function injector(): Solid {
     [5.5, 131],
     [5.5, distance - radius - 1],
     [0, distance - radius - 1],
-  ], 20);
+  ], 14);
   const ring = turnedY(
     [
       [7.5, distance - radius - 11],
@@ -76,13 +81,13 @@ export function injector(): Solid {
       [5, distance - radius - 7],
       [5, distance - radius - 11],
     ],
-    16,
+    12,
   );
   return union(
     finish('polished-steel', tip),
     body,
     finish('rubber', ring),
-    finish('black-plastic', boxBetween([-6, 141, 3], [6, 152, 24])),
+    finish('black-plastic', boxBetween([-23, 151, -5], [-4, 159, 5])),
   );
 }
 
@@ -93,7 +98,8 @@ export function fuelRail(): Solid {
   const half = 1.5 * spacing + 22;
   const cups = middles.map((x) => cylinderY(12, -24, 0, { x }));
   const holes = middles.map((x) => union(cylinderY(9.1, -25, -11.5, { x }), cylinderY(2, -12, 0, { x })));
-  return union(cylinderX(RAIL.radius, -half, half), ...cups, hexagon(half), hexagon(-half - 8))
+  const inlet = cylinderY(8, 0, RAIL_INLET.up, { x: RAIL_INLET.x });
+  return union(cylinderX(RAIL.radius, -half, half), ...cups, inlet, hexagon(half), hexagon(-half - 8))
     .subtract(union(cylinderX(6.5, -half + 4, half - 4), ...holes));
 }
 
@@ -103,7 +109,7 @@ function hexagon(from: number): Solid {
 
 /** Drawn upright from the seat of the pump, on the cover. */
 export function fuelPump(): Solid {
-  const flange = hull(cylinderY(26, 0.05, 6), ...[-34, 34].map((z) => cylinderY(8, 0.05, 6, { z })));
+  const flange = hull(cylinderY(24, 0.05, 6), ...[-34, 34].map((z) => cylinderY(8, 0.05, 6, { z })));
   const body = union(
     turnedY([[0, 5], [23, 5], [23, 30], [25, 32], [25, 46], [22, 49], [0, 49]], 32),
     cylinderY(3.4, PLUNGER.from, 1),
@@ -133,19 +139,28 @@ export function pumpTappet(): Solid {
   );
 }
 
+/** Where the line from the pump is screwed on the rail, from its axis. */
+const RAIL_INLET = { x: 150, up: 14 };
+
 /** From each pump to the rail of its bank. */
 function fuelLine(bank: Bank): Solid {
   const [, pumpOut] = camshaftAxis('exhaust');
   const [railUp, railOut] = railAxis;
+  const { x, up } = RAIL_INLET;
+  function overRail(distance: number): readonly [number, number] {
+    const angle = toRadians(INJECTOR.lean);
+    return [railUp + distance * Math.cos(angle), railOut + distance * Math.sin(angle)];
+  }
   const through = smoothLine([
-    [PUMP_CAM.x, PUMP_SEAT + 20, pumpOut + 34],
-    [PUMP_CAM.x, PUMP_SEAT + 21, pumpOut + 48],
-    [PUMP_CAM.x - 8, PUMP_SEAT + 23, pumpOut + 72],
-    [154, PUMP_SEAT + 24, railOut],
-    [150, railUp + 16, railOut],
-    [150, railUp + 9, railOut],
+    [PUMP_CAM.x, PUMP_SEAT + 20, pumpOut + 39.1],
+    [PUMP_CAM.x, PUMP_SEAT + 21, pumpOut + 50],
+    [PUMP_CAM.x - 6, PUMP_SEAT + 25, pumpOut + 70],
+    [x + 6, PUMP_SEAT + 25, railOut],
+    [x, ...overRail(up + 18)],
+    [x, ...overRail(up + 0.05)],
   ], 18);
-  const nut = alongY(hexagonX(16, railUp + 10, railUp + 20)).translate([150, 0, railOut]);
+  const nut = alongY(hexagonX(15, up + 0.05, up + 9)).translate([x, 0, 0]).rotate([INJECTOR.lean, 0, 0])
+    .translate([0, railUp, railOut]);
   return onBank(bank, union(tube(through, { radius: 4, steps: 18, sides: 10 }), nut));
 }
 

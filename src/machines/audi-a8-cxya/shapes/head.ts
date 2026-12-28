@@ -9,6 +9,7 @@ import {
   hull,
   lighter,
   roundedBox,
+  turnedY,
   union,
   type Skin,
   type Solid,
@@ -38,7 +39,7 @@ import { SUPPORT } from './valvetrain.ts';
  * trough that of p. 20 and 62. The camshafts are not in it: they hang in its cover.
  */
 const CELL = 6.5;
-const SOFT = 1.4;
+const SOFT = 2;
 const SPACING = facts.cylinderSpacing.value;
 const CYLINDERS = [-1.5, -0.5, 0.5, 1.5].map((step) => step * SPACING);
 /** Its front end, then the wall behind the last cylinder, from the middle of the bank. */
@@ -46,7 +47,8 @@ export const HEAD = { front: -209, wall: 192, inner: -112, outer: 104 };
 const FOOT_HALF = 87;
 /** The floor of the trough where the valves are worked, above the face of the head. */
 const FLOOR = headFace + 80;
-export const HEAD_BOLTS = [-2, -1, 0, 1, 2].flatMap((bay) => [-47, 47].map((z) => ({ x: bay * SPACING, z })));
+/** The last ones stand a little closer to their cylinder: the chains of the left bank run right behind them. */
+export const HEAD_BOLTS = [-2, -1, 0, 1, 1.93].flatMap((bay) => [-47, 47].map((z) => ({ x: bay * SPACING, z })));
 const BOLT = { radius: 5.5, seat: FLOOR + 1 };
 
 const SEATS = { inlet: facts.inletValveDiameter.value / 2, exhaust: facts.exhaustValveDiameter.value / 2 };
@@ -109,12 +111,29 @@ function valveWays(): Solid[] {
   return VALVES.map(({ kind, x }) => {
     const face = -LENGTHS[kind];
     const [along, across] = rocker.support;
+    const outwards = Math.sign(valveLean(kind));
+    const reach = [across * outwards - 8, across * outwards + 8, 9, -9];
     return onValve(kind, x, union(
       cylinderY(13.4, -springSeat, 60, { sides: 16 }),
       cylinderY(stem / 2 + 0.4, face, 0, { sides: 8 }),
       cylinderY(SEATS[kind] - 2.5, face, face + 21, { sides: 20 }),
-      cylinderY(SEATS[kind] + 1.2, face - 30, face + 2.6, { sides: 24 }),
-      cylinderY(SUPPORT.radius + 0.3, along + SUPPORT.foot, 60, { z: across, sides: 12 }),
+      // The valve closes on a cone
+      turnedY([
+        [0, face - 30],
+        [SEATS[kind] + 1.2, face - 30],
+        [SEATS[kind] + 1.2, face + 1.4],
+        [SEATS[kind] + 0.1, face + 1.7],
+        [SEATS[kind] - 2.9, face + 4.7],
+        [0, face + 4.7],
+      ], 24),
+      cylinderY(
+        SUPPORT.radius + 0.3,
+        along + SUPPORT.foot,
+        60,
+        { z: across * outwards, sides: 12 },
+      ),
+      // The rocker passes close to the wells
+      boxBetween([-7, -8, Math.min(...reach)], [7, 40, Math.max(...reach)]),
     ));
   });
 }
@@ -168,7 +187,7 @@ function milled(rear: number): Solid {
     boxBetween([-300, camshaftHeight, -200], [300, 700, 200]),
     boxBetween([-400, 0, -200], [front, 700, 200]),
     boxBetween([rear, 0, -200], [400, 700, 200]),
-    boxBetween([-300, headFace - 1, EXHAUST_PORT.out - 60], [186, EXHAUST_PORT.up + 27, EXHAUST_PORT.out]),
+    boxBetween([-300, headFace - 1, EXHAUST_PORT.out - 60], [186, EXHAUST_PORT.up + 31, EXHAUST_PORT.out]),
     boxBetween([-300, headFace - 1, INLET_PORT.out], [186, INLET_PORT.up + 25, INLET_PORT.out + 60]),
     ...ports(),
     ...valveWays(),
@@ -237,7 +256,7 @@ function headGasket(bank: Bank): Solid {
     boxBetween([wall - 2, from, SLOT.inner - CASE_WALL + 1], [rear, to, SLOT.outer + CASE_WALL - 1]),
   );
   return onBank(bank, sheet.subtract(union(
-    boxBetween([wall + 6, 0, SLOT.inner], [rear - 6, 400, SLOT.outer]),
+    boxBetween([wall + 6, 0, SLOT.inner], [rear + 6, 400, SLOT.outer]),
     ...CYLINDERS.flatMap((x) => [
       cylinderY(facts.bore.value / 2 + 0.6, 0, 400, { x, sides: 40 }),
       ...coolantHoles(x, deckHeight - 5, headFace + 5),

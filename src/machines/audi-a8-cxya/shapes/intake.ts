@@ -73,6 +73,10 @@ export function airPipe(): Solid {
     ...ways.map(({ through, radius, steps }) => pipe(through, radius, steps)),
     ...ends,
     cylinderY(PIPE.trunk, mouth[1] - 4, mouth[1] + 4, { x: mouth[0], z: mouth[2] }),
+    ...[SUCTION.right, SUCTION.left].map((way) => {
+      const [x, , z] = way[way.length - 1] ?? [0, 0, 0];
+      return boxBetween([x - GAP, 200, Math.min(0, 3 * z)], [x + 40, 500, Math.max(0, 3 * z)]);
+    }),
   ));
 }
 
@@ -88,7 +92,7 @@ function chargeAirPipe(bank: Bank): Solid {
       drilled([middle ?? start, back ?? start], radius * 0.62),
     );
   }
-  const stub = { x: CONNECTING_PIPE.to[0] - bankMiddle('left'), y: CONNECTING_PIPE.to[1] };
+  const stub = { x: CONNECTING_PIPE.to[0] - bankMiddle(bank), y: CONNECTING_PIPE.to[1] };
   const line = smoothLine(through, 26);
   const whole = pipe(line, PIPE.charge + WALL, 26);
   const inside = pipe(line, PIPE.charge, 26);
@@ -107,7 +111,7 @@ function chargeAirPipe(bank: Bank): Solid {
     boxBetween([-500, 0, end[2] - GAP], [0, 400, 700]),
   )));
 }
-const STUB = 48;
+const STUB = 20;
 
 export function rightChargePipe(): Solid {
   return chargeAirPipe('right');
@@ -122,18 +126,18 @@ export function connectingPipe(): Solid {
   const { from: [x, y], radius } = CONNECTING_PIPE;
   const inner = radius + WALL + GAP;
   const at = { x, y };
-  const clamps = [-1, 1].flatMap((side) => [
-    cylinderZ(inner + 4.4, side * 58 - 4, side * 58 + 4, at),
-    boxBetween([x - 5, y + inner + 2, side * 58 - 5], [x + 5, y + inner + 11, side * 58 + 5]),
+  const clamps = [-29, 29].flatMap((z) => [
+    cylinderZ(inner + 4.4, z - 4, z + 4, at),
+    boxBetween([x - 5, y + inner + 2, z - 5], [x + 5, y + inner + 11, z + 5]),
   ]);
-  return cylinderZ(inner + 3, -66, 66, at)
+  return cylinderZ(inner + 3, -36, 36, at)
     .add(finish('steel', union(...clamps)))
     .subtract(cylinderZ(inner, -70, 70, at));
 }
 
-/** Drawn around its middle. The air goes down in flat pipes, the wind blows between them. */
+/** Drawn around its middle. The air goes down in flat pipes. */
 export function chargeAirCooler(): Solid {
-  const { half: { x, y, z }, tank } = COOLER;
+  const { half: { x, y, z }, tank, mouth: face } = COOLER;
   const [count, thickness] = [16, 5];
   const pitch = (2 * z) / count;
   const middles = Array.from({ length: count }, (_, i) => -z + (i + 0.5) * pitch);
@@ -144,7 +148,7 @@ export function chargeAirCooler(): Solid {
   const fins = middles.slice(1).map((middle) => (
     boxBetween([-x + 7, -y, middle - pitch + thickness / 2 - 0.1], [x - 7, y, middle - thickness / 2 + 0.1])));
   const cheeks = [-1, 1].map((side) => {
-    const [a, b] = [side * (z + 1), side * (z + 3)];
+    const [a, b] = [side * (z - 5), side * (z + 3)];
     return boxBetween([-x + 2, -y, Math.min(a, b)], [x - 2, y, Math.max(a, b)]);
   });
   const tanks = [-1, 1].map((side) => {
@@ -153,9 +157,9 @@ export function chargeAirCooler(): Solid {
     const neck = side > 0 ? PIPE.charge : PIPE.cold;
     const mouth = side > 0 ? 0 : -side;
     return union(
-      roundedBox([-x, low - (side > 0 ? 0 : 6), -z - 6], [x, high + (side > 0 ? 6 : 0), z + 6], 5),
+      roundedBox([-x, low - (side > 0 ? 0 : 6), -face], [x, high + (side > 0 ? 6 : 0), face], 5),
       hull(
-        cylinderZ(neck + WALL, -z + GAP, -z + 24, { y: middle }),
+        cylinderZ(neck + WALL, -face + GAP, -z + 24, { y: middle }),
         boxBetween([-x, low, -z + 30], [x, high, -z + 31]),
       ),
     )
@@ -248,7 +252,7 @@ function intakeManifold(bank: Bank): Solid {
   const screws = ways.flatMap(([[x] = [0]]) => [-1, 1].map((side) => (
     socketScrew(5).rotate([90, 0, 0]).translate([x + side * 32, INLET_PORT.up + 14, face + 9]))));
   const chamber = hull(cylinderX(radius + 4, THROTTLE.to + 30, to - 10, at), cylinderX(radius - 4, to, to + 5, at));
-  const ribs = [-105, -58, -12, 34, 82, 128].map((x) => cylinderX(radius + 7, x - 1.5, x + 1.5, at));
+  const ribs = [-105, -58, -12, 34, 82, 128].map((x) => cylinderX(radius + 7, x - 1.5, x + 1.5, { ...at, sides: 28 }));
   return onBank(bank, union(
     chamber,
     coneX([THROTTLE.radius + WALL + 1, radius + 4], THROTTLE.to + GAP, from + 18, at),
@@ -264,6 +268,7 @@ function intakeManifold(bank: Bank): Solid {
     coneX([THROTTLE.radius, radius], THROTTLE.to - 1, from + 18.1, at),
     ...mouths,
     ...ways.map((way) => tube(way, { radius: PIPE.runner, steps: 9, sides: 12 })),
+    boxBetween([-300, INLET_PORT.up - 60, face - 40], [300, INLET_PORT.up + 60, face]),
   )).add(union(...screws)));
 }
 
