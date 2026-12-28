@@ -1,9 +1,10 @@
-import { toDegrees, toRadians, wrapAngle } from '../../core/angle.ts';
+import { toRadians } from '../../core/angle.ts';
+import { sparkAt } from '../../core/mechanisms/four-stroke.ts';
 import type { Flash, Flow } from '../../core/story.ts';
 import type { Vector } from '../../core/vector.ts';
 import { exhaustLift, inletLift } from './facts.ts';
 import { cylinderPosition, CYLINDERS, headFace, sparkPlugPlacement, valvePosition } from './layout.ts';
-import { CYCLE, cylinderAngle, VALVE_KINDS, valveLift, type ValveKind } from './motion.ts';
+import { cylinderAngle, VALVE_KINDS, valveLift, type ValveKind } from './motion.ts';
 import { exhaustArm, HEAD_BACK, intakePipe, OUTLET, PLENUM, portCenter } from './passages.ts';
 
 const HIGHEST = { inlet: highest(inletLift.points), exhaust: highest(exhaustLift.points) };
@@ -51,15 +52,10 @@ const gases = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.map((kind): Flow => ({
 
 export const flows: readonly Flow[] = [...air, ...gases];
 
-/** Degrees of crankshaft during which the spark can be seen. The real one is over in much less. */
-const SPARK_LASTS = 14;
-
-/** Drawn with the piston at the top. The real spark comes slightly before. */
 export const sparks: readonly Flash[] = CYLINDERS.map((cylinder) => ({
   position: sparkPlugPlacement(cylinder).position,
   radius: 26,
-  brightnessAt: ({ driveAngle }) => (
-    Math.max(0, 1 - Math.abs(toDegrees(wrapAngle(cylinderAngle(cylinder, driveAngle), CYCLE))) / SPARK_LASTS)),
+  brightnessAt: ({ driveAngle }) => sparkAt(cylinderAngle(cylinder, driveAngle)),
 }));
 
 function highest(points: readonly (readonly [number, number])[]): number {

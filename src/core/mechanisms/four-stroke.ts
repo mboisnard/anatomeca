@@ -97,3 +97,11 @@ export function smoothLobes(timing: PortTiming, highest: number): Readonly<Recor
   }
   return { inlet: lobe('inlet'), exhaust: lobe('exhaust') };
 }
+
+/** Degrees during which a spark can be seen. The real one is over in much less. */
+const SPARK_LASTS = 14;
+
+/** From 0 to 1, for a spark drawn when the chamber starts to push. The real one comes slightly before. */
+export function sparkAt(angle: number): number {
+  return Math.max(0, 1 - Math.abs(toDegrees(wrapAngle(angle, FOUR_STROKES))) / SPARK_LASTS);
+}

@@ -1,13 +1,7 @@
 import { camLobe } from '../../../modelling/cam-lobe.ts';
 import { poppetValve } from '../../../modelling/poppet-valve.ts';
-import {
-  cylinderX,
-  cylinderY,
-  turnedY,
-  union,
-  type Solid,
-} from '../../../modelling/solid.ts';
-import { coilY } from '../../../modelling/tube.ts';
+import { cylinderX, union, type Solid } from '../../../modelling/solid.ts';
+import { bucketTappet, nestedSprings } from '../../../modelling/valve-gear.ts';
 import { facts } from '../facts.ts';
 import { beltPlane, CYLINDERS, valvePosition } from '../layout.ts';
 import { lobeAngle, LOBES, VALVE_KINDS } from '../motion.ts';
@@ -49,24 +43,22 @@ export function exhaustValve(): Solid {
 
 /** Rests on y = 0. The cup that holds the spring on the stem moves with the tappet. */
 export function valveSpring(): Solid {
-  const shared = { height: facts.valveSpringLength.value, wire: facts.valveSpringWire.value };
-  const outer = coilY({ ...shared, radius: facts.valveSpringDiameter.value / 2, turns: 5.2 });
-  const inner = coilY({ ...shared, wire: 2.6, radius: 10.5, turns: 6 });
-  return union(outer, inner);
+  const height = facts.valveSpringLength.value;
+  return nestedSprings(
+    { height, wire: facts.valveSpringWire.value, radius: facts.valveSpringDiameter.value / 2, turns: 5.2 },
+    { height, wire: 2.6, radius: 10.5, turns: 6 },
+  );
 }
 
-/** The bucket between the lobe and the valve, with its shim on top. The tip of the stem touches it at the origin. */
 export function tappet(): Solid {
-  const top = facts.tappetHeight.value;
-  const bucket = turnedY([
-    [0, 0],
-    [15.8, 0],
-    [15.8, -21],
-    [17.4, -21],
-    [17.4, top - 1.8],
-    [16.4, top - 0.8],
-    [0, top - 0.8],
-  ]);
-  const cup = turnedY([[STEM_RADIUS, -9], [14, -9], [14, -5.5], [8, -2], [STEM_RADIUS, -2]]);
-  return union(bucket, cup, cylinderY(15, top - 2, top - facts.exhaustClearance.value));
+  return bucketTappet({
+    radius: 17.4,
+    bore: 15.8,
+    height: facts.tappetHeight.value,
+    skirt: 21,
+    shimRadius: 15,
+    clearance: facts.exhaustClearance.value,
+    stemRadius: STEM_RADIUS,
+    cupRadius: 14,
+  });
 }

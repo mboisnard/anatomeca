@@ -3,14 +3,12 @@ import { toRadians } from '../../../src/core/angle.ts';
 import { facts } from '../../../src/machines/volkswagen-golf-gti-dx/facts.ts';
 import { flows } from '../../../src/machines/volkswagen-golf-gti-dx/gases.ts';
 import { distributorDrive } from '../../../src/machines/volkswagen-golf-gti-dx/layout.ts';
-import type { PartId } from '../../../src/machines/volkswagen-golf-gti-dx/parts.ts';
 import { HEAD_BACK, OUTLET, PLENUM } from '../../../src/machines/volkswagen-golf-gti-dx/passages.ts';
 import { pose } from '../../../src/machines/volkswagen-golf-gti-dx/pose.ts';
 import { shapes } from '../../../src/machines/volkswagen-golf-gti-dx/shapes/index.ts';
 import { SHAFT_JOURNAL } from '../../../src/machines/volkswagen-golf-gti-dx/shapes/timing.ts';
 import { boxBetween, cylinderY, union, type Solid } from '../../../src/modelling/solid.ts';
-import { smoothLine, tube } from '../../../src/modelling/tube.ts';
-import { toMatrix } from '../../../src/viewer/placement.ts';
+import { InPlace, inTheWay } from '../in-place.ts';
 
 /** Grams per cubic centimetre. */
 const [STEEL, ALUMINIUM] = [7.85, 2.7];
@@ -28,20 +26,7 @@ test.each([
   expect(mass / declared).toBeLessThan(1.1);
 });
 
-/** Every copy of a part where it stands at this angle, after it slipped by some degrees around its own axis. */
-function placed(part: PartId, driveAngle: number, slip = 0): Solid[] {
-  const solid = shapes[part]();
-  return [pose({ driveAngle })[part] ?? {}].flat().map(({ position, rotation }) => {
-    const turned = rotation && { ...rotation, angle: rotation.angle + toRadians(slip) };
-    return solid.transform(toMatrix({ ...position && { position }, ...turned && { rotation: turned } }).elements);
-  });
-}
-
-/** Volume where two parts would be in the same place, in cubic millimetres. */
-function overlap([driver, driven]: readonly [PartId, PartId], driveAngle: number, slip = 0): number {
-  const wheel = union(...placed(driven, driveAngle, slip));
-  return placed(driver, driveAngle).reduce((sum, solid) => sum + solid.intersect(wheel).volume(), 0);
-}
+const inPlace = new InPlace(shapes, pose);
 
 describe.each([
   ['intermediate-shaft', 'distributor-rotor', 2],
@@ -50,14 +35,14 @@ describe.each([
   ['timing-belt', 'intermediate-shaft', 1],
 ] as const)('the teeth of the %s and of the %s', (driver, driven, slip) => {
   test.each([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50])('mesh when the crankshaft is at %s°', (degrees) => {
-    expect(overlap([driver, driven], toRadians(degrees))).toBeLessThan(0.5);
+    expect(inPlace.overlap([driver, driven], { driveAngle: toRadians(degrees) })).toBeLessThan(0.5);
   });
 
   test('hold each other: neither can turn alone, in either direction', () => {
-    const free = overlap([driver, driven], 0);
+    const free = inPlace.overlap([driver, driven], { driveAngle: 0 });
 
-    expect(overlap([driver, driven], 0, slip)).toBeGreaterThan(free + 1);
-    expect(overlap([driver, driven], 0, -slip)).toBeGreaterThan(free + 1);
+    expect(inPlace.overlap([driver, driven], { driveAngle: 0 }, { slip })).toBeGreaterThan(free + 1);
+    expect(inPlace.overlap([driver, driven], { driveAngle: 0 }, { slip: -slip })).toBeGreaterThan(free + 1);
   });
 });
 
@@ -81,10 +66,7 @@ const castings = (['intake-manifold', 'cylinder-head', 'exhaust-manifold'] as co
 
 /** A leak test sees one volume only: a pipe full of metal would go unnoticed. */
 test.each(flows.map((flow, i) => ({ ...flow, i })))('no casting stands in the way of stream $i, of $tone', ({ path }) => {
-  const thread = tube(smoothLine(path, 12), { radius: 3, steps: 60, sides: 8 });
-
-  const blocked = castings.filter(([, casting]) => thread.intersect(casting).volume() > 1);
-  expect(blocked.map(([part]) => part)).toEqual([]);
+  expect(inTheWay(path, castings)).toEqual([]);
 });
 
 test('the intake manifold does not leak: plugged, its inside is cut off from the outside', () => {

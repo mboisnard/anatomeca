@@ -54,7 +54,7 @@ export function socket({ count, foot, top, width }: Joint, from: number, to: num
 
 /** A spring along the shafts, from x = 0, at the top of the circle where it stands with others. */
 export function coilX({ away, ...coil }: { radius: number; wire: number; height: number; away: number }): Solid {
-  return coilY({ ...coil, turns: 5, sides: 6 }).rotate([0, 0, -90]).translate([0, away, 0]);
+  return coilY({ ...coil, turns: 5, facets: [18, 6] }).rotate([0, 0, -90]).translate([0, away, 0]);
 }
 
 /** Seen from above, between two heights. */

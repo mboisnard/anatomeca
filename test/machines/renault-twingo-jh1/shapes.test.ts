@@ -1,39 +1,15 @@
 import { describe, expect, test } from 'vitest';
 import { toRadians } from '../../../src/core/angle.ts';
-import type { Placement } from '../../../src/core/machine.ts';
 import { engage, settle, turnBy } from '../../../src/core/selector.ts';
 import type { MachineState } from '../../../src/core/state.ts';
 import type { Gear } from '../../../src/machines/renault-twingo-jh1/gears.ts';
 import { selector } from '../../../src/machines/renault-twingo-jh1/motion.ts';
-import type { PartId } from '../../../src/machines/renault-twingo-jh1/parts.ts';
 import { pose } from '../../../src/machines/renault-twingo-jh1/pose.ts';
 import { shapes } from '../../../src/machines/renault-twingo-jh1/shapes/index.ts';
 import { SHIFT_ANGLE, STAGES } from '../../../src/machines/renault-twingo-jh1/shift.ts';
-import { union, type Solid } from '../../../src/modelling/solid.ts';
-import { toMatrix } from '../../../src/viewer/placement.ts';
+import { InPlace } from '../in-place.ts';
 
-/** In degrees around its own axis, then in millimetres along the shafts. */
-interface Push {
-  slip?: number;
-  slide?: number;
-}
-
-function moved({ position: [x, y, z] = [0, 0, 0], rotation }: Placement, { slip = 0, slide = 0 }: Push): Placement {
-  const turned = rotation && { ...rotation, angle: rotation.angle + toRadians(slip) };
-  return { position: [x + slide, y, z], ...turned && { rotation: turned } };
-}
-
-/** Every copy of a part where it stands in this state, after something pushed it. */
-function placed(part: PartId, state: MachineState, push: Push = {}): Solid {
-  const solid = shapes[part]();
-  return union(...[pose(state)[part] ?? {}].flat()
-    .map((placement) => solid.transform(toMatrix(moved(placement, push)).elements)));
-}
-
-/** Volume where two parts would be in the same place, in cubic millimetres. */
-function overlap([still, pushed]: readonly [PartId, PartId], state: MachineState, push?: Push): number {
-  return placed(still, state).intersect(placed(pushed, state, push)).volume();
-}
+const inPlace = new InPlace(shapes, pose);
 
 function inGear(gear: Gear, degrees: number): MachineState {
   const driveAngle = toRadians(degrees);
@@ -64,12 +40,12 @@ describe.each([
   ['fifth-sleeve', 'fifth-hub', 'fifth'],
 ] as const)('the teeth of the %s and of the %s', (driver, driven, gear) => {
   test.each([0, 7, 14, 21, 28, 35])(`run through nothing in ${gear}, when the engine is at %s°`, (degrees) => {
-    expect(overlap([driver, driven], inGear(gear, degrees))).toBeLessThan(1);
+    expect(inPlace.overlap([driver, driven], inGear(gear, degrees))).toBeLessThan(1);
   });
 
   test(`hold each other in ${gear}: neither can turn alone, in either direction`, () => {
     for (const slip of [PLAY, -PLAY]) {
-      expect(overlap([driver, driven], inGear(gear, 0), { slip })).toBeGreaterThan(5);
+      expect(inPlace.overlap([driver, driven], inGear(gear, 0), { slip })).toBeGreaterThan(5);
     }
   });
 });
@@ -83,7 +59,7 @@ test.each([
   ['third-fourth-sleeve', 'reverse-idler'],
 ] as const)('in neutral, the %s leaves the %s free', (sleeve, wheel) => {
   for (const slip of [0, 1, 2, 3, 4, 5]) {
-    expect(overlap([sleeve, wheel], inGear('neutral', 0), { slip })).toBeLessThan(1);
+    expect(inPlace.overlap([sleeve, wheel], inGear('neutral', 0), { slip })).toBeLessThan(1);
   }
 });
 
@@ -103,10 +79,10 @@ describe.each([
   const push = { slide: side * 2 };
 
   test('bars the way of the sleeve while the cones rub', () => {
-    expect(overlap(['synchro-ring', sleeve], during(from, to, STAGES.match[0]), push)).toBeGreaterThan(5);
+    expect(inPlace.overlap(['synchro-ring', sleeve], during(from, to, STAGES.match[0]), push)).toBeGreaterThan(5);
   });
 
   test('lets it through once the speeds match', () => {
-    expect(overlap(['synchro-ring', sleeve], during(from, to, STAGES.engage[0]), push)).toBeLessThan(1);
+    expect(inPlace.overlap(['synchro-ring', sleeve], during(from, to, STAGES.engage[0]), push)).toBeLessThan(1);
   });
 });

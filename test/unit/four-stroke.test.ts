@@ -8,6 +8,7 @@ import {
   openingAngles,
   peakAngles,
   smoothLobes,
+  sparkAt,
   startAngles,
   strokeAt,
 } from '../../src/core/mechanisms/four-stroke.ts';
@@ -77,4 +78,9 @@ test('smooth lobes only lift between the opening and the closing of their port, 
     expect(lifts).toEqual([0, lifts[3], expect.closeTo(8, 9), expect.any(Number), 0]);
     expect(lifts[1]).toBeGreaterThan(0);
   }
+});
+
+test('a spark only shows around the moment when its chamber starts to push', () => {
+  expect([-360, -14, 0, 14, 360, 720].map((degrees) => sparkAt(toRadians(degrees)))).toEqual([0, 0, 1, 0, 0, 1]);
+  expect(sparkAt(toRadians(-7))).toBeCloseTo(0.5, 9);
 });
