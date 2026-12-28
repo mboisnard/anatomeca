@@ -66,8 +66,8 @@
     },
     "four-valves": {
       "title": "Quatre soupapes par cylindre",
-      "question": "Chaque cylindre a deux paires de soupapes, de tailles différentes. Lesquelles laissent entrer le mélange frais ?",
-      "text": "La paire la plus large : les deux [soupapes d’admission](inlet-valve), de 29 mm. En face, les deux [soupapes d’échappement](exhaust-valve) mesurent 26 mm. Quatre soupapes se dit « quattro valvole » en italien. Au milieu, il reste la place de la [bougie](spark-plug)."
+      "question": "Une paire de soupapes est plus large que l’autre. Laquelle laisse entrer le mélange frais ?",
+      "text": "La paire la plus large : les deux [soupapes d’admission](inlet-valve), de 29 mm. Les [soupapes d’échappement](exhaust-valve) mesurent 26 mm. « Quattro valvole » veut dire « quatre soupapes ». La [bougie](spark-plug) est entre elles."
     },
     "camshafts": {
       "title": "Deux arbres à cames par rangée",

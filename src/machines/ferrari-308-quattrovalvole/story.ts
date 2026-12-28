@@ -53,7 +53,7 @@ export const story: Story<PartId> = [
     id: 'firing-order',
     span: degrees(0, 720),
     parts: INSIDE,
-    look: { center: [0, 190, 0], radius: 360, from: [-0.5, 1, 0.12] },
+    look: { center: [0, 190, 0], radius: 400, from: [-0.5, 1, 0.12] },
     citations: [cite('ferrari-308-qv-us-manual', 'p. 14')],
   },
   {
@@ -74,7 +74,7 @@ export const story: Story<PartId> = [
     id: 'two-belts',
     span: degrees(0, 720),
     parts: [...TIMING, 'camshaft', 'crankshaft'],
-    look: { center: [beltPlane, 150, 0], radius: 290, from: [-1, 0.15, 0.3] },
+    look: { center: [beltPlane, 150, 20], radius: 370, from: [-1, -0.12, 0.3] },
     citations: [cite('ferrari-308-qv-us-manual', 'p. 65'), cite(MANUAL, 'p. B2 and B37')],
   },
   {
@@ -89,7 +89,7 @@ export const story: Story<PartId> = [
     id: 'two-distributors',
     span: degrees(0, 720),
     parts: ['distributor-rotor', 'ignition-leads', 'spark-plug', 'camshaft'],
-    look: { center: [distributorFace('left') - 60, 260, 0], radius: 310, from: [1, 0.7, 0.35] },
+    look: { center: [distributorFace('left') - 60, 240, 0], radius: 380, from: [1, 0.7, 0.35] },
     citations: [cite('fia-b-241', 'p. 5'), cite(MANUAL, 'p. B2 and C6')],
   },
 ];
