@@ -71,6 +71,9 @@
     "springs": "ressorts",
     "blades": "aubes",
     "needles": "aiguilles",
+    "slots": "encoches",
+    "poles": "pôles",
+    "magnets": "aimants",
     "ratio": "pour 1"
   },
   "reliabilities": {

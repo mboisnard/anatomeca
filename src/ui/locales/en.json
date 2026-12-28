@@ -71,6 +71,9 @@
     "springs": "springs",
     "blades": "blades",
     "needles": "needles",
+    "slots": "slots",
+    "poles": "poles",
+    "magnets": "magnets",
     "ratio": "to 1"
   },
   "reliabilities": {
