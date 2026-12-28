@@ -10,7 +10,7 @@ interface Lamp {
 /** Metal only shows what it reflects: large lamps against dark walls draw its edges. */
 const LAMPS: readonly Lamp[] = [
   { position: [0, 4.6, 0.6], size: [5, 3.4], brightness: 9 },
-  { position: [-4.6, 1.4, 1.6], size: [1.6, 5], brightness: 11 },
+  { position: [-4.6, 1.4, 1.6], size: [1.6, 5], brightness: 6 },
   { position: [4.6, 1, 2.4], size: [1, 5], brightness: 6 },
   { position: [1.8, 0.8, 4.7], size: [3.4, 1.6], brightness: 2.6 },
   { position: [-1.5, 1.6, -4.7], size: [4, 1.2], brightness: 5 },

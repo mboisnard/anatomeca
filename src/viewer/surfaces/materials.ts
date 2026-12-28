@@ -11,10 +11,11 @@ interface Finish {
 
 const FINISHES: Readonly<Record<Material, Finish>> = {
   'cast-iron': { color: 0x3f4244, metalness: 0.55, roughness: 0.62, grain: { size: 0.9, height: 0.16, wear: 0.7 } },
+  'machined-iron': { color: 0x6a6d70, metalness: 0.9, roughness: 0.5, grain: { size: 0.5, height: 0.01, wear: 0.3 } },
   'steel': { color: 0x9c9e9f, metalness: 1, roughness: 0.36, grain: { size: 0.5, height: 0.008, wear: 0.22 } },
   'polished-steel': { color: 0xbfc1c2, metalness: 1, roughness: 0.18, grain: { size: 0.4, height: 0.002, wear: 0.15 } },
   'aluminium': { color: 0x9da0a2, metalness: 0.9, roughness: 0.52, grain: { size: 0.8, height: 0.09, wear: 0.32 } },
-  'machined-aluminium': { color: 0xa9acae, metalness: 1, roughness: 0.32, grain: { size: 0.4, height: 0.004, wear: 0.16 } },
+  'machined-aluminium': { color: 0x96999c, metalness: 1, roughness: 0.42, grain: { size: 0.4, height: 0.004, wear: 0.16 } },
   'brass': { color: 0xc09a4a, metalness: 1, roughness: 0.3, grain: { size: 0.5, height: 0.006, wear: 0.5 } },
   'copper': { color: 0xb8704a, metalness: 1, roughness: 0.3, grain: { size: 0.5, height: 0.006, wear: 0.5 } },
   'rubber': { color: 0x1b1c1d, metalness: 0, roughness: 0.82, grain: { size: 0.5, height: 0.03, wear: 0.35 } },
