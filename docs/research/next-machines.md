@@ -1,6 +1,6 @@
 # Real machines for the 3D site: source report (every machine after the Volkswagen engine)
 
-Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6 and 2.15 on 28 December 2026. "Opened" means the document itself was opened and the figure read in it.
+Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6, 2.15 and 2.16 on 28 December 2026. "Opened" means the document itself was opened and the figure read in it.
 
 ## 0. How to read this report
 
@@ -41,6 +41,7 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6 and 
 | Formula 1 | Honda RA168E (1988) | A, free to read, mostly Japanese | rod length, firing order, crank throws |
 | Modern Volkswagen engine | EA211 1.4 TSI, code CNLA (Jetta Hybrid 2013-2014) | A, free, US road-safety agency; the valve timing has no free official link | rod length, sprocket teeth |
 | Modern V8 | Audi 4.0 TFSI, EA825, code CXYA (A8, 2020) | A, free, US road-safety agency | rod length, valve timing and lift, teeth of the gears |
+| Air-cooled flat four | Volkswagen Beetle 1302 S, 1.6 litre, letters AD (1970) | A, free FIA form of the car and of two sister cars | cylinder spacing, offset of the banks, height of the camshaft |
 
 ---
 
@@ -643,6 +644,66 @@ Source K = Audi of America, eSelf-Study Program 920493, *The Audi 4.0l V8 TFSI e
 
 ---
 
+### 2.16 Air-cooled flat four: Volkswagen Beetle 1302 S, 1.6 litre, letters AD (August 1970)
+
+**Conclusion.** Good enough to move and to draw. The form that Volkswagen signed for this very car gives the bore, the stroke, the lifts, the four timing angles, the lobes and the weights. Two Brazilian sisters with the same bore, stroke and crankshaft weight give the rod, the valves, the bearings and the fan. The distances between the parts are in no document found: they are measured below.
+
+**What it teaches.** Pistons that go out in pairs; no water: a fan pushes air over fins; one camshaft under the crankshaft that opens valves far away, through pushrods and rockers; oil that also cools.
+
+Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, its 1.3 litre sister, with the same photos printed better), B = form A-5333 (Fusca 1.6, Brazil), C = form 5848 (113/1600, Brazil), D = form 1269 (1200, 1964), K = form 581 (Karmann Ghia 1500), R = British report BIOS 998 on an engine of 1941, M = US War Department TM E9-803 (1944), P = Volkswagen Classic Parts, boards of the Beetle 1302 and 1303 (they name the letters AD as "50").
+
+| Figure | Value | Source | Confidence |
+|---|---|---|---|
+| Bore × stroke, displacement | 85.5 × 69 mm, 1,584 cm³ | S p. 8 | C1 |
+| Compression, volume above the piston | 7.5; 62.46 cm³, which gives 7.34 | S p. 8 | C1 |
+| Hollow of the head alone | 49 ± 1 cm³ | C p. 9 | C1, sister |
+| Piston pin to crown, rings | 39.4 mm, 3 rings (2 mm and 5 mm high: P board 107-001) | S p. 8 | C1 |
+| Rod, centre to centre | 137 ± 0.1 mm | B p. 3 | C1, sister |
+| Big end without shells; rod journal | 57.805 mm; 55 mm | B p. 3; S p. 8 | C1, sister |
+| Main journals | 54.99 mm for no. 1 to 3, 42.01 for no. 4 | C p. 4 | C1, sister |
+| Weights | crankshaft 8.6, rod 0.61, piston with pin and rings 0.65, flywheel 7.04 kg | S p. 8 | C1 |
+| Valves: head Ø, lift | inlet 35.6 and 8.8 mm; exhaust 32.1 and 8.5 mm | S p. 9 | C1 |
+| Stem Ø, length of the inlet valve | 7.9 mm, 111.6 mm | B p. 4 | C1, sister |
+| Timing, with a clearance of 1 mm | inlet opens 7°30' before TDC, closes 37° after BDC; exhaust opens 44°30' before BDC, closes 4° after TDC | S p. 9 | C1 |
+| Lobes: centre to nose, centre to back | inlet 23.3 and 15.5 mm; exhaust 22.9 and 15.5 mm | S p. 4 | C1 |
+| Firing order | 1-4-3-2 | D p. 2; R p. 14 (cast on the crankcase) | C1, sister |
+| Place of the cylinders | 1 near the flywheel; 3 and 4 on the left | R p. 14; P board 119-003 (figures on the left cover) | C1 |
+| Fan | 28 blades bent forwards; 232 mm across, inlet 146 mm | S p. 8; C p. 9 | C1, size from a sister |
+| Air moved | about 575 litres per second at 4,000 rpm | C p. 9 | C1, sister |
+| Speed of the fan | 1.75 turns for one of the crankshaft | R p. 12 | C1, engine of 1941 |
+| V-belt | 912 mm, 11.3 mm wide | P board 903-010, of the later alternator | C1 |
+| Oil | 2.5 litres in circulation, with an oil cooler | S p. 8 | C1 |
+| Rocker ratio | 1.15 | lifts of the valves over those of the lobes | DER |
+| Direction of rotation | clockwise seen from the fan belt | the usual convention only | **NF** |
+
+**Settled: three bearings or four.** S counts 3 main bearings, B and C count 4, D gives 55 mm for no. 1 to 3 and 40 mm for no. 4. R p. 14 explains it: "three main bearings, and an additional bearing which acts as a steady for the auxiliary drives". There are four.
+
+**Do not use.** B p. 4 says that the camshaft is in the head, against its own "indirect" valve operation and against S p. 9. Its lifts and its exhaust valve (118.8 mm long, 9.44 mm of lift) belong to another valve train.
+
+**Measured on photos and drawings**, all published as estimates:
+
+| Figure | Value | How |
+|---|---|---|
+| Cylinder spacing | 112 ± 2 mm | the joint face of the head: 111.6 mm on K p. 3 (scale: the 35.5 mm inlet valve), 112.6 mm on C p. 7 (scale: the 94 mm seal of P board 101-002) |
+| Valves, from the axis of the cylinder | inlet 22, exhaust 19 ± 1.5 mm | K p. 3 |
+| Offset of the banks | 38 ± 4 mm | the four holes of the pushrods are not centred on the head. Once the depth of the photo is corrected, they are off by 19.7 mm on K, 19.5 on T and 17.5 on C: half of the offset, since one lobe serves two sides. The journals on the drawing of P board 105-001 give 42 mm |
+| Which bank is forward | the left one | photos I and J of C p. 6 |
+| Holes of the pushrods, below the axis of the cylinder | 88 ± 7 mm | the same three photos: 90, 94 and 80 mm |
+| Camshaft, below the crankshaft | 98 ± 5 mm | the two rows of bearings on P board 101-001 (scale: the 65 mm shell of board 105-001) |
+| Tilt of the valves, depth of the chamber | 9.5 ± 1°, 12 ± 1.5 mm | the section of the head in B p. 14, whose 30.6 mm port gives the scale |
+| Teeth of the camshaft gear | 54 ± 2 | counted one by one around the drawing of P board 109-001. The crankshaft has half as many |
+| Piston pin | 22 ± 1 mm | photo M of T p. 3 (scale: the 77 mm bore) |
+| Pulleys | generator 100 ± 8 mm, shifted by 55 ± 10 mm to the right | photo O of T p. 3 and the photo of S, extension 9 |
+
+**Searched and not found**: a drawing with the cylinder spacing, the teeth of the gears, the diameters of the pulleys, the length of the pushrod (P gives 271.5 mm for the small 34 PS engine only), the pressure of the oil, the direction of rotation. No leaflet of the industrial engine 126 A from Volkswagen was found, only unofficial copies. The free excerpt of report 998 stops before its drawings of the engine.
+
+**Links**
+- S: https://historicdb.fia.com/sites/default/files/car_attachment/1601055601/homologation_form_number_5364_group_1.pdf (answered)
+- M: https://www.ibiblio.org/hyperwar/USA/ref/TM/pdfs/TME9-803.pdf (answered); p. 76 shows the way of the oil, p. 66 and 67 the rockers
+- R: https://www.cdvandt.org/BIOS-998.pdf (answered, excerpt)
+
+---
+
 ## 3. The one table of link types
 
 This table decides what the animation core must support. "Law" is what the code computes. TM = TM 9-8000, address in 2.1. FAA = FAA ch. 1, address in 2.9.
@@ -746,6 +807,7 @@ The Volkswagen engine is no. 1.
 | 12 | Ship engine, RTA96C | Reuses the crosshead from no. 10; key dimensions missing. |
 | 13 | Formula 1, RA168E | Good headline data but inner geometry missing, so partly schematic. |
 | after 4 | Audi 4.0 TFSI, CXYA | A free official course; reuses the V8 of the Ferrari, and adds sliding cams, chains and turbochargers. |
+| after 4 | Beetle 1302 S, AD | A free official form of the car itself; adds the pushrods that the 2CV and the Mini reuse, and cooling by air. |
 | hold | EA211 1.4 TSI, CNLA | Reuses no. 1 almost entirely, but its rod length is missing. Start as soon as it is found or measured. |\n| hold | Twingo D7F | Cheap to build after no. 1, but no A or B source for its dimensions. Move it to no. 2 or 3 as soon as a Renault manual or measurements are available. |
 
 ---
