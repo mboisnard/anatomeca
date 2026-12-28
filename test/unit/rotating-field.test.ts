@@ -4,6 +4,7 @@ import {
   phaseCurrent,
   slotCurrent,
   slotPhase,
+  toothField,
   type Phase,
   type Winding,
 } from '../../src/core/mechanisms/rotating-field.ts';
@@ -57,4 +58,21 @@ test('makes one wave that keeps its height and turns once around for as many per
     expect(Math.cos(late)).toBeCloseTo(1, 9);
   }
   expect(crestAngle(TWO_PAIRS, 2 * TURN) - crestAngle(TWO_PAIRS, 0)).toBeCloseTo(TURN, 9);
+});
+
+test('makes a north pole in the teeth where the coils turn the field inwards', () => {
+  const teeth = Array.from({ length: TWO_PAIRS.slots }, (_, tooth) => toothField(TWO_PAIRS, tooth, 0));
+  // Added by hand from the currents of the slots: 1, 1, 0.5, 0.5, -0.5, -0.5, then the same the other way
+  const pattern = [-0.5, 0, 0.5, 0.75, 1, 0.75, 0.5, 0, -0.5, -0.75, -1, -0.75];
+
+  [...pattern, ...pattern].forEach((field, tooth) => {
+    expect(teeth[tooth]).toBeCloseTo(field, 9);
+  });
+});
+
+test('moves the poles by two teeth for a sixth of a period, at the same strength', () => {
+  for (let tooth = 0; tooth < TWO_PAIRS.slots; tooth++) {
+    const before = toothField(TWO_PAIRS, tooth, 0);
+    expect(toothField(TWO_PAIRS, (tooth + 2) % TWO_PAIRS.slots, TURN / 6)).toBeCloseTo(before, 9);
+  }
 });
