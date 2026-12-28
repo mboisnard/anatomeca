@@ -7,11 +7,10 @@ import { groovedRim, V_PULLEY_RIM } from './v-belt.ts';
  * its belt at x = 0.
  */
 
-/** From its own axis down to where it hangs. */
-export const ALTERNATOR_PIVOT = -77;
-
 /** Along the axis: the walls of the housing, and the iron ring that carries the windings. */
 const ALTERNATOR = { front: 74, ring: 96, ringEnd: 114, back: 166 };
+/** The eye it hangs from: down from its own axis, and from one flat side to the other along it. */
+export const ALTERNATOR_PIVOT = { y: -77, from: ALTERNATOR.front, to: ALTERNATOR.front + 10 };
 
 /** The pulley, the fan, the shaft and the two claws that hold the winding between them. */
 export function alternatorRotor(pulleyDiameter: number, beltWidth: number): Solid {
@@ -59,9 +58,11 @@ export function alternatorHousing(): Solid {
   const windows = around(8).flatMap((angle) => [front - 1, back - 4].map((from) => (
     boxBetween([from, 24, -7], [from + 5, 50, 7]).rotate([angle, 0, 0]))));
   const tieBolts = around(4).map((angle) => cylinderX(3, front - 2, back + 4, { y: 60 }).rotate([angle + 45, 0, 0]));
-  const ear = hull(
-    cylinderX(9, front, front + 10, { y: ALTERNATOR_PIVOT }),
-    cylinderX(18, front, front + 10, { y: -44 }),
+  const { y: pivot, from, to } = ALTERNATOR_PIVOT;
+  // The eye stands out a little: it alone touches what holds it
+  const ear = union(
+    hull(cylinderX(9, from, to - 1, { y: pivot }), cylinderX(18, from, to - 1, { y: -44 })),
+    cylinderX(9, from, to, { y: pivot }),
   );
   const topEar = hull(cylinderX(7, front, front + 8, { y: 70 }), cylinderX(14, front, front + 8, { y: 48 }));
   const inside = union(
@@ -80,7 +81,7 @@ export function alternatorHousing(): Solid {
     .add(finish('steel', union(...tieBolts)))
     .subtract(union(
       cylinderX(8.6, front - 5, back + 5),
-      cylinderX(5, front - 5, front + 15, { y: ALTERNATOR_PIVOT }),
+      cylinderX(5, front - 5, front + 15, { y: pivot }),
       cylinderX(3.5, front - 5, front + 15, { y: 70 }),
     ));
 }

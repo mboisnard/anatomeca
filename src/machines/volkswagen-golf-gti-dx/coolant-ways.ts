@@ -97,8 +97,10 @@ export const backRisers = CYLINDERS.slice(0, -1).map((cylinder): Bore => {
 export const OUTLET = { x: 94, y: headFace + 53, face: 64, middle: 114, end: 130 };
 export const headOutlet: Bore = {
   through: [
-    [OUTLET.x, HEAD_CHANNEL.y, HEAD_CHANNEL.z],
-    [OUTLET.x, OUTLET.y, 40],
+    // It goes around the bolt of the head, away from the bore that brings the oil up
+    [OUTLET.x - 24, HEAD_CHANNEL.y, HEAD_CHANNEL.z],
+    [OUTLET.x - 24, OUTLET.y - 2, 45],
+    [OUTLET.x, OUTLET.y, OUTLET.face - 1],
     [OUTLET.x, OUTLET.y, OUTLET.face + 2],
   ],
   radius: 6.5,

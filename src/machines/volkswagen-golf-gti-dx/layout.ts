@@ -18,6 +18,7 @@ export function cylinderPosition(cylinder: number): number {
 }
 
 export const deckHeight = facts.deckHeight.value;
+export const blockBottom = deckHeight - facts.blockHeight.value;
 export const headFace = deckHeight + facts.gasketThickness.value;
 export const camshaftHeight = headFace + facts.headHeight.value;
 /** Tip of the stem of a closed valve. */

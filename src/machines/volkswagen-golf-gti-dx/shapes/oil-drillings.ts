@@ -1,6 +1,6 @@
-import { barSkin } from '../../../modelling/skin.ts';
+import { barSkin, pipeSkin } from '../../../modelling/skin.ts';
 import { cylinderY, drilled, type Skin, type Solid } from '../../../modelling/solid.ts';
-import { headFace } from '../layout.ts';
+import { deckHeight, headFace } from '../layout.ts';
 import type { Bore } from '../liquids.ts';
 import {
   blockDrains,
@@ -8,6 +8,7 @@ import {
   crankshaftFeeds,
   DRAINS,
   FILTER_INLET,
+  FILTER_PAD,
   filterInlet,
   filterOutlet,
   GALLERY,
@@ -45,13 +46,20 @@ export function blockOilBosses(end: number): Skin[] {
   return [
     barSkin([-end, y, z], [end, y, z], 11),
     barSkin([RISER.x, y, RISER.z], [RISER.x, 205, RISER.z], 8),
-    barSkin([inlet.x, -12, inlet.z], [inlet.x, inlet.y, inlet.z], 10),
-    ...drainBosses(95, 205),
+    barSkin([inlet.x, -30, inlet.z], [inlet.x, inlet.y, inlet.z], 10),
+    // The way back from the filter crosses the space behind the pad of its bracket
+    pipeSkin(filterOutlet.through.map(([x, up, depth]) => [x, up, Math.min(depth, FILTER_PAD - 12)] as const), 11),
+    ...drainBosses(130, 205),
+    ...blockDrains.map(({ through }) => pipeSkin(through, 10)),
   ];
 }
 
 export function blockOilDrillings(): Solid[] {
-  return [gallery, ...mainBearingFeeds, filterInlet, filterOutlet, riser, ...blockDrains].map(drill);
+  return [
+    ...[gallery, ...mainBearingFeeds, filterInlet, filterOutlet, riser, ...blockDrains].map(drill),
+    // As wide as those of the head and of the gasket where they meet
+    ...drainHoles(deckHeight - 12, deckHeight + 1),
+  ];
 }
 
 export function headOilBosses(): Skin[] {

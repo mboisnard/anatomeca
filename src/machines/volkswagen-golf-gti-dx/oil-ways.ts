@@ -17,7 +17,7 @@ const SPACING = facts.boreSpacing.value;
 const BEARINGS = [-2, -1, 0, 1, 2].map((bay) => bay * SPACING);
 
 /** Section: the main gallery runs along the block, beside the cylinders, and the bore from the filter meets it. */
-export const GALLERY = { y: 107, z: 49, end: 181 };
+export const GALLERY = { y: 107, z: 49, end: 178 };
 /**
  * Photo F: only one bolt hole has a small channel beside it, on this side of the fourth cylinder. Section: a bore as
  * wide goes up from the gallery to the gasket, as far in front of the crankshaft.
@@ -29,7 +29,7 @@ export const HEAD_GALLERY = { x: 106, y: camshaftHeight - 44, z: 23.4, end: 180 
 export const FILTER_INLET = { x: 115, y: 119, z: 104 };
 const FROM_FILTER = oilFilter[0];
 /** Where the bracket of the filter is bolted to the block. */
-const BRACKET = 128;
+export const FILTER_PAD = 128;
 
 export const gallery: Bore = {
   through: [[-GALLERY.end, GALLERY.y, GALLERY.z], [GALLERY.end, GALLERY.y, GALLERY.z]],
@@ -46,21 +46,21 @@ export const filterInlet: Bore = {
     [FILTER_INLET.x, -22, FILTER_INLET.z],
     [FILTER_INLET.x, FILTER_INLET.y, FILTER_INLET.z],
     [FROM_FILTER, FILTER_INLET.y, FILTER_INLET.z + 6],
-    [FROM_FILTER, FILTER_INLET.y, BRACKET + 2],
+    [FROM_FILTER, FILTER_INLET.y, FILTER_PAD + 2],
   ],
   radius: 4,
 };
 export const filterOutlet: Bore = {
-  through: [[FROM_FILTER, GALLERY.y, BRACKET + 2], [FROM_FILTER, GALLERY.y, GALLERY.z]],
+  through: [[FROM_FILTER, GALLERY.y, FILTER_PAD + 2], [FROM_FILTER, GALLERY.y, GALLERY.z]],
   radius: 6,
 };
 /** The bracket leads the oil around the element of the filter, and takes it back from its middle. */
 export const bracketInlet: Bore = {
-  through: [[FROM_FILTER, FILTER_INLET.y, BRACKET], [FILTER_INLET.x, 117, 141], [FILTER_INLET.x, 84, 141]],
+  through: [[FROM_FILTER, FILTER_INLET.y, FILTER_PAD], [FILTER_INLET.x, 117, 141], [FILTER_INLET.x, 84, 141]],
   radius: 3.5,
 };
 export const bracketOutlet: Bore = {
-  through: [[FROM_FILTER, 84, oilFilter[2]], [FROM_FILTER, GALLERY.y, 152], [FROM_FILTER, GALLERY.y, BRACKET]],
+  through: [[FROM_FILTER, 84, oilFilter[2]], [FROM_FILTER, GALLERY.y, 152], [FROM_FILTER, GALLERY.y, FILTER_PAD]],
   radius: 5,
 };
 export const riser: Bore = {
@@ -140,7 +140,11 @@ export const headDrains = DRAINS.map(({ x, z, from }): Bore => ({
   through: [...from, [x, TROUGH - 16, z], [x, headFace - 1, z]],
   radius: 4,
 }));
-export const blockDrains = DRAINS.map(({ x, z, radius, out: [out] }): Bore => ({
-  through: [[x, deckHeight + 1, z], [x, 105, z], ...out ? [out] : []],
-  radius: Math.min(radius, 8),
-}));
+/** In the block, they pass outside the main gallery: its oil is under pressure, theirs is not. */
+export const blockDrains = DRAINS.map(({ x, z, out: [out] }): Bore => {
+  const beside = Math.sign(z) * Math.max(Math.abs(z), GALLERY.z + 14);
+  return {
+    through: [[x, deckHeight + 1, z], [x, 135, beside], [x, 100, beside], ...out ? [out] : []],
+    radius: 6,
+  };
+});

@@ -376,11 +376,11 @@ export const facts = {
     reason: 'measuredOnSection',
   },
   tensionerHeight: {
-    value: 228,
+    value: 234,
     unit: 'mm',
     basis: 'estimated',
-    tolerance: 15,
-    reason: 'tensionerHeight',
+    tolerance: 6,
+    reason: 'measuredOnSection',
   },
   tensionerRadius: {
     value: 27,

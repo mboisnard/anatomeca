@@ -1,5 +1,5 @@
 import { toDegrees } from '../../../core/angle.ts';
-import { socketScrew } from '../../../modelling/fasteners.ts';
+import { hexNut, socketScrew } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
 import { barSkin, blend, boxSkin } from '../../../modelling/skin.ts';
 import {
@@ -10,6 +10,7 @@ import {
   cylinderY,
   cylinderZ,
   hull,
+  lighter,
   roundedBox,
   union,
   type Solid,
@@ -17,6 +18,7 @@ import {
 import { INLET, OUTLET } from '../coolant-ways.ts';
 import { facts } from '../facts.ts';
 import {
+  blockBottom,
   camshaftHeight,
   coolantPump,
   cylinderPosition,
@@ -39,8 +41,10 @@ import {
   coolantSlots,
   headCoolantSpaces,
   headOutletBoss,
+  outletFoot,
 } from './coolant-spaces.ts';
-import { leaned, SHANK } from './ignition.ts';
+import { BLOCK_END, COVER_LUGS } from './ends.ts';
+import { leaned, SEAT, SHANK } from './ignition.ts';
 import {
   blockOilBosses,
   blockOilDrillings,
@@ -50,22 +54,25 @@ import {
   riserHole,
 } from './oil-drillings.ts';
 import { SHAFT_JOURNAL } from './timing.ts';
+import { CAMSHAFT_HALF_LENGTH, CAMSHAFT_NOSE } from './valvetrain.ts';
 
 /** Outlines come from the photos of the FIA form: only the dimensions read from `facts` are documented. */
 const BORE_RADIUS = facts.bore.value / 2;
 const SPACING = facts.boreSpacing.value;
 const BAYS = [-2, -1, 0, 1, 2].map((bay) => bay * SPACING);
-const BLOCK_BOTTOM = deckHeight - facts.blockHeight.value;
-const HALF_LENGTH = 187;
 /** A casting comes out longer than the part: milling its ends leaves them flat, up to their edges. */
-const ROUGH = HALF_LENGTH + 4;
+const ROUGH = BLOCK_END + 4;
 /** As far in front of the cylinders as behind: on photo F, the coolant holes surround each bore evenly too. */
 const HEAD_BOLTS = BAYS.flatMap((x) => [-41, 41].map((z) => ({ x, z })));
+/** Section: where their washers lie, above the face of the head. */
+const HEAD_BOLT_SEAT = headFace + 72;
 const HEAD_FRONT = 58;
 /** The middle and the half of the depth of the head, for the skins drawn from their centre. */
 const DEPTH = { z: (HEAD_BACK + HEAD_FRONT) / 2, half: (HEAD_FRONT - HEAD_BACK) / 2 };
 const [, SHAFT_Y, SHAFT_Z] = intermediateShaft;
 const CELL = 4;
+/** What many cuts leave in a casting are slivers thinner than this: they go. */
+export const SLIVER = 0.05;
 /** Read on photos C and D of the FIA form. */
 const CORE_PLUGS = [-90, 88];
 /** Milled and drilled: what holds the engine is screwed there. */
@@ -84,13 +91,20 @@ export function block(): Solid {
     ...blockCoolantBosses(COOLANT_PUMP_PAD),
     boxSkin([0, 70, 0], [ROUGH, 22, 74], 8),
     boxSkin([0, 8, 0], [ROUGH, 62, 95], 10),
-    boxSkin([0, BLOCK_BOTTOM + 6, 0], [ROUGH, 7, 104], 3),
+    boxSkin([0, blockBottom + 6, 0], [ROUGH, 7, 104], 3),
     boxSkin([ROUGH, 62, 0], [6, 122, 106], 4),
+    // The end behind the belt: the belt cover rests on it, and is screwed to two lugs at the back
+    boxSkin([-ROUGH, 140, 0], [8, 75, 62], 6),
+    ...COVER_LUGS.map(({ y, z }) => barSkin([-ROUGH, y, z], [-172, y, z], 10)),
+    // At the front, it goes as far as the flange of the pump
+    boxSkin([-ROUGH, INLET.y - 4, 76], [22, 26, 29], 6),
     barSkin([-160, SHAFT_Y, SHAFT_Z], [165, SHAFT_Y, SHAFT_Z], 27),
+    // Its flange is screwed above it and below
+    ...[-35, 0, 35].map((up) => barSkin([-ROUGH, SHAFT_Y + up, SHAFT_Z], [-178, SHAFT_Y + up, SHAFT_Z], up ? 13 : 32)),
     barSkin(onDistributor([0, -5, 0]), onDistributor([0, 60, 0]), 25),
     ...blockOilBosses(ROUGH),
     // Where the flange of the oil filter is bolted
-    boxSkin([oilFilter[0], 122, PLATE.face - 20], [26, 24, 20], 8),
+    boxSkin([oilFilter[0], 122, PLATE.face - 20], [31, 29, 20], 8),
     boxSkin([PLATE.x, PLATE.y, PLATE.face - 20], [36, 34, 20], 8),
     // At the back: a ledge, the ribs above it, and two core plugs
     boxSkin([17, 82, -78], [107, 13, 22], 5),
@@ -103,19 +117,19 @@ export function block(): Solid {
     ...ribs,
   );
   const bays = CYLINDERS.map(cylinderPosition).map((x) => (
-    roundedBox([x - 31, BLOCK_BOTTOM - 30, -86], [x + 31, 66, 86], 10)));
+    roundedBox([x - 31, blockBottom - 30, -86], [x + 31, 66, 86], 10)));
 
   const rough = casting(skin, [[-200, -70, -125], [200, 235, 170]], CELL);
   const milled = finish('steel', union(
     ...squareEnds(),
     boxBetween([-300, deckHeight, -200], [300, 300, 200]),
-    boxBetween([-300, -200, -200], [300, BLOCK_BOTTOM, 200]),
+    boxBetween([-300, -200, -200], [300, blockBottom, 200]),
     ...CYLINDERS.map((cylinder) => cylinderY(BORE_RADIUS, 0, 300, { x: cylinderPosition(cylinder) })),
     boxBetween([-190, coolantPump[1] - 46, COOLANT_PUMP_PAD], [-100, coolantPump[1] + 44, 200]),
     boxBetween([-190, INLET.y - 24, COOLANT_PUMP_PAD], [-100, INLET.y + 24, 200]),
     cylinderX(facts.mainJournalDiameter.value / 2 + 0.3, -300, 300),
     cylinderX(SHAFT_JOURNAL + 0.4, -300, 160, { y: SHAFT_Y, z: SHAFT_Z }),
-    leaned(union(cylinderY(SHANK + 0.4, -20, 107), boxBetween([-30, 55, -30], [56, 118, 69])))
+    leaned(union(cylinderY(SHANK + 0.4, -20, 107), boxBetween([-30, SEAT, -30], [56, 118, 69])))
       .translate([...distributor]),
     ...HEAD_BOLTS.map(({ x, z }) => cylinderY(5.5, deckHeight - 60, 300, { x, z })),
     ...CORE_PLUGS.map((x) => cylinderZ(16, -200, -68, { x, y: 160 })),
@@ -132,7 +146,7 @@ export function block(): Solid {
     ...blockCoolantSpaces(),
     ...blockOilDrillings(),
   );
-  return union(rough.subtract(milled).subtract(cast), ...blockFittings());
+  return union(lighter(rough.subtract(milled).subtract(cast), SLIVER), ...blockFittings());
 }
 
 /** What is screwed or pressed into the block, and the capacity cast on its back. */
@@ -166,7 +180,7 @@ function castCapacity(): Solid {
 
 /** What a milling machine removes at both ends of a casting. */
 function squareEnds(): Solid[] {
-  return [-1, 1].map((side) => side * (HALF_LENGTH + 20))
+  return [-1, 1].map((side) => side * (BLOCK_END + 20))
     .map((x) => boxBetween([x - 20, -200, -200], [x + 20, 500, 200]));
 }
 
@@ -191,10 +205,13 @@ export function port(kind: ValveKind, cylinder: number, from: number, to: number
   return hull(...[-straight, straight].map((up) => cylinderZ(width / 2, from, to, { x, y: y + up })));
 }
 
+/** From the electrodes to the collar of the plug. */
+const PLUG_SEAT = 20;
+
 /** The thread of the spark plug, and the well that lets the wrench in. */
 function plugHole(cylinder: number): Solid {
   const { position, rotation } = sparkPlugPlacement(cylinder);
-  return union(cylinderZ(7.1, -4, 40), coneZ([14, 19], 19, 110))
+  return union(cylinderZ(7.1, -4, 40), coneZ([14, 19], PLUG_SEAT, 110))
     .rotate([toDegrees(rotation.angle), 0, 0])
     .translate([...position]);
 }
@@ -227,7 +244,7 @@ export function cylinderHead(): Solid {
       cylinderY(seat + 0.5, headFace - 1, headFace + 13, { x }),
       hull(
         cylinderY(seat - 4, headFace + 24, headFace + 32, { x }),
-        port(kind, cylinder, HEAD_BACK - 30, HEAD_BACK + 1),
+        port(kind, cylinder, HEAD_BACK - 1, HEAD_BACK + 1),
       ),
     ];
   }));
@@ -236,12 +253,13 @@ export function cylinderHead(): Solid {
     boxBetween([-300, 0, -200], [300, headFace, 200]),
     boxBetween([-300, camshaftHeight, -200], [300, 500, 200]),
     boxBetween([-300, 0, -200], [300, 500, HEAD_BACK]),
-    boxBetween([OUTLET.x - 14, OUTLET.y - 20, OUTLET.face], [OUTLET.x + 28, OUTLET.y + 20, 200]),
+    outletFoot(OUTLET.face, 200, 1.5),
     ...squareEnds(),
     ...CYLINDERS.flatMap((cylinder) => [chamber(cylinder), plugHole(cylinder)]),
     ...valves,
-    cylinderX(facts.camJournalDiameter.value / 2 + 0.4, -300, 190, { y: camshaftHeight }),
-    ...HEAD_BOLTS.flatMap((at) => [cylinderY(5.5, 0, 500, at), cylinderY(11, headFace + 50, 500, at)]),
+    // Closed at the end of the flywheel
+    cylinderX(facts.camJournalDiameter.value / 2 + 0.4, -300, CAMSHAFT_HALF_LENGTH + 1, { y: camshaftHeight }),
+    ...HEAD_BOLTS.map((at) => cylinderY(11, HEAD_BOLT_SEAT, 500, at)),
     ...headCoolantSpaces(),
     ...headOilDrillings(),
   ));
@@ -251,9 +269,27 @@ export function cylinderHead(): Solid {
   // The trough where the camshaft turns, between its five bearings
   const trough = CYLINDERS.map(cylinderPosition).map((x) => (
     boxBetween([x - 33, camshaftHeight - 24, -34], [x + 33, 500, 34])));
-  return casting(skin, [[-200, headFace - 10, -110], [200, camshaftHeight + 10, 90]], CELL)
-    .subtract(milled)
-    .subtract(union(...trough, ...wells));
+  const rough = casting(skin, [[-200, headFace - 10, -110], [200, camshaftHeight + 10, 90]], CELL);
+  const machined = lighter(rough.subtract(milled).subtract(union(...trough, ...wells)), SLIVER);
+  return union(machined, ...headBolts(), camshaftSeal());
+}
+
+/** They go through the head and the gasket, into the block. */
+function headBolts(): Solid[] {
+  return HEAD_BOLTS.flatMap(({ x, z }) => [
+    hexNut(10).translate([x, HEAD_BOLT_SEAT, z]),
+    finish('steel', cylinderY(5.2, deckHeight - 50, HEAD_BOLT_SEAT + 1, { x, z })),
+  ]);
+}
+
+/** Section: the oil seal at the nose of the camshaft, in a ring that stands out of the head. */
+function camshaftSeal(): Solid {
+  const [from, to] = [-BLOCK_END - 7, -BLOCK_END];
+  const [at, ring, lip] = [{ y: camshaftHeight }, 18.5, CAMSHAFT_NOSE + 0.1];
+  return union(
+    cylinderX(24, from, to + 3, at).subtract(cylinderX(ring, from - 1, to + 4, at)),
+    finish('rubber', cylinderX(ring + 0.1, from + 0.5, to, at).subtract(cylinderX(lip, from - 1, to + 1, at))),
+  );
 }
 
 export function headGasket(): Solid {

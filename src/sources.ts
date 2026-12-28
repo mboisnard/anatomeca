@@ -353,6 +353,15 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'vw-classic-parts-block': {
+    title: 'Parts catalogue of the first Golf and Jetta, board 103-002: cylinder block, sealing flanges, oil sump',
+    publisher: 'Volkswagen Classic Parts',
+    year: null,
+    language: 'en',
+    url: 'https://www.volkswagen-classic-parts.com/catalog/en_de/bt?partNumber=051103601&illustration=103-002&normalizedIllustration=103002&episType=007',
+    access: 'free',
+    reliability: 'A',
+  },
   'vw-classic-parts-coolant-pump': {
     title: 'Parts catalogue of the first Golf and Jetta, board 121-001: coolant regulator',
     publisher: 'Volkswagen Classic Parts',
