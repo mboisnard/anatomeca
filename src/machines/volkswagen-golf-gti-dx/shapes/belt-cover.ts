@@ -11,14 +11,13 @@ import {
   sprocketRadius,
   tensioner,
 } from '../layout.ts';
-import { BLOCK_END, COVER_LUGS } from './ends.ts';
+import { BLOCK_END, CAM_SEAL_RING, COVER_LUGS } from './ends.ts';
 import { flangeFoot } from './sealing-flanges.ts';
-import { COVER_NUT, STUD } from './timing.ts';
 
 /**
  * The plastic cover of the timing belt, in two halves. Photos C and D of the FIA form: its edge comes against the
- * engine, a hump covers the nut of the tensioner, and two screws hold it at the back. "Section": the drawing of the
- * related 1.5 litre diesel engine, p. 186 of the report by Volkswagen.
+ * engine, a smooth hump covers the nut of the tensioner, and two screws hold it at the back. "Section": the drawing of
+ * the related 1.5 litre diesel engine, p. 186 of the report by Volkswagen.
  */
 const [, SHAFT_Y, SHAFT_Z] = intermediateShaft;
 const [OUTSIDE, INSIDE] = [beltPlane - 14.5, -BLOCK_END];
@@ -28,6 +27,8 @@ const EDGE = 6;
 const SEAM = 208;
 /** The nose of the coolant pump passes in a hollow of the cover, between the belt and the pulley. */
 const PUMP_NOSE = 16;
+/** How far the hump in front of the tensioner goes. */
+const HUMP = OUTSIDE - 10;
 /** How far the head of a screw is from the block. */
 const EAR = 9;
 
@@ -65,7 +66,7 @@ function backWall(): Solid {
   return around(9, INSIDE - WALL - 0.5, INSIDE - 0.5, 0)
     .intersect(boxBetween([-300, SEAM, -200], [0, 600, 200]))
     .subtract(boxBetween([-300, 0, -60], [0, camshaftHeight, 50]))
-    .subtract(cylinderX(24.5, -300, 0, { y: camshaftHeight }));
+    .subtract(cylinderX(CAM_SEAL_RING.radius + 0.5, -300, 0, { y: camshaftHeight }));
 }
 
 /** Around the nut of the tensioner. */
@@ -73,7 +74,7 @@ function hump(margin: number): Solid {
   const at = { y: tensioner[1], z: tensioner[2] };
   return hull(
     cylinderX(20 - margin, OUTSIDE, OUTSIDE + 3, at),
-    cylinderX(14 - margin, COVER_NUT + margin, OUTSIDE, at),
+    cylinderX(14 - margin, HUMP + margin, OUTSIDE, at),
   );
 }
 
@@ -82,7 +83,6 @@ function ear({ y, z }: Omit<Lobe, 'radius'>): Solid {
 }
 
 export function beltCover(): Solid {
-  const stud = cylinderX(STUD + 0.4, COVER_NUT - 20, OUTSIDE + 10, { y: tensioner[1], z: tensioner[2] });
   function hollow(clearance: number): Solid {
     return cylinderX(PUMP_NOSE + clearance, OUTSIDE - 1, INSIDE + 1, { y: coolantPump[1], z: coolantPump[2] });
   }
@@ -92,17 +92,15 @@ export function beltCover(): Solid {
     .subtract(union(around(8, OUTSIDE + WALL, INSIDE + 1, EDGE - 2).subtract(hollow(5)), hump(WALL)));
   const seam = boxBetween([-300, SEAM, -200], [0, SEAM + 1.4, 200])
     .subtract(around(8.8, OUTSIDE + 1.2, INSIDE + 1, EDGE - 1));
-  const nut = hexNut(8).rotate([0, 0, 90]).translate([COVER_NUT, tensioner[1], tensioner[2]]);
   const screws = COVER_LUGS.map(({ y, z }) => hexNut(6).rotate([0, 0, 90]).translate([INSIDE - EAR, y, z]));
 
   return union(shell, backWall())
     .subtract(union(
       seam,
       cylinderX(24, OUTSIDE - 1, OUTSIDE + 10),
-      stud,
       // At the bottom, its edge comes against the flange of the crankshaft
       flangeFoot(),
       boxBetween([-300, blockBottom - 100, -200], [0, blockBottom + 1, 200]),
     ))
-    .add(finish('steel', union(nut.subtract(stud), ...screws)));
+    .add(finish('steel', union(...screws)));
 }

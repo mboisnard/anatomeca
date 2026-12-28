@@ -201,12 +201,12 @@
     "front-seal-flange": {
       "name": "Flasque d’étanchéité avant",
       "role": "Il ferme l’extrémité du bloc autour du nez du vilebrequin. Son joint en caoutchouc laisse l’arbre tourner et retient l’huile à l’intérieur.",
-      "simplification": "Le catalogue de Volkswagen le donne pour ce moteur. Son épaisseur, son joint et ses vis sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Son contour est estimé."
+      "simplification": "Le catalogue de Volkswagen le donne pour ce moteur. Son joint et la place de ses vis sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Son épaisseur et son contour sont estimés."
     },
     "rear-seal-flange": {
       "name": "Flasque d’étanchéité arrière",
       "role": "Il ferme l’autre extrémité du bloc, entre le vilebrequin et le volant moteur. Lui aussi porte un joint en caoutchouc, pour que l’huile n’atteigne pas l’embrayage.",
-      "simplification": "On le voit dans le catalogue de Volkswagen et sur des dessins du moteur diesel 1.5 de la même famille, où son joint est mesuré. Son contour est estimé."
+      "simplification": "On le voit dans le catalogue de Volkswagen et sur des dessins du moteur diesel 1.5 de la même famille, où son joint est mesuré. Son épaisseur et son contour sont estimés."
     },
     "intermediate-shaft-flange": {
       "name": "Flasque de l’arbre intermédiaire",
@@ -317,7 +317,7 @@
     "belt-cover": {
       "name": "Carter de distribution",
       "role": "Il met la courroie à l’abri. Il laisse dépasser le vilebrequin, qui porte la poulie.",
-      "simplification": "Son contour est lu sur les photos du formulaire FIA. On y voit son bord contre le moteur, deux vis à l’arrière et un écrou devant le galet tendeur. L’intérieur suit des dessins, par Volkswagen, du moteur diesel 1.5 de la même famille. Les pattes de ses vis sont estimées, et nous ignorons si ce moteur avait une seconde protection derrière la courroie."
+      "simplification": "Son contour est lu sur les photos du formulaire FIA. On y voit son bord contre le moteur, deux vis à l’arrière et une bosse devant le galet tendeur. L’intérieur suit un dessin, par Volkswagen, du moteur diesel 1.5 de la même famille. Les pattes de ses vis sont estimées, et nous ignorons si ce moteur avait une seconde protection derrière la courroie."
     },
     "v-belt": {
       "name": "Courroie trapézoïdale",

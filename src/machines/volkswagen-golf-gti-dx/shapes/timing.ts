@@ -1,4 +1,5 @@
 import { toDegrees } from '../../../core/angle.ts';
+import { hexNut } from '../../../modelling/fasteners.ts';
 import { gear } from '../../../modelling/gear.ts';
 import {
   cylinderX,
@@ -33,9 +34,8 @@ export const SHAFT_JOURNAL = 21;
 /** Where the seal of its flange rubs, measured there too. */
 export const SHAFT_NOSE = 16;
 
-/** The stud that holds the tensioner, and where its nut lies on the belt cover. */
-export const STUD = 4.5;
-export const COVER_NUT = beltPlane - 21;
+/** The stud that holds the tensioner. */
+const STUD = 4.5;
 
 export function beltLink(): Solid {
   return toothedLink(BELT);
@@ -97,6 +97,6 @@ export function beltTensioner(): Solid {
     [9, 13],
   ]);
   // Section: its hub stands on the head, and the stud that holds it goes through the belt cover
-  const stud = cylinderX(STUD, COVER_NUT - beltPlane - 9, 0);
+  const stud = union(cylinderX(STUD, -12.4, 0), hexNut(8).rotate([0, 0, 90]).translate([-12.4, 0, 0]));
   return union(roller, cylinderX(8.9, -12.4, 14), cylinderX(11, 13.5, face), stud);
 }
