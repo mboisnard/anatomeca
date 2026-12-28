@@ -1,4 +1,5 @@
 {
   "name": "GM THM400 automatic gearbox",
-  "summary": "The three-speed automatic gearbox of the US Army trucks of the M1008 series. Pick a gear: no wheel slides, but a clutch or a band drives or holds another member, and the ratio changes."
+  "summary": "The three-speed automatic gearbox of the US Army trucks of the M1008 series. Pick a gear: no wheel slides, but a clutch or a band drives or holds another member, and the ratio changes.",
+  "vehicle": "Chevrolet M1008 truck of the US Army"
 }

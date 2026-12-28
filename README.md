@@ -32,3 +32,6 @@ The [decision records](docs/decisions) explain the choices.
 
 The code is under the [Apache License 2.0](LICENSE). Anatomeca is an independent project: the manufacturers and
 models it names belong to their owners, who have no part in it.
+
+The photos in `public/images/vehicles` keep the licence of their authors. The page of each machine names both, and so
+does its `card.ts`.

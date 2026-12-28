@@ -3,6 +3,7 @@ import { RouterLink } from 'vue-router';
 import { catalogue } from '../../machines/catalogue.ts';
 import SiteFooter from '../components/SiteFooter.vue';
 import SiteHeader from '../components/SiteHeader.vue';
+import VehiclePhoto from '../components/VehiclePhoto.vue';
 import { useLanguage } from '../language/use-language.ts';
 import { machinePath } from '../routing/addresses.ts';
 import { usePageHead } from '../routing/use-page-head.ts';
@@ -22,8 +23,11 @@ usePageHead({ title: () => texts.value.tagline, description: () => texts.value.i
       <ul>
         <li v-for="{ card } in catalogue" :key="card.id">
           <RouterLink :to="machinePath(card.id, language)">
-            <img :src="`${IMAGES}${card.id}.webp`" alt="" width="1200" height="800">
-            <div>
+            <div class="pictures">
+              <img :src="`${IMAGES}${card.id}.webp`" alt="" width="1200" height="800">
+              <VehiclePhoto v-if="card.photo" :id="card.id" />
+            </div>
+            <div class="words">
               <h2>{{ texts.cards[card.id]?.name }}</h2>
               <p v-if="card.period" class="period">{{ card.period }}</p>
               <p>{{ texts.cards[card.id]?.summary }}</p>
@@ -80,13 +84,24 @@ a:hover {
   border-color: var(--accent);
 }
 
+.pictures {
+  position: relative;
+}
+
 img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-a div {
+/* The machine leaves this corner of its own picture empty */
+.pictures .vehicle-photo {
+  position: absolute;
+  inset: auto auto var(--space-s) var(--space-s);
+  width: 27%;
+}
+
+.words {
   display: grid;
   gap: var(--space-s);
   padding: var(--space-m);

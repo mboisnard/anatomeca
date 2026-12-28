@@ -19,7 +19,7 @@ named machine to a source the visitor can open. That proof is what this project 
 
 ## What a visitor does
 
-- **Choose** a machine from the home page.
+- **Choose** a machine from the home page. A small photo shows the vehicle it comes from.
 - **Turn** it by hand or let it run, from very slow to fast, or place it at an angle. Every part follows the real mechanical law.
 - **Take it apart** with one control that stops anywhere, while the machine keeps turning.
 - **See inside** through a transparent block, then through a section cut.

@@ -23,7 +23,11 @@ request.
       valves stay whole, as on a technical drawing. What would hide the mechanism is sawn too.
 4. **Test what its documents allow to prove** in `test/machines/<machine>`: a declared weight, a second table of the same
    motion, a displacement. `test/machines/every-machine.test.ts` already does the rest.
-5. **Start a fresh `fact-checker`** on the whole folder before the page goes live.
+5. **Show the vehicle it comes from**, when it has one: a photo in `public/images/vehicles/<machine>.webp`, 480 by 320
+   pixels, `photo` in `card.ts` and `vehicle` in `card.json`. Take it from Wikimedia Commons, in the public domain or
+   under CC0, CC BY or CC BY-SA, with nobody in front. Check on the photo that it is the right model and year: the file
+   name is not enough.
+6. **Start a fresh `fact-checker`** on the whole folder before the page goes live.
 
 Copy the shape of `volkswagen-golf-gti-dx`, not its content. Name the folder `<maker>-<model>-<variant>`: it is the
 address of the page, so it never changes afterwards.

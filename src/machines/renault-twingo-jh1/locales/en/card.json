@@ -1,4 +1,5 @@
 {
   "name": "Renault Twingo gearbox",
-  "summary": "A five-speed manual gearbox of the first Twingo, type JH1, version 002. Pick a gear: a sleeve slides, and another pair of wheels carries the torque."
+  "summary": "A five-speed manual gearbox of the first Twingo, type JH1, version 002. Pick a gear: a sleeve slides, and another pair of wheels carries the torque.",
+  "vehicle": "Renault Twingo, 1993"
 }

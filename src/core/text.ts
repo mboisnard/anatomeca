@@ -9,6 +9,8 @@ export const LANGUAGE_NAMES: Readonly<Record<Language, string>> = { en: 'English
 export interface CardTexts {
   name: string;
   summary: string;
+  /** The vehicle on its photo, for a machine that has one. */
+  vehicle?: string;
 }
 
 type Texts = Readonly<Record<string, string>>;
