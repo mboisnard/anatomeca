@@ -5,6 +5,7 @@ import { rodPlacement, sliderHeight } from '../../core/mechanisms/slider-crank.t
 import type { Vector } from '../../core/vector.ts';
 import { facts, firing } from './facts.ts';
 import { bankLean, bankOf, cylinderPosition, ROWS, stemAngle, type Bank, type ValveKind } from './layout.ts';
+import { pulleyRadius } from './timing-drive.ts';
 
 export const CYCLE = FOUR_STROKES;
 export const CRANK = { crankRadius: facts.stroke.value / 2, rodLength: facts.rodLength.value };
@@ -67,4 +68,32 @@ export function camshaftTurn(kind: ValveKind, bank: Bank, driveAngle: number): n
 
 function firstOf(bank: Bank): number {
   return ROWS[bank][0] ?? NaN;
+}
+
+/** How far the belts have moved, in millimetres. They never slip, so what they turn follows. */
+export function beltTravel(driveAngle: number): number {
+  return timingShaftAngle(driveAngle) * pulleyRadius.drive;
+}
+
+/** The inlet camshaft of a bank turns the rotor of its distributor. It points up when the first cylinder fires. */
+export function rotorAngle(bank: Bank, driveAngle: number): number {
+  return camshaftAngle(cylinderAngle(firstOf(bank), driveAngle));
+}
+
+/** Each terminal of a distributor is where the rotor points when its cylinder fires. */
+export function terminalAngle(cylinder: number): number {
+  return rotorAngle(bankOf(cylinder), firingAngle(cylinder));
+}
+
+/** How far the V-belt has moved, in millimetres. */
+export function vBeltTravel(driveAngle: number): number {
+  return (driveAngle * facts.crankshaftPulleyDiameter.value) / 2;
+}
+
+export function coolantPumpAngle(driveAngle: number): number {
+  return (2 * vBeltTravel(driveAngle)) / facts.coolantPumpPulleyDiameter.value;
+}
+
+export function alternatorAngle(driveAngle: number): number {
+  return (2 * vBeltTravel(driveAngle)) / facts.alternatorPulleyDiameter.value;
 }
