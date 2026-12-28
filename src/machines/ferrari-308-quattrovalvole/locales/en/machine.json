@@ -66,8 +66,8 @@
     },
     "four-valves": {
       "title": "Four valves for one cylinder",
-      "question": "Each cylinder has two pairs of valves of different sizes. Which ones let the fresh mixture in?",
-      "text": "The larger pair: the two [inlet valves](inlet-valve), 29 mm wide. The two [exhaust valves](exhaust-valve) opposite measure 26 mm. In Italian, four valves is “quattrovalvole”. They leave the middle free for the [spark plug](spark-plug)."
+      "question": "One pair of valves is larger than the other. Which one lets the fresh mixture in?",
+      "text": "The larger pair: the two [inlet valves](inlet-valve), 29 mm wide. The two [exhaust valves](exhaust-valve) opposite measure 26 mm. “Quattrovalvole” is Italian for four valves. The [spark plug](spark-plug) stands between them."
     },
     "camshafts": {
       "title": "Two camshafts for each bank",
