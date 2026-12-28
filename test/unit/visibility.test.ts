@@ -40,7 +40,7 @@ describe.each(machines)('%s', (_, machine) => {
     expect(pickable({ ...NOTHING, casings: 'glass' })).toEqual(inside);
   });
 
-  test('is only sawn when the visitor asks, and never within a step', () => {
+  test('is only sawn when the visitor asks, or where a step says so', () => {
     const sawn = machine.cut?.parts ?? [];
     const cutOpen: Focus = { ...NOTHING, casings: 'cut' };
 
@@ -52,7 +52,11 @@ describe.each(machines)('%s', (_, machine) => {
     expect(open(cutOpen)).toEqual(parts.filter((id) => sawn.includes(id)));
     expect(solid(cutOpen)).toEqual(parts);
     for (const selected of parts) expect(open({ ...cutOpen, selected })).toEqual(sawn.filter((id) => id === selected));
-    for (const step of machine.story) expect(open({ ...cutOpen, step })).toEqual([]);
+    for (const step of machine.story) {
+      const { sawn: opened = [] } = step;
+      expect(open({ ...cutOpen, step })).toEqual(parts.filter((id) => opened.includes(id)));
+      expect(open({ ...NOTHING, step })).toEqual(open({ ...cutOpen, step }));
+    }
   });
 
   test('leaves only what carries the torque, when it can tell', () => {

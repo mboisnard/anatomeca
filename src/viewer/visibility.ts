@@ -23,10 +23,11 @@ export function isFaded(machine: Machine, id: string, { casings, selected, state
   return casings === 'glass' && isCasing(machine, id);
 }
 
-/** A step shows whole parts. A chosen part stays sawn, so that a visitor can look into it. */
+/** A step only opens the parts that it names. A chosen part stays sawn, so that a visitor can look into it. */
 export function isCut(machine: Machine, id: string, { casings, selected, step }: Focus): boolean {
-  if (casings !== 'cut' || step || (selected !== null && selected !== id)) return false;
-  return machine.cut?.parts.includes(id) === true;
+  if (selected !== null && selected !== id) return false;
+  if (step) return step.sawn?.includes(id) === true;
+  return casings === 'cut' && machine.cut?.parts.includes(id) === true;
 }
 
 /** A click goes through the casings in glass, and reaches any other part: the visitor goes from one to the next. */

@@ -87,10 +87,11 @@ export class MachineView {
     const pose = this.#place(display);
     for (const [id, part] of this.#parts) {
       part.faded = isFaded(this.#machine, id, display);
-      part.cut = isCut(this.#machine, id, display) ? this.#cutOf(part, explosion) : null;
+      part.cut = isCut(this.#machine, id, display) ? this.#cutThrough(part.shift(explosion)) : null;
     }
     const open = step !== undefined || (casings !== 'whole' && explosion === 0);
-    this.#fluids.show(display, { pose, visible: open && selected === null });
+    const cut = step?.sawn ? this.#cutThrough() : null;
+    this.#fluids.show(display, { pose, visible: open && selected === null, cut });
     if (explosion !== before.explosion) this.#follow(selected);
     this.#turnTo(display, before);
     this.#stage.draw();
@@ -143,11 +144,11 @@ export class MachineView {
     return pose;
   }
 
-  /** The cut goes with the part when the machine is pulled apart. */
-  #cutOf(part: PartMesh, explosion: number): Plane | null {
+  /** @param shift of the part that is sawn: the cut goes with it when the machine is pulled apart */
+  #cutThrough(shift = new Vector3()): Plane | null {
     const { cut } = this.#machine;
     if (!cut) return null;
-    const point = new Vector3(...cut.at).add(part.shift(explosion));
+    const point = new Vector3(...cut.at).add(shift);
     return new Plane()
       .setFromNormalAndCoplanarPoint(new Vector3(...cut.towards).normalize().negate(), point)
       .applyMatrix4(this.#group.matrixWorld);

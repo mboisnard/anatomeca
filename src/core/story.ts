@@ -20,6 +20,8 @@ export interface Step<PartId extends string = string> {
   settings?: readonly [from: string, to: string];
   /** What the step is about: every other part fades. */
   parts: readonly PartId[];
+  /** Those that the cut of the machine opens, when what the step tells happens inside them. */
+  sawn?: readonly PartId[];
   /** What the step follows through the machine, such as its oil. The gases are left out meanwhile. */
   flows?: readonly Flow<PartId>[];
   /** The part of the scenario that the step belongs to, when a visitor can start there. */
