@@ -324,7 +324,7 @@
       "name": "Coolant pump",
       "role": "It moves the coolant between the engine and the radiator. Here the V-belt drives it, not the timing belt.",
       "failure": "A belt that is too tight overloads its bearings and damages them early.",
-      "simplification": "Its outline is read on photos. The passage inside the arm that leads to the block is estimated. The thermostat, the hoses of the radiator and of the heater, and the seals are not drawn."
+      "simplification": "Its outline is read on photos. One of its three pipes is missing. The passage inside the arm that leads to the block is estimated. The thermostat, the hoses of the radiator and of the heater, and the seals are not drawn."
     },
     "coolant-pump-impeller": {
       "name": "Coolant pump impeller and its pulley",
@@ -334,12 +334,12 @@
     "coolant-outlet": {
       "name": "Coolant flange",
       "role": "The coolant leaves the cylinder head here, hot. One side leads back to the pump, the other to the radiator.",
-      "simplification": "Its place and outline are read on a photo. Its thickness is estimated. Its screws and the temperature sensors are not drawn."
+      "simplification": "Its place and its two openings are read on a photo. The shape of its foot and its depth are estimated. Its screws and the temperature sensors are not drawn."
     },
     "bypass-hose": {
       "name": "Bypass hose",
       "role": "While the thermostat is shut, the coolant comes back to the pump through it, without passing through the radiator. It never stops moving around the cylinders.",
-      "simplification": "Its route is read on a photo taken from the front. Its distance from the engine and its diameter are estimated."
+      "simplification": "Its route and its width are read on a photo taken from the front. Its distance from the engine is estimated."
     },
     "oil-filter": {
       "name": "Oil filter",

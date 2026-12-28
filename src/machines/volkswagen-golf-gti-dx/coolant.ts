@@ -73,7 +73,13 @@ export const throughHead = [
 const { bypass, radiator } = PUMP_PIPES;
 /** Cold: straight back to the pump. */
 export const throughHose = [
-  coolantThrough([[OUTLET.x, OUTLET.y, OUTLET.middle], ...HOSE, onPump([112, bypass.y, bypass.z]), EYE], 7),
+  coolantThrough([
+    [OUTLET.x, OUTLET.y, OUTLET.middle],
+    ...HOSE,
+    onPump([112, bypass.y, bypass.z]),
+    onPump([106, 14, 2]),
+    EYE,
+  ], 7),
 ];
 /** Warm: out to the radiator and back. It is not drawn: the drops leave the view, and come back into it. */
 export const throughRadiator = [
@@ -83,10 +89,11 @@ export const throughRadiator = [
     [OUTLET.x, OUTLET.y - 6, 260],
   ], 9),
   coolantThrough([
-    onPump([250, -46, 115]),
-    onPump([205, -34, 35]),
+    onPump([260, radiator.y - 18, 115]),
+    onPump([215, radiator.y - 6, 35]),
     onPump([radiator.end + 10, radiator.y, radiator.z]),
     onPump([118, radiator.y, radiator.z]),
+    onPump([106, -14, 2]),
     EYE,
   ], 8),
 ];

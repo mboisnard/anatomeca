@@ -45,7 +45,7 @@ describe('the coolant', () => {
 
   test('keeps a wall between itself and the outside, in the head and in the hose', () => {
     // Past the head, the flange and the hose are wider than the drops
-    const passages = [...throughHead.slice(0, -1), ...throughHose.map((flow) => ({ ...flow, radius: 9 }))];
+    const passages = [...throughHead.slice(0, -1), ...throughHose.map((flow) => ({ ...flow, radius: 10.5 }))];
 
     for (const flow of passages) expect(enclosed(flow, metal)).toBeGreaterThan(0.6);
   });
