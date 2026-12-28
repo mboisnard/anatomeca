@@ -11,22 +11,21 @@ import { isLiquid, type ToneColors } from './tones.ts';
 /** What runs through the machine and is not a part: it only shows once the casings are open. */
 export class Fluids {
   readonly objects: readonly Object3D[];
-  /** What a machine always shows, unless a step follows something else. */
-  readonly #usual: readonly (ChamberGas | FlashLight)[];
+  readonly #gas: readonly ChamberGas[];
+  readonly #lights: readonly FlashLight[];
   readonly #usualFlows: readonly Flow[];
   readonly #streams: ReadonlyMap<Flow, FlowStream | LiquidStream>;
 
   constructor({ phases, flows = [], flashes = [], story }: Machine, colors: ToneColors) {
-    const gas = phases ? [new ChamberGas(phases, colors)] : [];
-    const lights = flashes.map((flash) => new FlashLight(flash, colors.burning));
-    this.#usual = [...gas, ...lights];
+    this.#gas = phases ? [new ChamberGas(phases, colors)] : [];
+    this.#lights = flashes.map((flash) => new FlashLight(flash, colors.burning));
     this.#usualFlows = flows;
     this.#streams = new Map([...flows, ...story.flatMap((step) => step.flows ?? [])]
       .map((flow) => [flow, new (isLiquid(flow.tone) ? LiquidStream : FlowStream)(flow, colors[flow.tone])]));
     this.objects = [
-      ...gas.flatMap(({ meshes }) => meshes),
+      ...this.#gas.flatMap(({ meshes }) => meshes),
       ...[...this.#streams.values()].map(({ mesh }) => mesh),
-      ...lights.map(({ sprite }) => sprite),
+      ...this.#lights.map(({ sprite }) => sprite),
     ];
   }
 
@@ -35,7 +34,7 @@ export class Fluids {
     { state, step }: { state: MachineState; step?: Step | undefined },
     { pose, visible, cut = null }: { pose: Pose; visible: boolean; cut?: Plane | null },
   ): void {
-    for (const fluid of this.#usual) fluid.show(state, visible && !step?.flows);
+    this.#showUsual(state, visible && !step?.flows, step);
     const followed = step?.flows ?? this.#usualFlows;
     for (const [flow, stream] of this.#streams) {
       stream.show(state, visible && followed.includes(flow), placementOf(pose, flow.carrier));
@@ -43,8 +42,14 @@ export class Fluids {
     }
   }
 
+  /** What a machine always shows, unless a step follows something else. */
+  #showUsual(state: MachineState, visible: boolean, step?: Step): void {
+    for (const gas of this.#gas) gas.show(state, visible, step);
+    for (const light of this.#lights) light.show(state, visible);
+  }
+
   dispose(): void {
-    for (const fluid of [...this.#usual, ...this.#streams.values()]) fluid.dispose();
+    for (const fluid of [...this.#gas, ...this.#lights, ...this.#streams.values()]) fluid.dispose();
   }
 }
 

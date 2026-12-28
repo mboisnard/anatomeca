@@ -12,8 +12,11 @@ export function readTones(canvas: HTMLCanvasElement): ToneColors {
     squeezed: read('squeezed'),
     burning: read('burning'),
     spent: read('spent'),
+    north: read('north'),
+    south: read('south'),
     oil: read('oil'),
     coolant: read('coolant'),
+    current: read('current'),
   };
 
   function read(tone: Tone | Liquid): Color {
@@ -22,5 +25,5 @@ export function readTones(canvas: HTMLCanvasElement): ToneColors {
 }
 
 export function isLiquid(tone: Tone | Liquid): tone is Liquid {
-  return tone === 'oil' || tone === 'coolant';
+  return tone === 'oil' || tone === 'coolant' || tone === 'current';
 }

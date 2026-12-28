@@ -35,12 +35,12 @@ export interface Step<PartId extends string = string> {
 export type Story<PartId extends string = string> = readonly [Step<PartId>, ...Step<PartId>[]];
 
 /** What fills a chamber or runs through a pipe. Each tone has one colour, in the 3D view and in the page. */
-export type Tone = 'air' | 'fresh' | 'squeezed' | 'burning' | 'spent';
+export type Tone = 'air' | 'fresh' | 'squeezed' | 'burning' | 'spent' | 'north' | 'south';
 
-/** What fills its passages, where a gas spreads in them. */
-export type Liquid = 'oil' | 'coolant';
+/** What fills its passages, where a gas spreads in them. An electric current fills its wires in the same way. */
+export type Liquid = 'oil' | 'coolant' | 'current';
 
-/** A fluid on its way: a gas, a coolant, an oil. */
+/** What goes along a path: a gas, a coolant, an oil, a current. */
 export interface Flow<PartId extends string = string> {
   tone: Tone | Liquid;
   /** The points it goes through, in order. */
