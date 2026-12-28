@@ -125,6 +125,11 @@ export function casting(skin: Skin, [min, max]: readonly [Point, Point], cell: n
   return Kernel.levelSet(([x, y, z]) => -skin(x, y, z), { min: [...min], max: [...max] }, cell).simplify(0.4);
 }
 
+/** With fewer faces, none of them further than this from where it was: for a part that comes in many copies. */
+export function lighter(solid: Solid, tolerance: number): Solid {
+  return solid.simplify(tolerance);
+}
+
 function widest(profile: readonly ProfilePoint[]): number {
   return Math.max(...profile.map(([radius]) => radius));
 }
