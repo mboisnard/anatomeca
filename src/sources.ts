@@ -263,13 +263,13 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
-  'ferrari-308-gtb-quattrovalvole': {
-    title: 'Ferrari 308 GTB Quattrovalvole (1982)',
-    publisher: 'Ferrari',
-    year: null,
+  'ferrari-308-qv-workshop-manual': {
+    title: '308 quattrovalvole / 328 GTB – 328 GTS, workshop manual, Cat. 550/89',
+    publisher: 'Ferrari, Servizio Assistenza Tecnica',
+    year: 1989,
     language: 'en',
-    url: 'https://www.ferrari.com/en-EN/auto/308-gtb-quattrovalvole',
-    access: 'free',
+    url: null,
+    access: 'paid',
     reliability: 'A',
   },
   'ferrari-308-qv-us-manual': {

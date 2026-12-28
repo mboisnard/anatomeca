@@ -31,7 +31,7 @@ Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6 and 
 | Electric powertrain | Nissan LEAF 2011-2012 | A, free, US national laboratory | magnet geometry, air gap |
 | Lawn mower engine | Honda GCV160 | A, free, manufacturer | rod length, pulley teeth |
 | Automatic gearbox | GM THM400 / 3L80 | A for ratios; tooth counts rest on one C source that the A ratios corroborate | tooth counts from the maker, sizes of the wheels and of the converter |
-| Ferrari engine | 308 Quattrovalvole, V8 | A, free FIA form, includes rod length | exhaust timing to confirm, belt pulley teeth, distance between bores |
+| Ferrari engine | 308 Quattrovalvole, V8 | A, free FIA form, includes rod length | two manuals to confirm on original copies, teeth of the timing gears |
 | Motorcycle engine | Harley-Davidson WLA 45 | A, free, public domain | rod length, gearbox teeth |
 | Twingo engine | Renault D7F | C only for bore and stroke | nearly everything: do not start yet |
 | Aircraft piston engine | Continental R975-C4 radial | A, free, public domain | master rod length, knuckle pin radius |
@@ -264,14 +264,20 @@ Source F = FIA/FISA homologation form B-241, valid 1 April 1983: https://histori
 | Camshaft drive | toothed belts, direct tappets | F p. 4 | C1 |
 | Crankshaft plane | flat, throws at 180° | see below | DER |
 | Gears | 40/13, 36/17, 32/21, 28/25, 24/29; reverse 38/13; final 65/17; transfer 1.111 | F pp. 6-7 | C1 (first of two gear sets on the form) |
-| Pulley teeth, distance between bores, journal of the rods, height of the piston above its pin | | | NF |
-| Valve angle | **33°30′** in the manual, 46° on the form | U p. 65; F p. 10 | C1, the two disagree |
+| Rod width; rod journal, diameter and width | 20.85 to 20.90; 43.619 to 43.637, 42 mm | W p. B18 | C1 |
+| Pin of the piston; liners | 18.494 to 18.500; 87 mm, flange of 93 × 8 mm | W p. B15 and B3 | C1 |
+| Lean of the valves from the cylinder | inlet 15°, exhaust 18°30′ | W p. B23 | C1 |
+| Head, from the gasket to the plane of the camshafts | 120.10 to 120.20 mm | W p. B23 | C1 |
+| Teeth of the pulleys, the gears and the belts; distance between bores; height of the piston above its pin | measured, see below | W, U | estimated |
+| Valve angle | **33°30′** in both manuals, 46° on the form | U p. 65; W p. B23; F p. 10 | C1, the form disagrees |
 | Drive of the camshafts | two belts, each driven by a gear that the crankshaft turns | U p. 65 | C1 |
 | Cylinders on each journal, from the belts | 1-8, 2-7, 3-6, 4-5 | U p. 71, fig. 63 | C1 |
 
 **American manual.** Source U = Ferrari, *308 quattrovalvole, owner's manual, U.S. version, 1983 models*, English and Italian (A, cite only), opened on 28 December 2026. Same bore, stroke, bank angle, firing order (p. 14 and 71) and inlet timing (p. 13 and 66). Its exhaust opens 50° before BDC and closes 14° after TDC, its compression ratio is 8.6 and its power 169 kW: do not mix the two versions. The timing is set with a clearance of 0.5 mm; a cold engine runs with 0.20 to 0.25 mm at the inlet and 0.35 to 0.40 mm at the exhaust (p. 14).
 
-**European timing to confirm.** Source M could not be opened again on 28 December 2026: the copies found refuse automated reading. `facts.ts` therefore gives the timing as estimated. The exhaust has a tolerance of 4°, which covers the American version. Whoever holds the manual can turn the four angles into published values, from its pages 10 to 12.
+**Workshop manual.** Source W = Ferrari, *308 quattrovalvole / 328 GTB – 328 GTS, workshop manual*, Cat. 550/89, in four languages (A, cite only), opened on 28 December 2026. It covers the European version, F 105 A: compression 9.2, 176.5 kW at 7,000 rpm, 259.9 Nm at 5,000 rpm (p. B1 and B2), and the four angles of the timing (p. B41). They match source M. Its scale drawings are the best found: cross section p. B1, longitudinal section p. B2, crankshaft p. B10, head p. B23, camshaft p. B29.
+
+**Measured on the drawings of W and U**, at the scale of the stroke and the bore: 94 mm between bores, block face 208 mm from the crankshaft, crown of the piston 31 mm above its pin. On the drawing of the belts (U p. 65, fig. 57): 20 teeth on the pulleys that drive, about 30 on the camshafts, 9.5 mm between two teeth, which gives belts of 96 teeth. A forum (C) says 27 teeth on the gear of the crankshaft and 36 on the two others: with 20 and 30, the camshafts turn at half speed, as they must.
 
 **Valve angle.** The section of p. 64 shows about 33° between the two stems, as the text of the manual. The 46° of the form may measure something else.
 
@@ -283,7 +289,7 @@ The earlier two-valve 308 GTB (FIA form 648) has a dry sump. The Quattrovalvole 
 
 **Moving parts and links.** Eight slider-cranks, two rods per crankpin; two gears from the crankshaft, each with its toothed belt; cams on bucket tappets; gears; clutch.
 
-**To draw it.** The section of one bank and the layout of the belts are in source U, p. 64 and 65; the engine is photographed on F p. 11 and 12. The rod of `src/modelling` weighs the 460 g declared when it is about 19 mm wide, with a journal of 43.5 mm and a pin of 18 to 22 mm, all three assumed.
+**To draw it.** The sections of source W, p. B1 and B2, and the layout of the belts in source U, p. 65; the engine is photographed on F p. 11 and 12.
 
 **Classic mistake.** Using an American cross-plane crankshaft (throws at 90°) and its sound for a Ferrari V8.
 
