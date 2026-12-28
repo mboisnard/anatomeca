@@ -202,7 +202,9 @@ export function vibrationDamper(): Solid {
 }
 
 /** What the transverse bolts hold the caps with, from the outside of the block. */
-export function crossBolts(wall: number): Solid[] {
-  return BEARINGS.flatMap((x) => [-1, 1].map((side) => (
-    cylinderZ(7.5, side > 0 ? wall : -wall - 6, side > 0 ? wall + 6 : -wall, { x, y: -20, sides: 10 }))));
+export function crossBolts(wallAt: (x: number, side: number) => number): Solid[] {
+  return BEARINGS.flatMap((x) => [-1, 1].map((side) => {
+    const wall = wallAt(x, side);
+    return cylinderZ(7.5, side > 0 ? wall - 1 : -wall - 4, side > 0 ? wall + 4 : 1 - wall, { x, y: -21, sides: 10 });
+  }));
 }

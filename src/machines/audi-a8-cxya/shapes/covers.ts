@@ -14,9 +14,9 @@ import { chainPlanes } from '../chain-drive.ts';
 import { facts } from '../facts.ts';
 import { PUMP_CAM } from '../fuel.ts';
 import { bankMiddle, camshaftAxis, camshaftHeight, VALVE_KINDS, type Bank, type ValveKind } from '../layout.ts';
-import { bankOf, cylinderPosition, valveLean } from '../layout.ts';
+import { bankOf, cylinderPosition, deckHeight, valveLean } from '../layout.ts';
 import { ACTUATOR_LEAN, SLIDING } from '../valve-gear.ts';
-import { alongWell, INJECTOR, PLUG, PUMP_SEAT } from '../wells.ts';
+import { alongWell, INJECTOR, PLUG, PUMP_SEAT, RAIL_BED } from '../wells.ts';
 import { CASE, CASE_WALL, upperRoom } from './chain-case.ts';
 import { HEAD } from './head.ts';
 import { onBank } from './on-bank.ts';
@@ -36,15 +36,23 @@ const CYLINDERS = [-1.5, -0.5, 0.5, 1.5].map((step) => step * SPACING);
 /** Around a cam at its highest. */
 const CAM_ROOM = 25.5;
 
+/** Around its foot, wide enough for the screws. */
+const RIM = 14;
+function rim(): Solid {
+  const { front, wall, inner, outer } = HEAD;
+  return hull(...[front + 9, wall].flatMap((x) => [inner + 9, outer - 9].map((z) => (
+    cylinderY(8, SEAT, SEAT + 7, { x, z })))));
+}
+
 function shell(inset: number): Solid {
   const { front, wall, inner, outer } = HEAD;
   const corners = [front + 1 + ROUND, wall + 8 - ROUND].flatMap((x) => [
-    [x, SEAT - ROUND, inner + 1 + ROUND],
-    [x, SEAT - ROUND, outer - 1 - ROUND],
-    [x, SEAT + 12, inner + 1 + ROUND],
-    [x, SEAT + 12, outer - 1 - ROUND],
-    [x, COVER_TOP - ROUND, inner + 14 + ROUND],
-    [x, COVER_TOP - ROUND, outer - 14 - ROUND],
+    [x, SEAT - ROUND, inner + RIM + ROUND],
+    [x, SEAT - ROUND, outer - RIM - ROUND],
+    [x, SEAT + 18, inner + RIM + ROUND],
+    [x, SEAT + 18, outer - RIM - ROUND],
+    [x, COVER_TOP - ROUND, inner + RIM + 6 + ROUND],
+    [x, COVER_TOP - ROUND, outer - RIM - 6 - ROUND],
   ] satisfies Point[]);
   return pressed(corners, ROUND - inset);
 }
@@ -77,10 +85,15 @@ function actuatorSeats(bank: Bank): { pads: Solid[]; holes: Solid[] } {
       return solid.rotate([(lean * 180) / Math.PI, 0, 0]).translate([x, y, z]);
     }
     const pad = hull(
-      ...[-27, 27].map((along) => cylinderY(9, ACTUATOR.seat - 7, ACTUATOR.seat - 0.05, { x: along, sides: 12 })),
+      ...[-ACTUATOR.ears, ACTUATOR.ears].map(
+        (along) => cylinderY(6, ACTUATOR.seat - 7, ACTUATOR.seat - 0.05, { x: along, sides: 12 }),
+      ),
       cylinderY(14, ACTUATOR.seat - 7, ACTUATOR.seat - 0.05),
     );
-    return { pad: placed(pad), hole: placed(cylinderY(9.8, 0, 60)) };
+    return { pad: placed(pad), hole: placed(union(
+      cylinderY(9.8, 0, 60),
+      boxBetween([-23.2, ACTUATOR.seat - 0.05, -14.5], [23.2, ACTUATOR.seat + 20, 14.5]),
+    )) };
   });
   return { pads: seats.map(({ pad }) => pad), holes: seats.map(({ hole }) => hole) };
 }
@@ -109,21 +122,26 @@ function camshaftHousing(bank: Bank): Solid {
       const [y, z] = camshaftAxis(kind);
       return cylinderX(CAM_ROOM, HEAD.front + 6, HEAD.wall - 0.7, { y, z });
     }),
-  ).subtract(union(...wellsOf(3, COVER_TOP + 2), ...supports.flatMap(({ saddles }) => saddles)));
+  ).subtract(union(...wellsOf(3, COVER_TOP + 2), ...supports.flatMap(({ saddles }) => saddles), bed(3.4)));
+  function bed(margin: number): Solid {
+    const { from, to, floor } = RAIL_BED;
+    return boxBetween(
+      [-178 - margin, floor - margin, from - margin],
+      [178 + margin, COVER_TOP + 20, to + margin],
+    );
+  }
   const screws = [-180, -93, 0, 93].flatMap((x) => [HEAD.inner + 7, HEAD.outer - 7].map((z) => (
     socketScrew(5).translate([x, SEAT + 7, z]))));
-  const ears = [-180, -93, 0, 93].flatMap((x) => [HEAD.inner + 7, HEAD.outer - 7].map((z) => (
-    cylinderY(7, SEAT, SEAT + 7, { x, z, sides: 12 }))));
   return onBank(bank, union(
     shell(0),
+    rim(),
     upperRoom([HEAD.wall, rear], camshaftHeight, CASE_WALL),
     ...pads,
-    ...ears,
-    pumpTower(25, SEAT + 5),
+    pumpTower(18.9, SEAT + 5),
     ...wellsOf(3, COVER_TOP + 2),
   )
     .subtract(union(inside, upperRoom(chainRoom, camshaftHeight - 2), pumpTower(13.6, SEAT)))
-    .subtract(union(below, ...wellsOf(0.4, COVER_TOP + 6), ...holes))
+    .subtract(union(below, ...wellsOf(0.4, COVER_TOP + 6), ...holes, bed(0)))
     .add(union(...supports.flatMap(({ caps }) => caps)))
     .subtract(union(...VALVE_KINDS.map((kind) => {
       const [y, z] = camshaftAxis(kind);
@@ -146,7 +164,7 @@ function chainCover(bank: Bank): Solid {
   const wheel = chainPlanes[bank] - bankMiddle(bank) + 29;
   const dome = Math.max(wheel, start + 6);
   const axes = VALVE_KINDS.map(camshaftAxis);
-  const plate = upperRoom([start, start + 6], camshaftHeight - facts.camshaftHeight.value, CASE_WALL);
+  const plate = upperRoom([start, start + 6], deckHeight + 0.05, CASE_WALL);
   const caps = axes.map(([y, z]) => hull(
     cylinderX(48, start, start + 5, { y, z }),
     cylinderX(42, start, dome + 5, { y, z }),

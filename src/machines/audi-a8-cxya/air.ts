@@ -9,7 +9,7 @@ import { besideTurbo, compressorOutlet, TURBO } from './turbochargers.ts';
 export const PIPE = { suction: 24, trunk: 29, charge: 23, cold: 27, runner: 17 };
 
 /** Where the cooler of a bank stands: its middle, then half its size. */
-export const COOLER = { center: { x: -345, y: 60, z: 445 }, half: { x: 32, y: 112, z: 98 }, tank: 26 };
+export const COOLER = { center: { x: -345, y: 60, z: 445 }, half: { x: 32, y: 112, z: 98 }, tank: 26, mouth: 104 };
 
 function onSide(bank: Bank, [x, y, z]: Vector): Vector {
   return [x, y, sideOf(bank) * z];
@@ -31,7 +31,7 @@ export const SUCTION = {
 
 /** From the outlet of a compressor, through its damper, to the top of the cooler. */
 export function chargePipe(bank: Bank): Vector[] {
-  const { center, half, tank } = COOLER;
+  const { center, half, tank, mouth } = COOLER;
   return [
     compressorOutlet(bank),
     onSide(bank, [-206, 299, 66]),
@@ -39,7 +39,7 @@ export function chargePipe(bank: Bank): Vector[] {
     onSide(bank, [-262, 276, 150]),
     onSide(bank, [-284, 252, 214]),
     onSide(bank, [-318, 220, 280]),
-    onSide(bank, [center.x, center.y + half.y + tank / 2, center.z - half.z]),
+    onSide(bank, [center.x, center.y + half.y + tank / 2, center.z - mouth]),
   ];
 }
 /** The damper is the wider part of the pipe, between these two of its points. */
@@ -64,11 +64,11 @@ function besidePlenum(bank: Bank, x: number): Vector {
 
 /** From the foot of the cooler up to the throttle. */
 export function coldPipe(bank: Bank): Vector[] {
-  const { center, half, tank } = COOLER;
+  const { center, half, tank, mouth } = COOLER;
   const [x, y, z] = besidePlenum('left', THROTTLE.from);
   return [
-    onSide(bank, [center.x, center.y - half.y - tank / 2, center.z - half.z]),
-    onSide(bank, [center.x, center.y - half.y - tank / 2 + 4, center.z - half.z - 26]),
+    onSide(bank, [center.x, center.y - half.y - tank / 2, center.z - mouth]),
+    onSide(bank, [center.x, center.y - half.y - tank / 2 + 4, center.z - mouth - 26]),
     onSide(bank, [-330, y - 62, z + 6]),
     onSide(bank, [-292, y - 14, z]),
     [besidePlenum(bank, THROTTLE.from)[0] - 26, y, onSide(bank, [x, y, z])[2]],

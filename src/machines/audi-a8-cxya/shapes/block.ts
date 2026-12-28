@@ -1,13 +1,13 @@
 import { finish } from '../../../modelling/finish.ts';
-import { barSkin, blend, boxSkin } from '../../../modelling/skin.ts';
+import { blend, boxSkin } from '../../../modelling/skin.ts';
 import {
   boxBetween,
   casting,
   cylinderX,
   cylinderY,
+  cylinderZ,
   hull,
   lighter,
-  roundedBox,
   union,
   type Skin,
   type Solid,
@@ -28,7 +28,7 @@ import { SHAFT_RADIUS } from './timing.ts';
 const SPACING = facts.cylinderSpacing.value;
 const CELL = 5.5;
 /** How far its soft skin may move to have fewer faces. What is milled stays exact. */
-const SOFT = 1.5;
+const SOFT = 2;
 /** Both ends around the crankshaft, and the foot that the sump is bolted to. */
 export const BLOCK = { front: -198, rear: 197, foot: -81 };
 const WALL = { outside: 108, inside: 91 };
@@ -69,19 +69,29 @@ function rough(): Solid {
     ),
     ...BANKS.flatMap(bankSkins),
     ...ribs(),
-    ...[-1, 1].flatMap((side) => [-60, 40].map((x) => barSkin([x, 20, side * 90], [x, 20, side * 128], 11))),
   );
   return lighter(casting(skin, [[-236, foot - 10, -238], [212, 256, 238]], CELL), SOFT);
+}
+
+/** What the engine hangs from, on both sides. */
+function mounts(): Solid {
+  return union(...[-1, 1].flatMap((side) => [-46, 46].map((x) => {
+    const at = { x, y: 6 };
+    const [from, to] = side > 0 ? [WALL.inside + 6, 130] : [-130, -WALL.inside - 6];
+    return cylinderZ(12, from, to, at).subtract(cylinderZ(6, side > 0 ? 104 : -140, side > 0 ? 140 : -104, at));
+  })));
 }
 
 /** The five walls that carry the crankshaft stand between the rods. */
 function bays(): Solid[] {
   const room = COUNTERWEIGHT + 2.5;
   return journalPositions.map((x) => {
-    const half = SPACING / 2 - BEARING_HALF - 0.6;
+    const half = SPACING / 2 - BEARING_HALF + 0.6;
     return union(
       cylinderX(room, x - half, x + half),
       boxBetween([x - half, BLOCK.foot - 20, -WALL.inside], [x + half, 30, WALL.inside]),
+      // Where the rods swing under the V
+      boxBetween([x - half, 0, -30], [x + half, 92, 30]),
       ...BANKS.map((bank) => onBank(bank, boxBetween(
         [x - bankMiddle(bank) - half, 0, -40],
         [x - bankMiddle(bank) + half, 86, 40],
@@ -111,13 +121,12 @@ function milled(): Solid {
   const [, shaftY, shaftZ] = intermediateShaft;
   const shaft = { y: shaftY, z: shaftZ };
   return finish('machined-aluminium', union(
-    boxBetween([rear, -300, -300], [400, 400, 300]),
     // The V and the right bank stand ahead of what surrounds the crankshaft
     boxBetween([-400, -300, -300], [front, 62, 300]),
     boxBetween([-400, 0, -VALLEY.half + 6], [VALLEY.front, 400, VALLEY.half - 6]),
     boxBetween([-400, -300, -300], [400, foot, 300]),
-    boxBetween([-400, VALLEY.top, -300], [400, 400, 300]),
-    cylinderX(MAIN_RADIUS + SHELL.thickness + 0.05, -300, 300),
+    boxBetween([-400, VALLEY.top, -300], [rear - 8, 400, 300]),
+    cylinderX(MAIN_RADIUS + SHELL.thickness + 0.3, -300, 300),
     ...BEARINGS.map((x) => (
       boxBetween([x - 14, -200, -CAP.half - 0.3], [x + 14, 0, CAP.half + 0.3]))),
     cylinderX(SHAFT_RADIUS + 0.3, -300, 300, shaft),
@@ -145,15 +154,25 @@ export function block(): Solid {
     ...bays(),
     ...jackets(),
     // The oil comes back from the V, and its breather passes there
-    roundedBox([-186, 142, -44], [180, VALLEY.top - 12, 44], 8),
-    roundedBox([room.from - 20, -200, room.inner], [room.to, room.top, room.outer], 8),
+    hull(
+      boxBetween([-186, 130, -46], [180, 131, 46]),
+      boxBetween([-186, VALLEY.top - 13, -61], [180, VALLEY.top - 12, 61]),
+    ),
+    boxBetween([room.from - 20, -200, room.inner], [room.to, room.top, room.outer]),
     lowerRoom(rear, CASE.rear + 1),
   );
-  return union(rough().subtract(milled()), case_.subtract(boxBetween([-400, -300, -400], [400, BLOCK.foot, 400])))
+  return union(rough().subtract(boxBetween([rear, -300, -300], [400, 400, 300])), case_)
+    .subtract(milled())
     .subtract(cast)
     .subtract(cylinderX(CASE_BORE, front + 1, rear + 1))
     .subtract(bores())
-    .add(finish('steel', union(...crossBolts(WALL.outside + 30))));
+    .add(mounts())
+    .add(
+      finish(
+        'steel',
+        union(...crossBolts((x, side) => (side > 0 && x < PUMP_ROOM.to ? PUMP_ROOM.inner : WALL.outside + 30))),
+      ),
+    );
 }
 /** Around the crankshaft, where its gear starts. */
 const CASE_BORE = MAIN_RADIUS;

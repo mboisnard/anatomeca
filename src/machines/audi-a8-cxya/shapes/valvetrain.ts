@@ -103,7 +103,7 @@ export function rollerRocker(): Solid {
     cup,
     foot,
     finish('polished-steel', union(
-      cylinderX(rocker.rollerRadius, -ROLLER, ROLLER, { y: pinY, z: pinZ, sides: 16 }),
+      cylinderX(rocker.rollerRadius, -ROLLER, ROLLER, { y: pinY, z: pinZ, sides: 14 }),
       cylinderX(3, -outer - 0.4, outer + 0.4, { y: pinY, z: pinZ, sides: 8 }),
     )),
   );
@@ -125,7 +125,7 @@ const BORE = SHAFT + 0.15;
 
 /** Two tracks for each lift: the lobes at their highest point along the stem of the valve, away from the cylinder. */
 function lobe(middle: number): Solid {
-  const outline = rollerCamOutline(rocker, LOBES.inlet.lift, 36);
+  const outline = rollerCamOutline(rocker, LOBES.inlet.lift, 30);
   // The outside of the rocker is at +z when its valve stands upright
   return plateX(outline.map(([along, across]): SidePoint => [across, along]), middle - TRACK, middle + TRACK);
 }
@@ -180,7 +180,7 @@ export function slidingCams(): Solid {
     lobe(PAIR),
     track(-PAIR - SLIDE),
     track(PAIR - SLIDE),
-    cylinderX(PIN.inside - 1, -PAIR, PAIR, { sides: 28 }),
+    cylinderX(PIN.inside - 1, -PAIR - SLIDE, PAIR, { sides: 28 }),
     drum,
   ).subtract(cylinderX(BORE, -40, 40, { sides: 24 }));
 }
@@ -236,24 +236,27 @@ export function exhaustCamshaft(): Solid {
 export function camActuator(): Solid {
   const { foot, seat } = ACTUATOR;
   const body = hull(
-    boxBetween([-20, seat + 4, -13], [20, seat + 5, 13]),
-    boxBetween([-17, seat + 30, -11], [17, seat + 31, 11]),
+    boxBetween([-15, seat, -13], [15, seat + 1, 13]),
+    boxBetween([-13, seat + 30, -11], [13, seat + 31, 11]),
   );
-  const ears = [-27, 27].map(
+  const ears = [-ACTUATOR.ears, ACTUATOR.ears].map(
     (x) => hull(
-      cylinderY(5.5, seat, seat + 7, { x, sides: 12 }),
-      cylinderY(5.5, seat, seat + 7, { x: x * 0.5, sides: 12 }),
+      cylinderY(4.6, seat, seat + 7, { x, sides: 12 }),
+      cylinderY(4.6, seat, seat + 7, { x: x * 0.5, sides: 12 }),
     ),
   );
-  const ribs = [-12, -6, 0, 6, 12].map((x) => boxBetween([x - 1.2, seat + 9, -14.2], [x + 1.2, seat + 28, 14.2]));
-  const plug = hull(...[[20, seat + 24], [20, seat + 40]].map(([x = 0, y = 0]): Solid => (
-    cylinderY(5, y, y + 1, { x, sides: 12 }))));
+  const ribs = [-10, -5, 0, 5, 10].map((x) => boxBetween([x - 1.2, seat + 9, -14.2], [x + 1.2, seat + 28, 14.2]));
+  const plug = hull(
+    cylinderY(6, seat + 30, seat + 42, { x: -4, sides: 12 }),
+    cylinderY(6, seat + 30, seat + 42, { x: 4, sides: 12 }),
+  );
   const guide = cylinderY(9.5, foot, seat + 5, { sides: 20 }).subtract(union(...[-1, 1].map((side) => (
-    cylinderY(PIN.radius + 0.25, foot - 1, seat, { x: (side * SLIDE) / 2, sides: 10 })))));
-  return union(body, ...ears, ...ribs, plug, finish('machined-aluminium', guide));
+    cylinderY(PIN.radius + 0.3, foot - 1, PIN.outside + PIN.length + 0.5, { x: (side * SLIDE) / 2, sides: 10 })))));
+  return union(body, ...ears, ...ribs, plug).subtract(cylinderY(9.3, foot, seat + 4.9, { sides: 20 }))
+    .add(finish('machined-aluminium', guide));
 }
 /** From the axis of the camshaft up to the foot of the guide of the pins, then to the cover it is screwed on. */
-export const ACTUATOR = { foot: 23.5, seat: 40 };
+export const ACTUATOR = { foot: 23.5, seat: 40, ears: 18.5 };
 
 export function actuatorPin(): Solid {
   const tip: Point = [0, 0, 0];

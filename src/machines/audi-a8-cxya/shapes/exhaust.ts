@@ -69,7 +69,7 @@ function exhaustManifold(bank: Bank): Solid {
     ...lines.map((line) => pipeSkin(line, RADIUS + WALL)),
     ...ends.map((end) => barSkin(end, [end[0], end[1] - 14, end[2] + 6], RADIUS + WALL + 2)),
   );
-  const rough = lighter(casting(skin, [[-176, 200, 60], [176, 330, 190]], 5), 1);
+  const rough = lighter(casting(skin, [[-176, 200, 60], [176, 330, 190]], 6), 1.5);
   const { cast, nuts } = plates();
   const top = -foot.below - 0.05;
   const collar = onTurbo(cylinderY(foot.radius, top - 7, top, { x: foot.x }));

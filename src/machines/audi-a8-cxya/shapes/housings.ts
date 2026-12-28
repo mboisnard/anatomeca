@@ -46,7 +46,7 @@ export function upperSump(): Solid {
     boxBetween([40, joint - 30, -260], [41, joint + 6, 260]),
     boxBetween([to, joint - 30, -260], [to + 1, TOP - 29, 260]),
   );
-  const inside = union(plan(TOP - 11, TOP + 1, RIM), plan(joint + 7, TOP - 10, 6)).subtract(innerWedge);
+  const inside = union(plan(TOP - 11, TOP + 1, RIM), plan(joint + 7, TOP - 10, 11)).subtract(innerWedge);
   const opening = hull(...[from + 22, 30].flatMap((x) => [-118, 118].map((z) => (
     cylinderY(10, joint - 1, joint + 9, { x, z })))));
   const ribs = [70, 110, 150, 190].map((x) => (

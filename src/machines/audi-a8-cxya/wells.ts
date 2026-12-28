@@ -14,7 +14,7 @@ interface Well {
   lean: number;
   radius: number;
 }
-export const PLUG: Well = { out: -9, up: headFace + 9, lean: -8, radius: 10.7 };
+export const PLUG: Well = { out: -9, up: headFace + 9, lean: -8, radius: 10 };
 export const INJECTOR: Well = { out: 5.5, up: headFace + 10, lean: 5, radius: 10.4 };
 
 /** A point along a well, from its foot. */
@@ -24,8 +24,10 @@ export function alongWell({ out, up, lean }: Well, x: number, distance: number):
 }
 
 /** Up to where the injectors lean on their rail, along them from their tip. */
-export const RAIL = { distance: 176, radius: 11 };
+export const RAIL = { distance: 184, radius: 11 };
 const [, RAIL_UP, RAIL_OUT] = alongWell(INJECTOR, 0, RAIL.distance);
+/** The cover is lower along the rail, whose cups go down on the injectors. */
+export const RAIL_BED = { from: 4, to: 34, floor: camshaftHeight + 21 };
 /** The axis of a rail, on an upright bank. */
 export const railAxis = [RAIL_UP, RAIL_OUT] as const;
 
@@ -38,4 +40,4 @@ export function railPlacement(bank: Bank): Placement {
 }
 
 /** The fuel pump stands on a tower of the cover, above its cam. */
-export const PUMP_SEAT = camshaftHeight + 62;
+export const PUMP_SEAT = camshaftHeight + 66;

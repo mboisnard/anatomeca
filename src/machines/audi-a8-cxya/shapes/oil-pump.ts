@@ -13,7 +13,7 @@ const [, Y, Z] = oilPump;
 const BODY = { from: -196, to: -142, radius: 38 };
 
 export function oilPumpHousing(): Solid {
-  const top = PUMP_ROOM.top - 0.05;
+  const top = PUMP_ROOM.top - 0.12;
   const body = hull(
     cylinderX(BODY.radius, BODY.from + 4, BODY.to, { y: Y, z: Z }),
     cylinderX(20, BODY.from + 4, BODY.to, { y: Y + 14, z: Z + 26 }),
@@ -29,7 +29,7 @@ export function oilPumpHousing(): Solid {
     ([x = 0, z = 0]) => cylinderY(8, top - 34, top - 6, { x, z }),
   );
   // From the strainer, in the lowest part of the sump, to the pump
-  const way = [[-150, Y - 12, Z - 24], [-146, -112, 84], [-128, -152, 46], [-120, -172, 34]] as const;
+  const way = [[-150, Y - 26, Z - 14], [-146, -118, 110], [-134, -148, 70], [-120, -172, 34]] as const;
   const suction = tube(smoothLine(way, 12), { radius: 13, steps: 14, sides: 12 });
   const strainer = hull(
     cylinderY(20, SUMP.bottom + 9, SUMP.bottom + 15, { x: -118, z: 32 }),

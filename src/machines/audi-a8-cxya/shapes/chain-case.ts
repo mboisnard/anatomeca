@@ -9,7 +9,7 @@ import { bankLean, BANKS, camshaftAxis, deckHeight, sideOf, VALVE_KINDS, type Ba
  */
 export const CASE = { front: 197, rear: 240 };
 /** Where the chains of a bank go through the face of the block, from the axis of its cylinders. */
-export const SLOT = { inner: -125, outer: 46 };
+export const SLOT = { inner: -136, outer: 62 };
 /** Around the gears, then around the wheels of the camshafts. */
 const GEAR_ROOM = 61;
 const WHEEL_ROOM = 57.5;
