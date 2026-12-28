@@ -200,13 +200,13 @@
     },
     "front-seal-flange": {
       "name": "Front sealing flange",
-      "role": "It closes the end of the block around the nose of the crankshaft. Its rubber seal lets the shaft turn and keeps the oil inside.",
-      "simplification": "The catalogue of Volkswagen lists it for this engine. Its seal and the place of its screws are measured on drawings of the related 1.5 litre diesel engine. Its thickness and its outline are estimated."
+      "role": "It closes the end of the block around the nose of the crankshaft. Its oil seal lets the shaft turn and keeps the oil inside.",
+      "simplification": "The catalogue of Volkswagen lists it for this engine. Its seal and the place of its four screws are measured on drawings of the related 1.5 litre diesel engine. Its thickness and its outline are estimated. The catalogue shows another screw above, which is not drawn."
     },
     "rear-seal-flange": {
       "name": "Rear sealing flange",
-      "role": "It closes the other end of the block, between the crankshaft and the flywheel. It also carries a rubber seal, to keep the oil away from the clutch.",
-      "simplification": "It is seen on the catalogue of Volkswagen and on drawings of the related 1.5 litre diesel engine, where its seal is measured. Its thickness and its outline are estimated."
+      "role": "It closes the other end of the block, between the crankshaft and the flywheel. It also carries an oil seal, to keep the oil away from the clutch.",
+      "simplification": "It is seen in the catalogue of Volkswagen and on drawings of the related 1.5 litre diesel engine, where its seal is measured. Its thickness and its outline are estimated. Its upper screws are not drawn."
     },
     "intermediate-shaft-flange": {
       "name": "Intermediate shaft flange",

@@ -200,13 +200,13 @@
     },
     "front-seal-flange": {
       "name": "Flasque d’étanchéité avant",
-      "role": "Il ferme l’extrémité du bloc autour du nez du vilebrequin. Son joint en caoutchouc laisse l’arbre tourner et retient l’huile à l’intérieur.",
-      "simplification": "Le catalogue de Volkswagen le donne pour ce moteur. Son joint et la place de ses vis sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Son épaisseur et son contour sont estimés."
+      "role": "Il ferme l’extrémité du bloc autour du nez du vilebrequin. Son joint d’étanchéité laisse l’arbre tourner et retient l’huile à l’intérieur.",
+      "simplification": "Le catalogue de Volkswagen le donne pour ce moteur. Son joint et la place de ses quatre vis sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Son épaisseur et son contour sont estimés. Le catalogue montre une autre vis au-dessus, qui n’est pas dessinée."
     },
     "rear-seal-flange": {
       "name": "Flasque d’étanchéité arrière",
-      "role": "Il ferme l’autre extrémité du bloc, entre le vilebrequin et le volant moteur. Lui aussi porte un joint en caoutchouc, pour que l’huile n’atteigne pas l’embrayage.",
-      "simplification": "On le voit dans le catalogue de Volkswagen et sur des dessins du moteur diesel 1.5 de la même famille, où son joint est mesuré. Son épaisseur et son contour sont estimés."
+      "role": "Il ferme l’autre extrémité du bloc, entre le vilebrequin et le volant moteur. Lui aussi porte un joint d’étanchéité, pour que l’huile n’atteigne pas l’embrayage.",
+      "simplification": "On le voit dans le catalogue de Volkswagen et sur des dessins du moteur diesel 1.5 de la même famille, où son joint est mesuré. Son épaisseur et son contour sont estimés. Ses vis du haut ne sont pas dessinées."
     },
     "intermediate-shaft-flange": {
       "name": "Flasque de l’arbre intermédiaire",

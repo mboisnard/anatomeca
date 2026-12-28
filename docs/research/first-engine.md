@@ -273,7 +273,7 @@ The 6.2 bar falls inside the 5.7–6.7 bar of S4 for the relief valve.
 
 **What closes and holds the engine** (ticket #145)
 
-- **Sealing flanges of the crankshaft**: S10 board 103-002 shows one at each end of the block, items 17 (051 103 152, with DX in its list) and 24, with their seals 3 and 4. S8 p. 175 lists "Crankshaft sealing flanges, front and rear"; p. 185 and 186 show them in section. Seals from 16 to 23 mm of radius at the front, from 41 to 52 mm at the flywheel. Screws about 64 mm on each side of the crankshaft, 3 mm above it and 43 mm under it. The sump is screwed under the flanges too. The front one stands about 15 mm out of the block and the rear one 16 mm: the model has 12 and 13, because the sprocket is close. Their outline is on no drawing at a known scale, and no page names their material: both are estimated.
+- **Sealing flanges of the crankshaft**: S10 board 103-002 shows one at each end of the block, items 17 (051 103 152, with DX in its list) and 24, with their seals 3 and 4. S8 p. 175 lists "Crankshaft sealing flanges, front and rear"; p. 185 and 186 show them in section. Seals from 16 to 23 mm of radius at the front, from 41 to 52 mm at the flywheel. P. 185 marks four bosses about 64 mm on each side of the crankshaft, 3 mm above it and 43 mm under it: our reading is that the screws go there. Board 103-002 also shows upper screws, not drawn in the model. The sump is screwed under the flanges too. The front one stands about 15 mm out of the block and the rear one 16 mm: the model has 12 and 13, because the sprocket is close to the front one and the flywheel to the rear one. Their outline is on no drawing at a known scale, and no page names their material: both are estimated.
 - **Flange of the intermediate shaft**: S8 p. 186, two screws 35 mm above and below the shaft, and a seal.
 - **Sump**: board 103-002 gives one gasket (34) and 20 screws M6 × 14 (37).
 - **End of the block behind the belt**: board 103-002 (1) shows it flat, narrower above than below, with the opening of the crankshaft, that of the intermediate shaft and ears along its back edge. The drawing has no scale.
@@ -281,7 +281,7 @@ The 6.2 bar falls inside the 5.7–6.7 bar of S4 for the relief valve.
 - **Tensioner**: S8 p. 186, its stud is screwed into the head, about 14 mm above the gasket. On the diesel it goes through the belt cover, where a nut holds it. Photos C and D of the DX show a smooth hump there and no nut: the model puts the nut under it.
 - **Seal of the camshaft**: S8 p. 186, from 15.4 to 23 mm of radius, 10 mm long, in a ring of 29 mm that stands out of the head.
 - **Belt cover**: on photos C and D of S1, its edge comes against the engine, a hump stands in front of the tensioner, and the heads of two screws are seen beside it at the back, about 161 and 101 mm above the crankshaft. S8 p. 209 shows the cover of the petrol engine in one piece. P. 186: above the head, it goes back behind the camshaft sprocket.
-- **Not found**: whether the DX has a second guard behind the belt; the inside and the exact fixing of its cover; the exact outline of the block and of the head behind it; what closes the camshaft bearing on the side of the flywheel (S8 p. 186 shows a rubber plug on the diesel).
+- **Not found**: whether the DX has a second guard behind the belt; the inside and the exact fixing of its cover; the exact outline of the block and of the head behind it; what closes the camshaft bearing on the side of the flywheel (S8 p. 186 shows a plug on the diesel).
 
 ### 4.5 Cooling (S6 ch. 9, pp. 9-1 to 9-9)
 
