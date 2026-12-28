@@ -146,7 +146,7 @@ function chamber(x: number): Solid {
   );
   return union(
     roof,
-    well(PLUG, union(cylinderY(7.3, -12, 22, { sides: 16 }), cylinderY(PLUG.radius, 20, 260, { sides: 20 })), x),
+    well(PLUG, union(cylinderY(7.3, -12, 22, { sides: 16 }), cylinderY(PLUG.radius, 20.4, 260, { sides: 20 })), x),
     well(
       INJECTOR,
       union(cylinderY(3.8, -12, 40, { sides: 14 }), cylinderY(INJECTOR.radius, 36, 260, { sides: 20 })),
@@ -252,7 +252,7 @@ function headGasket(bank: Bank): Solid {
   const { front, wall } = HEAD;
   const sheet = union(
     hull(...[front + 8, wall].flatMap((x) => [-1, 1].map((side) => (
-      cylinderY(6, from, to, { x, z: side * (FOOT_HALF - 8) }))))),
+      cylinderY(6, from, to, { x, z: side * (FOOT_HALF - 14) }))))),
     boxBetween([wall - 2, from, SLOT.inner - CASE_WALL + 1], [rear, to, SLOT.outer + CASE_WALL - 1]),
   );
   return onBank(bank, sheet.subtract(union(

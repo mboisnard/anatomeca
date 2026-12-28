@@ -34,7 +34,8 @@ export function throughPort(valve: Valve): Vector[] {
     inBank(bank, [inside, ...inPort(kind, 26)]),
     inBank(bank, [x, ...aboveValve(kind, 20)]),
     // Beside the head of the open valve
-    inBank(bank, [x + end * -14, ...aboveValve(kind, 2)]),
-    inBank(bank, [(x + middle) / 2, headFace - 34, 0]),
+    inBank(bank, [x + end * -5, ...aboveValve(kind, 2)]),
+    inBank(bank, [x + end * -8, ...aboveValve(kind, -14)]),
+    inBank(bank, [(x + middle) / 2, headFace - 40, 0]),
   ];
 }

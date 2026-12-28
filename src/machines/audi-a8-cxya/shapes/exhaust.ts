@@ -23,7 +23,7 @@ import { onSide } from './on-bank.ts';
 
 /** The figure of p. 73 and the section of p. 75 of the course: two cylinders share each half of the manifold. */
 const RADIUS = 12.5;
-const WALL = 4.5;
+const WALL = 3.7;
 const PLATE = 9;
 const RANKS = [0, 1, 2, 3];
 const { foot, axis } = TURBO;
@@ -79,7 +79,7 @@ function exhaustManifold(bank: Bank): Solid {
     [foot.radius + 5, top + 6],
     [foot.radius + 0.2, top + 6],
   ]).translate([foot.x, 0, 0]).add(hull(...[4, 16].map((x) => (
-    cylinderZ(5, -4, 4, { x: foot.x + foot.radius + x, y: top }))))));
+    cylinderZ(5, -4, 4, { x: foot.x - foot.radius - x, y: top }))))));
   const { up, out } = EXHAUST_PORT;
   const face = onHead(boxBetween([-300, up - 80, out - 0.05], [300, up + 80, out + 200]));
   const above = onTurbo(boxBetween([-300, top, -200], [300, 300, 200]));

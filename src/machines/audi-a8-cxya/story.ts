@@ -26,15 +26,14 @@ const WHEELS = ['right-turbocharger-wheels', 'left-turbocharger-wheels'] as cons
 const TURBINES = ['right-turbine-housing', 'left-turbine-housing'] as const;
 const COMPRESSORS = ['right-compressor-housing', 'left-compressor-housing'] as const;
 const MANIFOLDS = ['right-exhaust-manifold', 'left-exhaust-manifold'] as const;
-const CHARGE_PIPES = ['right-charge-pipe', 'left-charge-pipe', 'connecting-pipe'] as const;
 const INSIDE: readonly PartId[] = [...CRANK_GEAR, ...VALVE_GEAR, 'injector', 'spark-plug'];
 
 /** A cylinder that can be shut off, close to the camera. */
 const EIGHTH = cylinderPosition(8);
 const SLIDING_CAMS: Look = {
-  center: inBank('left', [EIGHTH, camshaftHeight + 4, 0]),
-  radius: 105,
-  from: [-0.35, 1, 0.75],
+  center: inBank('left', [EIGHTH, camshaftHeight - 12, 10]),
+  radius: 88,
+  from: [-0.55, 1, 0.25],
 };
 
 function degrees(from: number, to: number): readonly [number, number] {
@@ -67,7 +66,7 @@ export const story: Story<PartId> = [
     id: 'direct-injection',
     span: degrees(90, 810),
     parts: ['injector', 'spark-plug', 'fuel-rail', 'piston', 'inlet-valve', 'exhaust-valve'],
-    look: { center: inBank('left', [cylinderPosition(6), headFace + 40, 0]), radius: 130, from: [-1, 0.3, 0.9] },
+    look: { center: inBank('left', [cylinderPosition(5), headFace + 50, 0]), radius: 135, from: [-1, 0.12, 0.3] },
     citations: [cite(COURSE, 'p. 18, 80 and 81')],
   },
   {
@@ -75,9 +74,9 @@ export const story: Story<PartId> = [
     span: degrees(360, 1080),
     parts: VALVE_GEAR,
     look: {
-      center: inBank('left', [cylinderPosition(5), camshaftHeight - 40, 20]),
-      radius: 110,
-      from: [-1, 0.25, 0.8],
+      center: inBank('left', [cylinderPosition(5), camshaftHeight - 42, 0]),
+      radius: 105,
+      from: [-1, 0.2, 0.42],
     },
     citations: [cite(COURSE, 'p. 6 and 21')],
   },
@@ -99,7 +98,7 @@ export const story: Story<PartId> = [
     id: 'sliding-cams',
     span: degrees(0, 1080),
     settings: ['eight', 'four'],
-    parts: [...VALVE_GEAR, 'cam-actuator', 'actuator-pin'],
+    parts: [...VALVE_GEAR, 'actuator-pin'],
     look: SLIDING_CAMS,
     citations: [cite(COURSE, 'p. 24 to 28')],
   },
@@ -115,7 +114,7 @@ export const story: Story<PartId> = [
     id: 'air-in',
     chapter: 'air',
     span: degrees(0, 720),
-    parts: ['air-pipe', ...COMPRESSORS, ...WHEELS],
+    parts: [...COMPRESSORS, ...WHEELS],
     flows: drawnIn,
     look: { center: [-180, 370, -50], radius: 270, from: [-1, 0.75, 0.25] },
     citations: [cite(COURSE, 'p. 69 and 70')],
@@ -133,7 +132,7 @@ export const story: Story<PartId> = [
     id: 'cooler',
     chapter: 'air',
     span: degrees(0, 720),
-    parts: [...CHARGE_PIPES, 'charge-air-cooler', ...COMPRESSORS],
+    parts: ['charge-air-cooler', ...COMPRESSORS],
     flows: squeezed,
     look: { center: [COOLER.center.x + 60, 170, 0], radius: 560, from: [-1, 0.5, 0.2] },
     citations: [cite(COURSE, 'p. 69 and 70')],
@@ -142,7 +141,7 @@ export const story: Story<PartId> = [
     id: 'throttle',
     chapter: 'air',
     span: degrees(0, 720),
-    parts: ['throttle', 'right-cold-pipe', 'left-cold-pipe', 'inlet-valve', 'piston'],
+    parts: ['throttle', 'inlet-valve', 'piston'],
     flows: [...cooled, ...intoCylinders],
     look: {
       center: inBank('left', [(THROTTLE.to + PLENUM.to) / 2, PLENUM.up + 20, PLENUM.out - 60]),

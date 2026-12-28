@@ -27,7 +27,7 @@ import {
   SUCTION,
   THROTTLE,
 } from '../air.ts';
-import { bankLean, bankMiddle, ROWS, type Bank } from '../layout.ts';
+import { bankLean, bankMiddle, ROWS, sideOf, type Bank } from '../layout.ts';
 import { TURBO } from '../turbochargers.ts';
 import { onBank, onSide } from './on-bank.ts';
 
@@ -40,9 +40,9 @@ function pipe(through: readonly Point[], radius: number, steps: number): Solid {
   return tube(through, { radius, steps, sides: SIDES });
 }
 
-/** From the middle of the left bank. */
-function fromMiddle(points: readonly Point[]): Point[] {
-  return points.map(([x, y, z]): Point => [x - bankMiddle('left'), y, z]);
+/** Along its bank from the middle of this one, with the outside of the engine at +z. */
+function fromMiddle(bank: Bank, points: readonly Point[]): Point[] {
+  return points.map(([x, y, z]): Point => [x - bankMiddle(bank), y, sideOf(bank) * z]);
 }
 
 /** From the air cleaner to both turbochargers, all of one piece. */
@@ -82,7 +82,7 @@ export function airPipe(): Solid {
 
 /** From a compressor to the top of the cooler. Its wide part takes the noise out of the air. */
 function chargeAirPipe(bank: Bank): Solid {
-  const through = fromMiddle(chargePipe('left'));
+  const through = fromMiddle(bank, chargePipe(bank));
   const [start = [0, 0, 0], ...rest] = through;
   const [end = [0, 0, 0]] = rest.toReversed();
   const [front, middle, back] = [DAMPER.from, DAMPER.from + 1, DAMPER.to].map((i) => through[i] ?? start);
@@ -101,10 +101,10 @@ function chargeAirPipe(bank: Bank): Solid {
     barrel(DAMPER.radius).subtract(barrel(DAMPER.radius - 4).subtract(whole)),
     cylinderX(TURBO.outlet.radius + 8, start[0] - 9, start[0] - GAP, { y: start[1], z: start[2] }),
     cylinderZ(CONNECTING_PIPE.radius + WALL, STUB, CONNECTING_PIPE.to[2], stub),
-    cylinderY(PIPE.charge + WALL + 3, end[1] - 14, end[1] - 1, { x: end[0], z: end[2] })
-      .intersect(cylinderZ(200, -500, end[2] - GAP, { x: end[0], y: end[1] })),
+    cylinderZ(PIPE.charge + WALL + 3, end[2] - 12, end[2] - GAP, { x: end[0], y: end[1] }),
   ).subtract(union(
     inside,
+    cylinderZ(PIPE.charge, end[2] - 12, end[2], { x: end[0], y: end[1] }),
     cylinderZ(CONNECTING_PIPE.radius, STUB - 1, CONNECTING_PIPE.to[2], stub),
     cylinderX(PIPE.charge, start[0] - 12, start[0] + 1, { y: start[1], z: start[2] }),
     boxBetween([start[0] - GAP, 0, 0], [start[0] + 60, 400, 200]),
@@ -179,7 +179,7 @@ export function chargeAirCooler(): Solid {
 
 /** From the foot of the cooler to the throttle. */
 function coldAirPipe(bank: Bank): Solid {
-  const through = fromMiddle(coldPipe('left'));
+  const through = fromMiddle(bank, coldPipe(bank));
   const [start = [0, 0, 0], ...rest] = through;
   const [end = [0, 0, 0]] = rest.toReversed();
   const line = smoothLine(through, 24);
