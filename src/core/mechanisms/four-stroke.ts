@@ -1,6 +1,6 @@
-import { toRadians, wrapAngle } from '../angle.ts';
+import { toDegrees, toRadians, wrapAngle } from '../angle.ts';
 import type { Phases } from '../machine.ts';
-import type { LiftLaw } from './cam.ts';
+import { evenLift, type LiftLaw } from './cam.ts';
 import type { Points } from './curve.ts';
 
 /**
@@ -50,12 +50,19 @@ export interface PortTiming {
   exhaustCloses: number;
 }
 
+type Ports = Readonly<Record<'inlet' | 'exhaust', number>>;
+
 /** The angle of a chamber halfway between the opening and the closing of each port, where its lobe peaks. */
-export function peakAngles(timing: PortTiming): { inlet: number; exhaust: number } {
+export function peakAngles(timing: PortTiming): Ports {
   return {
     exhaust: (Math.PI - toRadians(timing.exhaustOpens) + TURN + toRadians(timing.exhaustCloses)) / 2,
     inlet: (TURN - toRadians(timing.inletOpens) + TURN + Math.PI + toRadians(timing.inletCloses)) / 2,
   };
+}
+
+/** The angle of a chamber when each port starts to open. */
+export function openingAngles({ inletOpens, exhaustOpens }: PortTiming): Ports {
+  return { exhaust: Math.PI - toRadians(exhaustOpens), inlet: TURN - toRadians(inletOpens) };
 }
 
 /** Pushes a follower once per cycle: its shaft turns half as fast as the machine. */
@@ -76,4 +83,17 @@ export function lobeLift({ peak, lift }: Lobe, angle: number): number {
 /** How far the follower moves. */
 export function followerLift(lobe: Lobe, angle: number): number {
   return Math.max(0, lobeLift(lobe, angle) - lobe.clearance);
+}
+
+/**
+ * For documents that only give the highest lift, and the angles between which each port is open. In between, the curve
+ * is only smooth. Those angles count the clearance already: nothing is left to take up.
+ */
+export function smoothLobes(timing: PortTiming, highest: number): Readonly<Record<keyof Ports, Lobe>> {
+  const [peaks, openings] = [peakAngles(timing), openingAngles(timing)];
+  function lobe(port: keyof Ports): Lobe {
+    const halfOpening = toDegrees(peaks[port] - openings[port]) / 2;
+    return { peak: peaks[port], lift: evenLift([[0, highest], [halfOpening, 0]]), clearance: 0 };
+  }
+  return { inlet: lobe('inlet'), exhaust: lobe('exhaust') };
 }

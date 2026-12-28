@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { toDegrees, toRadians } from '../../src/core/angle.ts';
+import { leanToBank } from '../../src/core/mechanisms/bank.ts';
 import { beltLinks, beltPath, firstTeeth, pitchRadius, tightenBelt } from '../../src/core/mechanisms/belt.ts';
 import { lobeOutline } from '../../src/core/mechanisms/cam.ts';
 import { crossedHelices } from '../../src/core/mechanisms/crossed-gears.ts';
@@ -36,6 +37,16 @@ describe('slider and crank', () => {
     expect(chamberHeight(crank, 10, 0)).toBeCloseTo(10, 9);
     expect(chamberHeight(crank, 10, Math.PI)).toBeCloseTo(100, 9);
   });
+});
+
+test('what leans to a bank keeps its place along the machine, and turns with the bank', () => {
+  const { position: [x, y, z] = [], rotation } = leanToBank(Math.PI / 2, {
+    position: [7, 3, 4],
+    rotation: { axis: [1, 0, 0], angle: 0.1 },
+  });
+
+  expect([x, y, z]).toEqual([7, expect.closeTo(-4, 9), expect.closeTo(3, 9)]);
+  expect(rotation).toEqual({ axis: [1, 0, 0], angle: Math.PI / 2 + 0.1 });
 });
 
 describe('curve through points', () => {

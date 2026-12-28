@@ -5,7 +5,9 @@ import {
   followerLift,
   FOUR_STROKES,
   lobeLift,
+  openingAngles,
   peakAngles,
+  smoothLobes,
   startAngles,
   strokeAt,
 } from '../../src/core/mechanisms/four-stroke.ts';
@@ -57,4 +59,22 @@ describe('a lobe that is 10 mm high and lifts for 60 degrees on each side', () =
     expect(follower(400 + 720)).toBeCloseTo(4.5, 9);
     expect(follower(400 - 720)).toBeCloseTo(4.5, 9);
   });
+});
+
+test('smooth lobes only lift between the opening and the closing of their port, by the declared lift at most', () => {
+  const timing = { inletOpens: 20, inletCloses: 40, exhaustOpens: 50, exhaustCloses: 10 };
+  const lobes = smoothLobes(timing, 8);
+  const openings = openingAngles(timing);
+
+  expect([toDegrees(openings.exhaust), toDegrees(openings.inlet)]).toEqual([
+    expect.closeTo(130, 9),
+    expect.closeTo(340, 9),
+  ]);
+  for (const [lobe, opens, closes] of [[lobes.exhaust, 130, 370], [lobes.inlet, 340, 580]] as const) {
+    const lifts = [opens - 1, opens + 5, (opens + closes) / 2, closes - 5, closes + 1].map((degrees) => (
+      followerLift(lobe, toRadians(degrees))));
+
+    expect(lifts).toEqual([0, lifts[3], expect.closeTo(8, 9), expect.any(Number), 0]);
+    expect(lifts[1]).toBeGreaterThan(0);
+  }
 });
