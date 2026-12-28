@@ -14,3 +14,17 @@ test('the gas is squeezed as many times as declared', () => {
 
   expect((bottom ?? NaN) / (top ?? NaN)).toBeCloseTo(9.2, 9);
 });
+
+test('every valve is open for the 244 degrees that the workshop manual draws', () => {
+  const { inletOpens, inletCloses, exhaustOpens, exhaustCloses } = facts;
+
+  expect(inletOpens.value + 180 + inletCloses.value).toBe(244);
+  expect(exhaustOpens.value + 180 + exhaustCloses.value).toBe(244);
+});
+
+test('two rods fit side by side on one journal', () => {
+  const play = facts.rodJournalWidth.value - 2 * facts.rodWidth.value;
+
+  expect(play).toBeGreaterThan(0);
+  expect(play).toBeLessThan(0.5);
+});
