@@ -1,0 +1,404 @@
+{
+  "principle": "Eight cylinders repeat the same four strokes: intake, compression, power, exhaust. They stand in two rows, or banks, at 90° from each other. One of them fires every quarter turn, once on the right bank, once on the left.",
+  "limits": [
+    "This is the European version, type F 105 A. The firing order, the shared journals and the layout of the belts are read in the manual of the American version, which has the same bore, stroke and angle between its banks, but another compression ratio.",
+    "No document we found gives the distance between cylinders, the height of the block, that of the piston above its pin, or the place of the wheels of the timing drive. They are measured on the drawings of both manuals, at the scale of the bore, and marked “estimated”.",
+    "The teeth of the timing gears, of the pulleys and of their belts are estimated. Together they must turn the camshafts exactly half as fast as the crankshaft, but other numbers could do the same.",
+    "Left out: the gearbox and the differential, which share the casting under the engine, the oil pump, the starter, the ignition coils, the fuel lines, the coolant pipes, and the compressor of the air conditioning.",
+    "The outside of the castings and the way of the exhaust tubes are read on photos of the FIA form. The same head is drawn on both banks, turned round.",
+    "The path of the air and the gases, and the glow of the spark, are drawn by eye. When they move is not: they follow the lift of the valves. The documents give how far and how long a valve opens, the curve in between is ours.",
+    "The cut view opens the parts as they are drawn here. The passages of the coolant are simplified, so their outline proves nothing."
+  ],
+  "drive": "Crankshaft angle",
+  "groups": {
+    "bottom-end": "The bottom end",
+    "head": "The heads and the valves",
+    "timing": "The timing drive",
+    "intake": "The intake",
+    "exhaust": "The exhaust",
+    "ignition": "The ignition",
+    "accessories": "The accessories"
+  },
+  "phases": {
+    "label": "The four strokes",
+    "note": "Cylinders 1 to 4 are on the right bank, 5 to 8 on the left. Cylinder 1 shares its journal with 8, 2 with 7, 3 with 6 and 4 with 5. A combustion starts every quarter turn, in the order 1-5-3-7-4-8-2-6. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.",
+    "kinds": {
+      "intake": {
+        "name": "Intake",
+        "text": "The piston goes down with both inlet valves open, and draws in the mixture of air and fuel."
+      },
+      "compression": {
+        "name": "Compression",
+        "text": "The four valves are closed. The piston goes back up and compresses the mixture."
+      },
+      "power": {
+        "name": "Power",
+        "text": "The mixture burns, expands and drives the piston down. It is the only stroke that delivers work."
+      },
+      "exhaust": {
+        "name": "Exhaust",
+        "text": "Both exhaust valves are open. The piston goes back up and pushes the burnt gases out."
+      }
+    }
+  },
+  "story": {
+    "inside": {
+      "title": "Two rows, one shaft",
+      "text": "Take away the castings, and eight [pistons](piston) are left. They stand in two rows of four that lean away from each other, at a right angle. Between them, a single [crankshaft](crankshaft) takes the push of all eight."
+    },
+    "shared-journal": {
+      "title": "Two rods, side by side",
+      "question": "The crankshaft has only four journals for its rods. How do eight rods hold on to it?",
+      "text": "Two on each. A [rod](connecting-rod) of the right bank and one of the left are clamped side by side on the same journal of the [crankshaft](crankshaft). That is why one row stands slightly ahead of the other."
+    },
+    "quarter-turn": {
+      "title": "A quarter turn apart",
+      "text": "One journal, but two directions. When it points to the right bank, that [piston](piston) is at the top. A quarter turn later, it points to the left bank, and the other piston gets there. The angle of the V sets this rhythm."
+    },
+    "flat-crankshaft": {
+      "title": "A flat crankshaft",
+      "text": "Look at the four journals of the [crankshaft](crankshaft). The first and the last are on one side, the two in the middle on the other. They all lie in one plane: this is what is called a flat crankshaft."
+    },
+    "firing-order": {
+      "title": "Right, left, right, left",
+      "question": "A cylinder of the right bank has just fired. Which bank does the next push come from?",
+      "text": "The left one. With this crankshaft the banks take turns all the way: 1-5-3-7-4-8-2-6, with 1 to 4 on the right and 5 to 8 on the left. A [piston](piston) is pushed every quarter turn."
+    },
+    "four-valves": {
+      "title": "Four valves for one cylinder",
+      "question": "Each cylinder has two pairs of valves of different sizes. Which ones let the fresh mixture in?",
+      "text": "The larger pair: the two [inlet valves](inlet-valve), 29 mm wide. The two [exhaust valves](exhaust-valve) opposite measure 26 mm. In Italian, four valves is “quattrovalvole”. They leave the middle free for the [spark plug](spark-plug)."
+    },
+    "camshafts": {
+      "title": "Two camshafts for each bank",
+      "text": "One [camshaft](camshaft) for the inlet valves, one for the exhaust valves. Each lobe is right above its valve, and pushes it through a [tappet](tappet), with no lever in between. Two lobes side by side open a pair together."
+    },
+    "two-belts": {
+      "title": "One belt for each bank",
+      "question": "Neither belt touches the crankshaft. Which parts turn them?",
+      "text": "These two [shafts](timing-shaft). A gear at the end of the [crankshaft](crankshaft-gear) turns them, the other way round. Each one drives the [belt](timing-belt) of its bank, and the camshafts end up turning half as fast as the crankshaft."
+    },
+    "air": {
+      "title": "One throttle for eight",
+      "text": "The air comes in on one side, past a single [throttle plate](throttle-body). It fills a [chamber](plenum) above the V, then goes down eight [pipes](intake-manifold), four to each bank. The petrol is sprayed at the end, just before the head."
+    },
+    "two-distributors": {
+      "title": "A distributor for each bank",
+      "question": "Each bank has its own distributor, at the end by the flywheel. What turns it?",
+      "text": "The inlet [camshaft](camshaft) of each bank. It turns once while each of its four cylinders fires once, which is just what its [distributor](distributor-rotor) needs. Four [leads](ignition-leads) go from there to the four spark plugs."
+    }
+  },
+  "parts": {
+    "block": {
+      "name": "Cylinder block",
+      "role": "The foundation of the engine. It holds both rows of cylinders, at 90° from each other, and carries the crankshaft at the bottom of the V.",
+      "simplification": "Its outline is measured on the sections of the workshop manual. The passages of the coolant are simplified. The oil holes are not drawn, except for the long gallery between the banks."
+    },
+    "cylinder-liner": {
+      "name": "Cylinder liner",
+      "role": "The tube that the piston slides in, pressed into the block. It is made of aluminium too, under a thin hard layer of nickel and silicon.",
+      "simplification": "Its two outer diameters and its flange are published. Its length and the seats around it are measured on a drawing."
+    },
+    "crankshaft": {
+      "name": "Crankshaft",
+      "role": "It turns the push of eight pistons into rotation. Two rods share each of its four journals, and all four lie in one plane.",
+      "simplification": "The outline of the webs and of the counterweights is estimated, then tuned to the declared weight. The oil holes are not drawn."
+    },
+    "main-bearing-caps": {
+      "name": "Main bearing caps",
+      "role": "Five pieces bolted under the block that hold the crankshaft in its bearings.",
+      "simplification": "Their outline is measured on both sections. The bearing shells are not drawn."
+    },
+    "connecting-rod": {
+      "name": "Connecting rod",
+      "role": "It connects a piston to the crankshaft. It shares its journal with a rod of the other bank, right beside it.",
+      "simplification": "The outline of the beam and of the bolts is estimated. The weight that results is close to the declared one."
+    },
+    "piston": {
+      "name": "Piston",
+      "role": "It takes the push of the combustion and passes it to the connecting rod. Its crown is a shallow dish.",
+      "simplification": "Its diameter and its grooves are published. Its height, the depth of the dish and the inside are measured on a drawing."
+    },
+    "piston-rings": {
+      "name": "Piston rings",
+      "role": "The two upper rings hold the pressure of the combustion. The third one scrapes the oil so that it stays out of the chamber.",
+      "failure": "According to Motorservice, the rings carry away about 70% of the heat taken by the piston. Without them it would seize or melt within minutes.",
+      "simplification": "Their section is simplified."
+    },
+    "piston-pin": {
+      "name": "Piston pin",
+      "role": "The hinge between the piston and the connecting rod. It goes through both.",
+      "failure": "It breaks by fatigue when it is overloaded.",
+      "simplification": "Its inner diameter is estimated. The clips that hold it are not drawn."
+    },
+    "flywheel": {
+      "name": "Flywheel",
+      "role": "Its mass stores the energy of each push and gives it back smoothly. It also carries the clutch.",
+      "simplification": "Its outline is measured on the section, then tuned to the declared weight. The number of teeth of the starter ring was not found."
+    },
+    "lower-housing": {
+      "name": "Oil sump and gearbox housing",
+      "role": "One casting under the engine. One side holds the oil, the other the gearbox.",
+      "simplification": "Its outline is measured on the two sections. The gearbox, the differential beside it and the oil pump are not drawn. The number of its fins is estimated."
+    },
+    "head-gasket": {
+      "name": "Head gasket",
+      "role": "Clamped between the block and a head, it holds the pressure of the combustion. Its holes let the coolant pass.",
+      "simplification": "The place and the size of the coolant holes are estimated."
+    },
+    "cylinder-head": {
+      "name": "Cylinder head",
+      "role": "There is one for each bank. It closes the top of four cylinders, and carries their sixteen valves, their spark plugs and two camshafts.",
+      "simplification": "Its height, its ports and the lean of the valves are published. Its outline is measured on the section. The same part is drawn on both banks, turned round. The coolant passages are simplified."
+    },
+    "camshaft": {
+      "name": "Camshaft",
+      "role": "Each of its eight lobes pushes a valve at the right moment. Two of them stand above each head, one for each kind of valve.",
+      "simplification": "The lobes give the published lift, between the published angles. The curve in between is estimated, and so is their width. The same part is drawn four times."
+    },
+    "tappet": {
+      "name": "Tappet",
+      "role": "The bucket between a lobe and its valve. The shim on top sets the clearance between them by its thickness.",
+      "simplification": "Its diameter is published, its height is estimated. The clearance is not drawn."
+    },
+    "valve-spring": {
+      "name": "Valve springs",
+      "role": "They close the valve and keep it closed. Each valve has two, one inside the other.",
+      "simplification": "Their lengths are published. Their diameters are measured on the section, their number of turns is estimated."
+    },
+    "inlet-valve": {
+      "name": "Inlet valve",
+      "role": "Two for each cylinder open together to let the mixture in. They are larger than the exhaust valves.",
+      "simplification": "The curve under the head is estimated."
+    },
+    "exhaust-valve": {
+      "name": "Exhaust valve",
+      "role": "Two for each cylinder open together to let the burnt gases out. Under intense heat, an exhaust valve can exceed 700 °C.",
+      "simplification": "The curve under the head is estimated."
+    },
+    "camshaft-cover": {
+      "name": "Camshaft cover",
+      "role": "It protects the two camshafts of a bank and keeps their oil in. Four wells lead to the spark plugs.",
+      "simplification": "Its outline is read on the sections and on photos. The oil filler cap is not drawn. Its function is deduced from its place."
+    },
+    "crankshaft-gear": {
+      "name": "Crankshaft gear",
+      "role": "It turns the two shafts that drive the belts.",
+      "simplification": "Its size is measured on a drawing. Its number of teeth is estimated."
+    },
+    "timing-shaft": {
+      "name": "Belt drive shaft",
+      "role": "One for each bank. The gear of the crankshaft turns it, and its small pulley pulls the belt.",
+      "simplification": "The number of teeth of its gear and of its pulley is estimated. Its two ball bearings are not drawn."
+    },
+    "camshaft-pulley": {
+      "name": "Camshaft pulley",
+      "role": "The belt turns it, and the camshaft with it. The dowel that joins the two can go through one of five holes, to set the timing finely.",
+      "simplification": "Its number of teeth is estimated. The dowel and the timing marks are not drawn."
+    },
+    "timing-belt": {
+      "name": "Timing belt",
+      "role": "One for each bank. Its teeth tie the camshafts to the crankshaft, so that the valves always open at the right moment. Glass fibres keep it from stretching.",
+      "failure": "When a timing belt breaks, the pistons can hit the valves. No document found says whether they do in this engine.",
+      "simplification": "Its width, its number of teeth and their pitch are estimated. The profile of the teeth is that of the standard for this pitch: no document says that Ferrari followed it."
+    },
+    "tensioner": {
+      "name": "Belt tensioner",
+      "role": "It presses on the back of its belt to keep it tight and stop it from slipping.",
+      "simplification": "Its sideways offset is computed so that the belt is exactly tight. The arm and the spring that push it are not drawn."
+    },
+    "timing-case": {
+      "name": "Timing case",
+      "role": "It closes the front of the block over the three gears and carries the bearings of the two shafts.",
+      "simplification": "Its outline is estimated from the longitudinal section."
+    },
+    "belt-cover": {
+      "name": "Belt covers",
+      "role": "They shelter the two belts.",
+      "simplification": "Drawn from the section and the photos. Their function is deduced from their place."
+    },
+    "intake-manifold": {
+      "name": "Intake manifold",
+      "role": "One for each bank, in light alloy. Its four pipes carry the air down from the chamber to the head. The injectors stand on it.",
+      "simplification": "The openings on the side of the head are published. The way of the pipes is measured on the cross section. Only the tips of the injectors are drawn. The same part is drawn on both sides, turned round."
+    },
+    "plenum": {
+      "name": "Intake chamber",
+      "role": "A box above the V that all eight pipes draw from.",
+      "simplification": "Its section is measured on a drawing, its length on a front view. Its function is deduced from its place."
+    },
+    "throttle-body": {
+      "name": "Throttle body",
+      "role": "It controls the air that comes in, and so the power. The accelerator tilts its plate: across the passage it closes it, in line with it it opens it.",
+      "simplification": "The plate is drawn almost closed, as at idle. Its diameter is published. The shape of the body and of the lever is estimated."
+    },
+    "right-exhaust-manifold": {
+      "name": "Right exhaust manifold",
+      "role": "It collects the burnt gases of four cylinders and leads them to the exhaust pipe. It is made of steel tubes.",
+      "simplification": "Its openings and its outlet are published. The bends are read on a photo, in one direction only: their depth is estimated."
+    },
+    "left-exhaust-manifold": {
+      "name": "Left exhaust manifold",
+      "role": "It collects the burnt gases of four cylinders and leads them to the exhaust pipe. It is made of steel tubes.",
+      "simplification": "Its openings and its outlet are published. The bends are read on a photo, in one direction only: their depth is estimated."
+    },
+    "spark-plug": {
+      "name": "Spark plug",
+      "role": "A spark jumps between its two electrodes and lights the mixture. It stands in the middle of the four valves.",
+      "simplification": "Usual dimensions of a spark plug. Its height is measured on the section."
+    },
+    "distributor": {
+      "name": "Distributor",
+      "role": "One for each bank. It receives the high voltage and sends it to each of its four spark plugs in turn.",
+      "simplification": "Its outline is measured on the longitudinal section. The advance mechanism and the lead of the coil are not drawn."
+    },
+    "distributor-rotor": {
+      "name": "Distributor rotor",
+      "role": "The inlet camshaft turns it. When a cylinder has to fire, its contact passes in front of the terminal of that cylinder.",
+      "simplification": "Its shape is estimated, and so is the direction of the terminals."
+    },
+    "ignition-leads": {
+      "name": "Spark plug leads",
+      "role": "They carry the high voltage from the distributors to the spark plugs.",
+      "simplification": "Their path is estimated. The tubes that hold them are not drawn."
+    },
+    "crankshaft-pulley": {
+      "name": "Crankshaft pulley",
+      "role": "It drives the coolant pump and the alternator through a V-belt. The heavy ring behind it dampens the vibrations of the crankshaft.",
+      "simplification": "Its outline is measured on the longitudinal section. Its second groove, for the air conditioning, is not drawn."
+    },
+    "coolant-pump": {
+      "name": "Coolant pump",
+      "role": "It moves the coolant between the engine and the radiator. It is bolted to the front, between the two banks.",
+      "failure": "A belt that is too tight overloads its bearings and damages them early.",
+      "simplification": "Its outline is estimated from a front view. The pipes and the thermostat are not drawn."
+    },
+    "coolant-pump-impeller": {
+      "name": "Coolant pump impeller and its pulley",
+      "role": "The pulley, the shaft and the impeller turn together. The blades throw the coolant outward, and so push it into the engine.",
+      "simplification": "The shape of the impeller and the number of its blades are estimated."
+    },
+    "alternator": {
+      "name": "Alternator",
+      "role": "It turns part of the rotation of the engine into electricity, to recharge the battery and supply the car.",
+      "simplification": "A common design, at the size read on a front view. Its bracket is not drawn."
+    },
+    "alternator-rotor": {
+      "name": "Alternator rotor and its pulley",
+      "role": "This electromagnet turns inside the stator and produces the current there. The fan, behind the pulley, moves the air that cools the alternator.",
+      "simplification": "The inside follows the common design that the manual describes. No document shows that of this engine."
+    },
+    "v-belt": {
+      "name": "V-belt",
+      "role": "It passes the rotation of the crankshaft to the coolant pump and the alternator. It has no teeth: it drives the pulleys by its sides, wedged in their groove.",
+      "failure": "A squeal is a sign that it slips. Too tight, it overloads the bearings of the pump and of the alternator.",
+      "simplification": "Its section is estimated. The grooves across its back are added so that its motion can be seen."
+    }
+  },
+  "facts": {
+    "displacement": "Displacement",
+    "bankAngle": "Angle between the two banks",
+    "power": "Power, at 7,000 rpm",
+    "torque": "Torque, at 5,000 rpm",
+    "compressionRatio": "Compression ratio",
+    "bore": "Bore (diameter of a cylinder)",
+    "stroke": "Stroke (travel of the piston)",
+    "rodLength": "Rod length, centre to centre",
+    "rodBigEndBore": "Big-end bore, without shells",
+    "rodWidth": "Width of the big end",
+    "mainJournalDiameter": "Main journal diameter",
+    "rodJournalDiameter": "Rod journal diameter",
+    "rodJournalWidth": "Width of a rod journal, for two rods",
+    "rearJournalWidth": "Width of the last main journal, by the flywheel",
+    "pistonDiameter": "Piston diameter",
+    "pistonPinDiameter": "Piston pin diameter",
+    "linerDiameter": "Outer diameter of the liner",
+    "linerFlangeDiameter": "Diameter of the flange of the liner",
+    "linerFlangeHeight": "Height of this flange",
+    "rodMass": "Minimum mass of a rod",
+    "crankshaftMass": "Minimum mass of the bare crankshaft",
+    "flywheelMass": "Minimum mass, with the starter ring",
+    "headHeight": "From the gasket to the camshafts",
+    "inletValveLean": "Lean of the inlet valves from the cylinder",
+    "exhaustValveLean": "Lean of the exhaust valves from the cylinder",
+    "inletValveDiameter": "Largest head diameter",
+    "inletValveLength": "Length",
+    "exhaustValveDiameter": "Largest head diameter",
+    "exhaustValveLength": "Length",
+    "valveStemDiameter": "Stem diameter",
+    "tappetDiameter": "Tappet diameter",
+    "valveSpringLength": "Length of the outer spring, once fitted",
+    "innerSpringLength": "Length of the inner spring, once fitted",
+    "camJournalDiameter": "Camshaft bearing diameter",
+    "frontCamJournalWidth": "Width of the bearing by the belt",
+    "valveLift": "Highest lift of a valve",
+    "timingClearance": "Clearance with which the lift and the timing are measured",
+    "inletOpens": "Opens before top dead centre, measured with 0.5 mm of clearance",
+    "inletCloses": "Closes after bottom dead centre, measured with 0.5 mm of clearance",
+    "exhaustOpens": "Opens before bottom dead centre, measured with 0.5 mm of clearance",
+    "exhaustCloses": "Closes after top dead centre, measured with 0.5 mm of clearance",
+    "throttleDiameter": "Diameter of the throttle plate",
+    "inletPortRadius": "Radius of the two round holes of an inlet port",
+    "inletPortSpacing": "Distance between these two holes",
+    "exhaustPortWidth": "Width of an exhaust port, on the head side",
+    "exhaustPortRadius": "Radius of its round ends",
+    "exhaustManifoldPortWidth": "Width of an opening of the manifold",
+    "exhaustManifoldPortRadius": "Radius of its round ends",
+    "exhaustOutletDiameter": "Diameter of the outlet",
+    "boreSpacing": "Distance between two cylinders of a bank",
+    "deckHeight": "From the crankshaft axis to the face of a head",
+    "gasketThickness": "Thickness of the tightened head gasket",
+    "compressionHeight": "Height from the pin to the edge of the crown",
+    "pistonPinLength": "Piston pin length",
+    "valveAxesDrop": "From the gasket down to where the axes of the valves cross",
+    "valvePairSpacing": "Distance between the two valves of a pair",
+    "headHalfLength": "Half the length of a head",
+    "camBaseDiameter": "Base circle of a cam lobe",
+    "tappetHeight": "From the back of the cam to the tip of the valve stem",
+    "valveSpringDiameter": "Outer diameter of the outer spring",
+    "innerSpringDiameter": "Outer diameter of the inner spring",
+    "springRetainerDepth": "From the tip of the valve stem to the top of the springs",
+    "sparkPlugHeight": "Height of the electrodes above the gasket",
+    "flywheelDiameter": "Flywheel diameter",
+    "beltPitch": "Distance between two teeth",
+    "beltTeeth": "Teeth of each belt",
+    "beltToothWidth": "Width of a tooth of the belt at its foot",
+    "beltToothHeight": "Height of a tooth of the belt",
+    "beltWidth": "Width of a belt",
+    "drivePulleyTeeth": "Teeth of its small pulley",
+    "camshaftPulleyTeeth": "Teeth of the pulley",
+    "crankshaftGearTeeth": "Teeth of the gear",
+    "timingGearTeeth": "Teeth of its gear",
+    "timingShaftHeight": "Height of its axis above the crankshaft",
+    "timingShaftOffset": "Offset of its axis from the middle of the engine",
+    "timingGearPlane": "From the middle of the engine to the gears",
+    "beltPlane": "From the middle of the engine to the belts",
+    "tensionerRadius": "Radius of the roller, up to the middle of the belt",
+    "leftTensionerHeight": "Height of the left tensioner above the crankshaft",
+    "rightTensionerHeight": "Height of the right tensioner above the crankshaft",
+    "crankshaftPulleyDiameter": "Pulley diameter, where the belt runs",
+    "coolantPumpPulleyDiameter": "Pulley diameter, where the belt runs",
+    "alternatorPulleyDiameter": "Pulley diameter, where the belt runs",
+    "vBeltWidth": "Width of the belt",
+    "vBeltPlane": "From the middle of the engine to this belt",
+    "coolantPumpHeight": "Height of its axis above the crankshaft",
+    "alternatorDrop": "From the crankshaft axis down to that of the alternator",
+    "alternatorOffset": "Offset of its axis to the left bank"
+  },
+  "proofs": {
+    "measuredOnSections": "No document gives this dimension. It is measured on the sections of the workshop manual, at the scale of the bore, the stroke and the rod length.",
+    "measuredOnTimingDrawing": "No document gives this dimension. It is measured on the drawing of the timing drive in the American manual, at the scale of the camshafts.",
+    "measuredOnBeltDrawing": "No document gives this dimension. It is measured on the front view of the American manual, at the scale of the distance between the crankshaft and the coolant pump.",
+    "pulleysThatRepeat": "Measured on the front view of the American manual, then rounded within the tolerance so that the animation repeats without a jump.",
+    "valveAxesDrop": "The workshop manual gives the lean of both valves, not where their axes cross. That is measured on its section of the head.",
+    "tappetHeight": "What is left between the camshaft and the tip of the stem once the published lengths of the valve and of the head are placed.",
+    "fitted": "No document gives this dimension. It is chosen so that the parts around it fit without touching.",
+    "beltPitch": "No document gives it. The pulleys measured on the drawings, with the teeth that can be counted on them, bring it close to this common pitch.",
+    "beltTeeth": "No document gives it. A belt around the pulleys measured on the drawing would have about 96 teeth.",
+    "beltProfile": "The standard gives this value for a belt of the same pitch, with teeth of this kind.",
+    "beltWidth": "Measured on the longitudinal section of the workshop manual, then rounded to one inch, a common width for this pitch.",
+    "drivePulleyTeeth": "Not published. Deduced from the size of the pulley on the drawing, and from what the camshafts need to turn at half the speed of the crankshaft.",
+    "camshaftPulleyTeeth": "Not published. Deduced from the size of the pulley on the drawing, at the pitch of the belt.",
+    "timingGears": "Not published. The ratio of the two gears, three to four, follows from the speed of the camshafts and from the pulleys. The numbers themselves are chosen near those that can be counted on the drawing."
+  }
+}
