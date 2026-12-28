@@ -10,7 +10,7 @@ import {
   type SidePoint,
   type Solid,
 } from '../../../modelling/solid.ts';
-import { toothedLink, toothedWheel, type BeltProfile } from '../../../modelling/toothed-belt.ts';
+import { standardBelt, toothedLink, toothedWheel } from '../../../modelling/toothed-belt.ts';
 import { facts } from '../facts.ts';
 import {
   beltPlane,
@@ -24,19 +24,12 @@ import {
   toothAngles,
 } from '../layout.ts';
 
-/**
- * Profile of a belt of this pitch, ISO 5296-1. From its pitch line to the foot of the teeth, there is half of what
- * table 5 leaves between the pitch diameter and the outside of a pulley.
- */
-const BELT: BeltProfile = {
+const BELT = standardBelt({
   pitch: facts.beltPitch.value,
   width: facts.beltWidth.value,
-  height: 3.6,
   toothHeight: facts.beltToothHeight.value,
   toothWidth: facts.beltToothWidth.value,
-  flank: (20 * Math.PI) / 180,
-  pitchLine: 0.381,
-};
+});
 const HALF_BELT = BELT.width / 2;
 const [, SHAFT_Y, SHAFT_Z] = intermediateShaft;
 /** The gear that turns the distributor. */

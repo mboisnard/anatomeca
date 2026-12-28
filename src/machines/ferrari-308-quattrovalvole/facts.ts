@@ -430,6 +430,20 @@ export const facts = {
     tolerance: 1,
     reason: 'beltTeeth',
   },
+  beltToothWidth: {
+    value: 4.65,
+    unit: 'mm',
+    basis: 'derived',
+    method: 'beltProfile',
+    citations: [cite('iso-5296-1', 'p. 1-2, tables 1 and 2')],
+  },
+  beltToothHeight: {
+    value: 1.91,
+    unit: 'mm',
+    basis: 'derived',
+    method: 'beltProfile',
+    citations: [cite('iso-5296-1', 'p. 1-2, tables 1 and 2')],
+  },
   beltWidth: {
     value: 25.4,
     unit: 'mm',
@@ -493,8 +507,9 @@ export const facts = {
     tolerance: 4,
     reason: 'measuredOnSections',
   },
+  /** Up to the line where the belt keeps its length: its back touches the roller, 1.3 mm further in. */
   tensionerRadius: {
-    value: 32.4,
+    value: 33.7,
     unit: 'mm',
     basis: 'estimated',
     tolerance: 1.5,
