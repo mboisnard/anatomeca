@@ -18,7 +18,7 @@ const LIP = 0.1;
 const SCREWS = [[-62, 2.6], [62, 2.6], [-62, -43], [62, -43]] as const;
 /** How far each flange stands out of the block. The sump is screwed under their feet. */
 export const FLANGE_DEPTH = { front: 12, rear: 13 };
-const FOOT = { half: 92, height: 12 };
+const FOOT = { half: 92, height: 8 };
 
 interface Seal {
   shaft: number;

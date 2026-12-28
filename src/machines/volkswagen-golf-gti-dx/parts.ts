@@ -9,7 +9,11 @@ type GroupId = (typeof groups)[number];
 export const parts = {
   'block': {
     group: 'bottom-end',
-    roleCitations: [cite('us-army-tm-9-8000', 'p. 3-1'), cite('us-army-tm-9-8000', 'p. 3-2')],
+    roleCitations: [
+      cite('us-army-tm-9-8000', 'p. 3-1'),
+      cite('us-army-tm-9-8000', 'p. 3-2'),
+      cite('vw-classic-parts-block', 'item 1'),
+    ],
     facts: ['bore', 'boreSpacing', 'blockHeight', 'deckHeight'],
     furtherReading: cite('us-army-tm-9-8000', 'p. 3-1'),
     material: 'cast-iron',
@@ -84,7 +88,11 @@ export const parts = {
   },
   'oil-sump': {
     group: 'bottom-end',
-    roleCitations: [cite('us-army-tm-9-8000', 'p. 3-2'), cite('fia-a-5096', 'p. 5')],
+    roleCitations: [
+      cite('us-army-tm-9-8000', 'p. 3-2'),
+      cite('fia-a-5096', 'p. 5'),
+      cite('vw-classic-parts-block', 'items 34 and 37'),
+    ],
     facts: [],
     furtherReading: cite('us-army-tm-9-8000', 'p. 8-1 to 8-14'),
     material: 'painted-steel',
@@ -125,7 +133,11 @@ export const parts = {
   },
   'cylinder-head': {
     group: 'head',
-    roleCitations: [cite('us-army-tm-9-8000', 'p. 3-2'), cite('us-army-tm-9-8000', 'p. 3-4')],
+    roleCitations: [
+      cite('us-army-tm-9-8000', 'p. 3-2'),
+      cite('us-army-tm-9-8000', 'p. 3-4'),
+      cite('vw-diesel-data-base', 'p. 185 and 186'),
+    ],
     facts: ['headHeight', 'compressionRatio', 'exhaustPortWidth', 'exhaustPortHeight'],
     furtherReading: cite('us-army-tm-9-8000', 'p. 3-4'),
     material: 'aluminium',
@@ -287,13 +299,13 @@ export const parts = {
     group: 'timing',
     roleCitations: [cite('us-army-tm-9-8000', 'p. 3-30')],
     facts: ['tensionerRadius', 'tensionerHeight'],
-    furtherReading: cite('vw-diesel-data-base', 'p. 208 and 209'),
+    furtherReading: cite('vw-diesel-data-base', 'p. 186, 208 and 209'),
     material: 'steel',
     explode: [-340, 0, 0],
   },
   'belt-cover': {
     group: 'timing',
-    roleCitations: [cite('fia-a-5096', 'photos C and D')],
+    roleCitations: [cite('fia-a-5096', 'photos C and D'), cite('vw-diesel-data-base', 'p. 186 and 209')],
     facts: [],
     furtherReading: cite('fia-a-5096', 'photos C and D'),
     material: 'black-plastic',

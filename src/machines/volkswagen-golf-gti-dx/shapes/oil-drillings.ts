@@ -63,7 +63,8 @@ export function blockOilDrillings(): Solid[] {
 }
 
 export function headOilBosses(): Skin[] {
-  return drainBosses(headFace + 2, headFace + 86);
+  // From the trough to its hole, each return needs metal around it too
+  return [...drainBosses(headFace + 2, headFace + 86), ...headDrains.map(({ through }) => pipeSkin(through, 8))];
 }
 
 export function headOilDrillings(): Solid[] {
