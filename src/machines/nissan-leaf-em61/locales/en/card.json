@@ -1,0 +1,5 @@
+{
+  "name": "Nissan LEAF electric powertrain",
+  "summary": "The motor and the reducer of the first LEAF. Three currents make a magnetic field turn, the rotor follows it, and a single ratio drives the wheels.",
+  "vehicle": "Nissan LEAF, 2012"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Motorisation électrique de la Nissan LEAF",
+  "summary": "Le moteur et le réducteur de la première LEAF. Trois courants font tourner un champ magnétique, le rotor le suit, et un seul rapport entraîne les roues.",
+  "vehicle": "Nissan LEAF, 2012"
+}

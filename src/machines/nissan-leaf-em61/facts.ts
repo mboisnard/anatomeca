@@ -28,6 +28,16 @@ function measured(value: number, tolerance: number, unit: 'mm' | '°') {
   return { value, unit, basis: 'estimated', tolerance, reason: 'gearsOnThePhoto' } as const satisfies Fact;
 }
 
+/** The laboratory finds the shape of a 6207 bearing on the shaft of the motor pinion. These are its standard sizes. */
+function likeA6207(value: number) {
+  return { value, unit: 'mm', basis: 'estimated', tolerance: 1, reason: 'likeA6207' } as const satisfies Fact;
+}
+
+/** Scaled on the diameter of the rotor, which lies beside it on the photo. */
+function besideTheRotor(value: number, tolerance: number) {
+  return { value, unit: 'mm', basis: 'estimated', tolerance, reason: 'rotorOnThePhoto' } as const satisfies Fact;
+}
+
 /** The front powertrain of the first LEAF. The motor carries the letters EM61 on its housing. */
 export const facts = {
   power: {
@@ -97,6 +107,17 @@ export const facts = {
   jacketDiameter: size(250, JACKET),
   jacketLength: size(210, JACKET),
 
+  /** Of the resolver, which tells the inverter where the rotor is. */
+  resolverTeeth: { value: 10, unit: 'teeth', basis: 'published', citations: [MOTOR] },
+  resolverLobes: { value: 4, unit: 'lobes', basis: 'published', citations: [MOTOR] },
+  /** Of the bearing between the rotor and the reducer, then of the one at the other end. */
+  motorBearingBore: besideTheRotor(35, 5),
+  motorBearingDiameter: besideTheRotor(72, 8),
+  motorBearingWidth: besideTheRotor(17, 3),
+  rearBearingBore: besideTheRotor(30, 5),
+  rearBearingDiameter: besideTheRotor(62, 5),
+  rearBearingWidth: besideTheRotor(16, 3),
+
   motorPinionTeeth: teeth(17),
   intermediateWheelTeeth: teeth(31),
   outputPinionTeeth: teeth(17),
@@ -113,6 +134,14 @@ export const facts = {
   intermediateDrop: measured(25, 8, '°'),
   /** Above the horizontal, from the intermediate shaft to the axle. */
   axleRise: measured(8, 8, '°'),
+  /** Of the four bearings of the motor pinion and of the intermediate shaft. */
+  gearBearingBore: likeA6207(35),
+  gearBearingDiameter: likeA6207(72),
+  gearBearingWidth: likeA6207(17),
+  /** Of the two bearings that carry the differential. */
+  axleBearingBore: measured(40, 4, 'mm'),
+  axleBearingDiameter: measured(80, 4, 'mm'),
+  axleBearingWidth: measured(18, 3, 'mm'),
   helix: { value: 25, unit: '°', basis: 'estimated', tolerance: 8, reason: 'slantOfTheTeeth' },
   parkingTeeth: { value: 9, unit: 'teeth', basis: 'estimated', tolerance: 1, reason: 'parkingWheelOnThePhoto' },
   sideGearTeeth: { value: 22, unit: 'teeth', basis: 'estimated', tolerance: 5, reason: 'gearInTheWindow' },
@@ -123,3 +152,5 @@ export const facts = {
   /** What a wheel turns more than the middle of the axle in the tight bend that we show, and the other wheel less. */
   bendShare: { value: 0.15, unit: 'ratio', basis: 'estimated', tolerance: 0.1, reason: 'bendWeShow' },
 } as const satisfies Record<string, Fact>;
+
+export type FactId = keyof typeof facts;
