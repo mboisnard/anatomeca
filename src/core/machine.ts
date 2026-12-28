@@ -57,6 +57,17 @@ export interface MachineCard {
   id: string;
   /** The years of production, for a machine that has some. */
   period?: string;
+  /** Who took the picture of the vehicle it comes from, `public/images/vehicles/<id>.webp`. */
+  photo?: PhotoCredit;
+}
+
+/** What a free licence asks for in return. */
+export interface PhotoCredit {
+  author: string;
+  /** Null in the public domain. */
+  licence: { name: string; url: string } | null;
+  /** Where the original is. */
+  url: string;
 }
 
 /** Opens the machine as a museum does: a saw cut through what surrounds the mechanism, which stays whole. */

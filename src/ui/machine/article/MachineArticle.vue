@@ -2,11 +2,13 @@
 import { computed, useTemplateRef } from 'vue';
 import type { Machine } from '../../../core/machine.ts';
 import type { MachineTexts } from '../../../core/text.ts';
+import VehiclePhoto from '../../components/VehiclePhoto.vue';
 import { useLanguage } from '../../language/use-language.ts';
 import FoldedSection from '../FoldedSection.vue';
 import FactRow from './FactRow.vue';
 import PartList from './PartList.vue';
 import PhaseList from './PhaseList.vue';
+import PhotoSource from './PhotoSource.vue';
 import ProofSection from './ProofSection.vue';
 import SourceList from './SourceList.vue';
 
@@ -30,8 +32,13 @@ defineExpose({ scrollToPart });
 
 <template>
   <article>
-    <h1>{{ card?.name }}</h1>
-    <p v-if="machine.period" class="period">{{ machine.period }}</p>
+    <header>
+      <div>
+        <h1>{{ card?.name }}</h1>
+        <p v-if="machine.period" class="period">{{ machine.period }}</p>
+      </div>
+      <VehiclePhoto v-if="machine.photo" :id="machine.id" />
+    </header>
     <p>{{ card?.summary }}</p>
     <dl>
       <FactRow
@@ -66,12 +73,28 @@ defineExpose({ scrollToPart });
       </ul>
     </FoldedSection>
     <FoldedSection :title="site.sources"><SourceList :machine="machine" /></FoldedSection>
+    <FoldedSection v-if="machine.photo" :title="site.photo">
+      <PhotoSource :photo="machine.photo" :vehicle="card?.vehicle" />
+    </FoldedSection>
   </article>
 </template>
 
 <style scoped>
 article {
   padding: var(--space-l) var(--space-m) var(--space-xl);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+  margin-bottom: var(--space-s);
+}
+
+.vehicle-photo {
+  flex: none;
+  align-self: start;
+  width: 8rem;
 }
 
 h1 {

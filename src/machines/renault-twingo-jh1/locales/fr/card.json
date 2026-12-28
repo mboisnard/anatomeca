@@ -1,4 +1,5 @@
 {
   "name": "Boîte de vitesses de Renault Twingo",
-  "summary": "Une boîte manuelle à cinq rapports de la première Twingo, type JH1, version 002. Choisissez un rapport : un baladeur glisse, et une autre paire de roues transmet le couple."
+  "summary": "Une boîte manuelle à cinq rapports de la première Twingo, type JH1, version 002. Choisissez un rapport : un baladeur glisse, et une autre paire de roues transmet le couple.",
+  "vehicle": "Renault Twingo de 1993"
 }
