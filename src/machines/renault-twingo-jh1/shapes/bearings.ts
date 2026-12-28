@@ -1,30 +1,8 @@
+import { ballBearing } from '../../../modelling/ball-bearing.ts';
 import { finish } from '../../../modelling/finish.ts';
-import { cylinderX, sphere, turnedX, union, type Solid } from '../../../modelling/solid.ts';
+import { cylinderX, turnedX, union, type Solid } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import { along } from './section.ts';
-
-interface Bearing {
-  bore: number;
-  diameter: number;
-  width: number;
-}
-
-/** Two rings with a groove, and balls between them that a cage keeps apart. */
-function ballBearing({ bore, diameter, width }: Bearing, balls: number): Solid {
-  const [inside, outside] = [bore / 2 + 0.04, diameter / 2];
-  const middle = (inside + outside) / 2;
-  const ball = (outside - inside) * 0.31;
-  const land = ball * 0.45;
-  const [from, to] = [-width / 2, width / 2];
-  const rings = union(
-    ring(outside, middle + land, from, to),
-    ring(middle - land, inside, from, to),
-  );
-  const cage = finish('steel', ring(middle + ball * 0.25, middle - ball * 0.25, -ball * 0.75, ball * 0.75));
-  const spheres = Array.from({ length: balls }, (_, i) => sphere(ball)
-    .translate([0, middle, 0]).rotate([(i * 360) / balls, 0, 0]));
-  return union(rings, cage, finish('polished-steel', union(...spheres)));
-}
 
 /** Drawn once, for the end of both shafts. */
 export function shaftBearing(): Solid {

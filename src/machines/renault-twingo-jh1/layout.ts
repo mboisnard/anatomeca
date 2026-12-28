@@ -1,4 +1,5 @@
 import { toRadians } from '../../core/angle.ts';
+import { direction, mesh, polar, type ToothedWheel } from '../../core/mechanisms/gear-pair.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facts } from './facts.ts';
 
@@ -8,14 +9,6 @@ import { facts } from './facts.ts';
  */
 const TURN = 2 * Math.PI;
 const HORIZONTAL = TURN / 2 / 2;
-
-function polar(distance: number, around: number, [x, y, z]: Vector = [0, 0, 0]): Vector {
-  return [x, y + distance * Math.cos(around), z + distance * Math.sin(around)];
-}
-
-function direction([, fromY, fromZ]: Vector, [, toY, toZ]: Vector): number {
-  return Math.atan2(toZ - fromZ, toY - fromY);
-}
 
 const secondary = polar(facts.shaftDistance.value, HORIZONTAL + toRadians(facts.shaftSlope.value));
 
@@ -36,35 +29,9 @@ export const axes = {
   ),
 } as const satisfies Record<string, Vector>;
 
-/** What it takes to draw the teeth of a wheel. */
-export interface Wheel {
-  teeth: number;
-  /** Of the pitch circle, in millimetres. */
-  radius: number;
-  /** In radians, positive for a right-hand screw. */
-  helix: number;
-  /** Where one of the teeth is around the shaft when nothing has turned yet. */
-  toothAt: number;
-}
-
 const HELIX = toRadians(facts.helix.value);
 
-/** A tooth of the driving wheel faces the driven wheel, which has a gap there. */
-function mesh(
-  [driving, driven]: readonly [number, number],
-  [from, to]: readonly [Vector, Vector],
-  helix: number,
-): readonly [Wheel, Wheel] {
-  const distance = Math.hypot(...to.map((along, axis) => along - (from[axis] ?? 0)));
-  const towards = direction(from, to);
-  const module = (2 * distance) / (driving + driven);
-  return [
-    { teeth: driving, radius: (module * driving) / 2, helix, toothAt: towards },
-    { teeth: driven, radius: (module * driven) / 2, helix: -helix, toothAt: towards + TURN / 2 + TURN / driven / 2 },
-  ];
-}
-
-function onShafts(primary: number, secondary: number): readonly [Wheel, Wheel] {
+function onShafts(primary: number, secondary: number): readonly [ToothedWheel, ToothedWheel] {
   return mesh([primary, secondary], [axes.primary, axes.secondary], HELIX);
 }
 
@@ -85,7 +52,7 @@ const [reversePrimary, idler] = mesh(
 );
 
 /** The idler already meshes with the primary shaft: its teeth decide where those of the sleeve have to be. */
-function reverseSecondary(): Wheel {
+function reverseSecondary(): ToothedWheel {
   const teeth = facts.reverseSecondaryTeeth.value;
   const ratio = idler.teeth / teeth;
   const towards = direction(axes.idler, axes.secondary);
@@ -114,4 +81,4 @@ export const wheels = {
   reversePrimary,
   idler,
   reverseSecondary: reverseSecondary(),
-} as const satisfies Record<string, Wheel>;
+} as const satisfies Record<string, ToothedWheel>;
