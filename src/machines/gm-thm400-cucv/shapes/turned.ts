@@ -1,5 +1,6 @@
 import { finish } from '../../../modelling/finish.ts';
-import { cylinderX, plateX, turnedX, union, type ProfilePoint, type SidePoint, type Solid } from '../../../modelling/solid.ts';
+import { ring } from '../../../modelling/round.ts';
+import { cylinderX, plateX, turnedX, type ProfilePoint, type SidePoint, type Solid } from '../../../modelling/solid.ts';
 import { splines } from '../../../modelling/toothed-wheel.ts';
 import { coilY } from '../../../modelling/tube.ts';
 import { along, radiusAt, type DrawnPoint } from '../section.ts';
@@ -24,18 +25,9 @@ export function sheet(line: readonly DrawnPoint[], thickness: number): Solid {
   return turned([...line, ...inner.toReversed()]);
 }
 
-export function ring(outside: number, inside: number, from: number, to: number): Solid {
-  return cylinderX(outside, from, to).subtract(cylinderX(inside, from - 1, to + 1));
-}
-
 /** Pressed in a bore, it carries what turns in it. */
 export function bush([outside, inside]: readonly [number, number], from: number, to: number): Solid {
   return finish('brass', ring(outside, inside, along(from), along(to)));
-}
-
-/** The same solid at equal angles around the shafts, the first one where it was drawn. */
-export function around(count: number, solid: Solid, first = 0): Solid {
-  return union(...Array.from({ length: count }, (_, i) => solid.rotate([first + (i * 360) / count, 0, 0])));
 }
 
 /** Teeth all along two parts that turn together and can slide in each other. */

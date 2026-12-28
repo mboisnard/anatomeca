@@ -1,10 +1,11 @@
 import { finish } from '../../../modelling/finish.ts';
+import { ring } from '../../../modelling/round.ts';
 import { cylinderX, union, type Solid } from '../../../modelling/solid.ts';
 import { splines } from '../../../modelling/toothed-wheel.ts';
 import { facts } from '../facts.ts';
 import { packs } from '../layout.ts';
 import { along, radiusAt } from '../section.ts';
-import { ring, socket, type Joint } from './turned.ts';
+import { socket, type Joint } from './turned.ts';
 
 /** Of each side of the friction lining on its steel core. */
 const LINING = 0.6;

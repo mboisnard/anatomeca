@@ -1,9 +1,10 @@
 import { finish } from '../../../modelling/finish.ts';
+import { around, ring } from '../../../modelling/round.ts';
 import { cylinderX, union, type Solid } from '../../../modelling/solid.ts';
 import { splines, toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { governor, sets, wheels } from '../layout.ts';
 import { along, radiusAt } from '../section.ts';
-import { around, bush, ring, socket, turned, type Joint } from './turned.ts';
+import { bush, socket, turned, type Joint } from './turned.ts';
 
 /** Teeth that join two parts. Their number is ours: the drawings only show where they are. */
 export const JOINTS = {
