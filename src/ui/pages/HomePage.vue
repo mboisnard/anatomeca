@@ -23,13 +23,15 @@ usePageHead({ title: () => texts.value.tagline, description: () => texts.value.i
       <ul>
         <li v-for="{ card } in catalogue" :key="card.id">
           <RouterLink :to="machinePath(card.id, language)">
-            <div class="pictures">
-              <img :src="`${IMAGES}${card.id}.webp`" alt="" width="1200" height="800">
-              <VehiclePhoto v-if="card.photo" :id="card.id" />
-            </div>
+            <img :src="`${IMAGES}${card.id}.webp`" alt="" width="1200" height="800">
             <div class="words">
-              <h2>{{ texts.cards[card.id]?.name }}</h2>
-              <p v-if="card.period" class="period">{{ card.period }}</p>
+              <header>
+                <div>
+                  <h2>{{ texts.cards[card.id]?.name }}</h2>
+                  <p v-if="card.period" class="period">{{ card.period }}</p>
+                </div>
+                <VehiclePhoto v-if="card.photo" :id="card.id" />
+              </header>
               <p>{{ texts.cards[card.id]?.summary }}</p>
               <strong>{{ texts.openMachine }}</strong>
             </div>
@@ -84,27 +86,28 @@ a:hover {
   border-color: var(--accent);
 }
 
-.pictures {
-  position: relative;
-}
-
-img {
+a > img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-/* The machine leaves this corner of its own picture empty */
-.pictures .vehicle-photo {
-  position: absolute;
-  inset: auto auto var(--space-s) var(--space-s);
-  width: 27%;
 }
 
 .words {
   display: grid;
   gap: var(--space-s);
   padding: var(--space-m);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+}
+
+.vehicle-photo {
+  flex: none;
+  align-self: start;
+  width: 8rem;
 }
 
 h2 {
