@@ -46,20 +46,25 @@ export function tube(through: readonly Point[], { radius, steps, sides }: Tube):
   return fromTriangles(points.map(({ x, y, z }): Point => [x, y, z]), triangles);
 }
 
-/** A wire wound around the vertical axis, resting on y = 0. */
-export function coilY({ radius, wire, height, turns, sides = 8 }: {
+/** In millimetres. */
+export interface Coil {
+  /** Outside. */
   radius: number;
+  /** Diameter of the wire. */
   wire: number;
   height: number;
   turns: number;
-  /** Fewer are enough for a thin wire that a machine has by the dozen. */
-  sides?: number;
-}): Solid {
-  const steps = Math.round(turns * 18);
+  /** Flat pieces along one turn, and around the wire: fewer for a spring that is there in many copies. */
+  facets?: readonly [along: number, around: number];
+}
+
+/** A wire wound around the vertical axis, resting on y = 0. */
+export function coilY({ radius, wire, height, turns, facets: [along, around] = [18, 8] }: Coil): Solid {
+  const steps = Math.round(turns * along);
   const through = Array.from({ length: steps + 1 }, (_, i): Point => {
-    const angle = (i / 18) * 2 * Math.PI;
+    const angle = (i / along) * 2 * Math.PI;
     const middle = radius - wire / 2;
     return [middle * Math.cos(angle), wire / 2 + (height - wire) * (i / steps), middle * Math.sin(angle)];
   });
-  return tube(through, { radius: wire / 2, steps, sides });
+  return tube(through, { radius: wire / 2, steps, sides: around });
 }

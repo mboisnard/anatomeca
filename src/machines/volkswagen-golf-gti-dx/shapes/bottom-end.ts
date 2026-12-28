@@ -1,4 +1,5 @@
 import { rod } from '../../../modelling/connecting-rod.ts';
+import { crankWeb } from '../../../modelling/crankshaft.ts';
 import { gear } from '../../../modelling/gear.ts';
 import { hollowPin, ringedPiston, ringSet } from '../../../modelling/piston.ts';
 import {
@@ -24,6 +25,7 @@ const SPACING = facts.boreSpacing.value;
 
 const JOURNAL_HALF_WIDTH = 15;
 const WEB = 14;
+const CHEEK = { throwRadius: CRANK_RADIUS, nose: 29.5, hub: 33, counterweight: { radius: 62, halfWidth: 56 } };
 /** Where the flywheel is bolted. */
 const CRANK_END = 2 * SPACING + 26;
 const NOSE_END = -2 * SPACING - 58;
@@ -35,7 +37,8 @@ export function crankshaft(): Solid {
     const side = cylinder === 1 || cylinder === 4 ? 1 : -1;
     const x = cylinderPosition(cylinder);
     const pin = cylinderX(ROD_JOURNAL_RADIUS, x - 15, x + 15, { y: side * CRANK_RADIUS });
-    return union(pin, web(x - 14 - WEB, side), web(x + 14, side));
+    const webs = [x - 14 - WEB, x + 14].map((from) => crankWeb(CHEEK, [from, from + WEB], side));
+    return union(pin, ...webs);
   });
   const flange = cylinderX(41, 2 * SPACING + 12, CRANK_END);
   const nose = union(
@@ -44,18 +47,6 @@ export function crankshaft(): Solid {
     cylinderX(22, -2 * SPACING - 22, -2 * SPACING),
   );
   return union(...mains, ...throws, flange, nose).subtract(union(...crankshaftOilDrillings()));
-}
-
-/** One cheek: a round nose around the rod journal, and the counterweight on the other side. */
-function web(from: number, side: number): Solid {
-  const to = from + WEB;
-  const cheek = hull(
-    cylinderX(29.5, from, to, { y: side * CRANK_RADIUS }),
-    cylinderX(33, from, to),
-  );
-  const counterweight = cylinderX(62, from, to)
-    .intersect(boxBetween([from, side > 0 ? -70 : 10, -56], [to, side > 0 ? -10 : 70, 56]));
-  return union(cheek, counterweight);
 }
 
 export function flywheel(): Solid {
