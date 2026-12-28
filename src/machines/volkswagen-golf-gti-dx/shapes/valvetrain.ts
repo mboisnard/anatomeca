@@ -10,7 +10,9 @@ const BASE_RADIUS = facts.camBaseDiameter.value / 2;
 const JOURNAL_RADIUS = facts.camJournalDiameter.value / 2;
 const STEM_RADIUS = facts.valveStemDiameter.value / 2;
 const LOBE_HALF_WIDTH = 9;
-const CAMSHAFT_HALF_LENGTH = 178;
+export const CAMSHAFT_HALF_LENGTH = 178;
+/** In front of its first bearing, where a seal goes around it. */
+export const CAMSHAFT_NOSE = 14;
 
 /** The lobes are drawn from the lift table of the FIA form, at the angles of the declared timing. */
 export function camshaft(): Solid {
@@ -21,7 +23,7 @@ export function camshaft(): Solid {
   }));
   const journals = [-170, -facts.boreSpacing.value, 0, facts.boreSpacing.value, 170].map((x) => (
     cylinderX(JOURNAL_RADIUS, x - 7, x + 7)));
-  const nose = cylinderX(14, beltPlane - 7, -CAMSHAFT_HALF_LENGTH - 10);
+  const nose = cylinderX(CAMSHAFT_NOSE, beltPlane - 7, -CAMSHAFT_HALF_LENGTH - 10);
   return union(cylinderX(11.5, -CAMSHAFT_HALF_LENGTH - 10, CAMSHAFT_HALF_LENGTH), nose, ...lobes, ...journals);
 }
 

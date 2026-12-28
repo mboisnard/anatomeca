@@ -1,9 +1,7 @@
 import { toDegrees } from '../../../core/angle.ts';
 import { gear } from '../../../modelling/gear.ts';
 import {
-  boxBetween,
   cylinderX,
-  hull,
   plateX,
   turnedX,
   union,
@@ -14,15 +12,12 @@ import { standardBelt, toothedLink, toothedWheel } from '../../../modelling/toot
 import { facts } from '../facts.ts';
 import {
   beltPlane,
-  camshaftHeight,
-  coolantPump,
   distributor,
   distributorDrive,
-  intermediateShaft,
   sprocketRadius,
-  tensioner,
   toothAngles,
 } from '../layout.ts';
+import { BLOCK_END } from './ends.ts';
 
 const BELT = standardBelt({
   pitch: facts.beltPitch.value,
@@ -31,11 +26,16 @@ const BELT = standardBelt({
   toothWidth: facts.beltToothWidth.value,
 });
 const HALF_BELT = BELT.width / 2;
-const [, SHAFT_Y, SHAFT_Z] = intermediateShaft;
 /** The gear that turns the distributor. */
 const [GEAR_X] = distributor;
 /** Radius of the two bearings of the shaft, measured on the section of the related 1.5 litre engine. */
 export const SHAFT_JOURNAL = 21;
+/** Where the seal of its flange rubs, measured there too. */
+export const SHAFT_NOSE = 16;
+
+/** The stud that holds the tensioner, and where its nut lies on the belt cover. */
+export const STUD = 4.5;
+export const COVER_NUT = beltPlane - 21;
 
 export function beltLink(): Solid {
   return toothedLink(BELT);
@@ -75,6 +75,7 @@ export function intermediateShaftWithSprocket(): Solid {
     .rotate([90 + facts.distributorForwardLean.value - toDegrees(toothAngles.intermediate), 0, 0]);
   const shaft = union(
     cylinderX(11, beltPlane, 100),
+    cylinderX(SHAFT_NOSE, beltPlane + HALF_BELT + 2, -174),
     cylinderX(SHAFT_JOURNAL, -174, -158),
     cylinderX(SHAFT_JOURNAL, 98, 116),
     cylinderX(14.5, 110, GEAR_X + 10),
@@ -84,6 +85,7 @@ export function intermediateShaftWithSprocket(): Solid {
 
 export function beltTensioner(): Solid {
   const radius = facts.tensionerRadius.value - 2;
+  const face = -BLOCK_END - beltPlane;
   const roller = turnedX([
     [9, -12],
     [radius - 6, -12],
@@ -94,53 +96,7 @@ export function beltTensioner(): Solid {
     [radius - 6, 13],
     [9, 13],
   ]);
-  return union(roller, cylinderX(8.9, -12.4, 22));
-}
-
-/** The nose of the coolant pump passes in a hollow of the cover, between the belt and the pulley. */
-const PUMP_NOSE = 16;
-
-/** Radius of its front edge, and height of the joint between its two halves. */
-const EDGE = 6;
-const SEAM = 238;
-
-/** The plastic cover, open towards the engine. */
-export function beltCover(): Solid {
-  const lobes = [
-    [
-      { radius: sprocketRadius.camshaft, y: camshaftHeight, z: 0 },
-      { radius: sprocketRadius.intermediate, y: SHAFT_Y, z: SHAFT_Z },
-      { radius: facts.tensionerRadius.value, y: tensioner[1], z: tensioner[2] - 8 },
-    ],
-    [
-      { radius: sprocketRadius.crankshaft + 8, y: 0, z: 0 },
-      { radius: sprocketRadius.intermediate, y: SHAFT_Y, z: SHAFT_Z },
-      { radius: facts.tensionerRadius.value, y: tensioner[1], z: tensioner[2] - 8 },
-    ],
-  ];
-  /** The two lobes that shelter the belt, with a round edge at the front. */
-  function around(margin: number, from: number, to: number, edge = EDGE): Solid {
-    const round = [0, 0.13, 0.5, 1].map((part) => ({
-      x: from + part * edge,
-      inset: edge * (1 - Math.sqrt(part * (2 - part))),
-    }));
-    return union(...lobes.map((lobe) => hull(...lobe.flatMap(({ radius, y, z }) => [
-      ...round.map(({ x, inset }) => cylinderX(radius + margin - inset, x, x + 0.01, { y, z })),
-      cylinderX(radius + margin, to - 0.01, to, { y, z }),
-    ]))));
-  }
-  const [outside, inside] = [beltPlane - 14.5, beltPlane + 16];
-  function hollow(clearance: number): Solid {
-    return cylinderX(PUMP_NOSE + clearance, outside - 1, inside + 2, { y: coolantPump[1], z: coolantPump[2] });
-  }
-  const flange = around(13, inside - 3, inside, 0).subtract(around(9, inside - 6, inside + 1, 0));
-  // The upper half lifts off, just above the alternator
-  const seam = boxBetween([-300, SEAM, -200], [0, SEAM + 1.4, 200])
-    .subtract(around(8.8, outside + 1.2, inside + 1, EDGE - 1));
-  return around(10, outside, inside)
-    .subtract(hollow(3))
-    .subtract(around(8, outside + 2, inside + 1, EDGE - 2).subtract(hollow(5)))
-    .add(flange.subtract(hollow(3)))
-    .subtract(seam)
-    .subtract(cylinderX(24, outside - 1, inside + 1));
+  // Section: its hub stands on the head, and the stud that holds it goes through the belt cover
+  const stud = cylinderX(STUD, COVER_NUT - beltPlane - 9, 0);
+  return union(roller, cylinderX(8.9, -12.4, 14), cylinderX(11, 13.5, face), stud);
 }

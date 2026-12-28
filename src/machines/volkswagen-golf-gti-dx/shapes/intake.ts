@@ -1,12 +1,13 @@
 import { hexNut } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
-import { barSkin, blend, pipeSkin } from '../../../modelling/skin.ts';
+import { barSkin, blend, boxSkin, pipeSkin } from '../../../modelling/skin.ts';
 import {
   boxBetween,
   casting,
   cylinderX,
   cylinderZ,
   hull,
+  lighter,
   pressed,
   union,
   type Point,
@@ -17,7 +18,7 @@ import { coilY, smoothLine } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
 import { CYLINDERS } from '../layout.ts';
 import { HEAD_BACK, intakePipe, PLENUM, portCenter } from '../passages.ts';
-import { port } from './castings.ts';
+import { port, SLIVER } from './castings.ts';
 
 /** Outlines come from photos C, D, E and I of the FIA form. Its drawing I gives the port and places the screws. */
 const WALL = 4;
@@ -25,6 +26,10 @@ const WALL = 4;
 const PASSAGE = 16;
 const CELL = 5;
 const FLANGE = 10;
+/** Of the washers of the nuts. The pipes leave them the room to turn. */
+const NUT = 6.5;
+/** Where the pipes melt into the flange. */
+const FILLET = 7;
 /** The two bores are one above the other, as the height of the body on photo C suggests. */
 const PRIMARY = { y: PLENUM.y + 24, radius: facts.primaryThrottleDiameter.value / 2 };
 const SECONDARY = { y: PLENUM.y - 21, radius: facts.secondaryThrottleDiameter.value / 2 };
@@ -43,7 +48,7 @@ const ARCH = { inside: 12.4, outside: 18.4 };
 function flange(): Solid {
   const [from, to] = [HEAD_BACK - FLANGE, HEAD_BACK];
   const eyes = CYLINDERS.map((cylinder) => hull(
-    cylinderZ(22, from, to, portCenter('inlet', cylinder)),
+    ...[-2, 2].map((up) => cylinderZ(24, from, to, { x: portCenter('inlet', cylinder).x, y: portCenter('inlet', cylinder).y + up })),
     ...screws(cylinder).map((at) => cylinderZ(7.5, from, to, at)),
   ));
   const middle = CYLINDERS.slice(1, -1).map((cylinder) => portCenter('inlet', cylinder));
@@ -84,7 +89,7 @@ function intoPort(cylinder: number): Solid {
   return hull(cylinderZ(PASSAGE, z, z + 1, { x, y }), port('inlet', cylinder, HEAD_BACK - 3, HEAD_BACK + 10));
 }
 
-/** The outside of the pipe follows, and stops at the flange so that the flange stays in sight. */
+/** The outside of the pipe follows, down to the flange. */
 function portSkin(cylinder: number): Skin {
   const { x, y, z } = mouth(cylinder);
   const port = portCenter('inlet', cylinder);
@@ -92,6 +97,12 @@ function portSkin(cylinder: number): Skin {
   const straight = facts.inletPortHeight.value / 2 - radius;
   return blend(4, ...[-straight, straight].map((up) => (
     barSkin([x, y, z], [x, port.y + up, HEAD_BACK - FLANGE / 2], radius + WALL))));
+}
+
+/** A casting has no sharp corner where the pipe meets the flange. The flange itself is milled, and drawn apart. */
+function ontoFlange(cylinder: number): Skin {
+  const { x, y } = portCenter('inlet', cylinder);
+  return blend(FILLET, portSkin(cylinder), boxSkin([x, y, HEAD_BACK - FLANGE + 11.6], [30, 30, 10], 2));
 }
 
 /** Oval, around both bores. */
@@ -120,9 +131,11 @@ export function intakeManifold(): Solid {
   const chamber = barSkin([from + radius, y, z], [to - radius, y, z], radius);
   // Each pipe melts into the chamber, not into its neighbours
   const skin = blend(3, ...CYLINDERS.map((cylinder, i) => (
-    blend(18, chamber, blend(4, pipeSkin((pipes[i] ?? []).slice(0, -1), PASSAGE + WALL), portSkin(cylinder))))));
+    blend(18, chamber, blend(4, pipeSkin((pipes[i] ?? []).slice(0, -1), PASSAGE + WALL), ontoFlange(cylinder))))));
   const rough = casting(skin, [[from - 10, portCenter('inlet', 1).y - 40, -200], [150, y + 50, HEAD_BACK + 20]], CELL)
-    .subtract(boxBetween([-300, 0, HEAD_BACK], [300, 600, 0]).intersect(boxBetween([-300, 0, -200], [300, 340, 0])));
+    .subtract(boxBetween([-300, 0, HEAD_BACK - FLANGE], [300, 340, 0]))
+    .subtract(union(...CYLINDERS.flatMap(screws).map((at) => (
+      cylinderZ(NUT + 0.3, HEAD_BACK - FLANGE - 13, HEAD_BACK, at)))));
   const inside = union(
     insideOf(pipes),
     // The bores are taller than the chamber but narrower: metal closes what is left on each side
@@ -136,10 +149,10 @@ export function intakeManifold(): Solid {
     .subtract(inside)
     .subtract(union(...bolts.map((at) => cylinderZ(4.2, HEAD_BACK - FLANGE - 1, HEAD_BACK + 1, at))));
   const nuts = bolts.flatMap((at) => [
-    hexNut(8).rotate([-90, 0, 0]).translate([at.x, at.y, HEAD_BACK - FLANGE]),
+    hexNut(NUT).rotate([-90, 0, 0]).translate([at.x, at.y, HEAD_BACK - FLANGE]),
     cylinderZ(4, HEAD_BACK - FLANGE - 1, HEAD_BACK, at),
   ]);
-  return union(body, finish('steel', union(...nuts)));
+  return union(lighter(body, SLIVER), finish('steel', union(...nuts)));
 }
 
 /** Two bores, each with its plate, its shaft and its lever. The plates are drawn almost closed, as at idle. */

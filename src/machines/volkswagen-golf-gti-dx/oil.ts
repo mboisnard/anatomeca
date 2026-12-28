@@ -2,6 +2,7 @@ import type { Flow } from '../../core/story.ts';
 import { oilFilter } from './layout.ts';
 import { flowOf, type Bore } from './liquids.ts';
 import {
+  blockDrains,
   bracketInlet,
   bracketOutlet,
   camshaftBearingFeeds,
@@ -82,8 +83,8 @@ export const toCamshaft: readonly OilFlow[] = [
 ];
 
 /** It falls: nothing pushes it any more. */
-const backToSump: readonly OilFlow[] = DRAINS.map(({ x, z, out }, i) => (
-  oilThrough([...headDrains[i]?.through ?? [], [x, 105, z], ...out], 4)));
+const backToSump: readonly OilFlow[] = DRAINS.map(({ out }, i) => (
+  oilThrough([...headDrains[i]?.through ?? [], ...blockDrains[i]?.through.slice(1, -1) ?? [], ...out], 4)));
 
 /** The gallery feeds both ends of the machine, and is followed once. */
 export const wholeLoop: readonly OilFlow[] = [

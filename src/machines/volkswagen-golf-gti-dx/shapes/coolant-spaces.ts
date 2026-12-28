@@ -1,7 +1,9 @@
+import { socketScrew } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
 import { barSkin, boxSkin } from '../../../modelling/skin.ts';
 import {
   boxBetween,
+  coneZ,
   cylinderX,
   cylinderY,
   cylinderZ,
@@ -73,7 +75,19 @@ export function headCoolantSpaces(): Solid[] {
 }
 
 export function headOutletBoss(): Skin {
-  return boxSkin([OUTLET.x, OUTLET.y, OUTLET.face - 14], [16, 14, 18], 4);
+  return boxSkin([OUTLET.x - 9, OUTLET.y, OUTLET.face - 14], [29, 32, 18], 4);
+}
+
+/** Photo D: a screw above on the left, another one below. The foot goes from one to the other, around the barrel. */
+const OUTLET_SCREWS = [{ x: OUTLET.x - 22, y: OUTLET.y + 20 }, { x: OUTLET.x - 5, y: OUTLET.y - 25 }];
+const BARREL = 16;
+
+/** The outline of the foot of the flange, which is also that of the face milled for it. */
+export function outletFoot(from: number, to: number, margin = 0): Solid {
+  return hull(
+    cylinderZ(BARREL + 5 + margin, from, to, OUTLET),
+    ...OUTLET_SCREWS.map((at) => cylinderZ(7.5 + margin, from, to, at)),
+  );
 }
 
 /**
@@ -82,21 +96,25 @@ export function headOutletBoss(): Skin {
  */
 export function coolantOutlet(): Solid {
   const { x, y, face, middle, end } = OUTLET;
+  const foot = face + 7;
   const outside = union(
-    hull(...[-4, 14].map((side) => cylinderZ(8, face, face + 5, { x: x + side, y }))),
-    cylinderZ(16, face + 5, end, { x, y }),
+    outletFoot(face, foot),
+    // The barrel melts into its foot
+    ...[[4.5, 2, 0], [2, 0.6, 1.5], [0.6, 0, 3.2]].map(([from = 0, to = 0, up = 0]) => (
+      coneZ([BARREL + from, BARREL + to], foot + up - 0.1, foot + up + 1.8).translate([x, y, 0]))),
+    cylinderZ(BARREL, foot, end, { x, y }),
     cylinderX(PIPE, x - 38, x, { y, z: middle }),
   );
   return outside.subtract(union(
     cylinderZ(9, face - 1, end + 1, { x, y }),
     cylinderZ(13, face + 6, end + 1, { x, y }),
     cylinderX(PIPE - 2, x - 39, x, { y, z: middle }),
-  ));
+  )).add(union(...OUTLET_SCREWS.map((at) => socketScrew(6).rotate([90, 0, 0]).translate([at.x, at.y, foot]))));
 }
 
 /** The short hose of a cold engine, and its two clamps. */
 export function bypassHose(): Solid {
-  const [size, bore] = [{ steps: 32, sides: 14 }, PIPE + 0.6];
+  const [size, bore] = [{ steps: 32, sides: 14 }, PIPE + 0.4];
   const { bypass } = PUMP_PIPES;
   const ends = [[OUTLET.x - 34, OUTLET.y, OUTLET.middle], onPump([bypass.end - 7, bypass.y, bypass.z])];
   const clamps = ends.map(([x = 0, y = 0, z = 0]) => (

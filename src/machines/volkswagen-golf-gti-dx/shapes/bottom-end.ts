@@ -13,7 +13,8 @@ import {
   type Solid,
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
-import { cylinderPosition, CYLINDERS } from '../layout.ts';
+import { beltPlane, cylinderPosition, CYLINDERS } from '../layout.ts';
+import { BLOCK_END } from './ends.ts';
 import { crankshaftOilDrillings } from './oil-drillings.ts';
 
 /** Outlines are estimated, then tuned until each part has its declared weight: only `facts` is documented. */
@@ -29,10 +30,16 @@ const CHEEK = { throwRadius: CRANK_RADIUS, nose: 29.5, hub: 33, counterweight: {
 /** Where the flywheel is bolted. */
 const CRANK_END = 2 * SPACING + 26;
 const NOSE_END = -2 * SPACING - 58;
+const SPROCKET_END = beltPlane + facts.beltWidth.value / 2 + 2;
+/** Where the two seals rub, measured on the section of the related 1.5 litre engine. */
+export const SEAL_RADIUS = { front: 16, rear: 41 };
 
 export function crankshaft(): Solid {
-  const mains = [-2, -1, 0, 1, 2].map((bay) => (
-    cylinderX(MAIN_RADIUS, bay * SPACING - JOURNAL_HALF_WIDTH - 1, bay * SPACING + JOURNAL_HALF_WIDTH + 1)));
+  const mains = [-2, -1, 0, 1, 2].map((bay) => cylinderX(
+    MAIN_RADIUS,
+    Math.max(-BLOCK_END, bay * SPACING - JOURNAL_HALF_WIDTH - 1),
+    Math.min(BLOCK_END, bay * SPACING + JOURNAL_HALF_WIDTH + 1),
+  ));
   const throws = CYLINDERS.map((cylinder) => {
     const side = cylinder === 1 || cylinder === 4 ? 1 : -1;
     const x = cylinderPosition(cylinder);
@@ -40,11 +47,11 @@ export function crankshaft(): Solid {
     const webs = [x - 14 - WEB, x + 14].map((from) => crankWeb(CHEEK, [from, from + WEB], side));
     return union(pin, ...webs);
   });
-  const flange = cylinderX(41, 2 * SPACING + 12, CRANK_END);
+  const flange = cylinderX(SEAL_RADIUS.rear, BLOCK_END, CRANK_END);
   const nose = union(
     coneX([14, 15], NOSE_END, NOSE_END + 4),
     cylinderX(15, NOSE_END + 4, -2 * SPACING),
-    cylinderX(22, -2 * SPACING - 22, -2 * SPACING),
+    cylinderX(SEAL_RADIUS.front, SPROCKET_END, -2 * SPACING),
   );
   return union(...mains, ...throws, flange, nose).subtract(union(...crankshaftOilDrillings()));
 }
@@ -119,7 +126,7 @@ export function mainBearingCaps(): Solid {
   return union(...[-2, -1, 0, 1, 2].map((bay) => {
     const x = bay * SPACING;
     const cap = hull(
-      boxBetween([x - 11, -26, -50], [x + 11, -1, 50]),
+      boxBetween([x - 11, -26, -50], [x + 11, 0, 50]),
       boxBetween([x - 11, -44, -30], [x + 11, -40, 30]),
     );
     const bolts = [-1, 1].map((side) => cylinderY(8.5, -38, -20, { x, z: side * 40 }));

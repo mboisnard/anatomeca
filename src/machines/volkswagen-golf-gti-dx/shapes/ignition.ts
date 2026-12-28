@@ -19,6 +19,8 @@ import { rotorAngle, terminalAngle } from '../motion.ts';
 
 /** The housing goes into the block after the gear: it is a little wider. */
 export const SHANK = 18.4;
+/** From the gear up to the collar that lies on the block. */
+export const SEAT = 55;
 /** From the gear of the distributor up to its cap, and to the top of the terminals. */
 const CAP = 113;
 const TERMINALS = { distance: 19, top: 168 };
@@ -36,7 +38,19 @@ function terminal(cylinder: number): { x: number; z: number } {
 
 /** The housing, its cap with one terminal per cylinder around that of the coil, and the vacuum capsule. */
 export function distributorHousing(): Solid {
-  const housing = turnedY([[6.5, 20], [SHANK, 20], [SHANK, 62], [28, 72], [28, CAP], [25, CAP], [25, 75], [6.5, 66]]);
+  const housing = turnedY([
+    [6.5, 20],
+    [SHANK, 20],
+    [SHANK, SEAT],
+    [24, SEAT],
+    [24, SEAT + 4],
+    [SHANK + 1, SEAT + 5],
+    [28, 72],
+    [28, CAP],
+    [25, CAP],
+    [25, 75],
+    [6.5, 66],
+  ]);
   const cap = turnedY([
     [25, CAP],
     [31, CAP],
@@ -90,7 +104,7 @@ export function ignitionLeads(): Solid {
     const { position, rotation } = sparkPlugPlacement(cylinder);
     const lean = (rotation.angle * 180) / Math.PI;
     const plugBoot = union(cylinderZ(10, 38, 78), cylinderZ(7, 76, 98))
-      .subtract(cylinderZ(7.2, 30, 69))
+      .subtract(union(cylinderZ(5.8, 37, 68), cylinderZ(8.7, 30, 39)))
       .rotate([lean, 0, 0])
       .translate([...position]);
 
@@ -98,7 +112,7 @@ export function ignitionLeads(): Solid {
     const { top } = TERMINALS;
     const capBoot = leaned(
       union(cylinderY(9, top - 12, top + 8, at), cylinderY(6, top + 6, top + 24, at))
-        .subtract(cylinderY(7, top - 20, top + 1, at)),
+        .subtract(cylinderY(6.6, top - 20, top + 0.1, at)),
     ).translate([...distributor]);
     const [x, , z] = aboveTerminal(cylinder, 20);
 

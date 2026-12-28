@@ -11,7 +11,7 @@ import {
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import { oilFilter } from '../layout.ts';
-import { bracketInlet, bracketOutlet } from '../oil-ways.ts';
+import { bracketInlet, bracketOutlet, FILTER_PAD } from '../oil-ways.ts';
 
 const RADIUS = facts.oilFilterDiameter.value / 2;
 const WALL = 1.5;
@@ -23,7 +23,7 @@ export function oilFilterOnBracket(): Solid {
   const [x, , z] = oilFilter;
   const shape = union(
     cylinderY(RADIUS - 1, 86, 96, { x, z }),
-    hull(cylinderY(RADIUS - 6, 95, 102, { x, z }), boxBetween([x - 14, 104, 128.2], [x + 24, 140, 134])),
+    hull(cylinderY(RADIUS - 6, 95, 102, { x, z }), boxBetween([x - 14, 96, FILTER_PAD], [x + 24, 140, 134])),
     cylinderY(11, 96, 152, { x: x - 14, z: 148 }),
   );
   const ways = union(...[bracketInlet, bracketOutlet].map(({ through, radius }) => drilled(through, radius)));

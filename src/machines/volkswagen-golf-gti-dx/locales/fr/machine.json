@@ -198,6 +198,21 @@
       "role": "Ce bac ferme le bas du moteur et sert de réserve d’huile.",
       "simplification": "Sa forme est lue sur des photos. La pompe à huile et sa crépine ne sont pas dessinées\u00a0: aucun document de Volkswagen trouvé ne dit quelle pompe équipe ce moteur, ni sa taille."
     },
+    "front-seal-flange": {
+      "name": "Flasque d’étanchéité avant",
+      "role": "Il ferme l’extrémité du bloc autour du nez du vilebrequin. Son joint en caoutchouc laisse l’arbre tourner et retient l’huile à l’intérieur.",
+      "simplification": "Le catalogue de Volkswagen le donne pour ce moteur. Son épaisseur, son joint et ses vis sont mesurés sur des dessins du moteur diesel 1.5 de la même famille. Son contour est estimé."
+    },
+    "rear-seal-flange": {
+      "name": "Flasque d’étanchéité arrière",
+      "role": "Il ferme l’autre extrémité du bloc, entre le vilebrequin et le volant moteur. Lui aussi porte un joint en caoutchouc, pour que l’huile n’atteigne pas l’embrayage.",
+      "simplification": "On le voit dans le catalogue de Volkswagen et sur des dessins du moteur diesel 1.5 de la même famille, où son joint est mesuré. Son contour est estimé."
+    },
+    "intermediate-shaft-flange": {
+      "name": "Flasque de l’arbre intermédiaire",
+      "role": "Vissé au bloc derrière la roue dentée, il maintient l’arbre intermédiaire en place et, avec son joint, l’huile à l’intérieur.",
+      "simplification": "Mesuré sur un dessin du moteur diesel 1.5 de la même famille. Son contour est estimé."
+    },
     "head-gasket": {
       "name": "Joint de culasse",
       "role": "Serré entre le bloc et la culasse, il retient la pression de la combustion. Ses trous laissent passer l’eau et l’huile d’une pièce à l’autre.",

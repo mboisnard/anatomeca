@@ -2,6 +2,7 @@ import type { Solid } from '../../../modelling/solid.ts';
 import { sparkPlug } from '../../../modelling/spark-plug.ts';
 import type { PartId } from '../parts.ts';
 import * as accessories from './accessories.ts';
+import { beltCover } from './belt-cover.ts';
 import * as bottomEnd from './bottom-end.ts';
 import * as castings from './castings.ts';
 import { bypassHose, coolantOutlet } from './coolant-spaces.ts';
@@ -10,6 +11,7 @@ import * as exhaust from './exhaust.ts';
 import * as ignition from './ignition.ts';
 import * as intake from './intake.ts';
 import * as oilFilter from './oil-filter.ts';
+import * as sealingFlanges from './sealing-flanges.ts';
 import * as timing from './timing.ts';
 import * as valvetrain from './valvetrain.ts';
 
@@ -25,6 +27,9 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'flywheel': bottomEnd.flywheel,
   'crankshaft-pulley': accessories.crankshaftPulley,
   'oil-sump': covers.oilSump,
+  'front-seal-flange': sealingFlanges.frontSealFlange,
+  'rear-seal-flange': sealingFlanges.rearSealFlange,
+  'intermediate-shaft-flange': sealingFlanges.intermediateShaftFlange,
   'head-gasket': castings.headGasket,
   'cylinder-head': castings.cylinderHead,
   'camshaft': valvetrain.camshaft,
@@ -45,7 +50,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'camshaft-sprocket': timing.camshaftSprocket,
   'intermediate-shaft': timing.intermediateShaftWithSprocket,
   'tensioner': timing.beltTensioner,
-  'belt-cover': timing.beltCover,
+  'belt-cover': beltCover,
   'v-belt': accessories.vBeltLink,
   'alternator': accessories.alternatorHousing,
   'alternator-rotor': accessories.alternatorRotor,

@@ -198,6 +198,21 @@
       "role": "This tray closes the bottom of the engine and stores its oil.",
       "simplification": "Its shape is read on photos. The oil pump and its strainer are not drawn: no Volkswagen document we found says which pump this engine has, nor its size."
     },
+    "front-seal-flange": {
+      "name": "Front sealing flange",
+      "role": "It closes the end of the block around the nose of the crankshaft. Its rubber seal lets the shaft turn and keeps the oil inside.",
+      "simplification": "The catalogue of Volkswagen lists it for this engine. Its thickness, its seal and its screws are measured on drawings of the related 1.5 litre diesel engine. Its outline is estimated."
+    },
+    "rear-seal-flange": {
+      "name": "Rear sealing flange",
+      "role": "It closes the other end of the block, between the crankshaft and the flywheel. It also carries a rubber seal, to keep the oil away from the clutch.",
+      "simplification": "It is seen on the catalogue of Volkswagen and on drawings of the related 1.5 litre diesel engine, where its seal is measured. Its outline is estimated."
+    },
+    "intermediate-shaft-flange": {
+      "name": "Intermediate shaft flange",
+      "role": "Screwed to the block behind the sprocket, it keeps the intermediate shaft in place and, with its seal, the oil inside.",
+      "simplification": "Measured on a drawing of the related 1.5 litre diesel engine. Its outline is estimated."
+    },
     "head-gasket": {
       "name": "Head gasket",
       "role": "Clamped between the block and the head, it holds the pressure of the combustion. Its holes let coolant and oil pass from one to the other.",

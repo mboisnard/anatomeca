@@ -7,6 +7,7 @@ import {
   cylinderY,
   cylinderZ,
   hull,
+  lighter,
   pressed,
   union,
   type Point,
@@ -17,6 +18,7 @@ import { smoothLine, tube } from '../../../modelling/tube.ts';
 import { facts } from '../facts.ts';
 import { CYLINDERS } from '../layout.ts';
 import { exhaustArm, HEAD_BACK, OUTLET, portCenter } from '../passages.ts';
+import { SLIVER } from './castings.ts';
 
 /** Outlines come from photos J of the FIA form, on its pages 12 and 27. Its drawing III gives the ports and flanges. */
 const PASSAGE = 14.5;
@@ -166,8 +168,8 @@ export function exhaustManifold(): Solid {
   ]);
   const studs = STUDS.map((at) => cylinderY(4, -8, 26, at));
   return union(
-    union(arms, body, bracing(), bosses(), ...CYLINDERS.map(flange), ...CYLINDERS.flatMap(ribs))
-      .subtract(union(inside, outside, ...holes)),
+    lighter(union(arms, body, bracing(), bosses(), ...CYLINDERS.map(flange), ...CYLINDERS.flatMap(ribs))
+      .subtract(union(inside, outside, ...holes)), SLIVER),
     finish('steel', union(inPlace(union(...studs)), ...nuts)),
   );
 }

@@ -3,6 +3,8 @@ import {
   alternatorHousing as drawAlternatorHousing,
   alternatorRotor as drawAlternatorRotor,
 } from '../../../modelling/alternator.ts';
+import { hexNut } from '../../../modelling/fasteners.ts';
+import { finish } from '../../../modelling/finish.ts';
 import { boxBetween, cylinderX, drilled, hull, turnedX, union, type Solid } from '../../../modelling/solid.ts';
 import { groovedRim, V_PULLEY_RIM, vBeltLink as drawVBeltLink } from '../../../modelling/v-belt.ts';
 import { PUMP_PIPES, pumpOutlet } from '../coolant-ways.ts';
@@ -102,11 +104,17 @@ export function coolantPumpHousing(): Solid {
 }
 
 function alternatorArm(): Solid {
-  const pivot = { y: alternator[1] - coolantPump[1] + ALTERNATOR_PIVOT, z: alternator[2] - coolantPump[2] };
-  const [from, to] = [PUMP.wall + 32, PUMP.wall + 58];
+  const pivot = { y: alternator[1] - coolantPump[1] + ALTERNATOR_PIVOT.y, z: alternator[2] - coolantPump[2] };
+  // It starts where the ear of the alternator ends: one bolt holds them together
+  const { from: ear, to: from } = ALTERNATOR_PIVOT;
+  const to = PUMP.wall + 58;
   return union(
     hull(cylinderX(9, from, to, pivot), cylinderX(12, from, to, { y: 30, z: 2 })),
-    cylinderX(4.5, from - 18, to + 5, pivot),
+    finish('steel', union(
+      cylinderX(4.5, ear - 1, to + 5, pivot),
+      hexNut(8).rotate([0, 0, 90]).translate([ear - 0.5, pivot.y, pivot.z]),
+      hexNut(8).rotate([0, 0, -90]).translate([to, pivot.y, pivot.z]),
+    )),
   );
 }
 
