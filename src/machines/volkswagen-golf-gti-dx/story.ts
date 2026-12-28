@@ -193,7 +193,7 @@ export const story: Story<PartId> = [
     flows: largeCircuit,
     citations: [
       cite('vw-diesel-data-base', 'p. 211'),
-      cite('vw-classic-parts-coolant-pump', 'items 11 and (11)'),
+      cite('vw-classic-parts-coolant-pump', 'both items (11)'),
       cite('vw-golf-manual', 'Thermostat'),
     ],
   },

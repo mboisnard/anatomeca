@@ -29,7 +29,9 @@ import { cylinderPosition, CYLINDERS, deckHeight, headFace } from '../layout.ts'
 import { drill } from './oil-drillings.ts';
 
 /** The pipes that the hose is slipped over. */
-export const PIPE = 9.4;
+export const PIPE = 11;
+/** Photo D: about 30 mm from one side of the hose to the other. */
+const HOSE_SIZE = 15;
 
 /** What the cores leave for the coolant in the castings, and the parts that carry it outside. */
 export function coolantSlots(from: number, to: number): Solid[] {
@@ -71,20 +73,24 @@ export function headCoolantSpaces(): Solid[] {
 }
 
 export function headOutletBoss(): Skin {
-  return boxSkin([OUTLET.x + 5, OUTLET.y, OUTLET.face - 14], [16, 14, 18], 4);
+  return boxSkin([OUTLET.x, OUTLET.y, OUTLET.face - 14], [16, 14, 18], 4);
 }
 
-/** The flange on the head: a hose goes back to the pump, another one, not drawn, to the radiator. */
+/**
+ * The flange on the head: a hose goes back to the pump, another one, not drawn, to the radiator.
+ * Its two openings are read on photo D, its foot and its depth are estimated.
+ */
 export function coolantOutlet(): Solid {
   const { x, y, face, middle, end } = OUTLET;
   const outside = union(
-    hull(...[-10, 22].map((side) => cylinderZ(8, face, face + 5, { x: x + side, y }))),
-    cylinderZ(12, face, end, { x, y }),
-    cylinderX(PIPE, 48, x, { y, z: middle }),
+    hull(...[-4, 14].map((side) => cylinderZ(8, face, face + 5, { x: x + side, y }))),
+    cylinderZ(16, face + 5, end, { x, y }),
+    cylinderX(PIPE, x - 38, x, { y, z: middle }),
   );
   return outside.subtract(union(
     cylinderZ(9, face - 1, end + 1, { x, y }),
-    cylinderX(PIPE - 2, 47, x, { y, z: middle }),
+    cylinderZ(13, face + 6, end + 1, { x, y }),
+    cylinderX(PIPE - 2, x - 39, x, { y, z: middle }),
   ));
 }
 
@@ -92,9 +98,10 @@ export function coolantOutlet(): Solid {
 export function bypassHose(): Solid {
   const [size, bore] = [{ steps: 32, sides: 14 }, PIPE + 0.6];
   const { bypass } = PUMP_PIPES;
-  const ends = [[52, OUTLET.y, OUTLET.middle], onPump([bypass.end - 7, bypass.y, bypass.z])];
+  const ends = [[OUTLET.x - 34, OUTLET.y, OUTLET.middle], onPump([bypass.end - 7, bypass.y, bypass.z])];
   const clamps = ends.map(([x = 0, y = 0, z = 0]) => (
-    cylinderX(14.2, x - 4, x + 4, { y, z }).subtract(cylinderX(12.5, x - 5, x + 5, { y, z }))));
-  const hose = tube(HOSE, { ...size, radius: bore + 3 }).subtract(tube(HOSE, { ...size, radius: bore }));
+    cylinderX(HOSE_SIZE + 1.2, x - 4, x + 4, { y, z })
+      .subtract(cylinderX(HOSE_SIZE - 0.5, x - 5, x + 5, { y, z }))));
+  const hose = tube(HOSE, { ...size, radius: HOSE_SIZE }).subtract(tube(HOSE, { ...size, radius: bore }));
   return union(hose, finish('steel', union(...clamps)));
 }

@@ -125,6 +125,7 @@ export function coolantPumpHousing(): Solid {
     cylinderX(44, wall + 9, back),
     hull(cylinderX(28, back - 2, back + 24), cylinderX(20, back + 4, back + 30, radiator)),
     cylinderX(17, back + 28, radiator.end, radiator),
+    hull(cylinderX(28, back - 2, back + 24), cylinderX(PIPE + 2, back + 4, back + 28, bypass)),
     cylinderX(PIPE, back + 20, bypass.end, bypass),
     drilled(pumpOutlet.through, pumpOutlet.radius + 5),
     boxBetween([wall + 7, -32, -PUMP_FACE], [back + 20, 26, -20]),
@@ -138,7 +139,8 @@ export function coolantPumpHousing(): Solid {
       cylinderX(20, back - 5, back + 20),
       hull(cylinderX(17, back + 6, back + 20), cylinderX(14, back + 6, back + 26, radiator)),
       cylinderX(14, back + 20, radiator.end + 1, radiator),
-      cylinderX(7, back + 10, bypass.end + 1, bypass),
+      hull(cylinderX(17, back + 6, back + 20), cylinderX(PIPE - 2, back + 6, back + 24, bypass)),
+      cylinderX(PIPE - 2, back + 20, bypass.end + 1, bypass),
       drill(pumpOutlet),
       boxBetween([-100, -200, -200], [300, 300, -PUMP_FACE]),
     ))

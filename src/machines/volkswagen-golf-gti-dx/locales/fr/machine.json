@@ -324,7 +324,7 @@
       "name": "Pompe à eau",
       "role": "Elle fait circuler le liquide de refroidissement entre le moteur et le radiateur. Ici, la courroie trapézoïdale l’entraîne, et non la courroie de distribution.",
       "failure": "Une courroie trop tendue surcharge ses paliers et les abîme avant l’heure.",
-      "simplification": "Son contour est lu sur des photos. Le passage à l’intérieur du bras qui mène au bloc est estimé. Le thermostat, les durites du radiateur et du chauffage, et les joints ne sont pas dessinés."
+      "simplification": "Son contour est lu sur des photos. L’un de ses trois tuyaux manque. Le passage à l’intérieur du bras qui mène au bloc est estimé. Le thermostat, les durites du radiateur et du chauffage, et les joints ne sont pas dessinés."
     },
     "coolant-pump-impeller": {
       "name": "Turbine de pompe à eau et sa poulie",
@@ -334,12 +334,12 @@
     "coolant-outlet": {
       "name": "Bride de sortie d’eau",
       "role": "L’eau chaude quitte ici la culasse. Un côté ramène à la pompe, l’autre mène au radiateur.",
-      "simplification": "Sa place et son contour sont lus sur une photo. Son épaisseur est estimée. Ses vis et les sondes de température ne sont pas dessinées."
+      "simplification": "Sa place et ses deux ouvertures sont lues sur une photo. La forme de son pied et sa profondeur sont estimées. Ses vis et les sondes de température ne sont pas dessinées."
     },
     "bypass-hose": {
       "name": "Durite de dérivation",
       "role": "Tant que le thermostat est fermé, l’eau revient par elle à la pompe, sans passer par le radiateur. Elle ne cesse jamais de circuler autour des cylindres.",
-      "simplification": "Son trajet est lu sur une photo prise de face. Son écart au moteur et son diamètre sont estimés."
+      "simplification": "Son trajet et sa largeur sont lus sur une photo prise de face. Son écart au moteur est estimé."
     },
     "oil-filter": {
       "name": "Filtre à huile",

@@ -63,8 +63,8 @@ export const pumpOutlet: Bore = {
   through: [[75, 44, -8], [82, 85, -21], [85, 131, -27], [85, 131, -45]],
   radius: 8,
 };
-/** Two pipes of the pump, from its axis: the hose comes to the first one, the coolant of the radiator to the second. */
-export const PUMP_PIPES = { bypass: { y: 14, z: 4, end: 154 }, radiator: { y: -28, z: 4, end: 160 } };
+/** Photo D: two pipes of the pump, from its axis. The hose comes to the upper one, the radiator feeds the lower one. */
+export const PUMP_PIPES = { bypass: { y: 42, z: 4, end: 168 }, radiator: { y: -48, z: 4, end: 174 } };
 
 /** Section: the coolant surrounds the guides of the valves. One channel stands for all this space. */
 export const HEAD_CHANNEL = { y: headFace + 46, z: 19, end: 172 };
@@ -94,7 +94,7 @@ export const backRisers = CYLINDERS.slice(0, -1).map((cylinder): Bore => {
 });
 
 /** Photo D: a flange between the third and the fourth cylinder, where a hose starts and where the radiator is fed. */
-export const OUTLET = { x: 74, y: headFace + 42, face: 64, middle: 104, end: 120 };
+export const OUTLET = { x: 94, y: headFace + 53, face: 64, middle: 114, end: 130 };
 export const headOutlet: Bore = {
   through: [
     [OUTLET.x, HEAD_CHANNEL.y, HEAD_CHANNEL.z],
@@ -105,14 +105,12 @@ export const headOutlet: Bore = {
 };
 /** Photo D: the way of the hose, from the flange to the pump. Its depth is estimated. */
 export const HOSE: readonly Vector[] = [
-  [58, OUTLET.y, OUTLET.middle],
-  [36, OUTLET.y, OUTLET.middle],
-  [8, OUTLET.y - 16, 110],
-  [-8, OUTLET.y - 60, 126],
-  [-13, 120, 146],
-  [-20, 50, 150],
-  onPump([192, 21, 4]),
-  onPump([164, 14, 4]),
-  onPump([PUMP_PIPES.bypass.end - 2, 14, 4]),
-  onPump([PUMP_PIPES.bypass.end - 14, 14, 4]),
+  [OUTLET.x - 28, OUTLET.y, OUTLET.middle],
+  [OUTLET.x - 50, OUTLET.y, OUTLET.middle],
+  [10, OUTLET.y - 16, 118],
+  [-8, OUTLET.y - 60, 130],
+  [-12, 130, 146],
+  [-15, 85, 150],
+  onPump([PUMP_PIPES.bypass.end + 27, 52, 4]),
+  ...[8, -2, -14].map((past) => onPump([PUMP_PIPES.bypass.end + past, PUMP_PIPES.bypass.y, PUMP_PIPES.bypass.z])),
 ];

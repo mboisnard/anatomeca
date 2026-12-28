@@ -327,7 +327,7 @@ export const sources = {
     reliability: 'A',
   },
   'vw-classic-parts-coolant-pump': {
-    title: 'Parts catalogue of the Golf 1982–1984, board 121-001: coolant pump and thermostat',
+    title: 'Parts catalogue of the first Golf and Jetta, board 121-001: coolant regulator',
     publisher: 'Volkswagen Classic Parts',
     year: null,
     language: 'en',
