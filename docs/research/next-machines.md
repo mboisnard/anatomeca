@@ -227,7 +227,7 @@ Sources: ORNL 2012 https://www.energy.gov/sites/default/files/2014/03/f10/ape006
 - **The exact variant.** US Army trucks of the M1008 series (CUCV): "GM THM 400", three-element converter (TM 9-2320-289-20, p. 1-9 and 1-12). Its diesel engine has a vacuum pump for the shift signals. TM 9-2320-289-34, p. 5-92 to 5-130, draws every inner part while it is taken apart; TM 9-2320-289-34P, p. 73 to 79, gives exploded views with quantities. Same address as TM 9-2320-280-34 below.
 - **Still not found**: the speed of the turbine at a given moment, any size of the wheels, the helix, the size of the converter.
 
-The C2 rows come from the Ate Up With Motor article. **TM 9-8000 p. 23-8 does print an official chart, but for a different Simpson gearbox** (two clutches, two bands, one overrunning clutch; approximate ratios 2.45 and 2.2). Do not copy that chart onto the THM400. The tooth counts are the only values that rest on a C source.
+The C2 rows come from the Ate Up With Motor article. **TM 9-8000 p. 23-8 does print an official chart, but for a different Simpson gearbox** (two clutches, two bands, one overrunning clutch; approximate ratios 2.45 and 2.2). Do not copy that chart onto the THM400. The tooth counts only rest on a C source: the site gives them as estimated.
 
 **Moving parts and links.** Torque converter (hydrodynamic). Two planetary sets. Multi-disc clutches. Band brakes. One-way clutches. Hydraulic pistons.
 

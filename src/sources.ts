@@ -317,15 +317,6 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
-  'ate-up-with-motor-simpson': {
-    title: 'Secrets of the Simpson Gearset',
-    publisher: 'Ate Up With Motor',
-    year: 2017,
-    language: 'en',
-    url: 'https://ateupwithmotor.com/terms-technology-definitions/simpson-gearset/view-all/',
-    access: 'free',
-    reliability: 'C',
-  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

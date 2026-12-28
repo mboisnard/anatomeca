@@ -9,13 +9,17 @@ function ratio<Value extends number>(value: Value) {
   return { value, unit: 'ratio', basis: 'published', citations: [RATIOS] } as const satisfies Fact;
 }
 
-/** One specialist site gives the teeth. They fit together, and give the four ratios of the Army. */
+/**
+ * Only a specialist site gives the teeth, so they stay an estimate. Other counts close to these ones miss one of the
+ * four ratios of the Army, or leave no room for four planets at equal distances.
+ */
 function teeth<Count extends number>(value: Count) {
   return {
     value,
     unit: 'teeth',
-    basis: 'published',
-    citations: [cite('ate-up-with-motor-simpson', 'Gearing Limitations'), RATIOS],
+    basis: 'estimated',
+    tolerance: 2,
+    reason: 'teethThatGiveTheRatios',
   } as const satisfies Fact;
 }
 
