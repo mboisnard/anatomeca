@@ -1,5 +1,5 @@
 import { toRadians } from '../../core/angle.ts';
-import { crestAngle, slotCurrent, type Winding } from '../../core/mechanisms/rotating-field.ts';
+import { crestAngle, slotCurrent, toothField, type Winding } from '../../core/mechanisms/rotating-field.ts';
 import { settle, type Selection, type Selector } from '../../core/selector.ts';
 import { doneAt, travelledAt, type Stage } from '../../core/stage.ts';
 import type { MachineState } from '../../core/state.ts';
@@ -83,6 +83,11 @@ export function slotAngle(slot: number): number {
 /** From -1 to 1, positive when the current flows towards the reducer. */
 export function currentIn(slot: number, state: MachineState): number {
   return effortAt(state) * slotCurrent(WINDING, slot, electricalAngle(state.driveAngle));
+}
+
+/** Of a tooth between two slots, from -1 to 1. It is a north pole for the rotor above 0. */
+export function fieldIn(tooth: number, state: MachineState): number {
+  return effortAt(state) * toothField(WINDING, tooth, electricalAngle(state.driveAngle));
 }
 
 /**

@@ -560,6 +560,24 @@ export const sources = {
     access: 'free',
     reliability: 'C',
   },
+  'nissan-leaf-first-responders-2012': {
+    title: '2012 LEAF First Responder’s Guide',
+    publisher: 'Nissan North America',
+    year: 2012,
+    language: 'en',
+    url: 'https://owners.nissanusa.com/content/techpub/ManualsAndGuides/LEAF/2012/2012_LEAF-first-responders-guide.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
+  'doe-electrical-science-4': {
+    title: 'DOE-HDBK-1011/4-92, Fundamentals Handbook: Electrical Science, Volume 4 of 4',
+    publisher: 'US Department of Energy',
+    year: 1992,
+    language: 'en',
+    url: 'https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

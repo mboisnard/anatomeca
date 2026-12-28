@@ -74,6 +74,7 @@
     "slots": "slots",
     "poles": "poles",
     "magnets": "magnets",
+    "lobes": "lobes",
     "ratio": "to 1"
   },
   "reliabilities": {
