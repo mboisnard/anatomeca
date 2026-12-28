@@ -1,9 +1,10 @@
 import { wrapAngle } from '../../core/angle.ts';
 import { settle, type Selection, type Selector } from '../../core/selector.ts';
+import { doneAt, travelledAt } from '../../core/stage.ts';
 import type { MachineState } from '../../core/state.ts';
 import { facts } from './facts.ts';
 import { GEARS, isGear, turnsIn, type Gear } from './gears.ts';
-import { doneAt, SHIFT_ANGLE, STAGES, travelledAt } from './shift.ts';
+import { SHIFT_ANGLE, STAGES } from './shift.ts';
 
 const TURN = 2 * Math.PI;
 const FINAL_DRIVE = facts.outputPinionTeeth.value / facts.differentialRingTeeth.value;

@@ -1,4 +1,4 @@
-type Stage = readonly [start: number, end: number];
+import type { Stage } from '../../core/stage.ts';
 
 /** What a change of gear goes through. The order is that of a real gearbox, the lengths let the eye follow. */
 export const STAGES = {
@@ -20,20 +20,3 @@ export const STAGES = {
 
 /** How far the drive turns during a change of gear, in radians. */
 export const SHIFT_ANGLE = 6 * Math.PI;
-
-/** From 0 to 1, without a jolt at either end. */
-export function doneAt(stage: Stage, progress: number): number {
-  const t = shareOf(stage, progress);
-  return t * t * (3 - 2 * t);
-}
-
-/** The area under `doneAt`: how far something has gone whose speed follows it. */
-export function travelledAt(stage: Stage, progress: number): number {
-  const [start, end] = stage;
-  const t = shareOf(stage, progress);
-  return (end - start) * (t ** 3 - t ** 4 / 2) + Math.max(0, progress - end);
-}
-
-function shareOf([start, end]: Stage, progress: number): number {
-  return Math.min(1, Math.max(0, (progress - start) / (end - start)));
-}
