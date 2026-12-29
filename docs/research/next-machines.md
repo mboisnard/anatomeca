@@ -672,7 +672,7 @@ Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, i
 | Side of cylinder 1 | right | the usual numbering only | **NF** |
 | Fan | 28 blades bent forwards; 232 mm across, inlet 146 mm | S p. 8; C p. 9 | C1, size from a sister |
 | Air moved | about 575 litres per second at 4,000 rpm | C p. 9 | C1, sister |
-| Speed of the fan | 1.75 turns for one of the crankshaft | R p. 13 | C1, engine of 1941 |
+| Speed of the fan on the engine of 1941 | 1.75 turns for one of the crankshaft | R p. 13. The pulleys of the 1302 give less, see below | C1, not used |
 | V-belt | 9.7 × 905 mm | P 111903137D, listed for the 1302 and 1303 with a dynamo. The belt of 11.3 × 912 mm (P 111903137E) is listed for those with an alternator in the table of its page, though its description says "DC generator" | C1 |
 | Oil | 2.5 litres in circulation, with an oil cooler | S p. 8 | C1 |
 | Rocker ratio | 1.15 | lifts of the valves over those of the lobes | DER |
@@ -699,7 +699,7 @@ Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, i
 | Tappet, from the camshaft to the ball of the rod | 46 ± 17 mm | what a rod leaves between the rocker and the camshaft. The two rods found give the limits: 271.5 mm (P 113109301D, listed for the 1200 to the 1303) leaves 62 mm, 303.2 mm (M p. 63, engine of 1944) leaves 31 mm |
 | Tip of the adjusting screw | 4 ± 1.5 mm | a little less than half of the 9 mm screw of the 1200 and of the T3 (P 025109451, whose photo shows an end narrower than the thread) |
 | Piston pin | 22 ± 1 mm | photo M of T p. 3 (scale: the 77 mm bore) |
-| Pulleys | generator 100 ± 8 mm, shifted by 55 ± 10 mm to the right | photo O of T p. 3 and the photo of S, extension 9 |
+| Pulleys | generator 106 ± 6 mm along the belt, crankshaft 1.55 ± 0.1 times as wide, axis of the generator shifted by 80 ± 10 mm to the right | photo O of T p. 3 (scale: the belt of 905 mm goes round both): 1.59, 103 mm, 79 mm. The same way, photo O of K p. 3 gives 1.58, 110 and 89, and a photo of the industrial engine 122 on Wikimedia Commons (File:VW Boxer 1192cm3.jpg) 1.51, 107 and 89. That photo also shows the firing order cast on the case: "Zündfolge 1-4-3-2" |
 
 **Searched and not found**: a drawing with the cylinder spacing, the teeth of the gears, the diameters of the pulleys, the length of the pushrod (two rods of sister engines, 271.5 and 303.2 mm, P 113109301D and M p. 63), the pressure of the oil, the direction of rotation. No leaflet of the industrial engine 126 A from Volkswagen was found, only unofficial copies. The free excerpt of report 998 stops before its drawings of the engine.
 

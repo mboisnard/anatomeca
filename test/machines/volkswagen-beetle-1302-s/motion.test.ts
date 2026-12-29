@@ -155,9 +155,9 @@ describe('the valves', () => {
   });
 });
 
-test('the fan turns seven times while the crankshaft turns four times, pulled by the belt', () => {
-  const fourTurns = toRadians(4 * 360);
+test('the belt turns the fan 31 times while the crankshaft turns 20 times, and never slips', () => {
+  const twentyTurns = toRadians(20 * 360);
 
-  expect(fanAngle(fourTurns)).toBeCloseTo(toRadians(7 * 360), 9);
-  expect(beltTravel(fourTurns)).toBeCloseTo(7 * Math.PI * facts.generatorPulleyDiameter.value, 6);
+  expect(fanAngle(twentyTurns)).toBeCloseTo(toRadians(31 * 360), 9);
+  expect(beltTravel(twentyTurns)).toBeCloseTo(31 * Math.PI * facts.generatorPulleyDiameter.value, 6);
 });
