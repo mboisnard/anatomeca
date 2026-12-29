@@ -220,7 +220,7 @@
     "belt-cover": {
       "name": "Carters de courroie",
       "role": "Ils mettent les deux courroies à l’abri.",
-      "simplification": "Dessinés d’après la coupe et les photos. Leur fonction est déduite de leur place."
+      "simplification": "Dessinés d’après la coupe et les photos. Leur fonction est déduite de leur place. Leur métal brut est celui d’un moteur frère de 1982."
     },
     "intake-manifold": {
       "name": "Collecteur d’admission",
@@ -230,7 +230,7 @@
     "plenum": {
       "name": "Chambre d’admission",
       "role": "C’est une boîte au-dessus du V, où puisent les huit conduits.",
-      "simplification": "Sa section est mesurée sur un dessin, sa longueur sur une vue de face. Sa fonction est déduite de sa place."
+      "simplification": "Sa section est mesurée sur un dessin, sa longueur sur une vue de face. Sa fonction est déduite de sa place. Les noms en relief sur son couvercle ne sont pas dessinés."
     },
     "throttle-body": {
       "name": "Boîtier de papillon",

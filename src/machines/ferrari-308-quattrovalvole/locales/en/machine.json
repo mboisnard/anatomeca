@@ -220,7 +220,7 @@
     "belt-cover": {
       "name": "Belt covers",
       "role": "They shelter the two belts.",
-      "simplification": "Drawn from the section and the photos. Their function is deduced from their place."
+      "simplification": "Drawn from the section and the photos. Their function is deduced from their place. Their bare metal is that of a sister engine of 1982."
     },
     "intake-manifold": {
       "name": "Intake manifold",
@@ -230,7 +230,7 @@
     "plenum": {
       "name": "Intake chamber",
       "role": "A box above the V that all eight pipes draw from.",
-      "simplification": "Its section is measured on a drawing, its length on a front view. Its function is deduced from its place."
+      "simplification": "Its section is measured on a drawing, its length on a front view. Its function is deduced from its place. The names in relief on its lid are not drawn."
     },
     "throttle-body": {
       "name": "Throttle body",

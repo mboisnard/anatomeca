@@ -264,7 +264,6 @@ export const parts = {
     group: 'casing',
     ...turningSteel([-120, ROWS.controls - 180, 0], [cite(PARTS_LIST, 'fig. 72 and 79')]),
     furtherReading: cite(PARTS_LIST, 'fig. 72'),
-    material: 'painted-steel',
     casing: true,
   },
 } as const satisfies Record<string, Piece>;
