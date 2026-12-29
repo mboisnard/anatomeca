@@ -99,6 +99,14 @@ describe('the field and the rotor', () => {
   });
 });
 
+test('the magnets take the share of the pull that the thesis gives at this angle', () => {
+  const [pull, strongest] = [facts.fieldLead.value, 22.5].map((degrees) => (
+    Math.sin(toRadians(degrees * WINDING.polePairs))));
+
+  // McMaster, p. 99: "only 64.3% effective at a current excitation angle of 50° electrical"
+  expect((pull ?? NaN) / (strongest ?? NaN)).toBeCloseTo(0.643, 3);
+});
+
 describe('the reducer', () => {
   /** The laboratory read 7000 revolutions per minute at 64 miles per hour, and 10,300 at 94.1. */
   test('the wheels turn as the measured speeds of the car ask for', () => {

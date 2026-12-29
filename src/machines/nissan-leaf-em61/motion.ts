@@ -70,9 +70,17 @@ export function effortAt(state: MachineState): number {
   return before + (after - before) * doneAt(WHOLE, progress);
 }
 
+/** Whether the field runs ahead of the magnets and pulls them, or behind and holds them back. */
+type Side = 1 | -1;
+
+/** The field changes sides when there is no current left: nothing jumps. */
+function sideAt(state: MachineState): Side {
+  return effortAt(state) < 0 ? -1 : 1;
+}
+
 /** Of the current. It goes through as many periods as the rotor has pairs of poles, for one turn of the rotor. */
-export function electricalAngle(motorAngle: number): number {
-  return motorAngle * WINDING.polePairs + ELECTRICAL_START;
+export function electricalAngle(motorAngle: number, side: Side = 1): number {
+  return motorAngle * WINDING.polePairs + startOf(fieldAngle(0, side));
 }
 
 /** Around the shaft, from the top. */
@@ -82,24 +90,22 @@ export function slotAngle(slot: number): number {
 
 /** From -1 to 1, positive when the current flows towards the reducer. */
 export function currentIn(slot: number, state: MachineState): number {
-  return effortAt(state) * slotCurrent(WINDING, slot, electricalAngle(state.driveAngle));
+  return Math.abs(effortAt(state)) * slotCurrent(WINDING, slot, electricalAngle(state.driveAngle, sideAt(state)));
 }
 
 /** Of a tooth between two slots, from -1 to 1. It is a north pole for the rotor above 0. */
 export function fieldIn(tooth: number, state: MachineState): number {
-  return effortAt(state) * toothField(WINDING, tooth, electricalAngle(state.driveAngle));
+  return Math.abs(effortAt(state)) * toothField(WINDING, tooth, electricalAngle(state.driveAngle, sideAt(state)));
 }
 
 /**
- * Of a north pole that the coils make when the motor pulls, around the shaft from the top. It runs behind a north pole
- * of the rotor and pushes it on. It runs in front of a south pole and pulls it along.
+ * Of a north pole that the coils make, around the shaft from the top, where a north pole of the rotor starts. When the
+ * motor pulls, it runs behind that pole and pushes it on, and in front of a south pole, which it pulls along. When the
+ * car slows down, the two poles change sides. The documents only give the angle of a motor that pulls.
  */
-export function fieldAngle(motorAngle: number): number {
-  return motorAngle + toRadians(facts.fieldLead.value) - TURN / facts.poles.value;
+export function fieldAngle(motorAngle: number, side: Side = 1): number {
+  return motorAngle + side * (toRadians(facts.fieldLead.value) - TURN / facts.poles.value);
 }
-
-/** A north pole of the rotor is at the top when nothing has turned yet. */
-const ELECTRICAL_START = startOf(fieldAngle(0));
 
 /** The current that flows towards the reducer is the strongest a quarter of a wave behind a north pole of the coils. */
 function startOf(northPole: number): number {

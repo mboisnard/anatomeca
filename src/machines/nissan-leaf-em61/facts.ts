@@ -8,6 +8,7 @@ const MOTOR = cite('ornl-benchmarking-2013', 'slide 10');
 const DIMENSIONS = cite('ornl-motor-2013', 'slide 14');
 const WINDING = cite('mcmaster-traction-machines', 'p. 55');
 const SLOT = cite('mcmaster-traction-machines', 'p. 64');
+const EXCITATION = cite('mcmaster-traction-machines', 'p. 98 and 99');
 const JACKET = cite('nrel-thermal-2016', 'p. 3');
 const GEARS = cite('ornl-gearing-2013', 'p. 10');
 
@@ -36,6 +37,11 @@ function likeA6207(value: number) {
 /** Scaled on the diameter of the rotor, which lies beside it on the photo. */
 function besideTheRotor(value: number, tolerance: number) {
   return { value, unit: 'mm', basis: 'estimated', tolerance, reason: 'rotorOnThePhoto' } as const satisfies Fact;
+}
+
+/** No photo shows it: the front plate hides it. */
+function hidden(value: number, tolerance: number) {
+  return { value, unit: 'mm', basis: 'estimated', tolerance, reason: 'hiddenBearing' } as const satisfies Fact;
 }
 
 /** The front powertrain of the first LEAF. The motor carries the letters EM61 on its housing. */
@@ -89,7 +95,7 @@ export const facts = {
     unit: 'magnets',
     basis: 'derived',
     method: 'magnetRows',
-    citations: [WINDING, DIMENSIONS, cite('mcmaster-traction-machines', 'p. 60')],
+    citations: [WINDING, DIMENSIONS, cite('mcmaster-traction-machines', 'p. 60 and 97')],
   },
   magnetMass: { value: 1.895, unit: 'kg', basis: 'published', citations: [DIMENSIONS] },
   /** All magnets have about the same length along the shaft: 8.34 mm for the small ones. */
@@ -111,9 +117,9 @@ export const facts = {
   resolverTeeth: { value: 10, unit: 'teeth', basis: 'published', citations: [MOTOR] },
   resolverLobes: { value: 4, unit: 'lobes', basis: 'published', citations: [MOTOR] },
   /** Of the bearing between the rotor and the reducer, then of the one at the other end. */
-  motorBearingBore: besideTheRotor(35, 5),
-  motorBearingDiameter: besideTheRotor(72, 8),
-  motorBearingWidth: besideTheRotor(17, 3),
+  motorBearingBore: hidden(35, 5),
+  motorBearingDiameter: hidden(72, 10),
+  motorBearingWidth: hidden(17, 4),
   rearBearingBore: besideTheRotor(30, 5),
   rearBearingDiameter: besideTheRotor(62, 5),
   rearBearingWidth: besideTheRotor(16, 3),
@@ -147,8 +153,16 @@ export const facts = {
   sideGearTeeth: { value: 22, unit: 'teeth', basis: 'estimated', tolerance: 5, reason: 'gearInTheWindow' },
   planetTeeth: { value: 12, unit: 'teeth', basis: 'estimated', tolerance: 4, reason: 'gearInTheWindow' },
 
+  /** Of the current ahead of the voltage that the magnets make, at full torque. One period of the current is 360°. */
+  currentLead: { value: 50, unit: '°', basis: 'published', citations: [EXCITATION] },
   /** From a pole of the rotor forwards to the pole of the coils that pulls it. */
-  fieldLead: { value: 22.5, unit: '°', basis: 'estimated', tolerance: 11, reason: 'fieldAngle' },
+  fieldLead: {
+    value: 35,
+    unit: '°',
+    basis: 'derived',
+    method: 'fieldFromCurrent',
+    citations: [EXCITATION],
+  },
   /** What a wheel turns more than the middle of the axle in the tight bend that we show, and the other wheel less. */
   bendShare: { value: 0.15, unit: 'ratio', basis: 'estimated', tolerance: 0.1, reason: 'bendWeShow' },
 } as const satisfies Record<string, Fact>;

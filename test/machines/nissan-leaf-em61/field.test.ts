@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { settle } from '../../../src/core/selector.ts';
+import { engage, settle, turnBy, type Selection } from '../../../src/core/selector.ts';
 import type { MachineState } from '../../../src/core/state.ts';
 import { facts } from '../../../src/machines/nissan-leaf-em61/facts.ts';
 import { currents, phases } from '../../../src/machines/nissan-leaf-em61/field.ts';
@@ -42,9 +42,22 @@ describe('the field that the coils make', () => {
     for (const angle of ANGLES) expect(apart(northPole(at(angle)) - angle, northPole(at(0)))).toBeCloseTo(0, 6);
   });
 
-  test('swaps its poles when the car slows down', () => {
+  test('is as far behind the rotor when the car slows down as it was ahead', () => {
     for (const angle of ANGLES) {
-      expect(Math.abs(apart(northPole(at(angle, 'braking')), northPole(at(angle))))).toBeCloseTo(TURN / 8, 6);
+      expect(apart(northPole(at(angle, 'braking')), fieldAngle(angle, -1))).toBeCloseTo(0, 6);
+      expect(apart(northPole(at(angle)) - angle, angle - northPole(at(angle, 'braking')))).toBeCloseTo(0, 6);
+    }
+  });
+
+  test('changes sides when it is gone, so that no pole jumps', () => {
+    const step = selector.passageAngle / 2000;
+    let state: MachineState & { selection: Selection } = { driveAngle: 0, selection: engage(settle(selector, 0, 'straight'), 'braking') };
+    for (let i = 0; i < 2000; i++) {
+      const next = { driveAngle: state.driveAngle + step, selection: turnBy(selector, state.selection, step) };
+      for (let tooth = 0; tooth < TEETH; tooth++) {
+        expect(Math.abs(fieldIn(tooth, next) - fieldIn(tooth, state))).toBeLessThan(0.02);
+      }
+      state = next;
     }
   });
 

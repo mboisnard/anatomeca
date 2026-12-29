@@ -113,13 +113,17 @@ export const parts = {
   'phase-b': stator({ facts: ['coilSpan', 'slots'], explode: [-420, -290, 0] }),
   'phase-c': stator({ facts: ['coilSpan', 'slots'], explode: [-420, 540, 0] }),
   'connection-ring': { ...stator({ explode: [-430, 0, 0] }), material: 'black-plastic' },
-  'rotor-core': rotor({ facts: ['rotorDiameter', 'rotorLength', 'airGap', 'skew', 'rotorMass'], explode: [0, 0, 0] }),
+  'rotor-core': rotor({
+    citations: [MOTOR, LAMINATIONS, cite('mcmaster-traction-machines', 'p. 97 to 99')],
+    facts: ['rotorDiameter', 'rotorLength', 'airGap', 'skew', 'rotorMass'],
+    explode: [0, 0, 0],
+  }),
   'large-magnets': {
-    ...rotor({ facts: ['poles', 'magnets', 'largeMagnetWidth', 'largeMagnetThickness', 'magnetMass'], explode: [0, 190, 0] }),
+    ...rotor({ facts: ['poles', 'fieldLead', 'currentLead', 'magnets', 'largeMagnetWidth', 'largeMagnetThickness', 'magnetMass'], explode: [0, 190, 0] }),
     material: 'polished-steel',
   },
   'small-magnets': {
-    ...rotor({ facts: ['magnets', 'smallMagnetWidth', 'smallMagnetThickness', 'magnetLength'], explode: [0, 350, 0] }),
+    ...rotor({ citations: [WINDING, LAMINATIONS, cite('mcmaster-traction-machines', 'p. 82')], facts: ['magnets', 'smallMagnetWidth', 'smallMagnetThickness', 'magnetLength'], explode: [0, 350, 0] }),
     material: 'polished-steel',
   },
   'end-plates': rotor({ citations: [MOTOR], explode: [0, -340, 0] }),

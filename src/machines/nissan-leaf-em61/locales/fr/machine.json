@@ -1,12 +1,12 @@
 {
-  "principle": "Trois courants se relaient dans des bobines immobiles. Le champ magnétique qu’ils créent tourne, et les aimants du rotor le suivent à la même vitesse. Deux paires d’engrenages ralentissent cette rotation pour les roues.",
+  "principle": "Trois courants se relaient dans des bobines immobiles. Le champ magnétique qu’ils créent tourne, et le rotor, rempli d’aimants, le suit à la même vitesse. Deux paires d’engrenages ralentissent cette rotation pour les roues.",
   "limits": [
     "L’onduleur, qui fabrique les trois courants à partir de la batterie, ses câbles orange et les arbres de roue ne sont pas dessinés. Les documents ne montrent pas assez bien l’onduleur.",
-    "Des laboratoires ont mesuré le stator, le rotor, les aimants et les dents. Ils n’ont publié aucun plan des carters : les autres formes sont lues sur leurs photos.",
-    "Les couleurs montrent le champ que les courants créent dans chaque dent, calculé pour des ondes parfaites. Le vrai champ est moins régulier. L’angle entre ce champ et le rotor est estimé, et il change avec le couple.",
+    "Des laboratoires ont mesuré le stator, le rotor et les aimants, et compté les dents. Ils n’ont publié aucun plan des carters : les autres formes sont lues sur leurs photos.",
+    "Les couleurs montrent le champ que les courants créent dans chaque dent, calculé pour des ondes parfaites. Le vrai champ est moins régulier. Son angle avec le rotor est celui du couple maximal. Il change avec le couple et la vitesse. Quand la voiture ralentit, nous le montrons aussi loin derrière le rotor qu’il était devant.",
     "Les perles montrent le sens du courant et sa force, pas sa vitesse réelle.",
     "Chaque bobine est faite de nombreux fils fins. Ils sont dessinés comme deux gros cordons, et les têtes des trois phases comme trois couronnes l’une dans l’autre. Le papier qui isole les encoches n’est pas dessiné.",
-    "Le manuel qui explique le champ tournant décrit des moteurs dont le rotor est alimenté par un courant. Celui de la LEAF a des aimants à la place, et suit le champ de la même façon.",
+    "Le guide raconte seulement comment le champ tire les aimants. Il tire aussi l’acier qui les entoure, ce qui donne environ deux tiers du couple maximal. Le manuel qui explique le champ tournant décrit des moteurs dont le rotor est alimenté par un courant, au lieu de porter des aimants.",
     "Quand la voiture ralentit, le changement s’étale sur un tour du moteur pour que l’œil puisse le suivre."
   ],
   "drive": "Angle du moteur",
@@ -43,7 +43,7 @@
   "story": {
     "path": {
       "title": "Du courant aux roues",
-      "text": "Le courant passe dans des [bobines](phase-a) immobiles. Rien ne touche le [rotor](rotor-core), et pourtant il tourne. Deux paires d’engrenages le ralentissent, et le [différentiel](differential-case) entraîne les roues."
+      "text": "Le courant passe dans des [bobines](phase-a) immobiles. Elles ne touchent jamais le [rotor](rotor-core), et pourtant il tourne. Deux paires d’engrenages le ralentissent, et le [différentiel](differential-case) entraîne les roues."
     },
     "currents": {
       "title": "Trois courants se relaient",
@@ -57,8 +57,8 @@
     },
     "follow": {
       "title": "Le rotor suit",
-      "question": "Le rotor contient des aimants. Quelle couleur du stator attire ses pôles bleus ?",
-      "text": "Le rouge : les pôles opposés s’attirent. La vague rouge court un peu devant les pôles bleus du [rotor](rotor-core) et entraîne ses [aimants](large-magnets), exactement à la même vitesse."
+      "question": "Le rotor contient des aimants. Que fait chaque couleur du stator à ses pôles bleus ?",
+      "text": "Le rouge, devant, les tire. Le bleu, juste derrière, les pousse. La vague ne s’arrête pas, alors le [rotor](rotor-core) et ses [aimants](large-magnets) la suivent, exactement à la même vitesse."
     },
     "resolver": {
       "title": "Où est le rotor ?",
@@ -81,7 +81,7 @@
     "braking": {
       "title": "Freiner produit du courant",
       "question": "La voiture ralentit, et ce sont les roues qui font tourner le moteur. Que devient le champ ?",
-      "text": "Il faiblit, puis ses couleurs s’inversent : il retient le [rotor](rotor-core) au lieu de le tirer. Le moteur produit du courant, et la batterie le stocke."
+      "text": "Il faiblit, puis revient de l’autre côté : le rouge est maintenant derrière les pôles bleus et retient le [rotor](rotor-core). Le moteur produit du courant, et la batterie le stocke."
     },
     "cooling": {
       "title": "De l’eau autour du moteur",
@@ -96,17 +96,17 @@
     },
     "phase-a": {
       "name": "Bobines de la première phase",
-      "role": "Huit bobines à la suite portent un des trois courants. Chacune entre par une encoche et revient par la sixième suivante.",
+      "role": "Huit bobines portent un des trois courants. Chacune entre par une encoche et revient par la sixième suivante.",
       "simplification": "Les nombreux fils fins d’une bobine sont dessinés comme deux gros cordons. Leur dépassement hors des tôles est mesuré sur une photo. La place du câble est lue sur une autre."
     },
     "phase-b": {
       "name": "Bobines de la deuxième phase",
-      "role": "Huit bobines à la suite portent un des trois courants. Chacune entre par une encoche et revient par la sixième suivante.",
+      "role": "Huit bobines portent un des trois courants. Chacune entre par une encoche et revient par la sixième suivante.",
       "simplification": "Les nombreux fils fins d’une bobine sont dessinés comme deux gros cordons. Leur dépassement hors des tôles est mesuré sur une photo. La place du câble est lue sur une autre."
     },
     "phase-c": {
       "name": "Bobines de la troisième phase",
-      "role": "Huit bobines à la suite portent un des trois courants. Chacune entre par une encoche et revient par la sixième suivante.",
+      "role": "Huit bobines portent un des trois courants. Chacune entre par une encoche et revient par la sixième suivante.",
       "simplification": "Les nombreux fils fins d’une bobine sont dessinés comme deux gros cordons. Leur dépassement hors des tôles est mesuré sur une photo. La place du câble est lue sur une autre."
     },
     "connection-ring": {
@@ -116,22 +116,22 @@
     },
     "rotor-core": {
       "name": "Rotor",
-      "role": "Des tôles d’acier fines qui tiennent les aimants et guident leur champ. Les trous l’allègent.",
+      "role": "Des tôles d’acier fines qui tiennent les aimants. Le champ tire aussi sur cet acier : avec ses trous, il donne environ deux tiers du couple maximal.",
       "simplification": "Ses deux moitiés sont décalées de 3,75°, comme mesuré. La forme des trous est lue sur une photo."
     },
     "large-magnets": {
       "name": "Grands aimants",
-      "role": "Une rangée pour chacun des huit pôles, juste sous la surface du rotor. Le champ du stator tire dessus.",
+      "role": "Une rangée pour chacun des huit pôles, juste sous la surface du rotor. Les pôles du stator les tirent et les poussent.",
       "simplification": "Leur profondeur dans le rotor est lue sur un dessin de la thèse."
     },
     "small-magnets": {
       "name": "Petits aimants",
       "role": "Deux rangées en V derrière chaque grand aimant renforcent son pôle.",
-      "simplification": "Leur place est lue sur un dessin de la thèse, leur angle est mesuré."
+      "simplification": "Leur place est lue sur un dessin de la thèse, qui donne l’angle du V, 127°."
     },
     "end-plates": {
       "name": "Flasques du rotor",
-      "role": "Ils ferment les deux bouts du rotor et gardent les aimants en place.",
+      "role": "Ils ferment les deux bouts du rotor, par-dessus les aimants.",
       "simplification": "Leur épaisseur est lue sur une photo."
     },
     "motor-shaft": {
@@ -142,7 +142,7 @@
     "front-bearing": {
       "name": "Roulement avant du rotor",
       "role": "Il tient le rotor du côté du réducteur.",
-      "simplification": "Le nombre de billes est celui de roulements semblables sur les photos. La cage et les joints ne sont pas dessinés."
+      "simplification": "Aucune photo ne le montre. Sa taille et le nombre de ses billes sont supposés. La cage et les joints ne sont pas dessinés."
     },
     "rear-bearing": {
       "name": "Roulement arrière du rotor",
@@ -151,8 +151,8 @@
     },
     "bearing-retainer": {
       "name": "Plaque de retenue du roulement",
-      "role": "Quatre vis la serrent sur le roulement avant, pour que le rotor ne puisse pas glisser.",
-      "simplification": "Sa forme est lue sur les photos du laboratoire."
+      "role": "Vissée au flasque avant, elle serre le roulement, pour que le rotor ne puisse pas glisser.",
+      "simplification": "Sa forme est lue sur une photo, qui montre trois de ses vis. La quatrième est supposée."
     },
     "resolver-stator": {
       "name": "Bobines du résolveur",
@@ -237,21 +237,21 @@
     "parking-pawl": {
       "name": "Cliquet de stationnement",
       "role": "Poussé dans la roue de stationnement, il bloque les engrenages et retient la voiture. Il est dessiné relâché.",
-      "simplification": "Sa forme est lue sur les photos du laboratoire."
+      "simplification": "Sa forme est lue sur les photos du laboratoire. Leur fonctionnement est déduit de leur forme."
     },
     "parking-guide": {
       "name": "Axe et guide du cliquet",
       "role": "Le cliquet pivote sur l’axe. Le guide tient le cône de la tige sous le cliquet.",
-      "simplification": "Sa forme est lue sur les photos du laboratoire."
+      "simplification": "Sa forme est lue sur les photos du laboratoire. Leur fonctionnement est déduit de leur forme."
     },
     "parking-rod": {
       "name": "Tige de stationnement",
       "role": "Son cône glisse sous le cliquet et le soulève. Le ressort attend qu’un creux arrive devant la dent.",
-      "simplification": "Sa forme est lue sur les photos du laboratoire."
+      "simplification": "Sa forme est lue sur les photos du laboratoire. Leur fonctionnement est déduit de leur forme."
     },
     "parking-actuator": {
       "name": "Moteur de stationnement",
-      "role": "Un petit moteur électrique tourne l’arbre qui tire la tige.",
+      "role": "Un petit moteur électrique tourne l’arbre qui pousse la tige.",
       "simplification": "Son boîtier est simplifié. L’engrenage elliptique que le laboratoire y a trouvé n’est pas dessiné."
     },
     "housing": {
@@ -281,7 +281,7 @@
     },
     "cover-seal": {
       "name": "Joint du couvercle arrière",
-      "role": "Cet anneau de caoutchouc empêche l’eau d’entrer dans le moteur.",
+      "role": "Un anneau de caoutchouc ferme le joint entre le carter et le couvercle arrière.",
       "simplification": "Sa place est lue sur une photo, son épaisseur est estimée."
     },
     "inner-case": {
@@ -368,11 +368,12 @@
     "sideGearTeeth": "Dents d’un planétaire",
     "planetTeeth": "Dents d’un satellite",
     "fieldLead": "Angle entre un pôle du rotor et celui qui le tire",
-    "bendShare": "Vitesse gagnée par la roue extérieure en virage"
+    "bendShare": "Vitesse gagnée par la roue extérieure en virage",
+    "currentLead": "Avance du courant au couple maximal, pour une période de 360°"
   },
   "proofs": {
     "halfTheDifference": "La moitié de l’écart entre l’alésage du stator et le diamètre du rotor.",
-    "magnetRows": "Trois aimants pour chacun des 8 pôles, sur 18 rangées le long du rotor. Leur masse concorde avec la masse publiée à 1 % près.",
+    "magnetRows": "Trois aimants pour chacun des 8 pôles, en rangées de 18 le long du rotor.",
     "gearsOnThePhoto": "Mesuré sur des photos du réducteur ouvert, à l’échelle d’un roulement de 72 mm de diamètre. La perspective ajoute un doute.",
     "likeA6207": "Le laboratoire y reconnaît la forme d’un roulement à billes 6207. C’est la taille normalisée de ce roulement.",
     "rotorOnThePhoto": "Mesuré sur une photo du rotor, à l’échelle de son diamètre publié, puis arrondi à une taille courante de roulement.",
@@ -380,7 +381,8 @@
     "slantOfTheTeeth": "Lue sur des photos des engrenages, vus de biais.",
     "parkingWheelOnThePhoto": "Comptées sur une photo où d’autres pièces cachent quelques dents.",
     "gearInTheWindow": "Déduit des dents que montre la fenêtre du différentiel.",
-    "fieldAngle": "Avec des aimants seuls, la traction serait la plus forte à 22,5°. Les trous de ce rotor déplacent ce point, et l’onduleur change l’angle avec le couple.",
-    "bendWeShow": "Choisie pour un virage serré, afin que l’œil voie l’écart. Sur la route, il est le plus souvent plus petit."
+    "bendWeShow": "Choisie pour un virage serré, afin que l’œil voie l’écart. Sur la route, il est le plus souvent plus petit.",
+    "fieldFromCurrent": "La tension des aimants a 90° d’avance sur leurs pôles, et le courant 50° sur cette tension. La somme est divisée par les 4 paires de pôles. Au régime maximal, elle donnerait 42°.",
+    "hiddenBearing": "Aucune photo ne montre ce roulement. Nous lui donnons la taille du suivant sur la même ligne d’arbres."
   }
 }

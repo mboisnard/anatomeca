@@ -35,6 +35,13 @@ test('one large and two small magnets per pole fill the length of the rotor', ()
   expect((rows + 1) * facts.magnetLength.value).toBeGreaterThan(facts.rotorLength.value);
 });
 
+test('the field runs ahead of the magnets by what the angle of the current gives', () => {
+  // The voltage of the magnets is a quarter of a period ahead of them
+  const ahead = 90 + facts.currentLead.value;
+
+  expect(ahead / (facts.poles.value / 2)).toBe(facts.fieldLead.value);
+});
+
 test('a coil reaches from one pole to the next', () => {
   expect(facts.coilSpan.value).toBe(facts.slots.value / facts.poles.value);
 });

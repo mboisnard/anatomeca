@@ -59,7 +59,7 @@ export const story: Story<PartId> = [
     settings: staysIn('straight'),
     parts: ['stator-core', ...ROTOR],
     look: FROM_THE_END,
-    citations: [SYNCHRONOUS, cite('ornl-benchmarking-2012', 'slide 22')],
+    citations: [SYNCHRONOUS, cite('mcmaster-traction-machines', 'p. 98 and 99')],
   },
   {
     id: 'resolver',
