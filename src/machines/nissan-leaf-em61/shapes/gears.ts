@@ -9,6 +9,7 @@ import { SPLINES } from './rotor.ts';
 
 /** Each wheel stands around its own shaft, as if that were the main axis. */
 const SEAT = facts.gearBearingBore.value / 2;
+const THIN_SEAT = facts.shaftBearingBore.value / 2;
 const PARKING_SEAT = 21;
 const WHEEL_SEAT = 22;
 const [FAR_START, FAR_END] = along.farBearing;
@@ -66,18 +67,18 @@ export function intermediateShaft(): Solid {
   const [near, nearEnd] = along.intermediateBearing;
   const shaft = turnedX([
     [8, near],
-    [SEAT - 1, near],
-    [SEAT, near + 1],
-    [SEAT, nearEnd],
+    [THIN_SEAT - 1, near],
+    [THIN_SEAT, near + 1],
+    [THIN_SEAT, nearEnd],
     [19.4, nearEnd],
     [19.4, to],
     [WHEEL_SEAT - 0.05, to + 1],
     [WHEEL_SEAT - 0.05, along.firstPair[1] + 3],
-    [SEAT + 2.5, along.firstPair[1] + 3],
-    [SEAT + 2.5, FAR_START],
-    [SEAT, FAR_START],
-    [SEAT, FAR_END],
-    [SEAT - 1, FAR_END + 1],
+    [THIN_SEAT + 4, along.firstPair[1] + 3],
+    [THIN_SEAT + 4, FAR_START],
+    [THIN_SEAT, FAR_START],
+    [THIN_SEAT, FAR_END],
+    [THIN_SEAT - 1, FAR_END + 1],
     [0, FAR_END + 1],
     [0, near + 30],
     [8, near + 26],

@@ -140,10 +140,14 @@ export const facts = {
   intermediateDrop: measured(25, 8, '°'),
   /** Above the horizontal, from the intermediate shaft to the axle. */
   axleRise: measured(8, 8, '°'),
-  /** Of the four bearings of the motor pinion and of the intermediate shaft. */
+  /** Of the two bearings of the motor pinion. */
   gearBearingBore: likeA6207(35),
   gearBearingDiameter: likeA6207(72),
   gearBearingWidth: likeA6207(17),
+  /** Of the two bearings of the intermediate shaft: as wide across, for a thinner shaft. */
+  shaftBearingBore: measured(30, 4, 'mm'),
+  shaftBearingDiameter: measured(72, 4, 'mm'),
+  shaftBearingWidth: measured(17, 4, 'mm'),
   /** Of the two bearings that carry the differential. */
   axleBearingBore: measured(40, 4, 'mm'),
   axleBearingDiameter: measured(80, 4, 'mm'),

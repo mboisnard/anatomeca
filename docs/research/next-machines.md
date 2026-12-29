@@ -182,6 +182,20 @@ It also says (p. 28-5) that the cross lies, at those four moments, in the plane 
 
 **Angle of the field.** McMaster, p. 99, gives the angle of the current ahead of the voltage of the magnets: 50° at full torque, 78.2° at top speed. That voltage is 90° ahead of the poles, so the field is (90 + 50) / 4 = 35° of the shaft ahead, then 42°. Page 98 adds that the iron of the rotor gives about two thirds of the torque, the magnets the rest. A study of this motor by finite elements finds the greatest torque for a current angle of about 35°: University of Danang, 2023, p. 4, table 3 (B), https://jst-ud.vn/jst-ud/article/download/8814/6049/18808 (answered). It proves no value here. Its model has another winding than the one McMaster describes, and its text says that it counts the angle from the magnets, where the torque would be at its greatest beyond 90°. Counted as usual from the direction halfway between two poles, it would make about 31° of the shaft between a pole of the rotor and the pole that pulls it.
 
+**Colours.** Read on the photos of Oak Ridge, 2012, whose light is a little yellow.
+
+| Part | Colour | Seen on |
+|---|---|---|
+| Housing, plates, both halves of the reducer | bare aluminium | slides 21, 22 and 23 |
+| Cable from the box of the phases to the inverter | orange, with an aluminium clamp | slide 21. The guide of Nissan for first responders, p. 10: "All high voltage harnesses are coated in orange" |
+| Sleeves on the end of the winding | green, with two dark red lengths, laced in white | slide 22 |
+| Leads of the three phases | one red, one white, one black sleeve, white tape at the foot of the eyes | slide 22 |
+| Wires of the coils | varnished copper | slide 22 |
+| Motor of the parking lock | black plastic | slide 23 |
+| Gears, shafts, bearings, pawl | bare steel | slide 23 |
+
+The white sleeve is the least certain: its lead goes under the tape before one can follow it. I found no clear photo of the magnets, of the resolver or of the reducer end of the coils: they keep the finish of their matter. The yellow liners of the slots are not drawn.
+
 **Moving parts and links.** Rotor (electromagnetic synchronous link: rotor angle = electrical angle / 4). Two external gear pairs. Differential. Drive shafts. Parking lock.
 
 **Classic mistake.** Showing brushes that feed the rotor, a multi-speed gearbox, or a rotor that turns slower than the field, like that of an induction motor. This rotor turns at exactly the field speed. The brushes of this reducer only ground a shaft. Another one: showing coils physically moving.

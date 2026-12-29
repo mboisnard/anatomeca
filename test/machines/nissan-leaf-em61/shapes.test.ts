@@ -42,6 +42,7 @@ test.each([
 });
 
 test.each([
+  ['power-cable', 'rear-cover', 500],
   ['ground-brush', 'outer-case', 1000],
   ['ground-brush', 'intermediate-shaft', 50],
   ['parking-guide', 'inner-case', 300],
@@ -56,7 +57,9 @@ test.each([
   ['front-bearing', 'front-plate', 'motor-shaft'],
   ['rear-bearing', 'rear-cover', 'motor-shaft'],
   ['gear-bearing', 'inner-case', 'motor-pinion'],
-  ['gear-bearing', 'outer-case', 'intermediate-shaft'],
+  ['gear-bearing', 'outer-case', 'motor-pinion'],
+  ['shaft-bearing', 'inner-case', 'intermediate-shaft'],
+  ['shaft-bearing', 'outer-case', 'intermediate-shaft'],
   ['axle-bearing', 'inner-case', 'differential-case'],
   ['axle-bearing', 'outer-case', 'differential-case'],
 ] as const)('the %s sits in the %s and carries the %s', (bearing, seat, shaft) => {

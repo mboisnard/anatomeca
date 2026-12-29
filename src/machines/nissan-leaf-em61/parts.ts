@@ -112,7 +112,11 @@ export const parts = {
   'phase-a': stator({ facts: ['coilSpan', 'slots'], explode: [-420, 290, 0] }),
   'phase-b': stator({ facts: ['coilSpan', 'slots'], explode: [-420, -290, 0] }),
   'phase-c': stator({ facts: ['coilSpan', 'slots'], explode: [-420, 540, 0] }),
-  'connection-ring': { ...stator({ explode: [-430, 0, 0] }), material: 'black-plastic' },
+  'connection-ring': { ...stator({ explode: [-430, 0, 0] }), material: 'green-plastic' },
+  'power-cable': {
+    ...stator({ citations: [ASSEMBLY, cite('nissan-leaf-first-responders-2012', 'p. 10')], explode: [-690, 190, -108] }),
+    material: 'orange-plastic',
+  },
   'rotor-core': rotor({
     citations: [MOTOR, LAMINATIONS, cite('mcmaster-traction-machines', 'p. 97 to 99')],
     facts: ['rotorDiameter', 'rotorLength', 'airGap', 'skew', 'rotorMass'],
@@ -140,7 +144,14 @@ export const parts = {
     ...gear({
       facts: ['gearBearingBore', 'gearBearingDiameter', 'gearBearingWidth'],
       citations: [GEARS],
-      explode: [[480, 0, 0], [710, 0, 0], intermediateLine(490), intermediateLine(790)],
+      explode: [[480, 0, 0], [710, 0, 0]],
+    }),
+    ...BEARING,
+  },
+  'shaft-bearing': {
+    ...gear({
+      facts: ['shaftBearingBore', 'shaftBearingDiameter', 'shaftBearingWidth'],
+      explode: [intermediateLine(490), intermediateLine(790)],
     }),
     ...BEARING,
   },

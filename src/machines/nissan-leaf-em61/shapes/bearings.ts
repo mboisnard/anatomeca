@@ -23,13 +23,22 @@ export function rearBearing(): Solid {
   }, 9).translate([middleOf(along.rearBearing), 0, 0]);
 }
 
-/** Drawn once for both ends of two shafts. The photos show nine balls. */
+/** Drawn once for both ends of the motor pinion. The photos show nine balls. */
 export function gearBearing(): Solid {
   return ballBearing({
     bore: facts.gearBearingBore.value,
     diameter: facts.gearBearingDiameter.value,
     width: facts.gearBearingWidth.value,
   }, 9);
+}
+
+/** Drawn once for both ends of the intermediate shaft. The photos show eight balls, larger ones. */
+export function shaftBearing(): Solid {
+  return ballBearing({
+    bore: facts.shaftBearingBore.value,
+    diameter: facts.shaftBearingDiameter.value,
+    width: facts.shaftBearingWidth.value,
+  }, 8);
 }
 
 export function axleBearing(): Solid {

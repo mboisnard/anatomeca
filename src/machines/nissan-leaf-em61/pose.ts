@@ -37,6 +37,8 @@ export function pose(state: MachineState): Pose<PartId> {
     'gear-bearing': [
       still(MOTOR, middleOf(along.pinionBearing)),
       still(MOTOR, middleOf(along.farBearing)),
+    ],
+    'shaft-bearing': [
       still(INTERMEDIATE, middleOf(along.intermediateBearing)),
       still(INTERMEDIATE, middleOf(along.farBearing)),
     ],

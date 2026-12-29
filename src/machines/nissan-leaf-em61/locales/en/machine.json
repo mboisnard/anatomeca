@@ -1,7 +1,7 @@
 {
   "principle": "Three currents take turns in coils that stand still. The magnetic field they make goes round, and the rotor, full of magnets, follows it at the same speed. Two pairs of gears slow this rotation down for the wheels.",
   "limits": [
-    "The inverter, which makes the three currents from the battery, its orange cables and the shafts of the wheels are not drawn. The documents do not show the inverter well enough.",
+    "The inverter, which makes the three currents from the battery, and the shafts of the wheels are not drawn. The documents do not show the inverter well enough. Only the start of its orange cable is drawn.",
     "Laboratories measured the stator, the rotor and the magnets, and counted the teeth. They published no drawing of the casings: the other shapes are read on their photos.",
     "The colours show the field that the currents make in each tooth, computed for perfect waves. The real field is less regular. Its angle to the rotor is that of full torque. It changes with the torque and the speed. When the car slows down, we show it as far behind the rotor as it was ahead.",
     "The beads show the direction of the current and its strength, not its real speed.",
@@ -97,22 +97,22 @@
     "phase-a": {
       "name": "Coils of the first phase",
       "role": "Eight coils carry one of the three currents. Each one goes in through one slot and comes back through the sixth one after it.",
-      "simplification": "The many thin wires of a coil are drawn as two thick ropes. How far they stand out of the laminations is measured on a photo. The place of the cable is read on another."
+      "simplification": "The many thin wires of a coil are drawn as two thick ropes. How far they stand out of the laminations is measured on a photo. The place of the cable and the colour of its sleeve are read on another."
     },
     "phase-b": {
       "name": "Coils of the second phase",
       "role": "Eight coils carry one of the three currents. Each one goes in through one slot and comes back through the sixth one after it.",
-      "simplification": "The many thin wires of a coil are drawn as two thick ropes. How far they stand out of the laminations is measured on a photo. The place of the cable is read on another."
+      "simplification": "The many thin wires of a coil are drawn as two thick ropes. How far they stand out of the laminations is measured on a photo. The place of the cable and the colour of its sleeve are read on another."
     },
     "phase-c": {
       "name": "Coils of the third phase",
       "role": "Eight coils carry one of the three currents. Each one goes in through one slot and comes back through the sixth one after it.",
-      "simplification": "The many thin wires of a coil are drawn as two thick ropes. How far they stand out of the laminations is measured on a photo. The place of the cable is read on another."
+      "simplification": "The many thin wires of a coil are drawn as two thick ropes. How far they stand out of the laminations is measured on a photo. The place of the cable and the colour of its sleeve are read on another."
     },
     "connection-ring": {
       "name": "Links between the coils",
       "role": "Cables in sleeves join the coils of each phase to one another, laced on the end of the winding.",
-      "simplification": "Drawn as a single bundle. The photo does not show which coil each cable joins."
+      "simplification": "Drawn as a single bundle. The photo shows its green and dark red sleeves, not which coil each cable joins."
     },
     "rotor-core": {
       "name": "Rotor",
@@ -180,9 +180,9 @@
       "simplification": "Its steps are read on photos. How the wheel is fixed on it is not documented."
     },
     "gear-bearing": {
-      "name": "Bearings of the reducer",
-      "role": "Four of them carry both ends of the motor pinion and of the intermediate shaft.",
-      "simplification": "The laboratory only names the size of one of them. The others look the same on the photos."
+      "name": "Bearings of the motor pinion",
+      "role": "One at each end of the motor pinion. They carry it in both halves of the case.",
+      "simplification": "The laboratory names the size of the main one. The other is assumed to be the same."
     },
     "ground-brush": {
       "name": "Grounding brush",
@@ -252,7 +252,7 @@
     "parking-actuator": {
       "name": "Parking motor",
       "role": "A small electric motor turns the shaft that pushes the rod.",
-      "simplification": "Its housing is simplified. The elliptical gear that the laboratory found in it is not drawn."
+      "simplification": "Its housing is simplified. The elliptical gear that the laboratory mentions is not drawn."
     },
     "housing": {
       "name": "Motor housing",
@@ -272,7 +272,7 @@
     "terminal-lid": {
       "name": "Lid of the cable box",
       "role": "It closes the box where the cables of the inverter are bolted to the three phases.",
-      "simplification": "The way in of the cables is closed by a plug, since they are not drawn."
+      "simplification": "Its shape is simplified."
     },
     "resolver-cap": {
       "name": "Resolver cap",
@@ -303,6 +303,16 @@
       "name": "Oil seals",
       "role": "Their lips rub on the shafts and keep the oil of the reducer inside.",
       "simplification": "Their section is simplified. The shafts of the wheels, which turn in two of them, are not drawn."
+    },
+    "shaft-bearing": {
+      "name": "Bearings of the intermediate shaft",
+      "role": "One at each end of the intermediate shaft. They have eight balls, larger than the nine of the motor pinion.",
+      "simplification": "Their size is read on photos."
+    },
+    "power-cable": {
+      "name": "Cable of the inverter",
+      "role": "It brings the three currents. On this car, every high voltage cable is orange.",
+      "simplification": "Only its start is drawn, since the inverter is left out. Its shape is read on a photo, which does not show how it is fixed inside the box."
     }
   },
   "facts": {
@@ -357,9 +367,9 @@
     "intermediateToAxle": "From the intermediate shaft to the axle",
     "intermediateDrop": "Slope from the motor down to the intermediate shaft",
     "axleRise": "Slope from the intermediate shaft up to the axle",
-    "gearBearingBore": "Bore of the bearings of the reducer",
-    "gearBearingDiameter": "Diameter of the bearings of the reducer",
-    "gearBearingWidth": "Width of the bearings of the reducer",
+    "gearBearingBore": "Bore of the bearings of the motor pinion",
+    "gearBearingDiameter": "Diameter of the bearings of the motor pinion",
+    "gearBearingWidth": "Width of the bearings of the motor pinion",
     "axleBearingBore": "Bore of the differential bearings",
     "axleBearingDiameter": "Diameter of the differential bearings",
     "axleBearingWidth": "Width of the differential bearings",
@@ -369,7 +379,10 @@
     "planetTeeth": "Teeth of a planet",
     "fieldLead": "Angle between a rotor pole and the pole that pulls it",
     "bendShare": "Speed gained by the outer wheel in the bend",
-    "currentLead": "Lead of the current at full torque, for a period of 360°"
+    "currentLead": "Lead of the current at full torque, for a period of 360°",
+    "shaftBearingBore": "Bore of the bearings of the intermediate shaft",
+    "shaftBearingDiameter": "Diameter of the bearings of the intermediate shaft",
+    "shaftBearingWidth": "Width of the bearings of the intermediate shaft"
   },
   "proofs": {
     "halfTheDifference": "Half the difference between the bore of the stator and the diameter of the rotor.",
