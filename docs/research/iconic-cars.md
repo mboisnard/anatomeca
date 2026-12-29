@@ -141,6 +141,18 @@ The key source is the public database of the FIA, the international motor sport 
 
 **The form contradicts itself.** Its table of valve lifts still gives 0.29 mm at 240° after the opening, when the valve is declared shut. Its 2.77 mm at 200° does not fit its own table of cam lifts either: the lobe would need a dent. The motion follows the table of the cams.
 
+**Colours of the parts.** The photos of the form (group A, p. 11) come from Renault but are in black and white: they only tell dark from light. The colours come from cars that agree with each other. On Commons: a rebuilt [GTL chassis](https://commons.wikimedia.org/wiki/File:Mecar4.jpg), two engine bays, [one](https://commons.wikimedia.org/wiki/File:Renault_4_012.jpg) and [the other](https://commons.wikimedia.org/wiki/File:Renault_4_engine_(4).jpg). The fourth is the engine taken apart by La 4L de Sylvie.
+
+| Part | Colour | What shows it |
+|---|---|---|
+| Rocker cover | black paint | all four, dark on the form |
+| Block, sump, timing cover | black paint | engine of La 4L de Sylvie before it was taken apart, dark on the form. The block of the rebuilt chassis is green, and so is its gearbox: taken as a repaint |
+| Head, water pump | bare aluminium | same engine, light on the form |
+| Air filter | black | rebuilt chassis, second bay, dark on the form. White on the car of La 4L de Sylvie, over cracked paint |
+| Cap of the distributor | brown plastic | rebuilt chassis, second bay, La 4L de Sylvie |
+| Spark plug leads | not settled: black on two cars, red on the two others | drawn in black rubber, the finish of the matter |
+| Fan | black plastic | first bay. It stands at the radiator, not on the engine |
+
 **Not found.** An official firing order, the official pitch and teeth of the chain, and the running clearance of the valves in a Renault document.
 
 **The first "4L", if the maintainer insists.** FIA form 5086, group 1, *Renault 4 Export R1123*, engine type 800, valid 1966, French, free, **A**: https://historicdb.fia.com/sites/default/files/car_attachment/1601070001/homologation_form_number_5086_group_1.pdf . Bore 58, stroke 80, 845 cc, three main bearings of 40 mm, pin to crown 30 mm, timing 6° / 30° / 45° / 7° at clearances of 0.15 and 0.20 mm, lifts 5.75 and 6.00 mm, cam sizes p. 7, port spacing p. 8, very clear photos p. 12. The rod length is not on it. Forms 1085 and 1152 (1961 and 1962) add only the full height of the block, 215 mm, which does not give the rod.
