@@ -5,20 +5,32 @@ import { expect, expectAccessible, test } from './page.ts';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
+const LOW = 400;
+
 /** A new machine has nothing to add here. */
 for (const { card: { id }, load } of catalogue) {
   const { story } = await load();
   const starts = story.filter(({ chapter }, i) => chapter !== story[i - 1]?.chapter || i === 0);
 
   for (const { id: start, chapter = 'its scenario' } of starts) {
-    test(`${id} tells ${chapter} from the first step to the last`, async ({ page }) => {
-      await openMachine(page, `.${machinePath(id, 'en')}#learn-${start}`);
+    const address = `.${machinePath(id, 'en')}#learn-${start}`;
+
+    test(`${id} opens ${chapter} next to the machine`, async ({ page }) => {
+      await openMachine(page, address);
       const panel = page.getByRole('region', { name: 'Learn step by step' });
 
       await expect(panel).toBeInViewport({ ratio: 1 });
       await expect(page.locator('canvas')).toBeInViewport({ ratio: 1 });
       await expect(panel.getByRole('button', { name: 'Back' })).toBeDisabled();
       await expectAccessible(page);
+    });
+
+    test(`${id} tells ${chapter} from the first step to the last`, async ({ page, viewport }) => {
+      // Each step draws the whole machine by software: a low window keeps the layout, with far fewer pixels to draw
+      await page.setViewportSize({ width: viewport?.width ?? 0, height: LOW });
+      await openMachine(page, address);
+      const panel = page.getByRole('region', { name: 'Learn step by step' });
+
       while (await panel.getByRole('button', { name: 'Next' }).isVisible()) {
         const { hash } = new URL(page.url());
         await panel.getByRole('button', { name: 'Next' }).click();
