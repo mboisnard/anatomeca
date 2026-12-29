@@ -1,10 +1,10 @@
 import type { Placement, Pose } from '../../core/machine.ts';
 import { facing } from '../../core/mechanisms/bank.ts';
+import { chainLinks } from '../../core/mechanisms/chain.ts';
 import type { MachineState } from '../../core/state.ts';
 import type { Vector } from '../../core/vector.ts';
 import { COOLER, PLENUM, THROTTLE } from './air.ts';
 import {
-  chainLinks,
   chainPlanes,
   intermediateShaft,
   oilPump,
