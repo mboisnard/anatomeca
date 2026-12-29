@@ -117,9 +117,9 @@ export const facts = {
   camFlank: measured(60, 30, 'lobeFittedToTheTiming'),
   rockerRatio: { value: 1.15, unit: 'ratio', basis: 'derived', method: 'liftsCompared', citations: [CAMS, VALVES] },
   /** Of the round end of the adjusting screw, which presses the valve. */
-  screwTipRadius: measured(4, 1.5, 'drawingOfTheParts'),
+  screwTipRadius: measured(4, 1.5, 'screwOfTheSmallEngine'),
   /** From the axis of the camshaft to the ball of the pushrod, when the valve is closed. */
-  tappetSeat: measured(44, 8, 'rodOfTheSmallEngine'),
+  tappetSeat: measured(46, 17, 'rodsOfTwoEngines'),
   camshaftDrop: measured(98, 5, 'wheelsOfTheGears'),
   /** From the axis of the cylinder down to the holes of the pushrods in the head. */
   pushrodDrop: measured(88, 7, 'headOnThePhotos'),

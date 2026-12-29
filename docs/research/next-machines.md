@@ -686,7 +686,7 @@ Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, i
 
 | Figure | Value | How |
 |---|---|---|
-| Cylinder spacing | 112 ± 2 mm | the joint face of the head: 111.6 mm on K p. 3 (scale: the 35.5 mm inlet valve), 112.6 mm on C p. 7 (scale: a seal taken as 94 mm across, a size without a source that can be cited) |
+| Cylinder spacing | 112 ± 2 mm | the joint face of the head, on K p. 3 alone (scale: the 35.5 mm inlet valve of the same form). Read twice, separately: 111.6 and 111 mm |
 | Valves, from the axis of the cylinder | inlet 22, exhaust 19 ± 1.5 mm | K p. 3 |
 | Offset of the banks | 38 ± 4 mm | the four holes of the pushrods are not centred on the head. Once the depth of the photo is corrected, they are off by 19.7 mm on K, 19.5 on T and 17.5 on C: half of the offset, since one lobe serves two sides |
 | Which bank is forward | the left one | photos I and J of C p. 6 |
@@ -696,14 +696,14 @@ Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, i
 | Teeth of the crankshaft gear | 25 ± 1 | counted on the photo of P 113105209, then checked by calculating where 25, 26 and 27 teeth would fall: only 25 fall on the teeth all around |
 | Teeth of the camshaft gear | 50 ± 2 | twice as many, since it turns at half speed (R p. 14) |
 | Lobes, radius of the nose and of the flank | 7.2 and 8.4 ± 1 mm, 60 ± 30 mm | chosen so that the lobe of S p. 4 gives the timing of S p. 9. No document gives them |
-| Tappet, from the camshaft to the ball of the rod | 44 ± 8 mm | what is left once the rod is placed, close to the rod of the 34 PS engine: 271.5 mm, read on a picture board that cannot be cited |
-| Tip of the adjusting screw | 4 ± 1.5 mm | the shape of the rocker, no size given |
+| Tappet, from the camshaft to the ball of the rod | 46 ± 17 mm | what a rod leaves between the rocker and the camshaft. The two rods found give the limits: 271.5 mm (P 113109301D, listed for the 1200 to the 1303) leaves 62 mm, 303.2 mm (M p. 63, engine of 1944) leaves 31 mm |
+| Tip of the adjusting screw | 4 ± 1.5 mm | a little less than half of the 9 mm screw of the 1200 and of the T3 (P 025109451, whose photo shows an end narrower than the thread) |
 | Piston pin | 22 ± 1 mm | photo M of T p. 3 (scale: the 77 mm bore) |
 | Pulleys | generator 100 ± 8 mm, shifted by 55 ± 10 mm to the right | photo O of T p. 3 and the photo of S, extension 9 |
 
-**Searched and not found**: a drawing with the cylinder spacing, the teeth of the gears, the diameters of the pulleys, the length of the pushrod (only that of the 34 PS engine, 271.5 mm), the pressure of the oil, the direction of rotation. No leaflet of the industrial engine 126 A from Volkswagen was found, only unofficial copies. The free excerpt of report 998 stops before its drawings of the engine.
+**Searched and not found**: a drawing with the cylinder spacing, the teeth of the gears, the diameters of the pulleys, the length of the pushrod (two rods of sister engines, 271.5 and 303.2 mm, P 113109301D and M p. 63), the pressure of the oil, the direction of rotation. No leaflet of the industrial engine 126 A from Volkswagen was found, only unofficial copies. The free excerpt of report 998 stops before its drawings of the engine.
 
-**Not to be opened by a program.** The picture boards of Volkswagen Classic Parts load from addresses that its robots.txt closes (`?epis=`). The pages of the parts are open: `/catalog/en_de/part/<number>`.
+**Not to be opened by a program.** The picture boards of Volkswagen Classic Parts load from addresses that its robots.txt closes (`?epis=`). No value here rests on them. The pages of the parts are open: `/catalog/en_de/part/<number>`.
 
 **Links**
 - S: https://historicdb.fia.com/sites/default/files/car_attachment/1601055601/homologation_form_number_5364_group_1.pdf (answered)
