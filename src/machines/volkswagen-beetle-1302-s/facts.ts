@@ -25,7 +25,7 @@ function fromBrazil<Size extends number>(value: Size, citation: Citation) {
   return { value, unit: 'mm', basis: 'derived', method: 'sameAsInBrazil', citations: [citation] } as const satisfies Fact;
 }
 
-/** Read on a photo or a drawing that gives one of its sizes. */
+/** In no document: measured on a photo that gives one of its sizes, or chosen to agree with what is published. */
 function measured<Reason extends string>(value: number, tolerance: number, reason: Reason, unit: 'mm' | '°' = 'mm') {
   return { value, unit, basis: 'estimated', tolerance, reason } as const satisfies Fact;
 }
@@ -86,7 +86,10 @@ export const facts = {
   exhaustDiameter: size(32.1, VALVES),
   stemDiameter: fromBrazil(7.9, cite('fia-a-5333', 'p. 4')),
   inletLength: fromBrazil(111.6, cite('fia-a-5333', 'p. 4')),
-  /** The Brazilian form declares 118.8 mm, but its exhaust valve opens further: it is another valve. */
+  /**
+   * The Brazilian form declares 118.8 mm, but its exhaust valve opens further: it is another valve. This one is
+   * given to the nearest millimetre.
+   */
   exhaustLength: size(113, cite('vw-part-113109612a', 'product details')),
   /** From the axis of the cylinder, towards its neighbour for the inlet valve, away from it for the other. */
   inletValveOffset: measured(22, 1.5, 'headOnThePhotos'),
@@ -109,9 +112,9 @@ export const facts = {
   camBaseRadius: size(15.5, CAMS),
   inletCamReach: size(23.3, CAMS),
   exhaustCamReach: size(22.9, CAMS),
-  inletCamNose: measured(7.2, 1, 'shapeOfTheLobe'),
-  exhaustCamNose: measured(8.4, 1, 'shapeOfTheLobe'),
-  camFlank: measured(60, 30, 'shapeOfTheLobe'),
+  inletCamNose: measured(7.2, 1, 'lobeFittedToTheTiming'),
+  exhaustCamNose: measured(8.4, 1, 'lobeFittedToTheTiming'),
+  camFlank: measured(60, 30, 'lobeFittedToTheTiming'),
   rockerRatio: { value: 1.15, unit: 'ratio', basis: 'derived', method: 'liftsCompared', citations: [CAMS, VALVES] },
   /** Of the round end of the adjusting screw, which presses the valve. */
   screwTipRadius: measured(4, 1.5, 'drawingOfTheParts'),
@@ -143,9 +146,9 @@ export const facts = {
 } as const satisfies Record<string, Fact>;
 
 /**
- * The cylinders that face each other, the right one first, from the flywheel. The report puts cylinder 1 near the
- * flywheel. Two pistons that face each other go out together and fire one turn apart, so its order, 1, 4, 3, 2, pairs
- * 1 with 3 and 4 with 2.
+ * The cylinders that face each other, the right one first, from the flywheel. That cylinder 1 is on the right is the
+ * usual numbering: no document found says it. The report puts it near the flywheel. Two pistons that face each other
+ * go out together and fire one turn apart, so its order, 1, 4, 3, 2, pairs 1 with 3 and 4 with 2.
  */
 export const facingCylinders = {
   citations: [cite('bios-998', 'p. 14')],
