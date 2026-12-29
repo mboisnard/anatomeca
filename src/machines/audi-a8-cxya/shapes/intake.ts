@@ -4,10 +4,10 @@ import {
   boxBetween,
   coneX,
   cylinderX,
-  cylinderY,
   cylinderZ,
   drilled,
   hull,
+  pressed,
   roundedBox,
   union,
   type Point,
@@ -33,11 +33,12 @@ import { onBank, onSide } from './on-bank.ts';
 
 /** Drawn after the figures of p. 69 to 72 of the course. */
 const WALL = 2.6;
-const SIDES = 16;
 const GAP = 0.05;
 
+/** Made of round joints, so that its wall stays closed even inside a tight bend. */
 function pipe(through: readonly Point[], radius: number, steps: number): Solid {
-  return tube(through, { radius, steps, sides: SIDES });
+  const line = smoothLine(through, steps);
+  return union(...line.slice(1).map((to, i) => pressed([line[i] ?? to, to], radius)));
 }
 
 /** Along its bank from the middle of this one, with the outside of the engine at +z. */
@@ -48,9 +49,9 @@ function fromMiddle(bank: Bank, points: readonly Point[]): Point[] {
 /** From the air cleaner to both turbochargers, all of one piece. */
 export function airPipe(): Solid {
   const ways = [
-    { through: SUCTION.trunk, radius: PIPE.trunk, steps: 12 },
-    { through: SUCTION.right, radius: PIPE.suction, steps: 10 },
-    { through: SUCTION.left, radius: PIPE.suction, steps: 18 },
+    { through: SUCTION.trunk, radius: PIPE.trunk, steps: 8 },
+    { through: SUCTION.right, radius: PIPE.suction, steps: 7 },
+    { through: SUCTION.left, radius: PIPE.suction, steps: 12 },
   ];
   const flanges = [SUCTION.right, SUCTION.left].map((way) => {
     const [x, y, z] = way[way.length - 1] ?? [0, 0, 0];
@@ -72,7 +73,7 @@ export function airPipe(): Solid {
   ).subtract(union(
     ...ways.map(({ through, radius, steps }) => pipe(through, radius, steps)),
     ...ends,
-    cylinderY(PIPE.trunk, mouth[1] - 4, mouth[1] + 4, { x: mouth[0], z: mouth[2] }),
+    boxBetween([mouth[0] - 60, mouth[1], mouth[2] - 60], [mouth[0] + 60, mouth[1] + 60, mouth[2] + 60]),
     ...[SUCTION.right, SUCTION.left].map((way) => {
       const [x, , z] = way[way.length - 1] ?? [0, 0, 0];
       return boxBetween([x - GAP, 200, Math.min(0, 3 * z)], [x + 40, 500, Math.max(0, 3 * z)]);
@@ -93,17 +94,15 @@ function chargeAirPipe(bank: Bank): Solid {
     );
   }
   const stub = { x: CONNECTING_PIPE.to[0] - bankMiddle(bank), y: CONNECTING_PIPE.to[1] };
-  const line = smoothLine(through, 26);
-  const whole = pipe(line, PIPE.charge + WALL, 26);
-  const inside = pipe(line, PIPE.charge, 26);
+  const whole = pipe(through, PIPE.charge + WALL, 16);
   return onSide(bank, union(
     whole,
-    barrel(DAMPER.radius).subtract(barrel(DAMPER.radius - 4).subtract(whole)),
+    barrel(DAMPER.radius),
     cylinderX(TURBO.outlet.radius + 8, start[0] - 9, start[0] - GAP, { y: start[1], z: start[2] }),
     cylinderZ(CONNECTING_PIPE.radius + WALL, STUB, CONNECTING_PIPE.to[2], stub),
     cylinderZ(PIPE.charge + WALL + 3, end[2] - 12, end[2] - GAP, { x: end[0], y: end[1] }),
   ).subtract(union(
-    inside,
+    pipe(through, PIPE.charge, 16),
     cylinderZ(PIPE.charge, end[2] - 12, end[2], { x: end[0], y: end[1] }),
     cylinderZ(CONNECTING_PIPE.radius, STUB - 1, CONNECTING_PIPE.to[2], stub),
     cylinderX(PIPE.charge, start[0] - 12, start[0] + 1, { y: start[1], z: start[2] }),
@@ -182,16 +181,16 @@ function coldAirPipe(bank: Bank): Solid {
   const through = fromMiddle(bank, coldPipe(bank));
   const [start = [0, 0, 0], ...rest] = through;
   const [end = [0, 0, 0]] = rest.toReversed();
-  const line = smoothLine(through, 24);
   return onSide(bank, union(
-    pipe(line, PIPE.cold + WALL, 24),
+    pipe(through, PIPE.cold + WALL, 15),
     coneX([PIPE.cold + WALL, THROTTLE.radius + WALL], end[0] - 26, end[0] - GAP, { y: end[1], z: end[2] }),
     cylinderZ(PIPE.cold + WALL + 3, start[2] - 14, start[2] - GAP, { x: start[0], y: start[1] }),
   ).subtract(union(
-    pipe(line, PIPE.cold, 24),
+    pipe(through, PIPE.cold, 15),
     coneX([PIPE.cold, THROTTLE.radius], end[0] - 26, end[0] + 0.5, { y: end[1], z: end[2] }),
     cylinderZ(PIPE.cold, start[2] - 14, start[2] + 1, { x: start[0], y: start[1] }),
-    boxBetween([-600, -300, start[2] - GAP], [0, 300, 900]),
+    boxBetween([-600, -300, start[2] - GAP], [0, start[1] + PIPE.cold + 10, 900]),
+    boxBetween([end[0] - GAP, end[1] - 80, end[2] - 80], [end[0] + 80, end[1] + 80, end[2] + 80]),
   )));
 }
 

@@ -21,7 +21,7 @@ export function pumpCamOutline(points: number, turned = 0): (readonly [across: n
 }
 
 /** From the axis of the camshaft up to that of the roller that rests on this cam. */
-export function pumpRollerHeight(turned: number): number {
+function pumpRollerHeight(turned: number): number {
   const heights = pumpCamOutline(720, turned)
     .filter(([across, up]) => up > 0 && Math.abs(across) < PUMP_ROLLER)
     .map(([across, up]) => up + Math.sqrt(PUMP_ROLLER ** 2 - across ** 2));

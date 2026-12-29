@@ -59,7 +59,7 @@ function plates(): { cast: Solid; nuts: Solid } {
 }
 
 function exhaustManifold(bank: Bank): Solid {
-  const lines = RANKS.map((rank) => smoothLine(runner(rank), 14));
+  const lines = RANKS.map((rank) => smoothLine(runner(rank), 10));
   const ends = [-14, 14].map((aside) => {
     const [, y, z] = pointOnTurbo(foot.x + aside);
     return [foot.x + aside, y, z] as const;
@@ -69,7 +69,7 @@ function exhaustManifold(bank: Bank): Solid {
     ...lines.map((line) => pipeSkin(line, RADIUS + WALL)),
     ...ends.map((end) => barSkin(end, [end[0], end[1] - 14, end[2] + 6], RADIUS + WALL + 2)),
   );
-  const rough = lighter(casting(skin, [[-176, 200, 60], [176, 330, 190]], 6), 1.5);
+  const rough = lighter(casting(skin, [[-176, 200, 60], [176, 330, 190]], 6), 2);
   const { cast, nuts } = plates();
   const top = -foot.below - 0.05;
   const collar = onTurbo(cylinderY(foot.radius, top - 7, top, { x: foot.x }));
@@ -83,10 +83,11 @@ function exhaustManifold(bank: Bank): Solid {
   const { up, out } = EXHAUST_PORT;
   const face = onHead(boxBetween([-300, up - 80, out - 0.05], [300, up + 80, out + 200]));
   const above = onTurbo(boxBetween([-300, top, -200], [300, 300, 200]));
+  // They narrow within the plates, before the pipes start
   const ports = RANKS.flatMap((rank) => {
     const x = (rank - 1.5) * facts.cylinderSpacing.value;
     return onHead(hull(...[-1, 1].map((side) => (
-      cylinderZ(EXHAUST_PORT.radius, out - 14, out + 1, { x: x + side * EXHAUST_PORT.along, y: up })))));
+      cylinderZ(EXHAUST_PORT.radius, out - PLATE + 2, out + 1, { x: x + side * EXHAUST_PORT.along, y: up })))));
   });
   const ways = union(...ports, ...lines.map((line) => drilled(line, RADIUS)));
   return onSide(bank, union(rough, cast, collar)

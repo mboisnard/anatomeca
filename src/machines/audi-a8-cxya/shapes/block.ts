@@ -26,16 +26,16 @@ import { SHAFT_RADIUS } from './timing.ts';
  * of cylinders on a deep crankcase, whose walls go down on both sides of the crankshaft.
  */
 const SPACING = facts.cylinderSpacing.value;
-const CELL = 5.5;
+const CELL = 6.5;
 /** How far its soft skin may move to have fewer faces. What is milled stays exact. */
-const SOFT = 2;
+const SOFT = 3;
 /** Both ends around the crankshaft, and the foot that the sump is bolted to. */
 export const BLOCK = { front: -198, rear: 197, foot: -81 };
 const WALL = { outside: 103, inside: 91 };
 export const FOOT = { half: 144, height: 12 };
 const DECK_HALF = 87;
 /** The top of what closes the V between the banks, under the turbochargers. */
-export const VALLEY = { top: 247, half: 74, front: -208 };
+const VALLEY = { top: 247, half: 74, front: -208 };
 /** Beside the crankcase, at the front: the room of the oil pump, open at the bottom. */
 export const PUMP_ROOM = { from: BLOCK.front, to: -96, inner: 100, outer: 210, top: -6 };
 

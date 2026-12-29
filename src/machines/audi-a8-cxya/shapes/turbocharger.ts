@@ -31,7 +31,7 @@ import { onSide } from './on-bank.ts';
  * its axis, with its manifold below and the outside of the engine at +z.
  */
 const CELL = 6;
-const SOFT = 1.3;
+const SOFT = 2;
 const WALL = 4;
 /** Between a wheel and what surrounds it: more than in the real one, so that the eye sees it. */
 const CLEARANCE = 0.6;
@@ -92,7 +92,7 @@ function footWays(): Solid[] {
     cylinderX(9, x - 6, x + 6, { y: -SCROLL.turbine }),
   ));
 }
-export const FOOT_WAY = 12;
+const FOOT_WAY = 12;
 
 function ringOf([inner, outer]: ProfilePoint, [from, to]: readonly [number, number]): Solid {
   return turnedX([[inner, from], [outer, from], [outer, to], [inner, to]]);

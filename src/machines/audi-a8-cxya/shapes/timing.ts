@@ -1,9 +1,11 @@
+import { toDegrees } from '../../../core/angle.ts';
 import type { ChainDrive, Rail } from '../../../core/mechanisms/chain.ts';
 import { chainLink, chainSprocket } from '../../../modelling/chain.ts';
 import { hexagonX } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
+import { gear } from '../../../modelling/gear.ts';
 import { boxBetween, cylinderX, plateX, turnedX, union, type SidePoint, type Solid } from '../../../modelling/solid.ts';
-import { toothedWheel } from '../../../modelling/toothed-wheel.ts';
+import { splines } from '../../../modelling/toothed-wheel.ts';
 import {
   chainPlanes,
   gearPlane,
@@ -32,11 +34,11 @@ export function oilPumpChainLink(): Solid {
 }
 
 /** The gear in the middle, its two sprockets, and the long shaft with the small gear of the coolant pump. */
-export const FRONT_GEAR = { from: -206, to: -198, radius: 27 };
+const FRONT_GEAR = { from: -206, to: -198, count: 40, foot: 25.4, top: 28.3, width: 2.2 };
 export const SHAFT_RADIUS = 12;
 export function intermediateGear(): Solid {
   const [from, to] = [gearPlane - GEAR_WIDTH / 2, gearPlane + GEAR_WIDTH / 2];
-  const wheel = toothedWheel(timingGears.intermediate, [from, to]);
+  const wheel = gear(timingGears.intermediate, from, to).rotate([toDegrees(timingGears.intermediate.toothAt), 0, 0]);
   const windows = [0, 72, 144, 216, 288].map((degrees) => (
     cylinderX(9.5, from - 1, to + 1, { y: 39, sides: 16 }).rotate([degrees, 0, 0])));
   // Two wheels side by side, pushed apart by a spring so that no tooth has any play
@@ -47,7 +49,7 @@ export function intermediateGear(): Solid {
     roller: ROLLER,
     gapAt: timingChains[bank].pins[0] ?? 0,
   }, chainPlanes[bank] - SPROCKET_HALF, chainPlanes[bank] + SPROCKET_HALF));
-  const front = toothedWheel({ teeth: 40, radius: FRONT_GEAR.radius, toothAt: 0 }, [FRONT_GEAR.from, FRONT_GEAR.to]);
+  const front = splines(FRONT_GEAR, FRONT_GEAR.from, FRONT_GEAR.to);
   const end = chainPlanes.left + 4;
   return union(
     wheel.subtract(union(slit, ...windows)),

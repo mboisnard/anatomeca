@@ -83,7 +83,7 @@ export function exhaustRunner(bank: Bank, rank: number): Vector[] {
   const between: Record<number, Vector[]> = {
     0: [onHeader(bank, FIRST + 22), onHeader(bank, SECOND), onHeader(bank, THIRD - 40, 2)],
     1: [onHeader(bank, SECOND + 18), onHeader(bank, THIRD - 40, 2)],
-    2: [onHeader(bank, THIRD + 10)],
+    2: [onHeader(bank, THIRD + 18)],
     3: [onHeader(bank, FOURTH - 20, -5), onHeader(bank, FOURTH - 48, -1)],
   };
   return [...start, ...between[rank] ?? [], ...end];

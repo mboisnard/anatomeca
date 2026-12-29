@@ -15,7 +15,7 @@ export const VALVE_KINDS = ['inlet', 'exhaust'] as const;
 export type ValveKind = (typeof VALVE_KINDS)[number];
 
 const JOURNALS = sharedJournals.points;
-export const HALF_WIDTH = facts.rodBearingWidth.value / 2;
+const HALF_WIDTH = facts.rodBearingWidth.value / 2;
 
 /** Bank 1 is on the right, with cylinders 1 to 4 from the belts to the gearbox. Bank 2 is on the left, with 5 to 8. */
 export const ROWS: Readonly<Record<Bank, readonly number[]>> = {
@@ -90,7 +90,7 @@ export function stemSide(kind: ValveKind, bank: Bank): 1 | -1 {
 }
 
 /** Where the stem of a valve points in the engine, from the top towards the left, in radians. */
-export function stemAngle(kind: ValveKind, bank: Bank): number {
+function stemAngle(kind: ValveKind, bank: Bank): number {
   return bankLean(bank) + sideOf(bank) * valveLean(kind);
 }
 

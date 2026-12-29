@@ -153,7 +153,8 @@ export const parts = {
     roleCitations: [course('p. 11'), book('p. 8-1 to 8-14')],
     facts: [],
     furtherReading: course('p. 11'),
-    material: 'machined-aluminium',
+    // Of aluminium, but black on the figure of p. 11
+    material: 'painted-steel',
     casing: true,
     explode: [0, -700, 0],
   },
@@ -347,7 +348,7 @@ export const parts = {
     roleCitations: [course('p. 31')],
     facts: [],
     furtherReading: course('p. 31'),
-    material: 'blue-plastic',
+    material: 'brown-plastic',
     explode: [CHAINS.rear + 70, 0, 0],
   },
   'tensioning-rails': {
@@ -355,7 +356,7 @@ export const parts = {
     roleCitations: [course('p. 31')],
     facts: [],
     furtherReading: course('p. 31'),
-    material: 'blue-plastic',
+    material: 'brown-plastic',
     explode: [CHAINS.rear + 70, 0, 0],
   },
   'right-chain-cover': {
@@ -405,7 +406,7 @@ export const parts = {
     roleCitations: [course('p. 48')],
     facts: [],
     furtherReading: course('p. 48'),
-    material: 'blue-plastic',
+    material: 'brown-plastic',
     explode: [CHAINS.front - 40, -300, 0],
   },
   'right-exhaust-manifold': {

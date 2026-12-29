@@ -60,14 +60,12 @@ export function ignitionCoil(): Solid {
 export function injector(): Solid {
   const tip = turnedY([[0, 0], [1.6, 0.3], [2.6, 1.5], [3.4, 3], [3.4, 37], [0, 37]], 12);
   const { distance, radius } = RAIL;
-  const body = turnedY([
-    [0, 36],
-    [7, 36],
-    [9.6, 40],
-    [9.6, 62],
-    [7.6, 66],
-    [7.6, 104],
-    [9.4, 108],
+  const body = turnedY(
+    [[0, 36], [7, 36], [9.6, 40], [9.6, 62], [7.6, 66], [7.6, 104], [9.4, 108], [9.4, 126], [0, 126]],
+    14,
+  );
+  const head = turnedY([
+    [0, 126],
     [9.4, 126],
     [5.5, 131],
     [5.5, distance - radius - 1],
@@ -85,7 +83,8 @@ export function injector(): Solid {
   );
   return union(
     finish('polished-steel', tip),
-    body,
+    finish('black-plastic', body),
+    head,
     finish('rubber', ring),
     finish('black-plastic', boxBetween([-23, 151, -5], [-4, 159, 5])),
   );

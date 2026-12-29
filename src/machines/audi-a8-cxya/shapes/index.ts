@@ -74,19 +74,19 @@ import {
  * How far a surface may move to have fewer faces, in millimetres: the engine has more than five hundred solids on the
  * screen. What slides or rolls on another part keeps all of its faces.
  */
-const [FINE, LIGHT, COARSE] = [0.12, 0.3, 0.5];
+const [FINE, LIGHT, COARSE, ROUGH] = [0.12, 0.3, 0.5, 0.7];
 
 /** Each part, drawn where its placement expects it: at its place in the engine, or around its own axis. */
 export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'block': () => lighter(block(), COARSE),
-  'crankshaft': () => lighter(crankshaft(), LIGHT),
+  'crankshaft': () => lighter(crankshaft(), COARSE),
   'main-bearing-shells': mainBearingShells,
   'main-bearing-caps': () => lighter(mainBearingCaps(), FINE),
   'connecting-rod': () => lighter(connectingRod(), LIGHT),
   'piston': () => lighter(piston(), LIGHT),
   'piston-rings': () => lighter(pistonRings(), FINE),
   'piston-pin': () => lighter(pistonPin(), LIGHT),
-  'vibration-damper': () => lighter(vibrationDamper(), LIGHT),
+  'vibration-damper': () => lighter(vibrationDamper(), COARSE),
   'front-cover': () => lighter(frontCover(), LIGHT),
   'timing-cover': () => lighter(timingCover(), LIGHT),
   'upper-sump': () => lighter(upperSump(), LIGHT),
@@ -108,7 +108,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'inlet-valve': () => lighter(inletValve(), FINE),
   'exhaust-valve': () => lighter(exhaustValve(), FINE),
   'valve-spring': valveSpring,
-  'intermediate-gear': () => lighter(intermediateGear(), LIGHT),
+  'intermediate-gear': () => lighter(intermediateGear(), COARSE),
   'timing-chain': timingChainLink,
   'camshaft-adjuster': () => lighter(camshaftAdjuster(), LIGHT),
   'guide-rails': guideRails,
@@ -121,13 +121,13 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'oil-pump-chain-rails': oilPumpChainRails,
   'right-exhaust-manifold': () => lighter(rightExhaustManifold(), COARSE),
   'left-exhaust-manifold': () => lighter(leftExhaustManifold(), COARSE),
-  'right-turbine-housing': () => lighter(rightTurbineHousing(), COARSE),
-  'left-turbine-housing': () => lighter(leftTurbineHousing(), COARSE),
-  'bearing-housing': () => lighter(bearingHousing(), COARSE),
-  'right-compressor-housing': () => lighter(rightCompressorHousing(), COARSE),
-  'left-compressor-housing': () => lighter(leftCompressorHousing(), COARSE),
-  'right-turbocharger-wheels': () => lighter(rightTurbochargerWheels(), LIGHT),
-  'left-turbocharger-wheels': () => lighter(leftTurbochargerWheels(), LIGHT),
+  'right-turbine-housing': () => lighter(rightTurbineHousing(), ROUGH),
+  'left-turbine-housing': () => lighter(leftTurbineHousing(), ROUGH),
+  'bearing-housing': () => lighter(bearingHousing(), ROUGH),
+  'right-compressor-housing': () => lighter(rightCompressorHousing(), ROUGH),
+  'left-compressor-housing': () => lighter(leftCompressorHousing(), ROUGH),
+  'right-turbocharger-wheels': () => lighter(rightTurbochargerWheels(), COARSE),
+  'left-turbocharger-wheels': () => lighter(leftTurbochargerWheels(), COARSE),
   'air-pipe': () => lighter(airPipe(), COARSE),
   'right-charge-pipe': () => lighter(rightChargePipe(), COARSE),
   'left-charge-pipe': () => lighter(leftChargePipe(), COARSE),
@@ -136,8 +136,8 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'right-cold-pipe': () => lighter(rightColdPipe(), LIGHT),
   'left-cold-pipe': () => lighter(leftColdPipe(), LIGHT),
   'throttle': () => lighter(throttle(), LIGHT),
-  'right-intake-manifold': () => lighter(rightIntakeManifold(), COARSE),
-  'left-intake-manifold': () => lighter(leftIntakeManifold(), COARSE),
+  'right-intake-manifold': () => lighter(rightIntakeManifold(), ROUGH),
+  'left-intake-manifold': () => lighter(leftIntakeManifold(), ROUGH),
   'injector': () => lighter(injector(), LIGHT),
   'fuel-rail': () => lighter(fuelRail(), LIGHT),
   'fuel-pump': () => lighter(fuelPump(), LIGHT),
