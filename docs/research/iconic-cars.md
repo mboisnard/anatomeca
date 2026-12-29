@@ -126,6 +126,23 @@ The key source is the public database of the FIA, the international motor sport 
 
 **Firing order.** No official document read gives it. The club sheet says which valves to set when one exhaust valve is fully open: valve 1 open, set inlet 3 and exhaust 4, and so on for 3, 4 and 2. Both of those valves must be closed at that moment. That is true with 1-3-4-2 and false with 1-2-4-3, the only other order this crankshaft allows. The result does not depend on the end from which the cylinders are counted. Two limits: the sheet is rank C, and it covers the C1E, C1J and C2J engines without naming the Renault 4 GTL. Mark the value as estimated until a Renault manual confirms it. Searched without result: Renault booklets, the FIA forms, handbooks of the Renault 8, Dacia 1100, Volvo 340, Renault Alliance and Le Car.
 
+**Found while drawing it (December 2026).** The site [La 4L de Sylvie](https://www.la4ldesylvie.fr/) (enthusiasts, **C**) takes apart the engine of a Renault 4 of type 688, the 1108 cc one. Its photos and pages give what the forms leave out. Its folder of workshop manuals is closed to robots: it was not opened.
+
+| Value | Figure | Where | Confidence |
+|---|---|---|---|
+| Firing order | 1-3-4-2, cylinder 1 next to the flywheel | [page on the distributor](https://www.la4ldesylvie.fr/controle-et-entretien-allumeur-ducellier-moteur-cleon), refitting | C2, a second sheet that agrees with the first |
+| Distributor | turns clockwise, seen from above | same | C2 |
+| Timing sprockets, chain | 17 and 34 teeth, 58 links | counted on the photo of the open timing side, and the same in the [Mecatechnic catalogue](https://www.mecatechnic.com/en-GB/p/distribution-kit-without-tensioner-for-renault-4-10-1972-12-1993-cleon_RT40352) | C2 |
+| Pitch of the chain | 9.8 mm on the photo, taken as 9.525 mm, the nearest standard size | same photo, scaled by the 204 mm of the block | DER |
+| Place of the camshaft | 127 mm above the crankshaft, 81 mm to the right | from the pins of the chain on this photo | DER, ± 3 mm |
+| Lean of the valves | 15° towards the manifolds, all parallel | two photos of the head, with cameras fitted to its ten bolts | DER, ± 2° |
+| Gear of the distributor | 11 teeth | photo from above | C2 |
+| Power, torque | 34 metric horsepower, 7.6 mkg | [list of the engines of the Renault 4](https://www.la4ldesylvie.fr/images/stories/tutoriels/cara-generales/annees-fab-et-moteurs/caracteristiques-des-moteurs-de-renault-4.pdf) | C2 |
+
+**The form contradicts itself.** Its table of valve lifts still gives 0.29 mm at 240° after the opening, when the valve is declared shut. Its 2.77 mm at 200° does not fit its own table of cam lifts either: the lobe would need a dent. The motion follows the table of the cams.
+
+**Not found.** An official firing order, the official pitch and teeth of the chain, and the running clearance of the valves in a Renault document.
+
 **The first "4L", if the maintainer insists.** FIA form 5086, group 1, *Renault 4 Export R1123*, engine type 800, valid 1966, French, free, **A**: https://historicdb.fia.com/sites/default/files/car_attachment/1601070001/homologation_form_number_5086_group_1.pdf . Bore 58, stroke 80, 845 cc, three main bearings of 40 mm, pin to crown 30 mm, timing 6° / 30° / 45° / 7° at clearances of 0.15 and 0.20 mm, lifts 5.75 and 6.00 mm, cam sizes p. 7, port spacing p. 8, very clear photos p. 12. The rod length is not on it. Forms 1085 and 1152 (1961 and 1962) add only the full height of the block, 215 mm, which does not give the rod.
 
 **What it teaches.** The valves are up in the head but the camshaft stays down in the block. Long rods carry the motion up and rockers turn it around. The cylinders are separate sleeves that stand in the cooling water.
