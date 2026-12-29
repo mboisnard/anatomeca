@@ -189,12 +189,12 @@ It also says (p. 28-5) that the cross lies, at those four moments, in the plane 
 | Housing, plates, both halves of the reducer | bare aluminium | slides 21, 22 and 23 |
 | Cable from the box of the phases to the inverter | orange, with an aluminium clamp | slide 21. The guide of Nissan for first responders, p. 10: "All high voltage harnesses are coated in orange" |
 | Sleeves on the end of the winding | green, with two dark red lengths, laced in white | slide 22 |
-| Leads of the three phases | one red, one white, one black sleeve, white tape at the foot of the eyes | slide 22 |
-| Wires of the coils | varnished copper | slide 22 |
+| Leads of the three phases | one red, one white, one black sleeve, white tape at the foot of the eyes | slides 21 and 22. NREL, p. 3, fig. I-1 shows the three sleeves side by side |
+| Wires of the coils | varnished copper, laced in cream at the reducer end (the lacing is not drawn there) | slide 22. McMaster, p. 64, fig. 3.12 |
 | Motor of the parking lock | black plastic | slide 23 |
 | Gears, shafts, bearings, pawl | bare steel | slide 23 |
 
-The white sleeve is the least certain: its lead goes under the tape before one can follow it. I found no clear photo of the magnets, of the resolver or of the reducer end of the coils: they keep the finish of their matter. The yellow liners of the slots are not drawn.
+I found no clear photo of the magnets or of the resolver: they keep the finish of their matter. The yellow liners of the slots are not drawn.
 
 **Moving parts and links.** Rotor (electromagnetic synchronous link: rotor angle = electrical angle / 4). Two external gear pairs. Differential. Drive shafts. Parking lock.
 
