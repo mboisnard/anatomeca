@@ -20,7 +20,7 @@ function angle<Angle extends number>(value: Angle) {
   return { value, unit: '°', basis: 'published', citations: [VALVES] } as const satisfies Fact;
 }
 
-/** Read in the form of a sister engine, made in Brazil with the same bore, stroke, big ends and crankshaft weight. */
+/** Read in the form of a sister engine, made in Brazil with the same bore, stroke and crankshaft weight. */
 function fromBrazil<Size extends number>(value: Size, citation: Citation) {
   return { value, unit: 'mm', basis: 'derived', method: 'sameAsInBrazil', citations: [citation] } as const satisfies Fact;
 }
@@ -74,8 +74,8 @@ export const facts = {
   /** With its pin and its rings. */
   pistonMass: mass(0.65),
   flywheelMass: mass(7.04),
-  topRingHeight: size(2, cite('vw-classic-parts-beetle-pistons', 'item 2')),
-  oilRingHeight: size(5, cite('vw-classic-parts-beetle-pistons', 'item 4')),
+  topRingHeight: size(2, cite('vw-part-341107302', 'product description')),
+  oilRingHeight: size(5, cite('vw-part-341107371', 'product description')),
   pistonPinDiameter: measured(22, 1, 'pinOnThePhoto'),
   /** Between two cylinders on the same side. */
   cylinderSpacing: measured(112, 2, 'headOnThePhotos'),
@@ -87,7 +87,7 @@ export const facts = {
   stemDiameter: fromBrazil(7.9, cite('fia-a-5333', 'p. 4')),
   inletLength: fromBrazil(111.6, cite('fia-a-5333', 'p. 4')),
   /** The Brazilian form declares 118.8 mm, but its exhaust valve opens further: it is another valve. */
-  exhaustLength: measured(111.6, 7, 'sameRockerShaft'),
+  exhaustLength: size(113, cite('vw-part-113109612a', 'product details')),
   /** From the axis of the cylinder, towards its neighbour for the inlet valve, away from it for the other. */
   inletValveOffset: measured(22, 1.5, 'headOnThePhotos'),
   exhaustValveOffset: measured(19, 1.5, 'headOnThePhotos'),
@@ -117,11 +117,11 @@ export const facts = {
   screwTipRadius: measured(4, 1.5, 'drawingOfTheParts'),
   /** From the axis of the camshaft to the ball of the pushrod, when the valve is closed. */
   tappetSeat: measured(44, 8, 'rodOfTheSmallEngine'),
-  camshaftDrop: measured(98, 5, 'bearingsOnTheDrawing'),
+  camshaftDrop: measured(98, 5, 'wheelsOfTheGears'),
   /** From the axis of the cylinder down to the holes of the pushrods in the head. */
   pushrodDrop: measured(88, 7, 'headOnThePhotos'),
-  crankshaftGearTeeth: { value: 27, unit: 'teeth', basis: 'estimated', tolerance: 1, reason: 'teethCounted' },
-  camshaftGearTeeth: { value: 54, unit: 'teeth', basis: 'estimated', tolerance: 2, reason: 'teethCounted' },
+  crankshaftGearTeeth: { value: 25, unit: 'teeth', basis: 'estimated', tolerance: 1, reason: 'teethCounted' },
+  camshaftGearTeeth: { value: 50, unit: 'teeth', basis: 'estimated', tolerance: 2, reason: 'twiceTheTeeth' },
 
   fanBlades: { value: 28, unit: 'blades', basis: 'published', citations: [ENGINE] },
   fanDiameter: fromBrazil(232, cite('fia-5848', 'p. 9')),
@@ -133,23 +133,19 @@ export const facts = {
     unit: 'ratio',
     basis: 'derived',
     method: 'sameAsIn1941',
-    citations: [cite('bios-998', 'p. 12')],
+    citations: [cite('bios-998', 'p. 13')],
   },
-  beltLength: {
-    value: 912,
-    unit: 'mm',
-    basis: 'derived',
-    method: 'beltOfTheAlternator',
-    citations: [cite('vw-classic-parts-beetle-belt', 'item 6')],
-  },
+  /** The belt of the cars with a dynamo. Those with an alternator have another one, of 912 mm. */
+  beltLength: size(905, cite('vw-part-111903137d', 'product description')),
   generatorPulleyDiameter: measured(100, 8, 'pulleysOnThePhotos'),
   /** From the axis of the crankshaft towards the right side of the car. */
   generatorOffset: measured(55, 10, 'pulleysOnThePhotos'),
 } as const satisfies Record<string, Fact>;
 
 /**
- * The cylinders that face each other, the right one first, from the flywheel. In the parts catalogue, on the board of
- * the air ducts, the cover over the left ones carries the figures 3 and 4.
+ * The cylinders that face each other, the right one first, from the flywheel. The report puts cylinder 1 near the
+ * flywheel. Two pistons that face each other go out together and fire one turn apart, so its order, 1, 4, 3, 2, pairs
+ * 1 with 3 and 4 with 2.
  */
 export const facingCylinders = {
   citations: [cite('bios-998', 'p. 14')],

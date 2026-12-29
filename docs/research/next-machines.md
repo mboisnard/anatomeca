@@ -1,6 +1,6 @@
 # Real machines for the 3D site: source report (every machine after the Volkswagen engine)
 
-Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6, 2.15 and 2.16 on 28 December 2026. "Opened" means the document itself was opened and the figure read in it.
+Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6, and 2.15 on 28 December 2026, section 2.16 on 29 December 2026. "Opened" means the document itself was opened and the figure read in it.
 
 ## 0. How to read this report
 
@@ -650,28 +650,30 @@ Source K = Audi of America, eSelf-Study Program 920493, *The Audi 4.0l V8 TFSI e
 
 **What it teaches.** Pistons that go out in pairs; no water: a fan pushes air over fins; one camshaft under the crankshaft that opens valves far away, through pushrods and rockers; oil that also cools.
 
-Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, its 1.3 litre sister, with the same photos printed better), B = form A-5333 (Fusca 1.6, Brazil), C = form 5848 (113/1600, Brazil), D = form 1269 (1200, 1964), K = form 581 (Karmann Ghia 1500), R = British report BIOS 998 on an engine of 1941, M = US War Department TM E9-803 (1944), P = Volkswagen Classic Parts, boards of the Beetle 1302 and 1303 (they name the letters AD as "50").
+Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, its 1.3 litre sister, with the same photos printed better), B = form A-5333 (Fusca 1.6, Brazil), C = form 5848 (113/1600, Brazil), D = form 1269 (1200, 1964), K = form 581 (Karmann Ghia 1500), R = British report BIOS 998 on an engine of 1941, M = US War Department TM E9-803 (1944), P = the page of one part in the shop of Volkswagen Classic Parts, by its number.
 
 | Figure | Value | Source | Confidence |
 |---|---|---|---|
 | Bore × stroke, displacement | 85.5 × 69 mm, 1,584 cm³ | S p. 8 | C1 |
 | Compression, volume above the piston | 7.5; 62.46 cm³, which gives 7.34 | S p. 8 | C1 |
 | Hollow of the head alone | 49 ± 1 cm³ | C p. 9 | C1, sister |
-| Piston pin to crown, rings | 39.4 mm, 3 rings (2 mm and 5 mm high: P board 107-001) | S p. 8 | C1 |
+| Piston pin to crown, rings | 39.4 mm, 3 rings, the upper one 2 mm high and the oil one 5 mm | S p. 8; P 341107302 and 341107371 | C1 |
 | Rod, centre to centre | 137 ± 0.1 mm | B p. 3 | C1, sister |
 | Big end without shells; rod journal | 57.805 mm; 55 mm | B p. 3; S p. 8 | C1, sister |
 | Main journals | 54.99 mm for no. 1 to 3, 42.01 for no. 4 | C p. 4 | C1, sister |
 | Weights | crankshaft 8.6, rod 0.61, piston with pin and rings 0.65, flywheel 7.04 kg | S p. 8 | C1 |
 | Valves: head Ø, lift | inlet 35.6 and 8.8 mm; exhaust 32.1 and 8.5 mm | S p. 9 | C1 |
-| Stem Ø, length of the inlet valve | 7.9 mm, 111.6 mm | B p. 4 | C1, sister |
+| Stem Ø, length of the inlet valve | 7.9 mm, 111.6 mm | B p. 4 (P 311109601 rounds it to 112 mm) | C1, sister |
+| Length of the exhaust valve | 113 mm | P 113109612A | C1 |
 | Timing, with a clearance of 1 mm | inlet opens 7°30' before TDC, closes 37° after BDC; exhaust opens 44°30' before BDC, closes 4° after TDC | S p. 9 | C1 |
 | Lobes: centre to nose, centre to back | inlet 23.3 and 15.5 mm; exhaust 22.9 and 15.5 mm | S p. 4 | C1 |
 | Firing order | 1-4-3-2 | D p. 2; R p. 14 (cast on the crankcase) | C1, sister |
-| Place of the cylinders | 1 near the flywheel; 3 and 4 on the left | R p. 14; P board 119-003 (figures on the left cover) | C1 |
+| Cylinders that face each other | 1 and 3, 2 and 4 | R p. 14 (1 near the flywheel) and the order: they fire one turn apart. M p. 66 pairs them too | DER |
+| Side of cylinder 1 | right | the usual numbering only | **NF** |
 | Fan | 28 blades bent forwards; 232 mm across, inlet 146 mm | S p. 8; C p. 9 | C1, size from a sister |
 | Air moved | about 575 litres per second at 4,000 rpm | C p. 9 | C1, sister |
-| Speed of the fan | 1.75 turns for one of the crankshaft | R p. 12 | C1, engine of 1941 |
-| V-belt | 912 mm, 11.3 mm wide | P board 903-010, of the later alternator | C1 |
+| Speed of the fan | 1.75 turns for one of the crankshaft | R p. 13 | C1, engine of 1941 |
+| V-belt | 9.7 × 905 mm | P 111903137D, listed for the 1302 and 1303 with a dynamo. The belt of 11.3 × 912 mm (P 111903137E) is listed for those with an alternator | C1 |
 | Oil | 2.5 litres in circulation, with an oil cooler | S p. 8 | C1 |
 | Rocker ratio | 1.15 | lifts of the valves over those of the lobes | DER |
 | Direction of rotation | clockwise seen from the fan belt | the usual convention only | **NF** |
@@ -684,21 +686,30 @@ Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, i
 
 | Figure | Value | How |
 |---|---|---|
-| Cylinder spacing | 112 ± 2 mm | the joint face of the head: 111.6 mm on K p. 3 (scale: the 35.5 mm inlet valve), 112.6 mm on C p. 7 (scale: the 94 mm seal of P board 101-002) |
+| Cylinder spacing | 112 ± 2 mm | the joint face of the head: 111.6 mm on K p. 3 (scale: the 35.5 mm inlet valve), 112.6 mm on C p. 7 (scale: a seal taken as 94 mm across) |
 | Valves, from the axis of the cylinder | inlet 22, exhaust 19 ± 1.5 mm | K p. 3 |
-| Offset of the banks | 38 ± 4 mm | the four holes of the pushrods are not centred on the head. Once the depth of the photo is corrected, they are off by 19.7 mm on K, 19.5 on T and 17.5 on C: half of the offset, since one lobe serves two sides. The journals on the drawing of P board 105-001 give 42 mm |
+| Offset of the banks | 38 ± 4 mm | the four holes of the pushrods are not centred on the head. Once the depth of the photo is corrected, they are off by 19.7 mm on K, 19.5 on T and 17.5 on C: half of the offset, since one lobe serves two sides |
 | Which bank is forward | the left one | photos I and J of C p. 6 |
 | Holes of the pushrods, below the axis of the cylinder | 88 ± 7 mm | the same three photos: 90, 94 and 80 mm |
-| Camshaft, below the crankshaft | 98 ± 5 mm | the two rows of bearings on P board 101-001 (scale: the 65 mm shell of board 105-001) |
+| Camshaft, below the crankshaft | 98 ± 5 mm | the gears: P gives 70 mm across for the small wheel (113105209) and 131 to 140 mm for the wheel of two camshafts (113109023G, 113109025D). Less the depth of the teeth, their axes are 95 to 100 mm apart |
 | Tilt of the valves, depth of the chamber | 9.5 ± 1°, 12 ± 1.5 mm | the section of the head in B p. 14, whose 30.6 mm port gives the scale |
-| Teeth of the camshaft gear | 54 ± 2 | counted one by one around the drawing of P board 109-001. The crankshaft has half as many |
+| Teeth of the crankshaft gear | 25 ± 1 | counted on the photo of P 113105209, then checked by calculating where 25, 26 and 27 teeth would fall: only 25 fall on the teeth all around |
+| Teeth of the camshaft gear | 50 ± 2 | twice as many, since it turns at half speed (R p. 14) |
+| Lobes, radius of the nose and of the flank | 7.2 and 8.4 ± 1 mm, 60 ± 30 mm | chosen so that the lobe of S p. 4 gives the timing of S p. 9. No document gives them |
+| Tappet, from the camshaft to the ball of the rod | 44 ± 8 mm | what is left once the rod is placed, close to the 271.5 mm rod of the 34 PS engine |
+| Tip of the adjusting screw | 4 ± 1.5 mm | the shape of the rocker, no size given |
 | Piston pin | 22 ± 1 mm | photo M of T p. 3 (scale: the 77 mm bore) |
 | Pulleys | generator 100 ± 8 mm, shifted by 55 ± 10 mm to the right | photo O of T p. 3 and the photo of S, extension 9 |
 
-**Searched and not found**: a drawing with the cylinder spacing, the teeth of the gears, the diameters of the pulleys, the length of the pushrod (P gives 271.5 mm for the small 34 PS engine only), the pressure of the oil, the direction of rotation. No leaflet of the industrial engine 126 A from Volkswagen was found, only unofficial copies. The free excerpt of report 998 stops before its drawings of the engine.
+**Searched and not found**: a drawing with the cylinder spacing, the teeth of the gears, the diameters of the pulleys, the length of the pushrod (only that of the 34 PS engine, 271.5 mm), the pressure of the oil, the direction of rotation. No leaflet of the industrial engine 126 A from Volkswagen was found, only unofficial copies. The free excerpt of report 998 stops before its drawings of the engine.
+
+**Not to be opened by a program.** The picture boards of Volkswagen Classic Parts load from addresses that its robots.txt closes (`?epis=`). The pages of the parts are open: `/catalog/en_de/part/<number>`.
 
 **Links**
 - S: https://historicdb.fia.com/sites/default/files/car_attachment/1601055601/homologation_form_number_5364_group_1.pdf (answered)
+- T: https://historicdb.fia.com/sites/default/files/car_attachment/1600899601/homologation_form_number_5363_group_1.pdf (answered)
+- K: https://historicdb.fia.com/sites/default/files/car_attachment/1601037001/homologation_form_number_581_group_3.pdf (answered)
+- P: https://www.volkswagen-classic-parts.com/catalog/en_de/part/113105209, and the same address with the other numbers (answered)
 - M: https://www.ibiblio.org/hyperwar/USA/ref/TM/pdfs/TME9-803.pdf (answered); p. 76 shows the way of the oil, p. 66 and 67 the rockers
 - R: https://www.cdvandt.org/BIOS-998.pdf (answered, excerpt)
 
