@@ -22,7 +22,7 @@ const firingAngle = startAngles(firing.points);
 
 /**
  * How far a cylinder is in its own cycle: 0 when it fires. The crankshaft turns from the top to the right of the car:
- * clockwise for who looks at the fan belt.
+ * clockwise for who looks at the fan belt, the usual way. No document found says it for this engine.
  */
 export function cylinderAngle(cylinder: number, driveAngle: number): number {
   return driveAngle - firingAngle(cylinder);
