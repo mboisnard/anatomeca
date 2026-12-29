@@ -131,6 +131,7 @@ The key source is the public database of the FIA, the international motor sport 
 | Value | Figure | Where | Confidence |
 |---|---|---|---|
 | Firing order | 1-3-4-2, cylinder 1 next to the flywheel | [page on the distributor](https://www.la4ldesylvie.fr/controle-et-entretien-allumeur-ducellier-moteur-cleon), refitting | C2, a second sheet that agrees with the first |
+| Clearance of the valves, cold | 0.15 mm inlet, 0.20 mm exhaust | [page on the rockers](https://www.la4ldesylvie.fr/controle-et-reglage-du-jeu-des-culbuteurs), same as the club sheet | C2 |
 | Distributor | turns clockwise, seen from above | same | C2 |
 | Timing sprockets, chain | 17 and 34 teeth, 58 links | counted on the photo of the open timing side, and the same in the [Mecatechnic catalogue](https://www.mecatechnic.com/en-GB/p/distribution-kit-without-tensioner-for-renault-4-10-1972-12-1993-cleon_RT40352) | C2 |
 | Pitch of the chain | 9.8 mm on the photo, taken as 9.525 mm, the nearest standard size | same photo, scaled by the 204 mm of the block | DER |

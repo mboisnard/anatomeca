@@ -36,7 +36,10 @@ function teeth<Reason extends string>(value: number, reason: Reason) {
   return { value, unit: 'teeth', basis: 'estimated', tolerance: 1, reason } as const satisfies Fact;
 }
 
-/** The 1108 cm³ engine of the Renault 4 GTL, car type 1128. */
+/**
+ * The 1108 cm³ engine of the Renault 4 GTL, car type 1128. The form limits what a racing car may have: it gives the
+ * least height of the block and of the head and the least volume of the chamber, and the largest valves and crankpins.
+ */
 export const facts = {
   displacement: { value: 1108, unit: 'cm³', basis: 'published', citations: [cite('fia-5313', 'group A, p. 2')] },
   /** 34 metric horsepower and 7.6 mkg. */
@@ -64,7 +67,10 @@ export const facts = {
   flywheelMass: leastMass(6600, BOTTOM_END),
   rodMass: leastMass(520, BOTTOM_END),
   pistonMass: leastMass(350, SIZES),
-  /** Between two cylinders. The ports of two sister engines repeat every 85 mm. */
+  /**
+   * Between two cylinders. The ports of the Renault 5 Alpine repeat every 85 mm, and the pairs of inlet ports of the
+   * Renault 5 GTL stand 85 mm on each side of the middle.
+   */
   cylinderSpacing: {
     value: 85,
     unit: 'mm',
@@ -178,6 +184,6 @@ export const lobeLift = {
  * this order: it is estimated.
  */
 export const firing = {
-  citations: [cite('club-r9-r11-valves', 'p. 3'), cite('la-4l-de-sylvie-ignition', 'remontage')],
+  citations: [cite('club-r9-r11-valves', 'p. 3'), cite('la-4l-de-sylvie-ignition', 'Réglage de l’écartement des contacts')],
   points: [[1, 0], [3, 180], [4, 360], [2, 540]],
 } as const satisfies FactTable;
