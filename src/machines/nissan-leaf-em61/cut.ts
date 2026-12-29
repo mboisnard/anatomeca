@@ -24,6 +24,7 @@ export const cut: Cut<PartId> = {
     'phase-b',
     'phase-c',
     'connection-ring',
+    'power-cable',
     'resolver-stator',
   ],
 };

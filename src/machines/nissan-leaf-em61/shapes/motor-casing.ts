@@ -19,8 +19,9 @@ import { CHANNEL, CHANNELS, INLET, OUTLET, PORTS, WALL } from '../coolant.ts';
 import { facts } from '../facts.ts';
 import { along } from '../section.ts';
 import { RETAINER } from './bearings.ts';
+import { CABLE, cableSpan } from './cable.ts';
 import { RESOLVER_RADIUS } from './resolver.ts';
-import { LEADS, LUG } from './windings.ts';
+import { LEADS } from './windings.ts';
 
 const [REAR, FRONT] = along.housing;
 const OUTSIDE = facts.jacketDiameter.value / 2;
@@ -212,19 +213,17 @@ export function rearCover(): Solid {
 
 /** Through the wall of the box above the housing, where the cable of the inverter comes in. */
 function cableHole(): Solid {
-  return hull(...[-1, 1].map((side) => cylinderX(11, REAR - 8, REAR + 8, { y: LUG.radius + 3, z: side * 20 })));
+  return cableSpan(CABLE.mouth, REAR - 8, REAR + 8);
 }
 
-/** The lid of that box, and the plug where the cable of the inverter comes in: the cable itself is left out. */
+/** The lid of that box. */
 export function terminalLid(): Solid {
   const end = along.rearCover + 2;
   const { half, near, far } = BOX;
   const plate = roundedBox([end - 4, near - 10, -half], [end, far, half], 6);
   const screws = [[-half + 7, near - 3], [half - 7, near - 3], [-half + 7, far - 7], [half - 7, far - 7], [0, far - 7]]
     .map(([z = 0, y = 0]) => finish('steel', hexagonX(7, end - 8, end - 3.5).translate([0, y, z])));
-  const rubber = finish('rubber', hull(...[-1, 1].map((side) => (
-    cylinderX(10.9, REAR - 6, REAR + 9, { y: LUG.radius + 3, z: side * 20 })))));
-  return turnedTo(BOX_ANGLE, union(plate, ...screws, rubber));
+  return turnedTo(BOX_ANGLE, union(plate, ...screws));
 }
 
 /** Closes the end of the cover, behind the resolver. */

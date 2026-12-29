@@ -1,7 +1,7 @@
 {
   "principle": "Trois courants se relaient dans des bobines immobiles. Le champ magnétique qu’ils créent tourne, et le rotor, rempli d’aimants, le suit à la même vitesse. Deux paires d’engrenages ralentissent cette rotation pour les roues.",
   "limits": [
-    "L’onduleur, qui fabrique les trois courants à partir de la batterie, ses câbles orange et les arbres de roue ne sont pas dessinés. Les documents ne montrent pas assez bien l’onduleur.",
+    "L’onduleur, qui fabrique les trois courants à partir de la batterie, et les arbres de roue ne sont pas dessinés. Les documents ne montrent pas assez bien l’onduleur. Seul le début de son câble orange est dessiné.",
     "Des laboratoires ont mesuré le stator, le rotor et les aimants, et compté les dents. Ils n’ont publié aucun plan des carters : les autres formes sont lues sur leurs photos.",
     "Les couleurs montrent le champ que les courants créent dans chaque dent, calculé pour des ondes parfaites. Le vrai champ est moins régulier. Son angle avec le rotor est celui du couple maximal. Il change avec le couple et la vitesse. Quand la voiture ralentit, nous le montrons aussi loin derrière le rotor qu’il était devant.",
     "Les perles montrent le sens du courant et sa force, pas sa vitesse réelle.",
@@ -97,22 +97,22 @@
     "phase-a": {
       "name": "Bobines de la première phase",
       "role": "Huit bobines portent un des trois courants. Chacune entre par une encoche et revient par la sixième suivante.",
-      "simplification": "Les nombreux fils fins d’une bobine sont dessinés comme deux gros cordons. Leur dépassement hors des tôles est mesuré sur une photo. La place du câble est lue sur une autre."
+      "simplification": "Les nombreux fils fins d’une bobine sont dessinés comme deux gros cordons. Leur dépassement hors des tôles est mesuré sur une photo. La place du câble et la couleur de sa gaine sont lues sur une autre."
     },
     "phase-b": {
       "name": "Bobines de la deuxième phase",
       "role": "Huit bobines portent un des trois courants. Chacune entre par une encoche et revient par la sixième suivante.",
-      "simplification": "Les nombreux fils fins d’une bobine sont dessinés comme deux gros cordons. Leur dépassement hors des tôles est mesuré sur une photo. La place du câble est lue sur une autre."
+      "simplification": "Les nombreux fils fins d’une bobine sont dessinés comme deux gros cordons. Leur dépassement hors des tôles est mesuré sur une photo. La place du câble et la couleur de sa gaine sont lues sur une autre."
     },
     "phase-c": {
       "name": "Bobines de la troisième phase",
       "role": "Huit bobines portent un des trois courants. Chacune entre par une encoche et revient par la sixième suivante.",
-      "simplification": "Les nombreux fils fins d’une bobine sont dessinés comme deux gros cordons. Leur dépassement hors des tôles est mesuré sur une photo. La place du câble est lue sur une autre."
+      "simplification": "Les nombreux fils fins d’une bobine sont dessinés comme deux gros cordons. Leur dépassement hors des tôles est mesuré sur une photo. La place du câble et la couleur de sa gaine sont lues sur une autre."
     },
     "connection-ring": {
       "name": "Liaisons entre les bobines",
       "role": "Des câbles gainés relient entre elles les bobines de chaque phase, ficelés sur la tête du bobinage.",
-      "simplification": "Dessinées en un seul faisceau. La photo ne montre pas quelle bobine relie chaque câble."
+      "simplification": "Dessinées en un seul faisceau. La photo montre leurs gaines vertes et rouge foncé, mais pas quelle bobine relie chaque câble."
     },
     "rotor-core": {
       "name": "Rotor",
@@ -180,9 +180,9 @@
       "simplification": "Ses épaulements sont lus sur des photos. La fixation de la roue n’est pas documentée."
     },
     "gear-bearing": {
-      "name": "Roulements du réducteur",
-      "role": "Quatre roulements portent les deux bouts du pignon moteur et de l’arbre intermédiaire.",
-      "simplification": "Le laboratoire ne nomme la taille que de l’un d’eux. Les autres lui ressemblent sur les photos."
+      "name": "Roulements du pignon moteur",
+      "role": "Un à chaque bout du pignon moteur. Ils le portent dans les deux moitiés du carter.",
+      "simplification": "Le laboratoire nomme la taille du principal. L’autre est supposé identique."
     },
     "ground-brush": {
       "name": "Balai de mise à la masse",
@@ -252,7 +252,7 @@
     "parking-actuator": {
       "name": "Moteur de stationnement",
       "role": "Un petit moteur électrique tourne l’arbre qui pousse la tige.",
-      "simplification": "Son boîtier est simplifié. L’engrenage elliptique que le laboratoire y a trouvé n’est pas dessiné."
+      "simplification": "Son boîtier est simplifié. L’engrenage elliptique dont parle le laboratoire n’est pas dessiné."
     },
     "housing": {
       "name": "Carter du moteur",
@@ -272,7 +272,7 @@
     "terminal-lid": {
       "name": "Couvercle de la boîte à câbles",
       "role": "Il ferme la boîte où les câbles de l’onduleur sont vissés aux trois phases.",
-      "simplification": "L’entrée des câbles est fermée par un bouchon, puisqu’ils ne sont pas dessinés."
+      "simplification": "Sa forme est simplifiée."
     },
     "resolver-cap": {
       "name": "Capot du résolveur",
@@ -303,6 +303,16 @@
       "name": "Joints à lèvre",
       "role": "Leurs lèvres frottent sur les arbres et gardent l’huile dans le réducteur.",
       "simplification": "Leur section est simplifiée. Les arbres de roue, qui tournent dans deux d’entre eux, ne sont pas dessinés."
+    },
+    "shaft-bearing": {
+      "name": "Roulements de l’arbre intermédiaire",
+      "role": "Un à chaque bout de l’arbre intermédiaire. Ils ont huit billes, plus grosses que les neuf du pignon moteur.",
+      "simplification": "Leur taille est lue sur des photos."
+    },
+    "power-cable": {
+      "name": "Câble de l’onduleur",
+      "role": "Il apporte les trois courants. Sur cette voiture, tous les câbles à haute tension sont orange.",
+      "simplification": "Seul son début est dessiné, puisque l’onduleur est laissé de côté. Sa forme est lue sur une photo, qui ne montre pas sa fixation dans la boîte."
     }
   },
   "facts": {
@@ -357,9 +367,9 @@
     "intermediateToAxle": "De l’arbre intermédiaire à l’essieu",
     "intermediateDrop": "Pente du moteur vers l’arbre intermédiaire",
     "axleRise": "Pente de l’arbre intermédiaire vers l’essieu",
-    "gearBearingBore": "Alésage des roulements du réducteur",
-    "gearBearingDiameter": "Diamètre des roulements du réducteur",
-    "gearBearingWidth": "Largeur des roulements du réducteur",
+    "gearBearingBore": "Alésage des roulements du pignon moteur",
+    "gearBearingDiameter": "Diamètre des roulements du pignon moteur",
+    "gearBearingWidth": "Largeur des roulements du pignon moteur",
     "axleBearingBore": "Alésage des roulements du différentiel",
     "axleBearingDiameter": "Diamètre des roulements du différentiel",
     "axleBearingWidth": "Largeur des roulements du différentiel",
@@ -369,7 +379,10 @@
     "planetTeeth": "Dents d’un satellite",
     "fieldLead": "Angle entre un pôle du rotor et celui qui le tire",
     "bendShare": "Vitesse gagnée par la roue extérieure en virage",
-    "currentLead": "Avance du courant au couple maximal, pour une période de 360°"
+    "currentLead": "Avance du courant au couple maximal, pour une période de 360°",
+    "shaftBearingBore": "Alésage des roulements de l’arbre intermédiaire",
+    "shaftBearingDiameter": "Diamètre des roulements de l’arbre intermédiaire",
+    "shaftBearingWidth": "Largeur des roulements de l’arbre intermédiaire"
   },
   "proofs": {
     "halfTheDifference": "La moitié de l’écart entre l’alésage du stator et le diamètre du rotor.",

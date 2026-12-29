@@ -1,7 +1,7 @@
 import { toRadians } from '../../../core/angle.ts';
 import type { Phase } from '../../../core/mechanisms/rotating-field.ts';
 import { finish } from '../../../modelling/finish.ts';
-import { cylinderX, hull, plateX, union, type Solid } from '../../../modelling/solid.ts';
+import { cylinderX, hull, plateX, sphere, union, type Solid } from '../../../modelling/solid.ts';
 import { tube } from '../../../modelling/tube.ts';
 import { at, COIL_ENDS, endOf, firstSlots, ROPE, tierOf } from '../coils.ts';
 import { facts } from '../facts.ts';
@@ -12,6 +12,8 @@ import { slotCopper } from './stator.ts';
 export const LEADS = [-41, -29.5, -17] as const;
 const LEAD = 5;
 const ASIDE = [2.6, 2.6, -1.6] as const;
+/** Of their sleeves, on the photo of the stator. */
+const SLEEVES = ['red-plastic', 'white-plastic', 'black-plastic'] as const;
 /** The flat eyes that the cables of the inverter are bolted to. */
 export const LUG = { x: -119, radius: 146, hole: 4.6 } as const;
 
@@ -34,7 +36,13 @@ function lead(phase: Phase): Solid {
     cylinderX(9, near, far, { y: LUG.radius }),
     plateX([[-6, 122], [6, 122], [6, 126], [-6, 126]], near, far),
   ).subtract(cylinderX(LUG.hole, near - 1, far + 1, { y: LUG.radius }));
-  return union(finish('rubber', wire), finish('polished-steel', eye.rotate([LEADS[phase], 0, 0])));
+  // The photo shows white tape around the foot of the eye
+  const tape = hull(...[107, 121].map((y) => sphere(LEAD + 1.4).translate([LUG.x, y, 0])));
+  return union(
+    finish(SLEEVES[phase], wire),
+    finish('white-plastic', tape.rotate([LEADS[phase], 0, 0])),
+    finish('polished-steel', eye.rotate([LEADS[phase], 0, 0])),
+  );
 }
 
 /** Its eight coils, each from one slot to the sixth one after it. */
@@ -46,12 +54,22 @@ export function phaseCoils(phase: Phase): Solid {
   return union(...inSlots, ...ends, lead(phase));
 }
 
+/** Where the sleeves of these cables are red, in degrees from the top, on the photo. The rest is green. */
+const RED_LENGTHS = [[60, 107], [244, 289]] as const;
+
 /** The cables that join the coils of each phase, in their sleeves, laced on the end of the winding. */
 export function connectionRing(): Solid {
   const x = along.stator[0] - 27.4;
   const [from, to] = [LEADS[2] + 14, 360 + LEADS[0] - 14];
-  const through = Array.from({ length: 25 }, (_, i) => at(x, 78, toRadians(from + (i / 24) * (to - from))));
   const lace = cylinderX(8, -0.7, 0.7).rotate([0, 90, 0]).translate([x, 78, 0]);
   const laces = Array.from({ length: 30 }, (_, i) => lace.rotate([from + 4 + (i / 29) * (to - from - 8), 0, 0]));
-  return union(tube(through, { radius: 7.4, steps: 96, sides: 14 }), finish('gasket', union(...laces)));
+  const sleeves = RED_LENGTHS.map(([start, end]) => finish('red-plastic', bundle(7.7, start, end)));
+  return union(bundle(7.4, from, to), ...sleeves, finish('white-plastic', union(...laces)));
+
+  function bundle(radius: number, start: number, end: number): Solid {
+    const steps = Math.ceil((end - start) / 4);
+    const through = Array.from({ length: steps + 1 }, (_, i) => (
+      at(x, 78, toRadians(start + (i / steps) * (end - start)))));
+    return tube(through, { radius, steps, sides: 14 });
+  }
 }

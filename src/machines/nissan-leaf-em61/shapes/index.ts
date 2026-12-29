@@ -1,6 +1,7 @@
 import type { Solid } from '../../../modelling/solid.ts';
 import type { PartId } from '../parts.ts';
 import * as bearings from './bearings.ts';
+import * as cable from './cable.ts';
 import * as differential from './differential.ts';
 import * as gears from './gears.ts';
 import * as motorCasing from './motor-casing.ts';
@@ -18,6 +19,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'phase-b': () => windings.phaseCoils(1),
   'phase-c': () => windings.phaseCoils(2),
   'connection-ring': windings.connectionRing,
+  'power-cable': cable.powerCable,
   'rotor-core': rotor.rotorCore,
   'large-magnets': rotor.largeMagnets,
   'small-magnets': rotor.smallMagnets,
@@ -32,6 +34,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'intermediate-wheel': gears.intermediateWheel,
   'intermediate-shaft': gears.intermediateShaft,
   'gear-bearing': bearings.gearBearing,
+  'shaft-bearing': bearings.shaftBearing,
   'ground-brush': reducerCasing.groundBrush,
   'ring-gear': gears.ringGear,
   'ring-bolts': gears.ringBolts,

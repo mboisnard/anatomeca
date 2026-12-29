@@ -27,6 +27,7 @@ const WALL = 5;
 /** The joint of both halves stands out around them. */
 const LIP = 10;
 const SCREW_LINE = 14;
+/** The bearings of the two shafts are as wide across. */
 const BEARING = facts.gearBearingDiameter.value / 2 + 0.05;
 const AXLE_BEARING = facts.axleBearingDiameter.value / 2 + 0.05;
 /** From the joint with the front plate to the room of the gears. */
