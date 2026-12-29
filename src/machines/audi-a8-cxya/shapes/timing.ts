@@ -1,3 +1,4 @@
+import type { ChainDrive, Rail } from '../../../core/mechanisms/chain.ts';
 import { chainLink, chainSprocket } from '../../../modelling/chain.ts';
 import { hexagonX } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
@@ -11,7 +12,6 @@ import {
   sprocketRadius,
   timingChains,
   timingGears,
-  type Rail,
 } from '../chain-drive.ts';
 import { facts } from '../facts.ts';
 import { BANKS } from '../layout.ts';
@@ -130,10 +130,14 @@ function railAt(plane: number, rail: Rail, arm: Arm): Solid {
   return union(plateX(shoe, plane - 5, plane + 5), finish('black-plastic', plateX(back, plane - 4, plane + 4)));
 }
 
+/** Not every chain has a guide. */
+function guideAt(plane: number, { guide }: ChainDrive, arm: Arm): Solid[] {
+  return guide ? [railAt(plane, guide, arm)] : [];
+}
+
 /** They stand still, on the side of each chain that pulls. */
 export function guideRails(): Solid {
-  return union(...BANKS.map((bank) => (
-    railAt(chainPlanes[bank], timingChains[bank].guide, { half: 0.24, depth: 9 }))));
+  return union(...BANKS.flatMap((bank) => guideAt(chainPlanes[bank], timingChains[bank], { half: 0.24, depth: 9 })));
 }
 
 /** They press on the other side of each chain, pushed by a piston that is not drawn. */
@@ -145,7 +149,7 @@ export function tensioningRails(): Solid {
 /** A spring blade pushes the upper one. Both are read on the figure of p. 48. */
 export function oilPumpChainRails(): Solid {
   return union(
-    railAt(oilPumpPlane, oilPumpChain.guide, { half: 0.17, depth: 6 }),
+    ...guideAt(oilPumpPlane, oilPumpChain, { half: 0.17, depth: 6 }),
     railAt(oilPumpPlane, oilPumpChain.tensioner, { half: 0.36, depth: 7 }),
   );
 }
