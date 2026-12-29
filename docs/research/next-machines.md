@@ -166,7 +166,7 @@ It also says (p. 28-5) that the cross lies, at those four moments, in the plane 
 | Distances between the shafts | 83 mm ± 3, 123 mm ± 5 | photo of ORNL gearing, p. 11, scaled on the 6207 bearing | estimated |
 | Teeth: parking wheel, side gears, planets | 9 ± 1, 22 ± 5, 12 ± 4 | photo of ORNL 2012, slide 23 | estimated |
 | Helix | 25° ± 8; right-hand on the motor pinion and on the ring gear | same photo | estimated |
-| Angle between the field and the rotor | 22.5° ± 11 of the shaft, more or less with the torque | reasoned, see below | estimated |
+| Angle from a pole of the rotor to the pole that pulls it, full torque | 35° of the shaft | (90 + 50) / 4, from McMaster, p. 99 | DER |
 | Face widths; place of the inverter on the motor | | | NF |
 
 **Sources.** All of rank A but one, in English, free, and they answered:
@@ -180,7 +180,7 @@ It also says (p. 28-5) that the cross lies, at those four moments, in the plane 
 
 **Where the documents disagree.** ORNL counts 20 strands of wire per turn, McMaster 15: leave the number out. McMaster writes that the coils stand 12.35 and 29.15 mm out of the laminations, but the photo of the same page, scaled on the length of the stator, shows about 23 and 53 mm. McMaster gives 1.8954 kg of magnets on p. 55 and 1.962 kg on p. 82. The gearing report cuts the ratio off at 7.93.
 
-**Angle of the field.** A study of this motor by finite elements finds the greatest torque for a current angle of about 35°: University of Danang, 2023, p. 4, table 3 (B), https://jst-ud.vn/jst-ud/article/download/8814/6049/18808 (answered). It proves no value here. Its model has another winding than the one McMaster describes, and its text says that it counts the angle from the magnets, where the torque would be at its greatest beyond 90°. Counted as usual from the direction halfway between two poles, it would make about 31° of the shaft between a pole of the rotor and the pole that pulls it.
+**Angle of the field.** McMaster, p. 99, gives the angle of the current ahead of the voltage of the magnets: 50° at full torque, 78.2° at top speed. That voltage is 90° ahead of the poles, so the field is (90 + 50) / 4 = 35° of the shaft ahead, then 42°. Page 98 adds that the iron of the rotor gives about two thirds of the torque, the magnets the rest. A study of this motor by finite elements finds the greatest torque for a current angle of about 35°: University of Danang, 2023, p. 4, table 3 (B), https://jst-ud.vn/jst-ud/article/download/8814/6049/18808 (answered). It proves no value here. Its model has another winding than the one McMaster describes, and its text says that it counts the angle from the magnets, where the torque would be at its greatest beyond 90°. Counted as usual from the direction halfway between two poles, it would make about 31° of the shaft between a pole of the rotor and the pole that pulls it.
 
 **Moving parts and links.** Rotor (electromagnetic synchronous link: rotor angle = electrical angle / 4). Two external gear pairs. Differential. Drive shafts. Parking lock.
 

@@ -1,12 +1,12 @@
 {
-  "principle": "Three currents take turns in coils that stand still. The magnetic field they make goes round, and the magnets of the rotor follow it at the same speed. Two pairs of gears slow this rotation down for the wheels.",
+  "principle": "Three currents take turns in coils that stand still. The magnetic field they make goes round, and the rotor, full of magnets, follows it at the same speed. Two pairs of gears slow this rotation down for the wheels.",
   "limits": [
     "The inverter, which makes the three currents from the battery, its orange cables and the shafts of the wheels are not drawn. The documents do not show the inverter well enough.",
-    "Laboratories measured the stator, the rotor, the magnets and the teeth. They published no drawing of the casings: the other shapes are read on their photos.",
-    "The colours show the field that the currents make in each tooth, computed for perfect waves. The real field is less regular. The angle between this field and the rotor is estimated, and it changes with the torque.",
+    "Laboratories measured the stator, the rotor and the magnets, and counted the teeth. They published no drawing of the casings: the other shapes are read on their photos.",
+    "The colours show the field that the currents make in each tooth, computed for perfect waves. The real field is less regular. Its angle to the rotor is that of full torque. It changes with the torque and the speed. When the car slows down, we show it as far behind the rotor as it was ahead.",
     "The beads show the direction of the current and its strength, not its real speed.",
     "Each coil is made of many thin wires. They are drawn as two thick ropes, and the ends of the three phases as three rings one inside the other. The paper that insulates the slots is left out.",
-    "The handbook that explains the turning field describes motors whose rotor is fed with a current. That of the LEAF has magnets instead, and follows the field in the same way.",
+    "The guide only tells how the field pulls the magnets. It also pulls the steel around them, which gives about two thirds of the full torque. The handbook that explains the turning field describes motors whose rotor is fed with a current instead of holding magnets.",
     "When the car slows down, the change is spread over one turn of the motor so that the eye can follow it."
   ],
   "drive": "Motor angle",
@@ -43,7 +43,7 @@
   "story": {
     "path": {
       "title": "From the current to the wheels",
-      "text": "Current runs in [coils](phase-a) that stand still. Nothing touches the [rotor](rotor-core), yet it turns. Two pairs of gears slow it down, and the [differential](differential-case) drives both wheels."
+      "text": "Current runs in [coils](phase-a) that stand still. They never touch the [rotor](rotor-core), yet it turns. Two pairs of gears slow it down, and the [differential](differential-case) drives both wheels."
     },
     "currents": {
       "title": "Three currents take turns",
@@ -57,8 +57,8 @@
     },
     "follow": {
       "title": "The rotor follows",
-      "question": "The rotor holds magnets. Which colour of the stator pulls its blue poles?",
-      "text": "Red: opposite poles attract. The red wave runs a little ahead of the blue poles of the [rotor](rotor-core) and pulls its [magnets](large-magnets) along, at exactly the same speed."
+      "question": "The rotor holds magnets. What does each colour of the stator do to its blue poles?",
+      "text": "Red, ahead, pulls them. Blue, just behind, pushes them. The wave keeps going, so the [rotor](rotor-core) and its [magnets](large-magnets) go with it, at exactly the same speed."
     },
     "resolver": {
       "title": "Where is the rotor?",
@@ -81,7 +81,7 @@
     "braking": {
       "title": "Braking makes current",
       "question": "The car slows down, and now the wheels turn the motor. What happens to the field?",
-      "text": "It fades, then its colours swap: now it holds the [rotor](rotor-core) back instead of pulling it. The motor makes current, and the battery stores it."
+      "text": "It fades, then comes back on the other side: now red is behind the blue poles and holds the [rotor](rotor-core) back. The motor makes current, and the battery stores it."
     },
     "cooling": {
       "title": "Water around the motor",
@@ -96,17 +96,17 @@
     },
     "phase-a": {
       "name": "Coils of the first phase",
-      "role": "Eight coils in a row carry one of the three currents. Each one goes in through one slot and comes back through the sixth one after it.",
+      "role": "Eight coils carry one of the three currents. Each one goes in through one slot and comes back through the sixth one after it.",
       "simplification": "The many thin wires of a coil are drawn as two thick ropes. How far they stand out of the laminations is measured on a photo. The place of the cable is read on another."
     },
     "phase-b": {
       "name": "Coils of the second phase",
-      "role": "Eight coils in a row carry one of the three currents. Each one goes in through one slot and comes back through the sixth one after it.",
+      "role": "Eight coils carry one of the three currents. Each one goes in through one slot and comes back through the sixth one after it.",
       "simplification": "The many thin wires of a coil are drawn as two thick ropes. How far they stand out of the laminations is measured on a photo. The place of the cable is read on another."
     },
     "phase-c": {
       "name": "Coils of the third phase",
-      "role": "Eight coils in a row carry one of the three currents. Each one goes in through one slot and comes back through the sixth one after it.",
+      "role": "Eight coils carry one of the three currents. Each one goes in through one slot and comes back through the sixth one after it.",
       "simplification": "The many thin wires of a coil are drawn as two thick ropes. How far they stand out of the laminations is measured on a photo. The place of the cable is read on another."
     },
     "connection-ring": {
@@ -116,22 +116,22 @@
     },
     "rotor-core": {
       "name": "Rotor",
-      "role": "Thin sheets of steel that hold the magnets and guide their field. The holes make it lighter.",
+      "role": "Thin sheets of steel that hold the magnets. The field pulls on this steel too: with its holes, it gives about two thirds of the full torque.",
       "simplification": "Its two halves are turned by 3.75°, as measured. The shape of the holes is read on a photo."
     },
     "large-magnets": {
       "name": "Large magnets",
-      "role": "One row for each of the eight poles, just under the surface of the rotor. The field of the stator pulls on them.",
+      "role": "One row for each of the eight poles, just under the surface of the rotor. The poles of the stator pull and push them.",
       "simplification": "Their depth in the rotor is read on a drawing of the thesis."
     },
     "small-magnets": {
       "name": "Small magnets",
       "role": "Two rows in a V behind each large magnet make its pole stronger.",
-      "simplification": "Their place is read on a drawing of the thesis, their angle is measured."
+      "simplification": "Their place is read on a drawing of the thesis, which gives the angle of the V, 127°."
     },
     "end-plates": {
       "name": "End plates of the rotor",
-      "role": "They close both ends of the rotor and keep the magnets in place.",
+      "role": "They close both ends of the rotor, over the magnets.",
       "simplification": "Their thickness is read on a photo."
     },
     "motor-shaft": {
@@ -142,7 +142,7 @@
     "front-bearing": {
       "name": "Front bearing of the rotor",
       "role": "It holds the rotor on the side of the reducer.",
-      "simplification": "The number of balls is that of similar bearings on the photos. The cage and the seals are not drawn."
+      "simplification": "No photo shows it. Its size and the number of its balls are assumed. The cage and the seals are not drawn."
     },
     "rear-bearing": {
       "name": "Rear bearing of the rotor",
@@ -151,8 +151,8 @@
     },
     "bearing-retainer": {
       "name": "Bearing retainer",
-      "role": "Four screws press it on the front bearing, so the rotor cannot move along.",
-      "simplification": "Its shape is read on the photos of the laboratory."
+      "role": "Screwed to the front plate, it presses on the bearing, so the rotor cannot move along.",
+      "simplification": "Its shape is read on a photo, which shows three of its screws. The fourth is assumed."
     },
     "resolver-stator": {
       "name": "Resolver coils",
@@ -231,27 +231,27 @@
     },
     "parking-wheel": {
       "name": "Parking wheel",
-      "role": "It turns with the motor pinion. When the car is parked, the pawl falls between two of its teeth.",
+      "role": "It turns with the motor pinion. When the car is parked, the pawl goes between two of its teeth.",
       "simplification": "Its teeth are counted on a photo that hides some of them."
     },
     "parking-pawl": {
       "name": "Parking pawl",
       "role": "Pushed into the parking wheel, it stops the gears and holds the car. It is drawn released.",
-      "simplification": "Its shape is read on the photos of the laboratory."
+      "simplification": "Its shape is read on the photos of the laboratory. How these parts work together is deduced from their shape."
     },
     "parking-guide": {
       "name": "Pawl pin and guide",
       "role": "The pawl turns on the pin. The guide holds the cone of the rod under the pawl.",
-      "simplification": "Its shape is read on the photos of the laboratory."
+      "simplification": "Its shape is read on the photos of the laboratory. How these parts work together is deduced from their shape."
     },
     "parking-rod": {
       "name": "Parking rod",
       "role": "Its cone slides under the pawl and lifts it. The spring waits until a gap comes in front of the tooth.",
-      "simplification": "Its shape is read on the photos of the laboratory."
+      "simplification": "Its shape is read on the photos of the laboratory. How these parts work together is deduced from their shape."
     },
     "parking-actuator": {
       "name": "Parking motor",
-      "role": "A small electric motor turns the shaft that pulls the rod.",
+      "role": "A small electric motor turns the shaft that pushes the rod.",
       "simplification": "Its housing is simplified. The elliptical gear that the laboratory found in it is not drawn."
     },
     "housing": {
@@ -281,7 +281,7 @@
     },
     "cover-seal": {
       "name": "Rear cover seal",
-      "role": "This rubber ring keeps water out of the motor.",
+      "role": "A rubber ring closes the joint between the housing and the rear cover.",
       "simplification": "Its place is read on a photo, its thickness is estimated."
     },
     "inner-case": {
@@ -368,11 +368,12 @@
     "sideGearTeeth": "Teeth of a side gear",
     "planetTeeth": "Teeth of a planet",
     "fieldLead": "Angle between a rotor pole and the pole that pulls it",
-    "bendShare": "Speed gained by the outer wheel in the bend"
+    "bendShare": "Speed gained by the outer wheel in the bend",
+    "currentLead": "Lead of the current at full torque, for a period of 360°"
   },
   "proofs": {
     "halfTheDifference": "Half the difference between the bore of the stator and the diameter of the rotor.",
-    "magnetRows": "Three magnets for each of the 8 poles, in 18 rows along the rotor. Their mass agrees with the published one within 1%.",
+    "magnetRows": "Three magnets for each of the 8 poles, in rows of 18 along the rotor.",
     "gearsOnThePhoto": "Measured on photos of the open reducer, at the scale of a bearing 72 mm across. Perspective adds some doubt.",
     "likeA6207": "The laboratory finds the shape of a 6207 ball bearing. This is the standard size of that bearing.",
     "rotorOnThePhoto": "Measured on a photo of the rotor, at the scale of its published diameter, then rounded to a common bearing size.",
@@ -380,7 +381,8 @@
     "slantOfTheTeeth": "Read on photos of the gears, seen at an angle.",
     "parkingWheelOnThePhoto": "Counted on a photo where other parts hide some teeth.",
     "gearInTheWindow": "Deduced from the teeth that the window of the differential shows.",
-    "fieldAngle": "The pull would be the strongest at 22.5° for magnets alone. The holes of this rotor move that point, and the inverter changes the angle with the torque.",
-    "bendWeShow": "Chosen for a tight bend, so that the eye sees the difference. On the road it is most often smaller."
+    "bendWeShow": "Chosen for a tight bend, so that the eye sees the difference. On the road it is most often smaller.",
+    "fieldFromCurrent": "The voltage of the magnets is 90° ahead of their poles, and the current 50° ahead of that voltage. The sum is divided by the 4 pairs of poles. At top speed, it would give 42°.",
+    "hiddenBearing": "No photo shows this bearing. We give it the size of the one just after it on the same line of shafts."
   }
 }

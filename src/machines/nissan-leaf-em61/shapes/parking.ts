@@ -61,7 +61,12 @@ export function parkingGuide(): Solid {
 export function parkingRod(): Solid {
   const { shaft } = PARKING;
   const rod = cylinderZ(2, ROD.end - 6, shaft.z - 14, { x: MIDDLE, y: ROD.y });
-  const cone = union(cylinderZ(8.2, ROD.end - 4, ROD.end + 8), coneZ([8.2, 5], ROD.end + 8, ROD.end + 16))
+  // Its thin end waits under the pawl: pushed on, the thick one lifts it
+  const cone = union(
+    cylinderZ(4.5, ROD.end - 8, ROD.end + 4),
+    coneZ([4.5, 8.2], ROD.end + 4, ROD.end + 9),
+    cylinderZ(8.2, ROD.end + 9, ROD.end + 16),
+  )
     .translate([MIDDLE, ROD.y, 0]);
   const turns = 7;
   const spring = tube(Array.from({ length: turns * 12 + 1 }, (_, i) => {
