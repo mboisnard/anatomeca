@@ -642,6 +642,41 @@ Source K = Audi of America, eSelf-Study Program 920493, *The Audi 4.0l V8 TFSI e
 
 **To draw it.** Section across the engine p. 15; crankshaft p. 13; valve gear p. 21; cams p. 24 to 28; drive of the camshafts p. 26, 31 and 32; intermediate gear p. 34 and 35; oil pump p. 48; turbocharger p. 75. Audi's figures are copyrighted: cite and link only.
 
+**Sizes read for the drawing.** All estimated: measured on Audi's figures at the scale of the bores, or chosen to fit. Each one has its tolerance and its reason in `src/machines/audi-a8-cxya/facts.ts`.
+
+| Part | Value | Read on |
+|---|---|---|
+| Face of the block, compression height of the piston | 230 ± 4, 32 ± 3 mm | K p. 15 |
+| Journals of the crankshaft, main and rod | 65 ± 3, 54 ± 3 mm | K p. 12 and 13 |
+| Camshafts above the face of the head, then across the bank | 137 ± 4, then 54.6 ± 4 (inlet) and 64 ± 4 mm (exhaust) | K p. 32 and 81 |
+| Lean of the valves, inlet and exhaust | 20 ± 5, 23 ± 5° | K p. 81 |
+| Pitch and links of the timing chains | 8 ± 0.3 mm; 120 and 124 ± 4 | K p. 32; what closes the loop |
+| Axis of the intermediate gear | 113 ± 4 mm up, 12.6 ± 4 mm towards the right bank | K p. 15 |
+| Oil pump | 62 ± 15 mm down, 146 ± 20 mm to the left; the 7 mm chain is published | K p. 48 and 49 |
+| Wheels of the turbochargers, compressor and turbine | 59 ± 4, 51 ± 4 mm | K p. 75 |
+| Axes of the turbochargers | 368 ± 15 mm up, 64 ± 10 mm from the middle | K p. 74 |
+
+**Two contradictions in the course.** Page 74 says that the turbine of bank 1 turns anticlockwise and the one of bank 2 clockwise, but the arrows of its figure and the outlets of the compressors do not agree on the side it is seen from. The drawing follows the outlets. For the offset of the pistons, see above.
+
+**Colours.** The figures of K are pictures of the parts, some of them tinted to point at something. A tint is not a colour: the red manifolds of p. 73, the blue cams of p. 24 and the green sensors of p. 31 stay metal or are left out.
+
+| Part | Colour | Shown on |
+|---|---|---|
+| Block, heads, their covers, upper sump, front and timing covers | bare aluminium | K p. 8, 11, 17 and 20 |
+| Lower sump | black, although it is aluminium | K p. 11, 17 and 33 |
+| Ignition coils, actuators of the cams | black | K p. 20 |
+| Intake manifolds, air pipes, tanks of the coolers | black | K p. 69 to 71 |
+| Throttles | bare metal, with a black cover | K p. 72 |
+| Injectors | black, with a metal tip and a metal head | K p. 81 |
+| Rails of the chains | a black arm, a brown shoe where the chain slides | K p. 31, 32 and 48 |
+| Belt pulley | black | K p. 17 and 33 |
+| Exhaust manifolds, turbine housings | silver foil that insulates them. The drawing takes this cover off, so it shows bare cast iron | K p. 76 |
+| Head gaskets | copper on the figure, perhaps to make them stand out: they are three layers of metal | K p. 20, doubtful |
+
+Under the bonnet, black covers hide nearly all of this (K p. 5 and 19). The drawing leaves them out.
+
+**Left out.** The air cleaner, the oil cooler and its filter, the coolant pump, the pipes of the coolant and of the oil, the belts and what they drive, the valves that limit the turbochargers, the catalytic converters, the starter and the sensors: the course shows most of them, but too little to draw them to size.
+
 **Classic mistake.** Mixing the two generations. The previous 4.0 TFSI fires 1-5-4-8-6-3-7-2 on eight cylinders and 1-4-6-7 on four (Audi, A): https://www.audi-technology-portal.de/en/drivetrain/engine-efficiency-technologies/4.0-tfsi-engine-with-cylinder-on-demand-en (answered).
 
 ---
