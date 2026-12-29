@@ -46,6 +46,9 @@ export function bankMiddle(bank: Bank): number {
 /** The middle of each journal that two rods share, from the belts to the gearbox. */
 export const journalPositions = JOURNALS.map((_, i) => (i - (JOURNALS.length - 1) / 2) * facts.cylinderSpacing.value);
 
+/** Between the journals of the rods and at both ends, five bearings hold the crankshaft. */
+export const BEARINGS = [-2, -1, 0, 1, 2].map((bay) => bay * facts.cylinderSpacing.value);
+
 export function cylinderPosition(cylinder: number): number {
   const bank = bankOf(cylinder);
   return (journalPositions[ROWS[bank].indexOf(cylinder)] ?? NaN) + bankMiddle(bank);
