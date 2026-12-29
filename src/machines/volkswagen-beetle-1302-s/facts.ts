@@ -68,7 +68,13 @@ export const facts = {
   bigEndDiameter: fromBrazil(57.8, cite('fia-a-5333', 'p. 3')),
   mainJournalDiameter: fromBrazil(54.99, cite('fia-5848', 'p. 4')),
   /** The fourth bearing, past the gears. The first form of the 1302 S does not count it. */
-  endJournalDiameter: fromBrazil(42.01, cite('fia-5848', 'p. 4')),
+  endJournalDiameter: {
+    value: 42.01,
+    unit: 'mm',
+    basis: 'derived',
+    method: 'sameAsInBrazil',
+    citations: [cite('fia-5848', 'p. 4'), cite('bios-998', 'p. 14')],
+  },
   crankshaftMass: mass(8.6),
   rodMass: mass(0.61),
   /** With its pin and its rings. */
@@ -130,19 +136,13 @@ export const facts = {
   fanDiameter: fromBrazil(232, cite('fia-5848', 'p. 9')),
   /** The hole in the middle, where the air comes in. */
   fanInletDiameter: fromBrazil(146, cite('fia-5848', 'p. 9')),
-  /** Of the fan and the generator for one turn of the crankshaft, on an engine of 1941. */
-  fanRatio: {
-    value: 1.75,
-    unit: 'ratio',
-    basis: 'derived',
-    method: 'sameAsIn1941',
-    citations: [cite('bios-998', 'p. 13')],
-  },
+  /** Of the fan and the generator for one turn of the crankshaft. An engine of 1941 had 1.75. */
+  fanRatio: { value: 1.55, unit: 'ratio', basis: 'estimated', tolerance: 0.1, reason: 'pulleysCompared' },
   /** The belt of the cars with a dynamo. Those with an alternator have another one, of 912 mm. */
   beltLength: size(905, cite('vw-part-111903137d', 'product description')),
-  generatorPulleyDiameter: measured(100, 8, 'pulleysOnThePhotos'),
+  generatorPulleyDiameter: measured(106, 6, 'pulleysOnThePhotos'),
   /** From the axis of the crankshaft towards the right side of the car. */
-  generatorOffset: measured(55, 10, 'pulleysOnThePhotos'),
+  generatorOffset: measured(80, 10, 'pulleysOnThePhotos'),
 } as const satisfies Record<string, Fact>;
 
 /**
