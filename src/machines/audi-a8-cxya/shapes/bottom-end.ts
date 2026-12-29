@@ -3,6 +3,7 @@ import { chainSprocket } from '../../../modelling/chain.ts';
 import { rod } from '../../../modelling/connecting-rod.ts';
 import { crankWeb } from '../../../modelling/crankshaft.ts';
 import { finish } from '../../../modelling/finish.ts';
+import { gear as toothed } from '../../../modelling/gear.ts';
 import { hollowPin, ringedPiston, ringSet } from '../../../modelling/piston.ts';
 import {
   boxBetween,
@@ -16,7 +17,6 @@ import {
   union,
   type Solid,
 } from '../../../modelling/solid.ts';
-import { toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { gearPlane, oilPumpChain, oilPumpPlane, sprocketRadius, timingGears } from '../chain-drive.ts';
 import { facts, sharedJournals } from '../facts.ts';
 import { journalPositions, valveLean, VALVE_KINDS } from '../layout.ts';
@@ -67,7 +67,7 @@ export function crankshaft(): Solid {
   const throws = sharedJournals.points.map(([right], i) => throwOf(journalPositions[i] ?? NaN, right));
   const [front = 0, , , , rear = 0] = BEARINGS;
   const [from, to] = [gearPlane - GEAR_WIDTH / 2, gearPlane + GEAR_WIDTH / 2];
-  const gear = toothedWheel({ ...timingGears.crankshaft, toothAt: 0 }, [from, to]);
+  const gear = toothed(timingGears.crankshaft, from, to);
   const sprocket = chainSprocket({
     teeth: facts.crankshaftOilPumpSprocketTeeth.value,
     radius: sprocketRadius.crankshaft,
@@ -176,10 +176,11 @@ export function mainBearingCaps(): Solid {
 }
 
 /** Its rim holds a ring that slips in thick oil, and carries both belts of the accessories, which are not drawn. */
+const ROUND = 48;
 export function vibrationDamper(): Solid {
   const [front, back] = [-264, -226];
   const grooves = [-260, -254, -248, -240, -234].map((x) => (
-    turnedX([[76.5, x - 1.6], [82, x - 2.8], [82, x + 2.8], [76.5, x + 1.6]])));
+    turnedX([[76.5, x - 1.6], [82, x - 2.8], [82, x + 2.8], [76.5, x + 1.6]], ROUND)));
   const wheel = turnedX([
     [9, NOSE.end - 0.1],
     [30, NOSE.end - 0.1],
@@ -192,7 +193,7 @@ export function vibrationDamper(): Solid {
     [58, front + 14],
     [30, front + 18],
     [9, front + 18],
-  ]);
+  ], ROUND);
   const head = union(cylinderX(19, front + 14, front + 18.1), cylinderX(13, front + 4, front + 15));
   const spokes = [30, 90, 150, 210, 270, 330].map((degrees) => cylinderX(8, -300, -200, {
     y: 44 * Math.cos(toRadians(degrees)),

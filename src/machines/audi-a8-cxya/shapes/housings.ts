@@ -10,7 +10,7 @@ import {
   type Point,
   type Solid,
 } from '../../../modelling/solid.ts';
-import { oilPump, oilPumpPlane } from '../chain-drive.ts';
+import { oilPump } from '../chain-drive.ts';
 import { BLOCK, FOOT, PUMP_ROOM } from './block.ts';
 import { FLANGE, NOSE } from './bottom-end.ts';
 import { CASE, CASE_WALL, lowerRoom } from './chain-case.ts';
@@ -124,6 +124,3 @@ export function timingCover(): Solid {
       finish('rubber', cylinderX(FLANGE.radius + 7, to - 0.1, to + 2).subtract(cylinderX(FLANGE.radius + 0.3, 0, 300))),
     );
 }
-
-/** Seen from the front, the plane where its chain runs. */
-export const PUMP_CHAIN_PLANE = oilPumpPlane;

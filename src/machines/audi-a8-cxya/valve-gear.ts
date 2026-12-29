@@ -30,7 +30,7 @@ const [BASE, ROLLER] = [facts.camBaseDiameter.value / 2, facts.rollerDiameter.va
 const CAM: RockerPoint = [32, -12];
 const ROLLER_ACROSS = -17;
 const SUPPORT_ALONG = 2;
-export const PAD_RADIUS = 9;
+const PAD_RADIUS = 9;
 
 export const rocker: RollerRocker = {
   support: [SUPPORT_ALONG, -facts.rockerLength.value],

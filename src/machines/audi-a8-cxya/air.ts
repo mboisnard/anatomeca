@@ -1,5 +1,5 @@
 import type { Vector } from '../../core/vector.ts';
-import { bankMiddle, bankOf, cylinderPosition, headFace, inBank, ROWS, sideOf, type Bank } from './layout.ts';
+import { bankMiddle, bankOf, cylinderPosition, headFace, inBank, sideOf, type Bank } from './layout.ts';
 import { besideTurbo, compressorOutlet, TURBO } from './turbochargers.ts';
 
 /**
@@ -32,18 +32,22 @@ export const SUCTION = {
 /** From the outlet of a compressor, through its damper, to the top of the cooler. */
 export function chargePipe(bank: Bank): Vector[] {
   const { center, half, tank, mouth } = COOLER;
+  const [x, y, z] = compressorOutlet(bank);
+  // It leaves and arrives square to the flanges
   return [
-    compressorOutlet(bank),
-    onSide(bank, [-206, 299, 66]),
+    [x, y, z],
+    [x - 14, y, z],
+    onSide(bank, [-212, 298, 68]),
     onSide(bank, [-240, 290, 96]),
     onSide(bank, [-262, 276, 150]),
     onSide(bank, [-284, 252, 214]),
-    onSide(bank, [-318, 220, 280]),
+    onSide(bank, [-320, 214, 280]),
+    onSide(bank, [center.x, center.y + half.y + tank / 2 + 2, center.z - mouth - 22]),
     onSide(bank, [center.x, center.y + half.y + tank / 2, center.z - mouth]),
   ];
 }
 /** The damper is the wider part of the pipe, between these two of its points. */
-export const DAMPER = { from: 2, to: 4, radius: 44 };
+export const DAMPER = { from: 3, to: 5, radius: 44 };
 /** It joins both outlets, right after the compressors. */
 export const CONNECTING_PIPE = {
   from: onSide('right', [-228, 293, 84]),
@@ -104,9 +108,4 @@ export function inletRunner(cylinder: number): Vector[] {
 export function alongPlenum(cylinder: number): Vector[] {
   const bank = bankOf(cylinder);
   return [besidePlenum(bank, THROTTLE.from), besidePlenum(bank, THROTTLE.to), ...inletRunner(cylinder)];
-}
-
-/** Where a cylinder stands in its bank, from the belts. */
-export function rankOf(cylinder: number): number {
-  return ROWS[bankOf(cylinder)].indexOf(cylinder);
 }

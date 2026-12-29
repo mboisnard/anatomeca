@@ -39,7 +39,7 @@ import { SUPPORT } from './valvetrain.ts';
  * trough that of p. 20 and 62. The camshafts are not in it: they hang in its cover.
  */
 const CELL = 6.5;
-const SOFT = 2;
+const SOFT = 3;
 const SPACING = facts.cylinderSpacing.value;
 const CYLINDERS = [-1.5, -0.5, 0.5, 1.5].map((step) => step * SPACING);
 /** Its front end, then the wall behind the last cylinder, from the middle of the bank. */
@@ -116,7 +116,7 @@ function valveWays(): Solid[] {
     return onValve(kind, x, union(
       cylinderY(13.4, -springSeat, 60, { sides: 16 }),
       cylinderY(stem / 2 + 0.4, face, 0, { sides: 8 }),
-      cylinderY(SEATS[kind] - 2.5, face, face + 21, { sides: 20 }),
+      cylinderY(SEATS[kind] - 2.5, face, face + 21, { sides: 16 }),
       // The valve closes on a cone
       turnedY([
         [0, face - 30],
@@ -125,7 +125,7 @@ function valveWays(): Solid[] {
         [SEATS[kind] + 0.1, face + 1.7],
         [SEATS[kind] - 2.9, face + 4.7],
         [0, face + 4.7],
-      ], 24),
+      ], 20),
       cylinderY(
         SUPPORT.radius + 0.3,
         along + SUPPORT.foot,
@@ -194,8 +194,8 @@ function milled(rear: number): Solid {
     ...CYLINDERS.map(chamber),
     trough(),
     ...HEAD_BOLTS.flatMap(({ x, z }) => [
-      cylinderY(BOLT.radius + 0.4, 0, 600, { x, z, sides: 12 }),
-      cylinderY(10.4, BOLT.seat, 600, { x, z, sides: 14 }),
+      cylinderY(BOLT.radius + 0.6, 0, 600, { x, z, sides: 8 }),
+      cylinderY(10.6, BOLT.seat, 600, { x, z, sides: 12 }),
     ]),
     // The rear bearings of the camshafts come down between the trough and the chains
     ...VALVE_KINDS.map((kind) => {
@@ -208,8 +208,8 @@ function milled(rear: number): Solid {
 
 function bolts(): Solid {
   return finish('steel', union(...HEAD_BOLTS.flatMap(({ x, z }) => [
-    cylinderY(BOLT.radius, deckHeight - 40, BOLT.seat + 1, { x, z, sides: 12 }),
-    cylinderY(9.6, BOLT.seat + 0.05, BOLT.seat + 2.5, { x, z, sides: 14 }),
+    cylinderY(BOLT.radius, deckHeight - 40, BOLT.seat + 1, { x, z, sides: 8 }),
+    cylinderY(9.6, BOLT.seat + 0.05, BOLT.seat + 2.5, { x, z, sides: 12 }),
     cylinderY(7, BOLT.seat + 2, BOLT.seat + 10, { x, z, sides: 6 }),
   ])));
 }
