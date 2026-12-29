@@ -1,6 +1,6 @@
 # Real machines for the 3D site: source report (every machine after the Volkswagen engine)
 
-Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6, and 2.15 on 28 December 2026, section 2.16 on 29 December 2026. "Opened" means the document itself was opened and the figure read in it.
+Checked on 26 December 2026; section 2.14 on 27 December 2026, sections 2.6 and 2.15 on 28 December 2026, section 2.16 on 29 December 2026. "Opened" means the document itself was opened and the figure read in it.
 
 ## 0. How to read this report
 
@@ -673,7 +673,7 @@ Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, i
 | Fan | 28 blades bent forwards; 232 mm across, inlet 146 mm | S p. 8; C p. 9 | C1, size from a sister |
 | Air moved | about 575 litres per second at 4,000 rpm | C p. 9 | C1, sister |
 | Speed of the fan | 1.75 turns for one of the crankshaft | R p. 13 | C1, engine of 1941 |
-| V-belt | 9.7 × 905 mm | P 111903137D, listed for the 1302 and 1303 with a dynamo. The belt of 11.3 × 912 mm (P 111903137E) is listed for those with an alternator | C1 |
+| V-belt | 9.7 × 905 mm | P 111903137D, listed for the 1302 and 1303 with a dynamo. The belt of 11.3 × 912 mm (P 111903137E) is listed for those with an alternator in the table of its page, though its description says "DC generator" | C1 |
 | Oil | 2.5 litres in circulation, with an oil cooler | S p. 8 | C1 |
 | Rocker ratio | 1.15 | lifts of the valves over those of the lobes | DER |
 | Direction of rotation | clockwise seen from the fan belt | the usual convention only | **NF** |
@@ -686,7 +686,7 @@ Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, i
 
 | Figure | Value | How |
 |---|---|---|
-| Cylinder spacing | 112 ± 2 mm | the joint face of the head: 111.6 mm on K p. 3 (scale: the 35.5 mm inlet valve), 112.6 mm on C p. 7 (scale: a seal taken as 94 mm across) |
+| Cylinder spacing | 112 ± 2 mm | the joint face of the head: 111.6 mm on K p. 3 (scale: the 35.5 mm inlet valve), 112.6 mm on C p. 7 (scale: a seal taken as 94 mm across, a size without a source that can be cited) |
 | Valves, from the axis of the cylinder | inlet 22, exhaust 19 ± 1.5 mm | K p. 3 |
 | Offset of the banks | 38 ± 4 mm | the four holes of the pushrods are not centred on the head. Once the depth of the photo is corrected, they are off by 19.7 mm on K, 19.5 on T and 17.5 on C: half of the offset, since one lobe serves two sides |
 | Which bank is forward | the left one | photos I and J of C p. 6 |
@@ -696,7 +696,7 @@ Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, i
 | Teeth of the crankshaft gear | 25 ± 1 | counted on the photo of P 113105209, then checked by calculating where 25, 26 and 27 teeth would fall: only 25 fall on the teeth all around |
 | Teeth of the camshaft gear | 50 ± 2 | twice as many, since it turns at half speed (R p. 14) |
 | Lobes, radius of the nose and of the flank | 7.2 and 8.4 ± 1 mm, 60 ± 30 mm | chosen so that the lobe of S p. 4 gives the timing of S p. 9. No document gives them |
-| Tappet, from the camshaft to the ball of the rod | 44 ± 8 mm | what is left once the rod is placed, close to the 271.5 mm rod of the 34 PS engine |
+| Tappet, from the camshaft to the ball of the rod | 44 ± 8 mm | what is left once the rod is placed, close to the rod of the 34 PS engine: 271.5 mm, read on a picture board that cannot be cited |
 | Tip of the adjusting screw | 4 ± 1.5 mm | the shape of the rocker, no size given |
 | Piston pin | 22 ± 1 mm | photo M of T p. 3 (scale: the 77 mm bore) |
 | Pulleys | generator 100 ± 8 mm, shifted by 55 ± 10 mm to the right | photo O of T p. 3 and the photo of S, extension 9 |
