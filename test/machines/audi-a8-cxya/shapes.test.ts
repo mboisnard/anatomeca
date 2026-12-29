@@ -60,7 +60,7 @@ describe.each(['eight', 'four'])('on %s cylinders', (setting) => {
 /** The course weighs the block with the covers of the crankshaft and their bolts, p. 8. */
 test('the block and its bearing caps weigh what the course says, within a seventh', () => {
   const [ALUMINIUM, CAST_IRON] = [2.75, 7.2];
-  const mass = (shapes.block().volume() * ALUMINIUM + shapes['main-bearing-caps']().volume() * CAST_IRON) / 1e6;
+  const mass = (shapes.block().volume() * ALUMINIUM + passages.placed('main-bearing-caps', START).volume() * CAST_IRON) / 1e6;
 
   expect(mass / facts.blockMass.value).toBeGreaterThan(6 / 7);
   expect(mass / facts.blockMass.value).toBeLessThan(8 / 7);

@@ -18,6 +18,7 @@ import {
   bankLean,
   bankMiddle,
   BANKS,
+  BEARINGS,
   camshaft,
   camshaftAxis,
   CYLINDERS,
@@ -62,6 +63,8 @@ function pinsOf(bank: Bank, order: readonly [ValveKind, ValveKind]): Record<Valv
 
 /** What stands still, but comes in several copies. */
 const STILL = {
+  'main-bearing-shells': BEARINGS.map((x): Placement => ({ position: [x, 0, 0] })),
+  'main-bearing-caps': BEARINGS.map((x): Placement => ({ position: [x, 0, 0] })),
   'cam-actuator': SLIDING.map(({ kind, cylinder }) => actuatorPlacement(kind, cylinder)),
   'rocker-support': VALVES.map(supportPlacement),
   'bearing-housing': BANKS.map((bank): Placement => (

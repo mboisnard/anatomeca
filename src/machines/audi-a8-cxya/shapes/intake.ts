@@ -5,7 +5,6 @@ import {
   coneX,
   cylinderX,
   cylinderZ,
-  drilled,
   hull,
   pressed,
   roundedBox,
@@ -87,17 +86,13 @@ function chargeAirPipe(bank: Bank): Solid {
   const [start = [0, 0, 0], ...rest] = through;
   const [end = [0, 0, 0]] = rest.toReversed();
   const [front, middle, back] = [DAMPER.from, DAMPER.from + 1, DAMPER.to].map((i) => through[i] ?? start);
-  function barrel(radius: number): Solid {
-    return union(
-      drilled([front ?? start, middle ?? start], radius * 0.62),
-      drilled([middle ?? start, back ?? start], radius * 0.62),
-    );
-  }
+  const damper = union(...[[front, middle], [middle, back]].map((ends) => (
+    pressed(ends.map((end) => end ?? start), DAMPER.radius))));
   const stub = { x: CONNECTING_PIPE.to[0] - bankMiddle(bank), y: CONNECTING_PIPE.to[1] };
   const whole = pipe(through, PIPE.charge + WALL, 16);
   return onSide(bank, union(
     whole,
-    barrel(DAMPER.radius),
+    damper,
     cylinderX(TURBO.outlet.radius + 8, start[0] - 9, start[0] - GAP, { y: start[1], z: start[2] }),
     cylinderZ(CONNECTING_PIPE.radius + WALL, STUB, CONNECTING_PIPE.to[2], stub),
     cylinderZ(PIPE.charge + WALL + 3, end[2] - 12, end[2] - GAP, { x: end[0], y: end[1] }),

@@ -19,7 +19,7 @@ import {
 } from '../../../modelling/solid.ts';
 import { gearPlane, oilPumpChain, oilPumpPlane, sprocketRadius, timingGears } from '../chain-drive.ts';
 import { facts, sharedJournals } from '../facts.ts';
-import { journalPositions, valveLean, VALVE_KINDS } from '../layout.ts';
+import { BEARINGS, journalPositions, valveLean, VALVE_KINDS } from '../layout.ts';
 import { connectingRod as rodPlacement } from '../motion.ts';
 import { fromTip } from '../valve-gear.ts';
 
@@ -35,7 +35,6 @@ const ROD_WIDTH = facts.rodBearingWidth.value;
 const CROWN = facts.compressionHeight.value;
 
 /** The middle of the five bearings, and half their width. */
-export const BEARINGS = [-2, -1, 0, 1, 2].map((bay) => bay * SPACING);
 export const BEARING_HALF = 11;
 /** How far the counterweights reach: they stop short of the skirts of the pistons. */
 export const COUNTERWEIGHT = 82;
@@ -143,36 +142,33 @@ export function pistonPin(): Solid {
   return hollowPin(facts.pistonPinDiameter.value, 56);
 }
 
-/** Half a ring above each journal and half a ring below. */
+/** Half a ring above a journal and half a ring below. Drawn around the middle of its bearing. */
 export const SHELL = { thickness: 2.4, half: 9 };
 export function mainBearingShells(): Solid {
   const outer = MAIN_RADIUS + SHELL.thickness;
-  const halves = boxBetween([-300, -0.15, -60], [300, 0.15, 60]);
-  return union(...BEARINGS.map((x) => (
-    cylinderX(outer, x - SHELL.half, x + SHELL.half, { sides: 40 }).subtract(
-      cylinderX(MAIN_RADIUS + 0.15, x - 20, x + 20, { sides: 40 }),
-    ))))
-    .subtract(halves);
+  return cylinderX(outer, -SHELL.half, SHELL.half, { sides: 40 }).subtract(union(
+    cylinderX(MAIN_RADIUS + 0.15, -20, 20, { sides: 40 }),
+    boxBetween([-20, -0.15, -60], [20, 0.15, 60]),
+  ));
 }
 
 /** Across the engine, a cap is as wide as the crankcase. Its lowest point, and its bolts: four up, one on each side. */
 export const CAP = { half: 90.5, bottom: -66, bolts: [-74, -51, 51, 74] };
+/** Drawn around the middle of its bearing. */
 export function mainBearingCaps(): Solid {
-  return union(...BEARINGS.map((x) => {
-    const [from, to] = [x - BEARING_HALF + 0.6, x + BEARING_HALF - 0.6];
-    const cap = hull(
-      boxBetween([from, -34, -CAP.half], [to, -0.2, CAP.half]),
-      boxBetween([from, CAP.bottom, -58], [to, CAP.bottom + 1, 58]),
-    );
-    const seats = CAP.bolts.map((z) => cylinderY(8.6, CAP.bottom - 1, -38, { x, z, sides: 12 }));
-    const heads = CAP.bolts.flatMap((z) => [
-      cylinderY(8.2, -40.5, -37.9, { x, z, sides: 12 }),
-      cylinderY(5.8, -49, -40, { x, z, sides: 6 }),
-    ]);
-    return cap
-      .subtract(union(cylinderX(MAIN_RADIUS + SHELL.thickness + 0.1, x - 20, x + 20, { sides: 40 }), ...seats))
-      .add(finish('steel', union(...heads)));
-  }));
+  const half = BEARING_HALF - 0.6;
+  const cap = hull(
+    boxBetween([-half, -34, -CAP.half], [half, -0.2, CAP.half]),
+    boxBetween([-half, CAP.bottom, -58], [half, CAP.bottom + 1, 58]),
+  );
+  const seats = CAP.bolts.map((z) => cylinderY(8.6, CAP.bottom - 1, -38, { z, sides: 12 }));
+  const heads = CAP.bolts.flatMap((z) => [
+    cylinderY(8.2, -40.5, -37.9, { z, sides: 12 }),
+    cylinderY(5.8, -49, -40, { z, sides: 6 }),
+  ]);
+  return cap
+    .subtract(union(cylinderX(MAIN_RADIUS + SHELL.thickness + 0.1, -20, 20, { sides: 40 }), ...seats))
+    .add(finish('steel', union(...heads)));
 }
 
 /** Its rim holds a ring that slips in thick oil, and carries both belts of the accessories, which are not drawn. */

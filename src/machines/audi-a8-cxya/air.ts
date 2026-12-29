@@ -47,7 +47,7 @@ export function chargePipe(bank: Bank): Vector[] {
   ];
 }
 /** The damper is the wider part of the pipe, between these two of its points. */
-export const DAMPER = { from: 3, to: 5, radius: 44 };
+export const DAMPER = { from: 3, to: 5, radius: 34 };
 /** It joins both outlets, right after the compressors. */
 export const CONNECTING_PIPE = {
   from: onSide('right', [-228, 293, 84]),

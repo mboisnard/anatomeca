@@ -14,8 +14,8 @@ import {
 } from '../../../modelling/solid.ts';
 import { intermediateShaft } from '../chain-drive.ts';
 import { facts } from '../facts.ts';
-import { bankMiddle, BANKS, cylinderPosition, deckHeight, journalPositions, ROWS, type Bank } from '../layout.ts';
-import { BEARING_HALF, BEARINGS, CAP, COUNTERWEIGHT, crossBolts, MAIN_RADIUS, SHELL } from './bottom-end.ts';
+import { bankMiddle, BANKS, BEARINGS, cylinderPosition, deckHeight, journalPositions, ROWS, type Bank } from '../layout.ts';
+import { BEARING_HALF, CAP, COUNTERWEIGHT, crossBolts, MAIN_RADIUS, SHELL } from './bottom-end.ts';
 import { CASE, CASE_WALL, lowerRoom } from './chain-case.ts';
 import { coolantHoles, HEAD, HEAD_BOLTS } from './head.ts';
 import { onBank, skinOnBank } from './on-bank.ts';
