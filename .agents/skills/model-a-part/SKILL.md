@@ -13,8 +13,9 @@ The files of a machine, in the order to change them. Each only reads the ones be
 3. **`motion.ts`**: angles and distances as functions of `driveAngle`. A mechanism that another machine could use goes to
    `src/core/mechanisms`, as a pure function. Write the test first, against numbers that you did not compute with the same
    formula: a second table, a value worked out by hand. See it fail.
-4. **`parts.ts`**: group, proofs, facts, material. `casing` when it hides moving parts, `explode` along the direction in
-   which a mechanic takes it off, away from the parts already there.
+4. **`parts.ts`**: group, proofs, facts, material. The material has the colour of the real part, seen on a photo that
+   `docs/research/colours.md` names. When none shows it, keep the bare matter. Never draw a brand name. `casing` when it
+   hides moving parts, `explode` along the direction in which a mechanic takes it off, away from the parts already there.
 5. **`shapes/`**: the solid, drawn at rest around its own origin. The outline may hold bare numbers, since no document
    gives it. The `simplification` of the part says so.
 6. **`pose.ts`**: only when the part moves, or exists in several copies. Copies are a list of placements of one solid,

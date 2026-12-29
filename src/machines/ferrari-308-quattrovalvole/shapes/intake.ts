@@ -81,8 +81,13 @@ export function plenum(): Solid {
   const { half, bottom, top } = PLENUM;
   const foot = hull(...[-1, 1].flatMap((end) => [-1, 1].map((side) => (
     cylinderY(10, bottom, bottom + 9, { x: end * (half.along - 8), z: side * (half.across - 6) })))));
-  const ribs = [-66, -44, -22, 0, 22, 44, 66].map((z) => hull(...[-128, 128].map((x) => (
-    cylinderY(2.6, top - 4, top + 5, { x, z })))));
+  const ribs = [-66, -44, -22, 0, 22, 44, 66].map((z) => {
+    function rib(from: number, to: number): Solid {
+      return hull(...[-128, 128].map((x) => cylinderY(2.6, from, to, { x, z })));
+    }
+    // The paint is ground off their crest
+    return rib(top - 4, top + 4.5).add(finish('machined-aluminium', rib(top + 4.4, top + 5)));
+  });
   const holes = [...ROWS.left, ...ROWS.right].map((cylinder) => {
     const [x, , z] = intakePipe(cylinder)[0] ?? [0, 0, 0];
     return cylinderY(PASSAGE, bottom - 1, bottom + 12, { x, z });
@@ -93,11 +98,12 @@ export function plenum(): Solid {
   const screws = [-150, -100, 0, 100, 150].flatMap((along) => [-1, 1].map((side) => (
     hexNut(5.5).translate([along, bottom + 9, side * (half.across - 2)]))));
   return union(chest(0), foot, neck, ...ribs)
-    .subtract(union(
+    // Only the outside is painted
+    .subtract(finish('aluminium', union(
       chest(5),
       ...holes,
       cylinderZ(THROTTLE.radius, -half.across - 10, -half.across + 20, { x, y }),
-    ))
+    )))
     .add(finish('steel', union(...screws.filter((screw) => Math.abs(screw.boundingBox().min[0]) > 50))));
 }
 
@@ -110,14 +116,14 @@ export function throttleBody(): Solid {
   const housing = union(
     flange,
     cylinderZ(radius + 6, end, face - 5, { x, y }),
-    cylinderZ(radius + 10, end, end + 9, { x, y }),
+    finish('machined-aluminium', cylinderZ(radius + 10, end, end + 9, { x, y })),
     cylinderX(9, x - 52, x + 52, { y, z: plate }),
     // Where the air of the idle speed comes in
     cylinderY(13, 0, 62).rotate([150, 0, 0]).translate([x, y, plate + 22]),
-  ).subtract(union(
+  ).subtract(finish('machined-aluminium', union(
     cylinderZ(radius, end - 1, face + 1, { x, y }),
     cylinderY(9, 20, 70).rotate([150, 0, 0]).translate([x, y, plate + 22]),
-  ));
+  )));
   const disc = cylinderZ(radius - 0.2, -1.2, 1.2).rotate([8, 0, 0]).translate([x, y, plate]);
   const shaft = cylinderX(4.5, x - 60, x + 60, { y, z: plate });
   const lever = hull(

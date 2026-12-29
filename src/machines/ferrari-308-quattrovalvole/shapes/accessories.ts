@@ -1,4 +1,5 @@
 import { alternatorHousing as drawHousing, alternatorRotor as drawRotor } from '../../../modelling/alternator.ts';
+import { finish } from '../../../modelling/finish.ts';
 import { boxBetween, cylinderX, cylinderY, hull, turnedX, union, type Solid } from '../../../modelling/solid.ts';
 import { groovedRim, V_PULLEY_RIM, vBeltLink as drawVBeltLink } from '../../../modelling/v-belt.ts';
 import { alternator, coolantPump, vBeltPlane } from '../accessory-drive.ts';
@@ -64,7 +65,7 @@ export function coolantPumpImpeller(): Solid {
   const blades = Array.from({ length: BLADES }, (_, i) => (
     boxBetween([PUMP.back - 30, 8, -1.5], [PUMP.back - 9, 35, 1.5]).rotate([(i * 360) / BLADES, 0, 0])));
   const disc = cylinderX(36, PUMP.back - 33, PUMP.back - 29);
-  return union(pulley, hexagon(9, -12, -3), cylinderX(8, 20, PUMP.back - 8), disc, ...blades);
+  return union(finish('painted-steel', pulley), hexagon(9, -12, -3), cylinderX(8, 20, PUMP.back - 8), disc, ...blades);
 }
 
 /** The housing, bolted between the two banks, and the neck of the thermostat above it. */
