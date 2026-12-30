@@ -76,12 +76,13 @@ Under the bonnet, black covers hide nearly all of this (K p. 5 and 19). The mode
 | Oil cooler | dark | photos 3 and 4 |
 | Oil filler | black, with a bare lid | photo 2 |
 | Crankcase, stand of the generator | bare light alloy | forms, photos 1 and 2 |
-| Distributor | bare body, orange cap | photos 1 and 2. The cap is brown on another engine of 1.6 litres |
+| Distributor | bare body, orange cap | photos 1 and 2. The cap is brown on [the Volkswagen engine of a small aircraft](https://commons.wikimedia.org/wiki/File:Tiira_Volkswagen-moottori.JPG), public domain |
 | Ignition coil | black | forms and photo 2. It is blue on photo 1 |
 | Carburettor, fuel pump | bare metal | photos 1 and 2 |
 | Exhaust | bare metal | photo 3 |
+| Fan, flywheel | bare steel | no photo: the forms of the Brazilian engine, 5848 p. 9 and 5333 p. 3, say that they are of steel |
 
-The leads are blue on photo 1 and red on photo 2, where they may have been changed since. They are dark on the forms: the model keeps them black. The intake pipe is bare on photo 1 and dark on photo 2: it keeps the finish of its steel.
+The leads are blue on photo 1 and red on photo 2, where they may have been changed since. They look dark on the forms, whose scans are coarse: the model keeps them black. The intake pipe is bare on photo 1 and dark on photo 2: it keeps the finish of its steel.
 
 ## Not found
 

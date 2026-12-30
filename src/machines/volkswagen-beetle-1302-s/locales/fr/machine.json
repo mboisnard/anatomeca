@@ -127,7 +127,7 @@
     "crankshaft": {
       "name": "Vilebrequin",
       "role": "Il transforme la poussée de quatre pistons en rotation. Chaque bielle a son propre maneton.",
-      "simplification": "Le contour de ses bras est estimé, puis ajusté vers le poids déclaré. Les perçages d’huile ne sont pas dessinés."
+      "simplification": "Le contour de ses bras est estimé, puis ajusté vers le poids déclaré. Il est dessiné en acier, comme dans le moteur fabriqué au Brésil. Les perçages d’huile ne sont pas dessinés."
     },
     "main-bearings": {
       "name": "Coussinets de vilebrequin",
@@ -154,7 +154,7 @@
       "name": "Axe de piston",
       "role": "C’est la charnière entre le piston et la bielle. Il traverse les deux.",
       "failure": "Il casse par fatigue quand il est surchargé.",
-      "simplification": "Son diamètre est mesuré sur une photo, sa longueur est celle du petit moteur. Son diamètre intérieur est estimé, et les joncs qui le retiennent ne sont pas dessinés."
+      "simplification": "Sa longueur vient du catalogue de pièces, son diamètre est mesuré sur une photo. Son diamètre intérieur est estimé, et les joncs qui le retiennent ne sont pas dessinés."
     },
     "crankshaft-seal": {
       "name": "Joint de vilebrequin",
@@ -179,7 +179,7 @@
     "cylinder-head": {
       "name": "Culasse",
       "role": "Il y en a une de chaque côté, en alliage léger. Elle ferme deux cylindres et porte leurs soupapes, leurs bougies et leurs culbuteurs. Elle a des ailettes, elle aussi.",
-      "simplification": "Ses conduits, ses ailettes et son contour sont lus sur des photos de moteurs frères. Le creux au-dessus de chaque piston est dessiné pour approcher le volume publié. La même culasse est dessinée des deux côtés, retournée."
+      "simplification": "Ses conduits, ses ailettes et son contour sont lus sur des photos de moteurs frères. Le creux au-dessus de chaque piston est dessiné pour approcher le volume publié. Les guides et les sièges de ses soupapes sont en bronze, comme dans le moteur de 1941. La même culasse est dessinée des deux côtés, retournée."
     },
     "head-nuts": {
       "name": "Écrous de culasse",
@@ -208,18 +208,18 @@
     },
     "camshaft": {
       "name": "Arbre à cames",
-      "role": "Ses quatre cames ouvrent les huit soupapes\u00a0: chacune pousse un poussoir de chaque côté. Il est placé sous le vilebrequin et tourne à même le métal du carter.",
-      "simplification": "La taille des cames est publiée. La courbe entre leurs deux bouts est estimée, pour suivre les angles publiés. Les paliers sont dessinés comme de simples trous."
+      "role": "Ses quatre cames ouvrent les huit soupapes\u00a0: chacune pousse un poussoir de chaque côté. Il est placé sous le vilebrequin et tourne entre les deux moitiés du carter.",
+      "simplification": "La taille des cames est publiée, leur largeur est lue sur une photo. La courbe entre leurs deux bouts est estimée, pour suivre les angles publiés. Les paliers sont dessinés comme de simples trous\u00a0: aucun document trouvé ne décrit ceux de ce moteur."
     },
     "tappet": {
       "name": "Poussoir",
-      "role": "Il est placé entre une came et sa tige. Son pied plat frotte sur la came, et il coulisse dans le carter.",
+      "role": "Il est placé entre une came et sa tige. Son pied plat appuie sur la came, et il coulisse dans le carter.",
       "simplification": "Sa taille est estimée d’après celle du moteur de 1944."
     },
     "pushrod": {
       "name": "Tige de culbuteur",
       "role": "Elle porte la poussée du poussoir jusqu’au culbuteur, au loin sur la culasse. Elle est creuse\u00a0: l’huile des culbuteurs passe dedans.",
-      "simplification": "Sa longueur est déduite des pièces voisines. Son diamètre et son trou sont estimés."
+      "simplification": "Sa longueur est publiée. Son diamètre et son trou sont estimés."
     },
     "pushrod-tube": {
       "name": "Tube de tige de culbuteur",
@@ -239,7 +239,7 @@
     "rocker-shaft": {
       "name": "Axe des culbuteurs",
       "role": "Les quatre culbuteurs d’une culasse basculent dessus. Un ressort, au milieu, les écarte, et deux écrous le fixent à la culasse.",
-      "simplification": "Sa taille est estimée. Le ressort, les agrafes et les deux écrous sont ceux du moteur de 1944. La place des deux supports est estimée."
+      "simplification": "Sa longueur vient du catalogue de pièces, son diamètre est estimé. Le ressort, les agrafes et les deux écrous sont ceux du moteur de 1944. La place des deux supports est estimée."
     },
     "inlet-valve": {
       "name": "Soupape d’admission",
@@ -249,12 +249,12 @@
     "exhaust-valve": {
       "name": "Soupape d’échappement",
       "role": "Elle s’ouvre pour laisser sortir les gaz brûlés.",
-      "simplification": "Son diamètre et sa levée sont publiés. Sa longueur vient du catalogue de pièces. L’arrondi sous sa tête est estimé."
+      "simplification": "Son diamètre et sa levée sont publiés. Sa longueur vient du catalogue de pièces, sa queue d’un moteur frère. L’arrondi sous sa tête est estimé."
     },
     "valve-spring": {
       "name": "Ressort de soupape",
       "role": "Il referme la soupape et la garde fermée. Il y en a un par soupape.",
-      "simplification": "Son diamètre, sa longueur et son nombre de spires sont estimés."
+      "simplification": "Son diamètre vient du catalogue de pièces. Sa longueur et son nombre de spires sont estimés."
     },
     "spring-retainer": {
       "name": "Coupelle de ressort",
@@ -283,7 +283,7 @@
     },
     "generator": {
       "name": "Dynamo",
-      "role": "Elle produit l’électricité de la voiture et charge la batterie. À partir d’août 1973, la fiche déclare aussi un alternateur.",
+      "role": "Elle produit l’électricité de la voiture et charge la batterie. Sur la 1303 S, un alternateur la remplace à partir d’août 1973.",
       "simplification": "Seule son enveloppe est dessinée. Sa taille est lue sur des photos."
     },
     "generator-shaft": {
@@ -304,7 +304,7 @@
     "v-belt": {
       "name": "Courroie trapézoïdale",
       "role": "Elle fait tourner la dynamo et la turbine. Sans elle, plus rien ne refroidit le moteur.",
-      "simplification": "Sa longueur est publiée. Sa largeur est estimée. Les stries de son dos sont ajoutées pour que l’on voie la courroie avancer."
+      "simplification": "Sa longueur et sa largeur sont publiées. Les stries de son dos sont ajoutées pour que l’on voie la courroie avancer."
     },
     "oil-pump": {
       "name": "Pompe à huile",
@@ -358,7 +358,7 @@
     },
     "heat-exchangers": {
       "name": "Échangeurs de chaleur",
-      "role": "Les tuyaux d’échappement des deux cylindres avant les traversent. L’air qui entoure les tuyaux s’y réchauffe, pour le chauffage de la voiture.",
+      "role": "Les tuyaux d’échappement des deux cylindres avant les traversent. Sur la voiture de 1941, l’air chaud du moteur chauffait déjà l’habitacle.",
       "simplification": "Leur forme est lue sur une photo et simplifiée. Leurs ailettes et leurs volets intérieurs, et les gaines, ne sont pas dessinés."
     },
     "muffler": {
@@ -417,6 +417,7 @@
     "flywheelMass": "Masse déclarée",
     "topRingHeight": "Hauteur du premier segment",
     "oilRingHeight": "Hauteur du segment racleur",
+    "pistonPinLength": "Longueur de l’axe de piston",
     "pistonPinDiameter": "Diamètre de l’axe de piston",
     "cylinderSpacing": "Entraxe de deux cylindres du même côté",
     "bankOffset": "Décalage entre les cylindres des deux côtés",
@@ -445,7 +446,10 @@
     "camFlank": "Rayon des flancs d’une came",
     "rockerRatio": "Levée de la soupape rapportée à celle de la came",
     "screwTipRadius": "Rayon du bout de la vis de réglage",
+    "pushrodLength": "Longueur d’une tige, d’un bout à l’autre",
     "tappetSeat": "De l’axe de l’arbre à cames au pied de la tige",
+    "rockerShaftLength": "Longueur de l’axe des culbuteurs",
+    "springDiameter": "Diamètre extérieur d’un ressort de soupape",
     "camshaftDrop": "Du vilebrequin à l’arbre à cames, en dessous",
     "pushrodDrop": "De l’axe des cylindres aux tiges, en dessous, côté culasse",
     "crankshaftGearTeeth": "Dents du pignon de vilebrequin",
@@ -455,6 +459,7 @@
     "fanInletDiameter": "Diamètre de son ouverture centrale",
     "fanRatio": "Tours de turbine pour un tour de vilebrequin",
     "beltLength": "Longueur de la courroie",
+    "beltWidth": "Largeur de la courroie",
     "generatorPulleyDiameter": "Diamètre de la poulie de dynamo, où court la courroie",
     "generatorOffset": "Écart de la dynamo vers la droite de la voiture"
   },
@@ -468,8 +473,8 @@
     "rowsOfHoles": "Aucun document ne donne cette cote. Elle est mesurée sur des photos du carter, entre les trous des deux côtés.",
     "sectionOfTheHead": "Aucun document ne donne cette cote. Elle est mesurée sur la photo d’une culasse coupée, à l’échelle de la soupape.",
     "lobeFittedToTheTiming": "Aucun document ne donne ce rayon. Il est choisi pour que la soupape s’ouvre et se ferme aux angles publiés.",
-    "screwOfTheSmallEngine": "Aucun document ne donne cette cote. Elle est estimée d’après la vis du petit moteur.",
-    "rodsOfTwoEngines": "Aucun document ne donne la longueur de ces tiges. Elle est estimée d’après celles de deux moteurs de la même famille.",
+    "screwOfTheSmallEngine": "Aucun document ne donne cette cote. Elle est estimée d’après la vis du moteur de 1944.",
+    "rodToItsRocker": "Aucun document ne donne cette cote. C’est ce que laisse la longueur publiée de la tige, une fois son culbuteur en place.",
     "wheelsOfTheGears": "Aucun document ne donne cette cote. Elle est mesurée sur une photo des deux pignons, qui se touchent.",
     "teethCounted": "Aucun document ne le donne. Les dents sont comptées sur une photo.",
     "twiceTheTeeth": "Aucun document ne le donne. C’est le double de l’autre pignon, car l’arbre à cames doit tourner deux fois moins vite.",

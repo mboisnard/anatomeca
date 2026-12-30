@@ -48,7 +48,7 @@ export const story: Story<PartId> = [
     span: degrees(0, 360),
     parts: [...CRANK_GEAR, 'flywheel'],
     look: { center: [0, 0, 0], radius: 270, from: [-0.6, 0.75, 0.6] },
-    citations: [form('p. 8'), manual('p. 62')],
+    citations: [form('p. 8'), manual('p. 62 and 71')],
   },
   {
     id: 'boxer',

@@ -8,8 +8,8 @@ import { CYLINDERS, bankOf, cylinderPosition, lobePosition, VALVE_KINDS } from '
 import { lobeAngle, LOBES } from '../motion.ts';
 import { CAMSHAFT_JOURNAL_RADIUS, MAINS, PUMP, TIMING_GEARS } from '../stations.ts';
 
-/** Drawn on the main axis. Form 5364 gives a width of 31 mm for the lobes. */
-const HALF_LOBE = 15.5;
+/** Drawn on the main axis. The width of a lobe is read on the photo of the parts catalogue. */
+const HALF_LOBE = 7;
 
 /** Four lobes for eight valves: each one pushes a valve on both sides of the engine. */
 export function camshaft(): Solid {

@@ -57,7 +57,7 @@ const bottomEnd = {
   },
   'left-crankcase': {
     group: 'bottom-end',
-    roleCitations: [report('p. 14'), manual('p. 77')],
+    roleCitations: [report('p. 14'), manual('p. 77, 78 and 84')],
     facts: ['camshaftDrop'],
     furtherReading: report('p. 14'),
     material: 'aluminium',
@@ -66,7 +66,7 @@ const bottomEnd = {
   },
   'crankshaft': {
     group: 'bottom-end',
-    roleCitations: [book('p. 3-17'), book('p. 3-19'), report('p. 14')],
+    roleCitations: [form('p. 8'), book('p. 3-17'), book('p. 3-19'), report('p. 14')],
     facts: ['stroke', 'mainJournalDiameter', 'crankPinDiameter', 'crankshaftMass'],
     furtherReading: cite('motorservice-crankshaft', 'p. 1-2'),
     material: 'steel',
@@ -74,7 +74,7 @@ const bottomEnd = {
   },
   'main-bearings': {
     group: 'bottom-end',
-    roleCitations: [book('p. 3-22'), report('p. 14')],
+    roleCitations: [form('p. 8'), book('p. 3-22'), report('p. 14')],
     facts: ['mainJournalDiameter', 'endJournalDiameter'],
     furtherReading: book('p. 3-22'),
     material: 'machined-aluminium',
@@ -82,7 +82,7 @@ const bottomEnd = {
   },
   'connecting-rod': {
     group: 'bottom-end',
-    roleCitations: [book('p. 3-17')],
+    roleCitations: [form('p. 8'), book('p. 3-17')],
     facts: ['rodLength', 'bigEndDiameter', 'rodMass'],
     furtherReading: book('p. 3-17'),
     material: 'steel',
@@ -90,7 +90,7 @@ const bottomEnd = {
   },
   'piston': {
     group: 'bottom-end',
-    roleCitations: [book('p. 3-8')],
+    roleCitations: [form('p. 3, photo M'), book('p. 3-8')],
     facts: ['bore', 'stroke', 'pistonPinToCrown', 'pistonMass'],
     furtherReading: cite('kolbenschmidt-pistons', 'p. 10-24'),
     material: 'machined-aluminium',
@@ -109,7 +109,7 @@ const bottomEnd = {
     group: 'bottom-end',
     roleCitations: [book('p. 3-16')],
     failureCitations: [cite('kolbenschmidt-pistons', 'p. 50-51')],
-    facts: ['pistonPinDiameter'],
+    facts: ['pistonPinDiameter', 'pistonPinLength'],
     furtherReading: cite('kolbenschmidt-pistons', 'p. 50-59'),
     material: 'polished-steel',
     explode: outwards(245, -90),
@@ -124,10 +124,10 @@ const bottomEnd = {
   },
   'flywheel': {
     group: 'bottom-end',
-    roleCitations: [book('p. 3-22'), manual('p. 80')],
+    roleCitations: [book('p. 3-22'), report('p. 13'), manual('p. 71 and 80')],
     facts: ['flywheelMass'],
     furtherReading: book('p. 3-22'),
-    material: 'cast-iron',
+    material: 'steel',
     explode: [230, 0, 0],
   },
 } as const satisfies Record<string, Part<FactId, GroupId>>;
@@ -144,7 +144,7 @@ const cylinders = {
   },
   'cylinder-studs': {
     group: 'cylinders',
-    roleCitations: [report('p. 14')],
+    roleCitations: [report('p. 14'), form('p. 3, photo L')],
     facts: [],
     furtherReading: report('p. 14'),
     material: 'steel',
@@ -161,7 +161,7 @@ const cylinders = {
   },
   'head-nuts': {
     group: 'cylinders',
-    roleCitations: [report('p. 14')],
+    roleCitations: [report('p. 14'), form('p. 3, photo L')],
     facts: [],
     furtherReading: report('p. 14'),
     material: 'steel',
@@ -221,8 +221,8 @@ const valveTrain = {
   },
   'pushrod': {
     group: 'valve-train',
-    roleCitations: [form('p. 9'), manual('p. 66'), book('p. 3-32')],
-    facts: ['tappetSeat', 'pushrodDrop'],
+    roleCitations: [form('p. 9'), manual('p. 63 and 77'), book('p. 3-32')],
+    facts: ['pushrodLength', 'tappetSeat', 'pushrodDrop'],
     furtherReading: book('p. 3-32'),
     material: 'steel',
     explode: perValve(250, -190),
@@ -255,7 +255,7 @@ const valveTrain = {
   'rocker-shaft': {
     group: 'valve-train',
     roleCitations: [manual('p. 66 and 67')],
-    facts: [],
+    facts: ['rockerShaftLength'],
     furtherReading: manual('p. 67'),
     material: 'steel',
     explode: perBank(690),
@@ -279,7 +279,7 @@ const valveTrain = {
   'valve-spring': {
     group: 'valve-train',
     roleCitations: [form('p. 9'), book('p. 3-28')],
-    facts: [],
+    facts: ['springDiameter'],
     furtherReading: book('p. 3-28'),
     material: 'steel',
     explode: perValve(590),
@@ -300,7 +300,7 @@ const cooling = {
     roleCitations: [form('p. 8'), manual('p. 87 and 88')],
     facts: ['fanBlades', 'fanDiameter', 'fanInletDiameter', 'fanRatio'],
     furtherReading: manual('p. 87 and 88'),
-    material: 'aluminium',
+    material: 'steel',
     explode: [-110, 420, 0],
   },
   'fan-housing': {
@@ -331,7 +331,7 @@ const cooling = {
   },
   'generator': {
     group: 'cooling',
-    roleCitations: [form('p. 10'), manual('p. 87 and 92')],
+    roleCitations: [form('p. 10 and supplement 9'), manual('p. 87 and 92')],
     facts: ['generatorOffset'],
     furtherReading: manual('p. 92'),
     material: 'painted-steel',
@@ -365,7 +365,7 @@ const cooling = {
   'v-belt': {
     group: 'cooling',
     roleCitations: [form('p. 10')],
-    facts: ['beltLength', 'fanRatio'],
+    facts: ['beltLength', 'beltWidth', 'fanRatio'],
     furtherReading: form('p. 10'),
     material: 'rubber',
     explode: [-390, 0, 0],
@@ -463,7 +463,7 @@ const intake = {
 const exhaust = {
   'heat-exchangers': {
     group: 'exhaust',
-    roleCitations: [sister('p. 3, photo Q'), manual('p. 87')],
+    roleCitations: [sister('p. 3, photo Q'), report('p. 85')],
     facts: [],
     furtherReading: sister('p. 3, photo Q'),
     material: 'steel',
@@ -471,7 +471,7 @@ const exhaust = {
   },
   'muffler': {
     group: 'exhaust',
-    roleCitations: [form('p. 4'), book('p. 7-2')],
+    roleCitations: [form('p. 3 and 4'), book('p. 7-2')],
     facts: [],
     furtherReading: book('p. 7-2'),
     material: 'steel',
@@ -500,7 +500,7 @@ const ignition = {
   },
   'ignition-coil': {
     group: 'ignition',
-    roleCitations: [form('p. 10'), manual('p. 88 and 89')],
+    roleCitations: [form('p. 10'), manual('p. 88 and 89'), book('p. 15-1')],
     facts: [],
     furtherReading: book('p. 15-1 to 15-17'),
     material: 'painted-steel',
@@ -516,7 +516,7 @@ const ignition = {
   },
   'spark-plug': {
     group: 'ignition',
-    roleCitations: [book('p. 15-6')],
+    roleCitations: [manual('p. 62'), book('p. 15-6')],
     facts: [],
     furtherReading: cite('ngk-plugs', 'p. 1'),
     material: 'ceramic',

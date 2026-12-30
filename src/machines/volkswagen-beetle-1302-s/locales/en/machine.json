@@ -127,7 +127,7 @@
     "crankshaft": {
       "name": "Crankshaft",
       "role": "It turns the push of four pistons into rotation. Each rod has a journal of its own.",
-      "simplification": "The outline of its cheeks is estimated, then tuned towards the declared weight. The oil holes are not drawn."
+      "simplification": "The outline of its cheeks is estimated, then tuned towards the declared weight. It is drawn in steel, as in the engine made in Brazil. The oil holes are not drawn."
     },
     "main-bearings": {
       "name": "Crankshaft bearings",
@@ -154,7 +154,7 @@
       "name": "Piston pin",
       "role": "The hinge between the piston and the connecting rod. It goes through both.",
       "failure": "It breaks by fatigue when it is overloaded.",
-      "simplification": "Its diameter is measured on a photo, its length is that of the smaller engine. Its inner diameter is estimated, and the rings that hold it are not drawn."
+      "simplification": "Its length comes from the parts catalogue, its diameter is measured on a photo. Its inner diameter is estimated, and the rings that hold it are not drawn."
     },
     "crankshaft-seal": {
       "name": "Crankshaft oil seal",
@@ -179,7 +179,7 @@
     "cylinder-head": {
       "name": "Cylinder head",
       "role": "There is one on each side, of light alloy. It closes two cylinders and holds their valves, their spark plugs and their rockers. It has fins too.",
-      "simplification": "Its ports, its fins and its outline are read on photos of sister engines. The hollow above each piston is drawn to come close to the published volume. The same head is drawn on both sides, turned round."
+      "simplification": "Its ports, its fins and its outline are read on photos of sister engines. The hollow above each piston is drawn to come close to the published volume. The guides and the seats of its valves are of bronze, as in the engine of 1941. The same head is drawn on both sides, turned round."
     },
     "head-nuts": {
       "name": "Cylinder head nuts",
@@ -208,18 +208,18 @@
     },
     "camshaft": {
       "name": "Camshaft",
-      "role": "Its four lobes open the eight valves: each one pushes a tappet on both sides. It lies under the crankshaft and turns directly in the metal of the crankcase.",
-      "simplification": "The size of the lobes is published. The curve between their two ends is estimated, to agree with the published timing. The bearings are drawn as plain holes."
+      "role": "Its four lobes open the eight valves: each one pushes a tappet on both sides. It lies under the crankshaft and turns between the two halves of the crankcase.",
+      "simplification": "The size of the lobes is published, their width is read on a photo. The curve between their two ends is estimated, to agree with the published timing. The bearings are drawn as plain holes: no document found describes those of this engine."
     },
     "tappet": {
       "name": "Tappet",
-      "role": "It stands between a lobe and its pushrod. Its flat foot rubs on the lobe, and it slides in the crankcase.",
+      "role": "It stands between a lobe and its pushrod. Its flat foot presses on the lobe, and it slides in the crankcase.",
       "simplification": "Its size is estimated from that of the engine of 1944."
     },
     "pushrod": {
       "name": "Pushrod",
       "role": "It carries the push of the tappet to the rocker, far out on the head. It is hollow: the oil of the rockers goes through it.",
-      "simplification": "Its length is deduced from the parts around it. Its diameter and its hole are estimated."
+      "simplification": "Its length is published. Its diameter and its hole are estimated."
     },
     "pushrod-tube": {
       "name": "Pushrod tube",
@@ -239,7 +239,7 @@
     "rocker-shaft": {
       "name": "Rocker shaft",
       "role": "The four rockers of a head turn on it. A spring in the middle keeps them apart, and two nuts hold it to the head.",
-      "simplification": "Its size is estimated. The spring, the clips and the two nuts are those of the engine of 1944. The place of the two supports is estimated."
+      "simplification": "Its length comes from the parts catalogue, its diameter is estimated. The spring, the clips and the two nuts are those of the engine of 1944. The place of the two supports is estimated."
     },
     "inlet-valve": {
       "name": "Inlet valve",
@@ -249,12 +249,12 @@
     "exhaust-valve": {
       "name": "Exhaust valve",
       "role": "It opens to let the burnt gases out.",
-      "simplification": "Its diameter and its lift are published. Its length comes from the parts catalogue. The curve under its head is estimated."
+      "simplification": "Its diameter and its lift are published. Its length comes from the parts catalogue, its stem from a sister engine. The curve under its head is estimated."
     },
     "valve-spring": {
       "name": "Valve spring",
       "role": "It closes the valve and keeps it closed. Each valve has one.",
-      "simplification": "Its diameter, its length and its number of coils are estimated."
+      "simplification": "Its diameter comes from the parts catalogue. Its length and its number of coils are estimated."
     },
     "spring-retainer": {
       "name": "Spring retainer",
@@ -283,7 +283,7 @@
     },
     "generator": {
       "name": "Generator",
-      "role": "A dynamo: it makes the electricity of the car and charges the battery. From August 1973 the form also declares an alternator.",
+      "role": "A dynamo: it makes the electricity of the car and charges the battery. On the 1303 S, an alternator replaces it from August 1973.",
       "simplification": "Only its casing is drawn. Its size is read on photos."
     },
     "generator-shaft": {
@@ -304,7 +304,7 @@
     "v-belt": {
       "name": "V-belt",
       "role": "It turns the generator and the fan. Without it, nothing cools the engine any more.",
-      "simplification": "Its length is published. Its width is estimated. The grooves across its back are added so that its motion can be seen."
+      "simplification": "Its length and its width are published. The grooves across its back are added so that its motion can be seen."
     },
     "oil-pump": {
       "name": "Oil pump",
@@ -358,7 +358,7 @@
     },
     "heat-exchangers": {
       "name": "Heat exchangers",
-      "role": "The exhaust pipes of the two front cylinders pass through them. The air around the pipes warms up there, for the heating of the car.",
+      "role": "The exhaust pipes of the two front cylinders pass through them. On the car of 1941, the hot air of the engine already heated the cabin.",
       "simplification": "Their shape is read on a photo and simplified. The fins and the flaps inside them, and the hoses, are not drawn."
     },
     "muffler": {
@@ -417,6 +417,7 @@
     "flywheelMass": "Declared mass",
     "topRingHeight": "Height of the first ring",
     "oilRingHeight": "Height of the oil ring",
+    "pistonPinLength": "Length of the piston pin",
     "pistonPinDiameter": "Piston pin diameter",
     "cylinderSpacing": "Distance between two cylinders on the same side",
     "bankOffset": "Offset between the cylinders of the two sides",
@@ -445,7 +446,10 @@
     "camFlank": "Radius of the sides of a lobe",
     "rockerRatio": "Lift of the valve for that of the lobe",
     "screwTipRadius": "Radius of the end of the adjusting screw",
+    "pushrodLength": "Length of a pushrod, from end to end",
     "tappetSeat": "From the axis of the camshaft to the foot of the pushrod",
+    "rockerShaftLength": "Length of the rocker shaft",
+    "springDiameter": "Outer diameter of a valve spring",
     "camshaftDrop": "From the crankshaft down to the camshaft",
     "pushrodDrop": "From the axis of the cylinders down to the pushrods, at the head",
     "crankshaftGearTeeth": "Teeth of the crankshaft gear",
@@ -455,6 +459,7 @@
     "fanInletDiameter": "Diameter of the opening in its middle",
     "fanRatio": "Turns of the fan for one turn of the crankshaft",
     "beltLength": "Length of the belt",
+    "beltWidth": "Width of the belt",
     "generatorPulleyDiameter": "Diameter of the generator pulley, where the belt runs",
     "generatorOffset": "Offset of the generator to the right of the car"
   },
@@ -468,8 +473,8 @@
     "rowsOfHoles": "No document gives this dimension. It is measured on photos of the crankcase, between the holes of the two sides.",
     "sectionOfTheHead": "No document gives this dimension. It is measured on the photo of a head cut open, at the scale of the valve.",
     "lobeFittedToTheTiming": "No document gives this radius. It is chosen so that the valve opens and closes at the published angles.",
-    "screwOfTheSmallEngine": "No document gives this dimension. It is estimated from the screw of the smaller engine.",
-    "rodsOfTwoEngines": "No document gives the length of these pushrods. It is estimated from those of two engines of the same family.",
+    "screwOfTheSmallEngine": "No document gives this dimension. It is estimated from the screw of the engine of 1944.",
+    "rodToItsRocker": "No document gives this dimension. It is what the published length of the pushrod leaves, once its rocker is in place.",
     "wheelsOfTheGears": "No document gives this dimension. It is measured on a photo of the two gears, which touch each other.",
     "teethCounted": "No document gives it. The teeth are counted on a photo.",
     "twiceTheTeeth": "No document gives it. It is twice the other gear, as the camshaft has to turn half as fast.",
