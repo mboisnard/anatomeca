@@ -117,7 +117,7 @@ export const story: Story<PartId> = [
     parts: [...COMPRESSORS, ...WHEELS],
     flows: drawnIn,
     look: { center: [-180, 370, -50], radius: 270, from: [-1, 0.75, 0.25] },
-    citations: [cite(COURSE, 'p. 69 and 70')],
+    citations: [cite(COURSE, 'p. 5, 69 and 70')],
   },
   {
     id: 'compressor',
@@ -135,7 +135,7 @@ export const story: Story<PartId> = [
     parts: ['charge-air-cooler', ...COMPRESSORS],
     flows: squeezed,
     look: { center: [COOLER.center.x + 60, 170, 0], radius: 560, from: [-1, 0.5, 0.2] },
-    citations: [cite(COURSE, 'p. 69 and 70')],
+    citations: [cite(COURSE, 'p. 5, 69 and 70')],
   },
   {
     id: 'throttle',

@@ -2,9 +2,9 @@
   "principle": "Huit cylindres répètent les mêmes quatre temps : admission, compression, combustion, échappement. Les gaz d’échappement entraînent deux turbocompresseurs, qui poussent plus d’air dans les cylindres. À faible charge, quatre cylindres sont coupés et les quatre autres font le travail.",
   "limits": [
     "Il s’agit du moteur de code CXYA, dans l’Audi A8. Presque tout vient d’un seul document, un cours qu’Audi of America a écrit pour ses mécaniciens. Il explique le fonctionnement et donne peu de dimensions : la plupart sont mesurées sur ses figures, et marquées « estimé ».",
-    "La levée des soupapes, leur taille et le moment où elles s’ouvrent ne sont pas publiés pour ce moteur. Ce sont ceux d’un V8 Audi plus ancien, ou des valeurs choisies pour que tout tienne. Les arbres à cames gardent la position qu’ils ont à l’arrêt, alors que chacun peut tourner de 50° de vilebrequin en marche.",
+    "La taille des soupapes, leur levée et le moment où elles s’ouvrent ne sont pas publiés pour ce moteur. Leur taille est celle d’un V8 Audi plus ancien. Leur levée et leur calage viennent d’un moteur Audi à cinq cylindres. Les arbres à cames gardent la position qu’ils ont à l’arrêt, alors que chacun peut tourner de 50° de vilebrequin en marche.",
     "Les turbocompresseurs font ici trois tours pour un tour de vilebrequin. C’est une vitesse choisie pour l’œil : aucun document trouvé ne donne la vraie. Le cours dit qu’ils tournent en sens contraires, mais ses figures ne s’accordent pas sur le sens de chacun. La sortie des compresseurs a tranché.",
-    "Les pistons sont en réalité décalés de 0,5 mm sur le côté. Le cours ne permet pas de savoir de quel côté : le dessin laisse ce décalage de côté.",
+    "Les pistons sont en réalité décalés de 0,5 mm sur le côté. Le côté que montre le cours ne s’accorde pas avec le sens de rotation : le dessin ne reprend pas ce décalage.",
     "Ne sont pas dessinés : les caches noirs qui recouvrent le moteur, le filtre à air, le radiateur d’huile et son filtre, la pompe à eau, les tuyaux d’eau et d’huile, les courroies et ce qu’elles entraînent, les soupapes qui limitent les turbocompresseurs, les catalyseurs, le démarreur et les capteurs.",
     "Les tuyaux d’air et les échangeurs sont placés d’après des vues de biais. Ils montrent l’ordre des pièces, pas leur place exacte. Le trajet des gaz, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas : il suit la levée des soupapes.",
     "La vue en coupe ouvre les pièces telles qu’elles sont dessinées ici. Les passages de l’eau sont simplifiés : leur contour ne prouve rien."
@@ -28,11 +28,11 @@
   },
   "phases": {
     "label": "Les quatre temps",
-    "note": "Les cylindres 1 à 4 sont sur la rangée droite, 5 à 8 sur la gauche, comptés depuis les courroies. Sur huit cylindres, l’un s’allume à chaque quart de tour, dans l’ordre 1-3-7-2-6-5-4-8. Sur quatre, l’un s’allume à chaque demi-tour : 1-7-6-4. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
+    "note": "Les cylindres 1 à 4 sont sur la rangée droite, 5 à 8 sur la gauche, comptés depuis les courroies. Sur huit cylindres, l’un s’allume à chaque quart de tour, dans l’ordre 1-3-7-2-6-5-4-8. Sur quatre, l’un s’allume à chaque demi-tour : 1-7-6-4. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes ne s’ouvrent et ne se ferment pas exactement là : leur fiche dit quand.",
     "kinds": {
       "intake": {
         "name": "Admission",
-        "text": "Le piston descend, les deux soupapes d’admission ouvertes. Seul de l’air entre, poussé par un turbocompresseur."
+        "text": "Le piston descend, les deux soupapes d’admission ouvertes. L’air entre sans essence, poussé par un turbocompresseur."
       },
       "compression": {
         "name": "Compression",
@@ -61,7 +61,7 @@
   "story": {
     "inside": {
       "title": "Huit cylindres, trente-deux soupapes",
-      "text": "Sans ses pièces de fonderie, voici ce qui bouge. Huit [pistons](piston) en deux rangées font tourner un [vilebrequin](crankshaft). Au-dessus de chacun, quatre soupapes, un [injecteur](injector) et une bougie se partagent très peu de place."
+      "text": "Sans les pièces de fonderie, voici ce qui bouge. Huit [pistons](piston) en deux rangées entraînent un seul [vilebrequin](crankshaft). Au-dessus de chacun se serrent quatre soupapes, un [injecteur](injector) et une bougie."
     },
     "hot-side-inside": {
       "title": "Le côté chaud est dedans",
@@ -74,7 +74,7 @@
     },
     "direct-injection": {
       "title": "L’essence droit dans le cylindre",
-      "question": "Seul de l’air passe les soupapes d’admission. Par où entre l’essence ?",
+      "question": "L’essence ne passe pas les soupapes d’admission avec l’air. Par où entre-t-elle ?",
       "text": "Par le haut. L’[injecteur](injector) la pulvérise droit dans le cylindre, par sept trous de 0,19 mm, jusqu’à 250 bars. La [bougie](spark-plug) est juste à côté."
     },
     "rollers": {
@@ -97,7 +97,7 @@
     },
     "four-cylinders": {
       "title": "Quatre travaillent, quatre se reposent",
-      "text": "Il faut peu de puissance : seuls 1, 7, 6 et 4 s’allument. Les quatre autres [pistons](piston) bougent toujours, sur des gaz brûlés enfermés. Chaque cylindre en marche travaille davantage, ce qui économise l’essence."
+      "text": "Il faut peu de puissance : seuls 1, 7, 6 et 4 s’allument. Les autres [pistons](piston) bougent toujours, sur des gaz brûlés enfermés. Chaque cylindre en marche travaille plus, ce qui économise l’essence."
     },
     "air-in": {
       "title": "Un tuyau, deux turbocompresseurs",
@@ -123,7 +123,7 @@
     },
     "turbine": {
       "title": "L’échappement pousse l’air",
-      "text": "L’échappement fait tourner la turbine, puis sort par l’arrière. Le même [axe](right-turbocharger-wheels) entraîne le compresseur, à l’autre bout. Ce que le moteur rejette l’aide à respirer. Les deux axes tournent en sens contraires."
+      "text": "L’échappement fait tourner la turbine et sort par l’arrière. Au bout du même [axe](right-turbocharger-wheels), le compresseur tourne aussi : ce que le moteur rejette l’aide à respirer. Les deux axes tournent en sens contraires."
     }
   },
   "parts": {
@@ -165,7 +165,7 @@
     },
     "piston-pin": {
       "name": "Axe de piston",
-      "role": "C’est la charnière entre le piston et la bielle. Il traverse les deux. Un revêtement dur couvre son acier.",
+      "role": "C’est la charnière entre le piston et la bielle. Il traverse les deux. Son acier est durci et revêtu.",
       "simplification": "Son diamètre est publié. Sa longueur et son alésage sont estimés. Les clips qui le retiennent ne sont pas dessinés."
     },
     "vibration-damper": {
@@ -180,7 +180,7 @@
     },
     "timing-cover": {
       "name": "Couvercle des chaînes",
-      "role": "Il ferme l’arrière du bloc sur les pignons et les chaînes, et tient le joint d’huile du vilebrequin. La boîte de vitesses se boulonne sur son bord rond.",
+      "role": "Il ferme l’arrière du bloc sur les pignons et les chaînes, et tient le joint d’huile du vilebrequin. Il est du côté de la boîte de vitesses.",
       "simplification": "Son contour et ses nervures sont simplifiés. Le nombre de ses pattes est estimé. Le capteur de vitesse qu’il porte n’est pas dessiné."
     },
     "upper-sump": {
@@ -241,7 +241,7 @@
     "sliding-cams": {
       "name": "Cames coulissantes",
       "role": "Un manchon qui peut se déplacer le long de son arbre. Dans une position, ses deux bosses ouvrent les soupapes. Dans l’autre, deux pistes rondes les laissent fermées, et le cylindre est coupé.",
-      "simplification": "Le cours montre une rainure en forme de Y. Ici, le même manchon est dessiné sur les quatre arbres à cames : il porte donc un second Y pour l’autre sens. Les billes qui le bloquent ne sont pas dessinées, et la distance qu’il parcourt est estimée."
+      "simplification": "Le cours montre une rainure en forme de Y. Ici, le même manchon est dessiné sur les quatre arbres à cames : il porte donc un second Y, pour les arbres où il est retourné. Les billes qui le bloquent ne sont pas dessinées, et la distance qu’il parcourt est estimée."
     },
     "cam-actuator": {
       "name": "Actionneur de cames",
@@ -450,12 +450,12 @@
     },
     "right-fuel-line": {
       "name": "Tube haute pression droit",
-      "role": "Un tube d’acier qui mène l’essence de la pompe à la rampe de sa rangée.",
+      "role": "Un tube de métal qui mène l’essence de la pompe à la rampe de sa rangée.",
       "simplification": "Son trajet est estimé."
     },
     "left-fuel-line": {
       "name": "Tube haute pression gauche",
-      "role": "Un tube d’acier qui mène l’essence de la pompe à la rampe de sa rangée.",
+      "role": "Un tube de métal qui mène l’essence de la pompe à la rampe de sa rangée.",
       "simplification": "Son trajet est estimé."
     },
     "spark-plug": {
@@ -486,7 +486,7 @@
     "pistonPinDiameter": "Diamètre de l’axe de piston",
     "pistonOffset": "Décalage du piston, non dessiné",
     "valveLift": "Levée maximale d’une soupape",
-    "inletOpens": "S’ouvre avant le point mort haut, arbre au repos",
+    "inletOpens": "S’ouvre après le point mort haut, arbre au repos",
     "inletCloses": "Se ferme après le point mort bas, arbre au repos",
     "exhaustOpens": "S’ouvre avant le point mort bas, arbre au repos",
     "exhaustCloses": "Se ferme après le point mort haut, arbre au repos",
@@ -540,6 +540,8 @@
   "proofs": {
     "spacingMeasuredOnTheBlock": "La fiche du cours donne 82 mm, moins que l’alésage : les cylindres se toucheraient. Cette valeur est mesurée sur ses images du bloc, à l’échelle de l’alésage.",
     "rodMeasuredOnTheSection": "Non publiée. Elle est mesurée sur la coupe de la p. 15 du cours, à l’échelle de l’alésage et de la course.",
+    "liftOfAnotherAudi": "Aucun document trouvé ne la donne pour ce moteur. Elle est calculée d’après les courbes de levée qu’Audi publie pour un moteur de 2,5 litres à cinq cylindres.",
+    "heightOfTheTurbochargers": "Non publiée, et aucune figure ne la montre à côté du vilebrequin. Elle est choisie pour que les collecteurs mènent des culasses aux turbines comme sur les figures des p. 73 et 76 du cours.",
     "valvesOfAnotherAudi": "Aucun document trouvé ne la donne pour ce moteur. C’est celle d’un V8 Audi plus ancien, de 4 litres et à deux turbocompresseurs, ou une valeur proche.",
     "slideOfTheCams": "Le cours montre que les cames glissent pendant que les soupapes sont fermées, pas de combien l’arbre tourne. La valeur est choisie dans cet intervalle.",
     "gearOfTheCrankshaft": "Non publié. Il doit faire tourner les arbres à cames exactement deux fois moins vite que le vilebrequin, avec les dents comptées sur les autres roues.",
@@ -549,7 +551,7 @@
     "fitted": "Aucun document ne donne cette dimension. Elle est choisie pour que les pièces voisines tiennent sans se toucher.",
     "measuredOnTheCrankshaft": "Non publiée. Elle est mesurée sur les images du vilebrequin, p. 12 et 13 du cours, à l’échelle de la course et des cylindres.",
     "measuredOnTheHead": "Non publiée. Elle est mesurée sur les figures des p. 32 et 81 du cours, à l’échelle de l’alésage.",
-    "leanOfTheValves": "Non publiée. Elle est lue sur la coupe de la p. 81 du cours, puis réglée pour que les soupapes, leurs leviers et les cames tiennent.",
+    "leanOfTheValves": "Non publiée, et aucune figure ne la montre. Elle découle de la place des arbres à cames sur la coupe de la p. 81 du cours, réglée pour que les soupapes, leurs leviers et les cames tiennent.",
     "measuredOnTheSlidingCams": "Non publiée. Elle est mesurée sur les figures des p. 27 et 28 du cours, à l’échelle de la distance entre deux soupapes.",
     "linksOfTheChains": "Non publié. C’est le nombre qui fait le tour des roues une fois leur place mesurée.",
     "measuredOnTheOilPump": "Non publiée. Elle est mesurée sur les figures des p. 48 et 49 du cours, à l’échelle des deux roues de sa chaîne.",
