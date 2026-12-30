@@ -145,6 +145,8 @@ export const facts = {
   generatorOffset: measured(80, 10, 'pulleysOnThePhotos'),
 } as const satisfies Record<string, Fact>;
 
+export type FactId = keyof typeof facts;
+
 /**
  * The cylinders that face each other, the right one first, from the flywheel. That cylinder 1 is on the right is the
  * usual numbering: no document found says it. The report puts it near the flywheel. Two pistons that face each other
