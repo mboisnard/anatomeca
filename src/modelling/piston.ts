@@ -15,8 +15,8 @@ interface Piston {
   skirt: number;
   pinDiameter: number;
   rings: readonly Ring[];
-  /** What is taken out of the crown: a bowl, or room for the valves. */
-  hollow: Solid;
+  /** What is taken out of the crown: a bowl, or room for the valves. A flat crown has none. */
+  hollow?: Solid;
   /** Flat faces around it: fewer for a piston that is there in many copies. */
   sides?: number;
 }
@@ -39,7 +39,7 @@ export function ringedPiston({ diameter, crown, skirt, pinDiameter, rings, hollo
   const bosses = pinBosses(crown).intersect(cylinderY(radius - 2, -skirt, crown - 2));
 
   return union(outside.subtract(inside), bosses)
-    .subtract(union(cylinderX(pinDiameter / 2, -60, 60), hollow, ...grooves, ...flats));
+    .subtract(union(cylinderX(pinDiameter / 2, -60, 60), ...hollow ? [hollow] : [], ...grooves, ...flats));
 }
 
 /** What holds the pin inside the piston. */
