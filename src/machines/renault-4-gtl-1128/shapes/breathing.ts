@@ -14,13 +14,13 @@ import {
   roundedBox,
   turnedY,
   union,
-  type Point,
   type SidePoint,
   type Solid,
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import { HEAD_FACE } from '../layout.ts';
 import {
+  AIR_FILTER,
   CARBURETTOR,
   EXHAUST_LOG,
   EXHAUST_OUTLET,
@@ -234,7 +234,7 @@ export function carburettor(): Solid {
 /** A black can above the carburettor. The paper that cleans the air is not drawn. */
 export function airFilter(): Solid {
   const { x, z, top } = CARBURETTOR;
-  const { radius, height, sheet, spout } = CAN;
+  const { radius, height, sheet, spout, mouth: mouthUp } = AIR_FILTER;
   function can(inset: number): Solid {
     return turnedY([
       [0, top + inset],
@@ -247,7 +247,7 @@ export function airFilter(): Solid {
   }
   function mouth(inset: number): Solid {
     return hull(...[-1, 1].map((side) => cylinderX(13 - inset, -radius - spout - inset, -radius + 20, {
-      y: top + 36,
+      y: top + mouthUp,
       z: side * 16,
     })));
   }
@@ -257,7 +257,3 @@ export function airFilter(): Solid {
     lid,
   ).translate([x, 0, z]);
 }
-const CAN = { radius: 112, height: 72, sheet: 1.5, spout: 34 };
-
-/** For what flows: the opening where the air comes in. */
-export const AIR_MOUTH: Point = [CARBURETTOR.x - CAN.radius - CAN.spout, CARBURETTOR.top + 36, CARBURETTOR.z];

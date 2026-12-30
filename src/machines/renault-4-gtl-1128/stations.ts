@@ -1,3 +1,4 @@
+import { toRadians } from '../../core/angle.ts';
 import { facts } from './facts.ts';
 
 /**
@@ -52,6 +53,24 @@ export const PUMP_SCREWS = [[-61, 55], [-20, 57], [-61, 10], [-18, 10], [28, 10]
 
 /** The passages of the coolant in the corners of the joint face of the head. */
 export const CORNER_PORT = { x: 154, halfLength: 18, from: -65, to: -51 };
+
+/** The holes of the gasket between two cylinders, where the coolant goes up from the block to the head. */
+export const RISERS = [-1, 0, 1].map((bay) => ({ x: bay * facts.cylinderSpacing.value, right: 28.4, left: -26 }));
+export const RISER_RADIUS = 3.6;
+/** In the head, what the coolant fills is reduced to one channel, and to the bores that lead to it. */
+export const COOLANT = { z: 20, up: 40, radius: 7.5, cross: 9 };
+/** Two windows in the end of the head face those of the water pump: from the joint face up, then across. */
+export const WINDOWS = {
+  fromPump: { up: [12, 26], z: [CORNER_PORT.from, CORNER_PORT.to] },
+  toPump: { up: [33, 47], z: [-32, 24] },
+} as const;
+
+/** Where its wheel turns, then its two large pipes, for the hoses of the radiator: their inner ends and their lean. */
+export const PUMP = {
+  wheel: HEAD_END + 9,
+  inlet: { x: HEAD_END + 19, y: facts.waterPumpHeight.value - 12, z: 47, lean: toRadians(38) },
+  outlet: { x: HEAD_END + 23, y: facts.blockHeight.value + 57.2, z: -42, lean: toRadians(-140) },
+};
 
 /** The floor on which the valve springs stand, along the stem from its end. */
 export const SPRING = { seat: 38.5, length: 32, retainer: 6.5 };
@@ -108,8 +127,8 @@ export const SUMP_WALL = [
   [FLYWHEEL_END - 1, -63],
   [137.6, -86],
   [-122.5, -86],
-  [CHAIN_END + 1, -63],
-  [CHAIN_END + 1, 61],
+  [CHAIN_END, -63],
+  [CHAIN_END, 61],
   [-154, 76],
   [-128, 78],
   [-104, 78],

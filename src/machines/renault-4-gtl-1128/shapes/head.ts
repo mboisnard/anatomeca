@@ -36,6 +36,7 @@ import {
 } from '../layout.ts';
 import { MANIFOLD_NUTS, PORT_RADIUS, portCenter, portWay } from '../passages.ts';
 import {
+  COOLANT,
   CORNER_PORT,
   HEAD_BOLTS,
   HEAD_END,
@@ -43,9 +44,12 @@ import {
   PLUG,
   PLUG_SIDE,
   PUMP_SCREWS,
+  RISER_RADIUS,
+  RISERS,
   ROCKER_STANDS,
   SPRING,
   STAND_FOOT,
+  WINDOWS,
 } from '../stations.ts';
 import { SLIVER } from './outline.ts';
 import { STAND_BOLT } from './valve-gear.ts';
@@ -246,30 +250,27 @@ function tray(): Solid {
   return inside.subtract(kept);
 }
 
-/** What the coolant fills is reduced to one channel, and to the bores that lead to it. */
-export const COOLANT = { z: 20, up: 40, radius: 7.5 };
-/** Two windows in the end of the head face those of the water pump: from the joint face up, then across. */
-export const WINDOWS = {
-  fromPump: { up: [12, 26], z: [CORNER_PORT.from, CORNER_PORT.to] },
-  toPump: { up: [33, 47], z: [-32, 24] },
-} as const;
-
 function coolantWays(): Solid[] {
   const { z, radius } = COOLANT;
   const { fromPump, toPump } = WINDOWS;
   const slots = [-1, 1].map((side) => cornerSlot(side, HEAD_FACE - 1, up(8)));
   return [
     cylinderX(radius, -HEAD_END + 8, HEAD_END - 6, { y: up(COOLANT.up), z }),
-    ...[-85, 0, 85].map((x) => hull(
-      cylinderY(4, HEAD_FACE - 1, HEAD_FACE, { x, z: 28.4 }),
-      cylinderY(4, up(COOLANT.up), up(COOLANT.up) + 1, { x, z }),
-    )),
+    ...RISERS.flatMap(({ x, right, left }) => [
+      hull(
+        cylinderY(RISER_RADIUS, HEAD_FACE - 1, HEAD_FACE, { x, z: right }),
+        cylinderY(RISER_RADIUS, up(COOLANT.up), up(COOLANT.up) + 1, { x, z }),
+      ),
+      // From the other side, it crosses the head between two hollows
+      cylinderY(RISER_RADIUS, HEAD_FACE - 1, up(COOLANT.cross), { x, z: left }),
+      cylinderZ(RISER_RADIUS, left - RISER_RADIUS, right, { x, y: up(COOLANT.cross) }),
+    ]),
     ...slots,
     // At the front, it comes from the water pump through the end of the head
     boxBetween([160, HEAD_FACE - 1, fromPump.z[0]], [175, up(fromPump.up[1]), fromPump.z[1]]),
     boxBetween([160, up(fromPump.up[0]), fromPump.z[0]], [HEAD_END + 1, up(fromPump.up[1]), fromPump.z[1]]),
     // It goes back to the pump between the last two bolts
-    boxBetween([175, up(toPump.up[0]), toPump.z[0]], [HEAD_END + 1, up(toPump.up[1]), toPump.z[1]]),
+    boxBetween([167, up(toPump.up[0]), toPump.z[0]], [HEAD_END + 1, up(toPump.up[1]), toPump.z[1]]),
   ];
 }
 
@@ -309,7 +310,7 @@ export function headGasket(): Solid {
     ...CYLINDERS.map((cylinder) => cylinderY(around, 0, 400, { x: cylinderPosition(cylinder) })),
     ...HEAD_BOLTS.map(({ x, z }) => cylinderY(5.6, 0, 400, { x, z })),
     ...VALVES.map(({ kind, cylinder }) => cylinderY(11, 0, 400, { x: tappetPosition(kind, cylinder), z: 59 })),
-    ...[-85, 0, 85].flatMap((x) => [cylinderY(3.6, 0, 400, { x, z: 28.4 }), cylinderY(3.6, 0, 400, { x, z: -26 })]),
+    ...RISERS.flatMap(({ x, right, left }) => [right, left].map((z) => cylinderY(RISER_RADIUS, 0, 400, { x, z }))),
     ...[-1, 1].map((side) => cornerSlot(side, 0, 400)),
   );
   return union(union(plate(177, -48, 75), ...corners).subtract(holes), ...rings);

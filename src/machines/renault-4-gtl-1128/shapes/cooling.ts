@@ -1,3 +1,4 @@
+import { toDegrees } from '../../../core/angle.ts';
 import { hexNut } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
 import {
@@ -15,10 +16,9 @@ import {
 } from '../../../modelling/solid.ts';
 import { groovedRim, vBeltLink } from '../../../modelling/v-belt.ts';
 import { HEAD_FACE } from '../layout.ts';
-import { BELT_PLANE, HEAD_END, PUMP_SCREWS } from '../stations.ts';
+import { BELT_PLANE, HEAD_END, PUMP, PUMP_SCREWS, WINDOWS } from '../stations.ts';
 import { BELT_WIDTH, beltRadius, beltTensioner, waterPump } from '../water-pump-drive.ts';
 import { around } from './crank-gear.ts';
-import { WINDOWS } from './head.ts';
 import { CAM_SNOUT } from './valve-gear.ts';
 
 /**
@@ -87,13 +87,17 @@ function wayOut(): Solid {
   );
 }
 
-/** The two large pipes, for the hoses of the radiator: solid, or what is empty inside. */
+function pipe({ x, y, z, lean }: typeof PUMP.inlet, radius: number, length: number): Solid {
+  return cylinderZ(radius, 0, length).rotate([toDegrees(lean), 0, 0]).translate([x, y, z]);
+}
+
+/** The two large pipes, solid, or what is empty inside. */
 function toRadiator(radius: number, longer = 0): Solid {
-  return cylinderZ(radius, 0, 64 + longer).rotate([-140, 0, 0]).translate([PLATE.to + 20, HEAD_FACE + 56, -42]);
+  return pipe(PUMP.outlet, radius, 64 + longer);
 }
 
 function fromRadiator(radius: number, longer = 0): Solid {
-  return cylinderZ(radius, 0, 66 + longer).rotate([38, 0, 0]).translate([PLATE.to + 16, PUMP_Y - 12, PUMP_Z + 14]);
+  return pipe(PUMP.inlet, radius, 66 + longer);
 }
 
 export function waterPumpBody(): Solid {
