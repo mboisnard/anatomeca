@@ -73,8 +73,9 @@ export const throughHead: readonly Flow<PartId>[] = [
     [HEAD_END - 9, up(COOLANT.up), COOLANT.z],
     [HEAD_END - 9, up(COOLANT.up), PUMP.outlet.z + 20],
     [PUMP.wheel + 3, up(COOLANT.up + 1), PUMP.outlet.z + 16],
-    [PUMP.wheel + 6, up(COOLANT.up + 10), PUMP.outlet.z + 6],
-    alongPipe(PUMP.outlet, 14),
+    [PUMP.wheel + 5, up(COOLANT.up + 10), PUMP.outlet.z + 10],
+    [PUMP.wheel + 5, up(COOLANT.up + 21), PUMP.outlet.z],
+    alongPipe(PUMP.outlet, 26),
     alongPipe(PUMP.outlet, 100),
   ], 6),
 ];

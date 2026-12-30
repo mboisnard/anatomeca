@@ -1,6 +1,6 @@
 import { hexNut, socketScrew } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
-import { blend, pipeSkin } from '../../../modelling/skin.ts';
+import { barSkin, blend, pipeSkin } from '../../../modelling/skin.ts';
 import {
   boxBetween,
   casting,
@@ -14,11 +14,13 @@ import {
   roundedBox,
   turnedY,
   union,
+  type Point,
   type SidePoint,
+  type Skin,
   type Solid,
 } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
-import { HEAD_FACE } from '../layout.ts';
+import { cylinderPosition, HEAD_FACE } from '../layout.ts';
 import {
   AIR_FILTER,
   CARBURETTOR,
@@ -62,8 +64,21 @@ function plate(outline: readonly SidePoint[], mirrored = false): Solid {
   // A plate across x, turned to lie on the side of the head: its z becomes x
   return plateX(mirrored ? points.toReversed() : points, 0, FLANGE)
     .rotate([0, 90, 0])
-    .scale([1, 1, 1])
     .translate([0, 0, MANIFOLD_FACE]);
+}
+
+/** The cylinders that share a pipe. */
+const INLET_PAIRS = [[4, 3], [1, 2]] as const;
+
+/** Where a pipe opens on two ports, it is wider: the wall goes around both. */
+function mouthSkins(): Skin[] {
+  const { y } = portCenter('exhaust', 2);
+  const middle = [-18, 18].map((x): Point => [x, y - 1, MANIFOLD_FACE - 13]);
+  const pairs = INLET_PAIRS.map((pair) => pair.map((cylinder): Point => {
+    const port = portCenter('inlet', cylinder);
+    return [port.x, port.y, MANIFOLD_FACE - 13];
+  }));
+  return [middle, ...pairs].map(([from = [0, 0, 0], to = from]) => barSkin(from, to, 18));
 }
 
 /** Inside the pipes, from the ports to the carburettor and to the exhaust pipe. */
@@ -79,13 +94,13 @@ function inside(): Solid {
     3.5,
   );
   const [face, back] = [MANIFOLD_FACE + 1, MANIFOLD_FACE - FLANGE - 6];
-  const inletMouths = [-1, 1].map((side) => {
-    const [first, second] = side < 0 ? [facts.inletPortDiameter.value, 3] : [facts.inletPortDiameter.value, 2];
-    const ports = [portCenter('inlet', second), portCenter('inlet', side < 0 ? 4 : 1)];
+  const inletMouths = INLET_PAIRS.map((pair) => {
+    const [ports, side] = [pair.map((cylinder) => portCenter('inlet', cylinder)), Math.sign(cylinderPosition(pair[0]))];
+    const radius = facts.inletPortDiameter.value / 2;
     return union(
-      ...ports.map((at) => cylinderZ(first / 2, MANIFOLD_FACE - FLANGE, face, at)),
+      ...ports.map((at) => cylinderZ(radius, MANIFOLD_FACE - FLANGE, face, at)),
       hull(
-        ...ports.map((at) => cylinderZ(first / 2 - 2, MANIFOLD_FACE - FLANGE - 1, MANIFOLD_FACE - FLANGE + 2, at)),
+        ...ports.map((at) => cylinderZ(radius - 2, MANIFOLD_FACE - FLANGE - 1, MANIFOLD_FACE - FLANGE + 2, at)),
         cylinderZ(inlet - 1, back - 16, back - 15, { x: side * 84.3, y: HEAD_FACE + 49 }),
       ),
     );
@@ -114,6 +129,7 @@ export function manifold(): Solid {
     ...INLET_LEGS.map((leg) => pipeSkin(leg, inlet + WALL)),
     pipeSkin(INLET_RUNNER, inlet + WALL),
     ...EXHAUST_LOG.map((way) => pipeSkin(way, exhaust + WALL)),
+    ...mouthSkins(),
   );
   const { x, z, face } = CARBURETTOR;
   const pipes = casting(skin, [[-200, HEAD_FACE - 40, -190], [220, HEAD_FACE + 100, MANIFOLD_FACE + 6]], 3.6)
@@ -149,7 +165,7 @@ export function manifold(): Solid {
     .subtract(union(...[-1, 1].map((side) => (
       cylinderY(3.9, face - 9.5, face + 1, { x, z: z + side * CARBURETTOR.studs })))))
     .subtract(union(...MANIFOLD_NUTS.map(([along, up]) => (
-      cylinderZ(4.4, MANIFOLD_FACE - 60, 0, { x: along, y: HEAD_FACE + up })))));
+      cylinderZ(4.4, MANIFOLD_FACE - FLANGE - 1, 0, { x: along, y: HEAD_FACE + up })))));
   const studs = [
     ...MANIFOLD_NUTS.map(([along, up], i) => {
       // Six ordinary nuts, and two that take an Allen key where a spanner has no room
@@ -185,9 +201,9 @@ export function carburettor(): Solid {
   );
   const bowl = union(
     roundedBox([x + 14, face + 40, z - 27], [x + 62, face + 84, z + 27], 8),
-    roundedBox([x - 26, face + 84, z - 30], [x + 65, face + 92, z + 30], 6),
+    roundedBox([x - 26, face + 84, z - 30], [x + 65, face + 92, z + 30], 3),
     // Where the petrol comes in
-    cylinderX(4.5, x + 60, x + 80, { y: face + 72, z: z + 12 }),
+    cylinderX(4.5, x + 55, x + 80, { y: face + 72, z: z + 12 }),
   );
   const pump = union(
     cylinderZ(17, z - 40, z - 18, { x: x - 4, y: face + 56 }),

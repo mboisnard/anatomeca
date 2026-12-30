@@ -27,7 +27,7 @@ const CROWN = facts.pistonPinToCrown.value;
 const HALF_SPACING = facts.cylinderSpacing.value / 2;
 /** Half of a main bearing, and half of what is left between the two cheeks of a throw. */
 const [MAIN_HALF, THROW_HALF] = [14, 13.5];
-const CHEEK = { throwRadius: CRANK_RADIUS, nose: 28, hub: 31, counterweight: { radius: 55, halfWidth: 44 } };
+const CHEEK = { throwRadius: CRANK_RADIUS, nose: 27, hub: 30, counterweight: { radius: 52, halfWidth: 40 } };
 /** Where the seal rubs, between the last bearing and the flywheel. */
 export const SEAL = { shaft: 40, outer: 50, from: FLYWHEEL_END - 9 };
 /** The nose that carries the sprocket: a photo shows it hollow, with a thread inside. */
@@ -137,7 +137,7 @@ export function around(count: number, radius: number): (readonly [y: number, z: 
 export function connectingRod(): Solid {
   return rod({
     length: facts.rodLength.value,
-    width: 24,
+    width: 25,
     bigEndDiameter: facts.bigEndDiameter.value,
     journalDiameter: facts.crankPinDiameter.value,
     pinDiameter: PISTON_PIN,
@@ -199,11 +199,11 @@ export function mainBearingCaps(): Solid {
     .intersect(boxBetween([from, -100, -100], [to, 0, 100])));
   const caps = MAINS.map((x) => {
     // The outer ones leave room for the ends of the sump
-    const [middle, half] = Math.abs(x) > 2 * HALF_SPACING ? [x - Math.sign(x) * 5, 8] : [x, 11];
+    const [from, to] = [Math.max(x - 13, CHAIN_END + END_CAP.depth - 0.5), Math.min(x + 13, SEAL.from + 0.5)];
     return hull(
-      boxBetween([middle - half, -30, -48], [middle + half, 0, 48]),
-      boxBetween([middle - half, -42, -46], [middle + half, -30, 46]),
-      boxBetween([middle - half + 2, -48, -28], [middle + half - 2, -40, 28]),
+      boxBetween([from, -30, -48], [to, 0, 48]),
+      boxBetween([from, -42, -46], [to, -30, 46]),
+      boxBetween([from + 2, -48, -28], [to - 2, -40, 28]),
     );
   });
   const bolts = MAINS.flatMap((x) => [-CAP_BOLT, CAP_BOLT].map((z) => (
