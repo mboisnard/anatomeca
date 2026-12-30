@@ -101,6 +101,8 @@ export function crankshaftSeal(): Solid {
   ]);
 }
 
+/** Those of the engine of 1941, in the British report. */
+const STARTER_TEETH = 109;
 export const FLYWHEEL = { front: 163, back: 137, radius: 138, sealRadius: 35 };
 
 /** Bolted by one large bolt in the middle, and kept from slipping by four pins. */
@@ -120,7 +122,7 @@ export function flywheel(): Solid {
     [40, back + 14],
     [14.2, back + 14],
   ]);
-  const ring = gear({ teeth: 130, radius: radius - 2 }, back + 1, back + 10)
+  const ring = gear({ teeth: STARTER_TEETH, radius: radius - 2 }, back + 1, back + 10)
     .subtract(cylinderX(radius - 7, back, front));
   const nut = finish('steel', union(
     cylinderX(24, back + 13, back + 19),

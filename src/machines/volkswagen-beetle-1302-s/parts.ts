@@ -48,18 +48,18 @@ function perValve(distance: number, up = 0): Vector[] {
 const bottomEnd = {
   'right-crankcase': {
     group: 'bottom-end',
-    roleCitations: [report('p. 12'), manual('p. 77')],
+    roleCitations: [report('p. 14'), manual('p. 77')],
     facts: ['camshaftDrop'],
-    furtherReading: report('p. 12'),
+    furtherReading: report('p. 14'),
     material: 'aluminium',
     casing: true,
     explode: [0, 0, 130],
   },
   'left-crankcase': {
     group: 'bottom-end',
-    roleCitations: [report('p. 12'), manual('p. 77')],
+    roleCitations: [report('p. 14'), manual('p. 77')],
     facts: ['camshaftDrop'],
-    furtherReading: report('p. 12'),
+    furtherReading: report('p. 14'),
     material: 'aluminium',
     casing: true,
     explode: [0, 0, -130],
@@ -135,7 +135,7 @@ const bottomEnd = {
 const cylinders = {
   'cylinder': {
     group: 'cylinders',
-    roleCitations: [form('p. 8'), report('p. 13'), book('p. 3-4 and 3-5')],
+    roleCitations: [form('p. 8'), report('p. 14'), book('p. 3-4 and 3-5')],
     facts: ['bore', 'stroke', 'cylinderSpacing', 'bankOffset'],
     furtherReading: book('p. 3-4 and 3-5'),
     material: 'cast-iron',
@@ -144,15 +144,15 @@ const cylinders = {
   },
   'cylinder-studs': {
     group: 'cylinders',
-    roleCitations: [report('p. 13')],
+    roleCitations: [report('p. 14')],
     facts: [],
-    furtherReading: report('p. 13'),
+    furtherReading: report('p. 14'),
     material: 'steel',
     explode: [0, -330, 0],
   },
   'cylinder-head': {
     group: 'cylinders',
-    roleCitations: [form('p. 8'), report('p. 13'), book('p. 3-4')],
+    roleCitations: [form('p. 8'), report('p. 14'), book('p. 3-4')],
     facts: ['compressionRatio', 'chamberVolume', 'headVolume', 'chamberDepth', 'valveTilt'],
     furtherReading: book('p. 3-4'),
     material: 'aluminium',
@@ -161,9 +161,9 @@ const cylinders = {
   },
   'head-nuts': {
     group: 'cylinders',
-    roleCitations: [report('p. 13')],
+    roleCitations: [report('p. 14')],
     facts: [],
-    furtherReading: report('p. 13'),
+    furtherReading: report('p. 14'),
     material: 'steel',
     explode: perBank(600),
   },

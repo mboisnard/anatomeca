@@ -142,7 +142,7 @@ export function ignitionLeads(): Solid {
     ...firing.points.map(([cylinder]) => tube([terminal(cylinder, -40), terminal(cylinder, 0.5)], PLUG_END)),
     ...towers.map((index) => (
       tube([towerTop(index, -40), towerTop(index, -7.8)], { radius: 7.1, steps: 2, sides: 28 }))),
-    ignitionCoil(),
+    onTheHousing(union(cylinderY(20.1, 0, COIL.length - 14), cylinderY(8, COIL.length - 15, COIL.length))),
   );
   return union(...wires, ...boots, ...caps, fromCoil).subtract(holes);
 }
@@ -153,7 +153,7 @@ const PLUG_END = { radius: 5.8, steps: 2, sides: 28 };
 const COIL = { at: [-HOUSING.half - 23, 262, -128], length: 118 } as const;
 
 export function ignitionCoil(): Solid {
-  const { at, length } = COIL;
+  const { length } = COIL;
   const can = turnedY([[0, 0], [17, 0], [20, 3], [20, length - 22], [19, length - 20], [0, length - 20]]);
   const head = finish('black-plastic', union(
     cylinderY(20, length - 21, length - 14),
@@ -163,5 +163,9 @@ export function ignitionCoil(): Solid {
     cylinderY(21.4, 40, 66).subtract(cylinderY(20, 39, 67)),
     boxBetween([17, 40, -34], [22.9, 66, 34]),
   ));
-  return union(can, head, clamp).rotate([-45, 0, 0]).translate([...at]);
+  return onTheHousing(union(can, head, clamp));
+}
+
+function onTheHousing(coil: Solid): Solid {
+  return coil.rotate([-45, 0, 0]).translate([...COIL.at]);
 }

@@ -104,8 +104,8 @@ function chambers(): Solid {
 /** The hollow of a head, around its two valves and its spark plug. */
 export function chamber(side: number): Solid {
   const valves = VALVE_KINDS.map((kind) => (
-    onValve(kind, side, cylinderZ(DIAMETERS[kind] / 2 + 5.4, -14, 0.2))));
-  const plug = cylinderZ(13, CYLINDER_END - 2, VALVE_FACE[0] - 1, { x: side * PLUG.x, y: PLUG.y + 3 });
+    onValve(kind, side, cylinderZ(DIAMETERS[kind] / 2 + 6.8, -14, 0.2))));
+  const plug = cylinderZ(15, CYLINDER_END - 2, VALVE_FACE[0] - 1, { x: side * PLUG.x, y: PLUG.y + 3 });
   return hull(...valves, plug).intersect(cylinderZ(43, CYLINDER_END - 1, 260, { x: side * HALF_SPACING }));
 }
 
