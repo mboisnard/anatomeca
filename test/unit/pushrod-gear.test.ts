@@ -102,3 +102,45 @@ describe.each([['flat', FLAT], ['upright', UPRIGHT]] as const)('a rocker in a li
     expect(arm.minGap(stem, 5)).toBeLessThan(clearance + 0.1);
   });
 });
+
+/** The screw is on the side of the rod: it ends in a ball, which sits in a cup at the top of the rod. */
+describe.each([[7], [-7]])('a rocker with its screw above the rod, whose valve is %s mm aside', (aside) => {
+  const sizes = {
+    aside,
+    shaftRadius: 8,
+    hub: { radius: 11.5, width: 24 },
+    rodBallRadius: 4,
+    pad: { radius: 6, width: 8 },
+  };
+  const solid = rocker(UPRIGHT, sizes);
+  const [dx, dy] = [UPRIGHT.head[0] - UPRIGHT.foot[0], UPRIGHT.head[1] - UPRIGHT.foot[1]];
+  const rod = pushrod({ length: Math.hypot(dx, dy), radius: 3, ballRadius: 4, cup: { ballRadius: 4 } });
+
+  test('is one piece that turns on its shaft', () => {
+    expect(solid.decompose()).toHaveLength(1);
+    expect(solid.intersect(cylinderX(8, -50, 50)).volume()).toBe(0);
+  });
+
+  test.each(TRAVELS)('holds the rod and presses the valve after %s mm', (travel) => {
+    const { foot, rodTurn, rockerTurn, lift } = pushrodPose(UPRIGHT, travel);
+    const { pivot, tip, give, clearance } = UPRIGHT;
+    const arm = solid.rotate([-toDegrees(rockerTurn), 0, 0]).translate([0, pivot[1], pivot[0]]);
+    const upright = Math.atan2(dx, dy) - rodTurn;
+    const pushed = placed(rod, foot, [Math.sin(upright), Math.cos(upright)], -aside / 2);
+    const reach = sizes.pad.radius + clearance + lift;
+    const stem = placed(cylinderY(4, 0, 60), [tip[0] + give[0] * reach, tip[1] + give[1] * reach], give, aside / 2);
+
+    expect(arm.intersect(pushed).volume()).toBeLessThan(0.5);
+    expect(arm.minGap(pushed, 5)).toBeLessThan(0.15);
+    expect(arm.intersect(stem).volume()).toBeLessThan(0.5);
+    expect(arm.minGap(stem, 5)).toBeLessThan(clearance + 0.1);
+  });
+});
+
+test('a pushrod with a cup and no bore is one solid piece, open at the top', () => {
+  const solid = pushrod({ length: 169, radius: 3, ballRadius: 4, cup: { ballRadius: 4 } });
+
+  expect(solid.decompose()).toHaveLength(1);
+  expect(solid.genus()).toBe(0);
+  expect(solid.boundingBox().max[1]).toBeCloseTo(169, 1);
+});
