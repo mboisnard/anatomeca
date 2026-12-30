@@ -14,7 +14,7 @@ const LENGTH = Math.hypot(head[0] - foot[0], head[1] - foot[1]);
 export const TAPPET = { radius: 9.5, foot: { radius: 14, height: 3 }, length: 58, guide: { from: 32, to: 86 } };
 
 /** Along the rod, from its lower end: from the crankcase to the floor of the rocker box. */
-const TUBE = { from: 42, to: ROCKER_BOX.bottom - foot[0] - 0.6, radius: 11, ends: 13, wall: 1 };
+const TUBE = { from: 42, to: ROCKER_BOX.bottom - foot[0] - 0.6, radius: 11, ends: 13, wall: 1.2 };
 
 export function tappet(): Solid {
   return flatTappet({

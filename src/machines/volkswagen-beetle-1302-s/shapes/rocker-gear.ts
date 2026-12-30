@@ -109,8 +109,8 @@ function coverSlab(
 function boxRing(): Solid {
   const { face } = ROCKER_BOX;
   const [half, top, foot] = [118, 14, -106];
-  const outline = coverSlab([-half, half], [foot, top], [face + 0.1, face + 2]);
-  return outline.subtract(coverSlab([-half + 5, half - 5], [foot + 5, top - 5], [face, face + 3]));
+  const outline = coverSlab([-half, half], [foot, top], [face + 0.02, face + 2]);
+  return outline.subtract(coverSlab([-half + 5.5, half - 5.5], [foot + 5.5, top - 5.5], [face, face + 3]));
 }
 
 /** Where the clip of the cover turns, in both ends of the head. */
@@ -121,16 +121,16 @@ export function coverClip(): Solid {
   const { face, end } = ROCKER_BOX;
   const ends = ROCKER_BOX.halfLength + 5;
   return tube([
-    [-ends + 14, -46, face - 14],
+    [-ends + 8, -46, face - 14],
     [-ends, -46, face - 14],
     [-ends, -46, face + 6],
     [-ends + 2, -46, end - 16],
-    [-ends + 24, -46, end + 3],
-    [0, -46, end + 3],
-    [ends - 24, -46, end + 3],
+    [-ends + 24, -46, end + 2.1],
+    [0, -46, end + 2.1],
+    [ends - 24, -46, end + 2.1],
     [ends - 2, -46, end - 16],
     [ends, -46, face + 6],
     [ends, -46, face - 14],
-    [ends - 14, -46, face - 14],
+    [ends - 8, -46, face - 14],
   ], { radius: 2, steps: 60, sides: 8 });
 }

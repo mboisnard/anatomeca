@@ -55,11 +55,11 @@ const PLAY = 0.3;
 
 /** Two halves of light alloy, joined on the middle of the engine. Each holds its two cylinders. */
 export function rightCrankcase(): Solid {
-  return whole().intersect(boxBetween([-300, -300, 0.05], [300, 300, 300]));
+  return whole().intersect(boxBetween([-300, -300, 0.02], [300, 300, 300]));
 }
 
 export function leftCrankcase(): Solid {
-  return whole().intersect(boxBetween([-300, -300, -300], [300, 300, -0.05]));
+  return whole().intersect(boxBetween([-300, -300, -300], [300, 300, -0.02]));
 }
 
 let cast: Solid | undefined;
@@ -214,7 +214,7 @@ function oilWays(): Solid {
   const ways = [TO_THE_COOLER, FROM_THE_COOLER, GALLERY, ...TO_THE_BEARINGS, ...TO_THE_CAMSHAFT];
   return union(
     ...ways.map((way) => tube(way, { radius: DRILLING, steps: way.length * 6, sides: 14 })),
-    ...TO_THE_SUMP.map((way) => drilled(way, RETURN)),
+    ...TO_THE_SUMP.map((way) => drilled(way, RETURN.radius)),
     tube(SUCTION_IN_THE_CASE, { radius: 7, steps: 16, sides: 16 }),
   );
 }

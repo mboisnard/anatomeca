@@ -13,8 +13,8 @@ import { parts } from '../../../src/machines/volkswagen-golf-gti-dx/parts.ts';
 import { pose } from '../../../src/machines/volkswagen-golf-gti-dx/pose.ts';
 import { shapes } from '../../../src/machines/volkswagen-golf-gti-dx/shapes/index.ts';
 import { union } from '../../../src/modelling/solid.ts';
-import { airReaches } from './crankcase.ts';
-import { restingShare } from './resting.ts';
+import { airReaches } from '../crankcase.ts';
+import { restingShare } from '../resting.ts';
 import { placed } from './streams.ts';
 
 const BELT_END: Vector = [-1, 0, 0];

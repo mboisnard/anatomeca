@@ -65,12 +65,12 @@ export function fanHousing(): Solid {
     ...feet,
     window,
     cylinderX(MOUTH, half - 5, half + 1, fanAxis),
-    cylinderX(COVER - 4, -half - 1, -half + 5, fanAxis),
+    cylinderX(FAN_WAY, -half - 1, -half + 5, fanAxis),
   )).add(lip());
 }
 
 /** Where the air comes in, and the lid through which the fan is taken out, bolted to the generator. */
-const [MOUTH, COVER] = [75, 122];
+const [MOUTH, COVER, FAN_WAY] = [75, 122, 118];
 
 function lip(): Solid {
   const { half } = HOUSING;
@@ -81,24 +81,27 @@ function lip(): Solid {
 export function fanCover(): Solid {
   const at = -HOUSING.half;
   const disc = turnedX([
-    [21, GENERATOR.front + 0.1],
-    [60, GENERATOR.front + 0.1],
+    [21, GENERATOR.front + 0.02],
+    [60, GENERATOR.front + 0.02],
     [66, at - 2],
     [COVER, at - 2],
-    [COVER, at - 0.1],
-    [65, at - 0.1],
+    [COVER, at - 0.02],
+    [65, at - 0.02],
     [59, GENERATOR.front + 2],
     [21, GENERATOR.front + 2],
   ]);
-  const bolts = [30, 150, 210, 330].map((angle) => (
-    hexNut(6).rotate([0, 0, 90]).translate([at - 2, COVER - 13, 0]).rotate([angle, 0, 0])));
+  // The bolts are outside the hole by which the fan goes out
+  const bolts = [30, 150, 210, 330].map((angle) => union(
+    cylinderX(9, at - 2, at - 0.02, { y: COVER + 3 }),
+    hexNut(6).rotate([0, 0, 90]).translate([at - 2, COVER + 3, 0]),
+  ).rotate([angle, 0, 0]));
   return union(disc, ...bolts).translate([0, fanAxis.y, fanAxis.z]);
 }
 
 /** Bolted in front of the housing: some of the air goes through the oil cooler, and leaves without the cylinders. */
 export function coolerBox(): Solid {
   const { to, outer, inner, foot, top } = COOLER_BOX;
-  const from = HOUSING.half + 0.1;
+  const from = HOUSING.half + 0.02;
   const slope = 26;
   const outside = hull(
     boxBetween([from, foot, outer], [to, top - slope, inner]),

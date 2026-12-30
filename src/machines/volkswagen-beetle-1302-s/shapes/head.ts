@@ -31,8 +31,10 @@ const VALVES = SIDES.flatMap((side) => VALVE_KINDS.map((kind) => ({ side, kind }
 const SPRING_SEAT = facts.inletLength.value - SPRING.below - SPRING.length;
 
 export function cylinderHead(): Solid {
+  // The face that rests on the cylinders is cut last, so that it stays flat
+  const belowTheSeat = boxBetween([-150, -120, HEAD_FACE - 5], [150, 120, HEAD_FACE + 0.02]);
   const cast = lighter(union(core(), fins(), ...ports('outside'), ...plugBosses('outside'), rockerBox()), 0.35)
-    .subtract(union(chambers(), ...ports('inside'), ...plugBosses('inside'), ...valveHoles(), ...studHoles()));
+    .subtract(union(belowTheSeat, chambers(), ...ports('inside'), ...plugBosses('inside'), ...valveHoles(), ...studHoles()));
   return union(cast, ...guidesAndSeats(), ...portStuds());
 }
 
@@ -75,7 +77,7 @@ function rockerBox(): Solid {
   const walls = boxOutline(0, floor, face).subtract(boxOutline(6, ROCKER_BOX.bottom, face + 1));
   const seats = VALVES.map(({ side, kind }) => onValve(kind, side, cylinderZ(17, 58, SPRING_SEAT)));
   const feet = SUPPORTS.map((x) => (
-    cylinderZ(8, floor, SUPPORT_STUD.foot, { x, y: SUPPORT_STUD.y })));
+    cylinderZ(11, floor, SUPPORT_STUD.foot, { x, y: SUPPORT_STUD.y })));
   const inside = boxOutline(5, floor + 1, face);
   // Where the oil of each tube is kept from the fins
   const sockets = VALVES.map(({ side, kind }) => (
@@ -86,9 +88,9 @@ function rockerBox(): Solid {
 /** @param inset how far inside the edge */
 export function boxOutline(inset: number, from: number, to: number): Solid {
   const { halfLength, top, foot } = ROCKER_BOX;
-  const corner = 22 - inset;
+  const corner = 12 - inset;
   return hull(...[
-    [halfLength - 6 - inset - corner, top - inset - corner],
+    [halfLength - inset - corner, top - inset - corner],
     [halfLength - inset - corner, foot + inset + corner],
   ].flatMap(([x = 0, y = 0]) => SIDES.map((side) => cylinderZ(corner, from, to, { x: side * x, y }))));
 }
@@ -206,7 +208,7 @@ function studHoles(): Solid[] {
   const rods = VALVES.map(({ side, kind }) => (
     tubeHoleInTheHead().translate([side * VALVE_AT[kind] + ROCKER_ASIDE, 0, 0])));
   const clips = SIDES.map((side) => (
-    cylinderX(2.3, Math.min(100 * side, 125 * side), Math.max(100 * side, 125 * side), CLIP_HOLE)));
+    cylinderX(2.3, Math.min(114.5 * side, 125 * side), Math.max(114.5 * side, 125 * side), CLIP_HOLE)));
   return [...studs, ...rods, ...clips];
 }
 
