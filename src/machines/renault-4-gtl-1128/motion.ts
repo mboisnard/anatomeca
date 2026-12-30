@@ -1,4 +1,4 @@
-import { toDegrees } from '../../core/angle.ts';
+import { toDegrees, toRadians } from '../../core/angle.ts';
 import type { Placement } from '../../core/machine.ts';
 import { curveThrough } from '../../core/mechanisms/curve.ts';
 import {
@@ -14,7 +14,7 @@ import { facts, firing, lobeLift } from './facts.ts';
 import { CRANK_RADIUS, cylinderPosition, linkageOf, TAPPET_LEAN, type ValveKind } from './layout.ts';
 
 export const CYCLE = FOUR_STROKES;
-const CRANK = { crankRadius: CRANK_RADIUS, rodLength: facts.rodLength.value };
+export const CRANK = { crankRadius: CRANK_RADIUS, rodLength: facts.rodLength.value };
 const CAMSHAFT_RATIO = facts.crankshaftSprocketTeeth.value / facts.camshaftSprocketTeeth.value;
 const DISTRIBUTOR_RATIO = facts.camshaftGearTeeth.value / facts.distributorGearTeeth.value;
 const firingAngle = startAngles(firing.points);
@@ -46,6 +46,18 @@ export function distributorAngle(driveAngle: number): number {
   return -camshaftAngle(driveAngle) * DISTRIBUTOR_RATIO;
 }
 
+const FIRST_TOWER = -toRadians(facts.distributorFirstTower.value);
+
+/** Where the arm inside the distributor points. */
+export function rotorAngle(driveAngle: number): number {
+  return FIRST_TOWER + distributorAngle(driveAngle);
+}
+
+/** Each tower of the cap is where the arm points when its cylinder fires. */
+export function towerAngle(cylinder: number): number {
+  return rotorAngle(firingAngle(cylinder));
+}
+
 const peaks = peakAngles({
   inletOpens: facts.inletOpens.value,
   inletCloses: facts.inletCloses.value,
@@ -59,10 +71,10 @@ function lobeOf(kind: ValveKind): Lobe {
   return { peak: peaks[kind], lift: (fromPeak) => liftAt(toDegrees(fromPeak)), clearance: 0 };
 }
 
-const LOBES: Readonly<Record<ValveKind, Lobe>> = { inlet: lobeOf('inlet'), exhaust: lobeOf('exhaust') };
+export const LOBES: Readonly<Record<ValveKind, Lobe>> = { inlet: lobeOf('inlet'), exhaust: lobeOf('exhaust') };
 const LINKAGES = {
-  inlet: linkageOf('inlet', facts.inletClearance.value),
-  exhaust: linkageOf('exhaust', facts.exhaustClearance.value),
+  inlet: linkageOf(facts.inletClearance.value),
+  exhaust: linkageOf(facts.exhaustClearance.value),
 };
 
 /** How far a lobe has pushed its tappet, in millimetres. */

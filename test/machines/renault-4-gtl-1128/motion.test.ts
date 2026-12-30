@@ -29,7 +29,7 @@ const HEAD_FACE = 205.2;
 
 /** The lift of a valve of cylinder 1, with the clearance that the form measures with. */
 function measuredLift(kind: (typeof KINDS)[number], degrees: number): number {
-  const linkage = linkageOf(kind, facts.timingClearance.value);
+  const linkage = linkageOf(facts.timingClearance.value);
   return pushrodPose(linkage, tappetTravel(kind, 1, toRadians(degrees))).lift;
 }
 
@@ -152,7 +152,7 @@ describe('the valves of a running engine', () => {
       for (const kind of KINDS) {
         const { lift } = valveTrain(kind, 1, driveAngle);
         const radius = (kind === 'inlet' ? facts.inletDiameter.value : facts.exhaustDiameter.value) / 2;
-        const lowest = VALVE_FACE[0] - lift * Math.cos(toRadians(15)) - radius * Math.sin(toRadians(15));
+        const lowest = VALVE_FACE[1] - lift * Math.cos(toRadians(15)) - radius * Math.sin(toRadians(15));
 
         expect(lowest - crown).toBeGreaterThan(1);
       }
@@ -192,7 +192,7 @@ describe('the place of the parts', () => {
   });
 
   test('the closed valves lie in the hollow of the head, over the middle of the cylinder', () => {
-    const [height, aside] = VALVE_FACE;
+    const [aside, height] = VALVE_FACE;
 
     expect(height).toBeGreaterThan(HEAD_FACE);
     expect(height).toBeLessThan(HEAD_FACE + 12);
