@@ -4,7 +4,7 @@ import { crankWeb } from '../../../modelling/crankshaft.ts';
 import { finish } from '../../../modelling/finish.ts';
 import { gear } from '../../../modelling/gear.ts';
 import { hollowPin, ringedPiston, ringSet } from '../../../modelling/piston.ts';
-import { cylinderX, cylinderY, hull, turnedX, union, type Solid } from '../../../modelling/solid.ts';
+import { boxBetween, cylinderX, cylinderY, hull, turnedX, union, type Solid } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import { CRANK_RADIUS, CYLINDERS, cylinderPosition } from '../layout.ts';
 import { DISTRIBUTOR_GEAR, END_BEARING, FRONT_SEAL, JOURNAL_HALF, MAINS, SHELL_RADIUS, TIMING_GEARS } from '../stations.ts';
@@ -115,8 +115,8 @@ export function flywheel(): Solid {
     [radius - 12, back + 11],
     [radius - 12, front],
     [102, front],
-    [96, back + 7],
-    [46, back + 7],
+    [96, back + 9.4],
+    [46, back + 9.4],
     [40, back + 14],
     [14.2, back + 14],
   ]);
@@ -133,14 +133,31 @@ export function flywheel(): Solid {
   return union(disc, ring, nut);
 }
 
+/** Half of what the cap measures across: a lobe of the camshaft passes that close to it. */
+const CAP_HALF = 37.2;
+
+/** The web of its beam and the eye of its pin are thickened until it has its declared weight. */
 export function connectingRod(): Solid {
-  return rod({
-    length: facts.rodLength.value,
-    width: 2 * JOURNAL_HALF - 0.4,
+  const { value: length } = facts.rodLength;
+  const pinDiameter = facts.pistonPinDiameter.value;
+  const half = JOURNAL_HALF - 0.2;
+  const forged = rod({
+    length,
+    width: 2 * half,
     bigEndDiameter: facts.bigEndDiameter.value,
     journalDiameter: facts.crankPinDiameter.value,
-    pinDiameter: facts.pistonPinDiameter.value,
+    pinDiameter,
   });
+  const web = hull(
+    boxBetween([-6, 30, -13], [6, 32, 13]),
+    boxBetween([-6, length - 22, -8.5], [6, length - 20, 8.5]),
+  );
+  const eye = cylinderX(pinDiameter / 2 + 7.5, -half, half, { y: length })
+    .subtract(cylinderX(pinDiameter / 2, -half - 1, half + 1, { y: length }));
+  return union(forged, web, eye).intersect(union(
+    boxBetween([-half - 1, -40, -CAP_HALF], [half + 1, 1, CAP_HALF]),
+    boxBetween([-half - 1, 0, -60], [half + 1, length + 40, 60]),
+  ));
 }
 
 const RINGS = [

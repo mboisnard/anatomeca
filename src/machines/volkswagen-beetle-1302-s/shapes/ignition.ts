@@ -91,6 +91,12 @@ function terminal(cylinder: number, beyond: number): Vector {
   return inBank(bankOf(cylinder), [localEnd(cylinder) * PLUG.x, PLUG.y + along, PLUG.z + along]);
 }
 
+/** The intake comes down between the two plugs of a head: one lead passes beside it, the other over it. */
+function roundTheIntake(x: number, side: number): Vector[] {
+  if (x < 0) return [[-104, 122, 250 * side], [-98, 98, 282 * side], [-80, 84, 292 * side]];
+  return [[-92, 182, 236 * side], [-54, 180, 280 * side], [0, 150, 298 * side], [44, 106, 298 * side]];
+}
+
 /** Around the fan housing, clear of the belt and of the generator. */
 function leadPath(cylinder: number, index: number): Vector[] {
   const side = sideOf(bankOf(cylinder));
@@ -103,9 +109,8 @@ function leadPath(cylinder: number, index: number): Vector[] {
     towerTop(index, -7.7),
     towerTop(index, 16),
     ...across,
-    [-92, 134 + low, 262 * side],
-    [(x - 90) / 2 - 8, 116, 304 * side],
-    [x, y + 18, z + 14 * side],
+    ...roundTheIntake(x, side),
+    [x, y + 7, z + 9 * side],
     [x, y, z],
     terminal(cylinder, -14),
   ];
@@ -113,7 +118,7 @@ function leadPath(cylinder: number, index: number): Vector[] {
 
 /** One for each plug, and one that brings the high voltage from the coil. */
 export function ignitionLeads(): Solid {
-  const lead = { radius: 3.6, steps: 60, sides: 10 };
+  const lead = { radius: 3.6, steps: 44, sides: 8 };
   const wires = firing.points.map(([cylinder], index) => tube(leadPath(cylinder, index), lead));
   const boots = firing.points.map(([cylinder]) => tube([terminal(cylinder, -16), terminal(cylinder, 14)], {
     radius: 8,

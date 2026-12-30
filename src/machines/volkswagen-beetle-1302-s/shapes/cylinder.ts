@@ -2,7 +2,7 @@ import { finish } from '../../../modelling/finish.ts';
 import { cylinderY, turnedY, boxBetween, cylinderZ, lighter, union, type ProfilePoint, type Solid } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import { CYLINDER_END, CYLINDERS, cylinderPosition } from '../layout.ts';
-import { CYLINDER_SEAT, FIN, SPIGOT_RADIUS, STUD } from '../stations.ts';
+import { CYLINDER_SEAT, FIN, FINS, SPIGOT_RADIUS, STUD } from '../stations.ts';
 import { ofCylinder } from './placing.ts';
 
 /** Four copies, each with many fins: a few sides less for each. */
@@ -10,7 +10,6 @@ const SIDES = 44;
 const BARREL = 49;
 /** Where the shoulder of the barrel presses the head. */
 export const HEAD_FACE = 203;
-const FINS = { count: 14, first: 106.6, pitch: 6.6, thick: 2.2 };
 
 /** Of cast iron, with fins instead of water. Drawn upright. Its count of fins comes from a photo of the 1945 engine. */
 export function finnedCylinder(): Solid {

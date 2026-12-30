@@ -10,7 +10,19 @@ import {
   type SidePoint,
   type Solid,
 } from '../../../modelling/solid.ts';
+import { tube } from '../../../modelling/tube.ts';
 import { BANKS, CYLINDERS, cylinderPosition, ENDS, lobePosition, VALVE_KINDS } from '../layout.ts';
+import {
+  DRILLING,
+  FROM_THE_COOLER,
+  GALLERY,
+  RETURN,
+  SUCTION_IN_THE_CASE,
+  TO_THE_BEARINGS,
+  TO_THE_CAMSHAFT,
+  TO_THE_COOLER,
+  TO_THE_SUMP,
+} from '../oil-ways.ts';
 import {
   CAMSHAFT_JOURNAL_RADIUS,
   CAMSHAFT_Y,
@@ -30,15 +42,6 @@ import {
   STUD,
   SUMP,
 } from '../stations.ts';
-import {
-  DRILLING,
-  FROM_THE_COOLER,
-  GALLERY,
-  SUCTION_IN_THE_CASE,
-  TO_THE_BEARINGS,
-  TO_THE_CAMSHAFT,
-  TO_THE_COOLER,
-} from './oil-ways.ts';
 import { ofCylinder, onSide, withTheDistributor } from './placing.ts';
 import { TAPPET, tubeHole } from './pushrod-line.ts';
 
@@ -209,5 +212,9 @@ function shafts(): Solid {
 
 function oilWays(): Solid {
   const ways = [TO_THE_COOLER, FROM_THE_COOLER, GALLERY, ...TO_THE_BEARINGS, ...TO_THE_CAMSHAFT];
-  return union(...ways.map((way) => drilled(way, DRILLING)), drilled(SUCTION_IN_THE_CASE, 7));
+  return union(
+    ...ways.map((way) => tube(way, { radius: DRILLING, steps: way.length * 6, sides: 14 })),
+    ...TO_THE_SUMP.map((way) => drilled(way, RETURN)),
+    tube(SUCTION_IN_THE_CASE, { radius: 7, steps: 16, sides: 16 }),
+  );
 }

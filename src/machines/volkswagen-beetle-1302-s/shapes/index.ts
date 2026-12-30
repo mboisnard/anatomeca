@@ -16,7 +16,7 @@ import * as pushrods from './pushrod-line.ts';
 import * as rockers from './rocker-gear.ts';
 
 /** Fins cost many faces. How far one may move, in millimetres: for thin parts, for the others, for hidden ones. */
-const [FINE, LIGHT, COARSE] = [0.05, 0.15, 0.4];
+const [FINE, LIGHT, COARSE] = [0.05, 0.15, 0.3];
 
 function light(shape: () => Solid, tolerance: number): () => Solid {
   return () => lighter(shape(), tolerance);
@@ -36,7 +36,7 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'flywheel': light(bottomEnd.flywheel, LIGHT),
   'cylinder': cylinder.finnedCylinder,
   'cylinder-studs': cylinder.cylinderStuds,
-  'cylinder-head': light(head.cylinderHead, FINE),
+  'cylinder-head': light(head.cylinderHead, COARSE),
   'head-nuts': light(head.headNuts, LIGHT),
   'rocker-cover': light(rockers.rockerCover, LIGHT),
   'cover-clip': light(rockers.coverClip, LIGHT),
@@ -45,9 +45,9 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'camshaft': light(camshaft.camshaft, LIGHT),
   'tappet': light(pushrods.tappet, LIGHT),
   'pushrod': light(pushrods.valvePushrod, FINE),
-  'pushrod-tube': light(pushrods.pushrodTube, LIGHT),
-  'inlet-rocker': light(() => rockers.valveRocker('inlet'), LIGHT),
-  'exhaust-rocker': light(() => rockers.valveRocker('exhaust'), LIGHT),
+  'pushrod-tube': light(pushrods.pushrodTube, COARSE),
+  'inlet-rocker': light(() => rockers.valveRocker('inlet'), COARSE),
+  'exhaust-rocker': light(() => rockers.valveRocker('exhaust'), COARSE),
   'rocker-shaft': light(rockers.rockerShaft, LIGHT),
   'inlet-valve': light(() => rockers.valveOf('inlet'), FINE),
   'exhaust-valve': light(() => rockers.valveOf('exhaust'), FINE),
@@ -64,16 +64,16 @@ export const shapes: Readonly<Record<PartId, () => Solid>> = {
   'v-belt': fan.beltLink,
   'oil-pump': light(oil.oilPump, LIGHT),
   'oil-pump-gears': light(oil.pumpGear, FINE),
-  'oil-strainer': light(oil.oilStrainer, LIGHT),
+  'oil-strainer': light(oil.oilStrainer, COARSE),
   'oil-cooler': light(oil.oilCooler, FINE),
   'cooler-box': light(housing.coolerBox, LIGHT),
   'fuel-pump': light(intake.fuelPump, LIGHT),
   'carburettor': light(intake.carburettor, LIGHT),
-  'intake-pipe': light(intake.inletPipe, LIGHT),
+  'intake-pipe': light(intake.inletPipe, COARSE),
   'intake-sleeves': light(intake.intakeSleeves, LIGHT),
-  'intake-stubs': light(intake.intakeStubs, LIGHT),
-  'heat-exchangers': light(exhaust.heatExchangers, LIGHT),
-  'muffler': light(exhaust.muffler, LIGHT),
+  'intake-stubs': light(intake.intakeStubs, COARSE),
+  'heat-exchangers': light(exhaust.heatExchangers, COARSE),
+  'muffler': light(exhaust.muffler, COARSE),
   'distributor': light(ignition.distributor, LIGHT),
   'distributor-shaft': light(ignition.distributorShaft, FINE),
   'ignition-coil': light(ignition.ignitionCoil, LIGHT),
