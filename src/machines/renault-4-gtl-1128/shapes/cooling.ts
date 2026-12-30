@@ -16,7 +16,7 @@ import {
 } from '../../../modelling/solid.ts';
 import { groovedRim, vBeltLink } from '../../../modelling/v-belt.ts';
 import { HEAD_FACE } from '../layout.ts';
-import { BELT_PLANE, HEAD_END, PUMP, PUMP_SCREWS, WINDOWS } from '../stations.ts';
+import { BELT_PLANE, HEAD_END, PUMP, PUMP_SCREW_DEPTH, PUMP_SCREWS, WINDOWS } from '../stations.ts';
 import { BELT_WIDTH, beltRadius, beltTensioner, waterPump } from '../water-pump-drive.ts';
 import { around } from './crank-gear.ts';
 import { CAM_SNOUT } from './valve-gear.ts';
@@ -130,7 +130,7 @@ export function waterPumpBody(): Solid {
   ));
   const screws = SCREWS.map(([z, y]) => union(
     hexNut(8).rotate([0, 0, -90]).translate([BODY.to, y, z]),
-    cylinderX(3.5, HEAD_END - 12, BODY.to + 1, { y, z }),
+    cylinderX(3.5, HEAD_END - PUMP_SCREW_DEPTH + 0.5, BODY.to + 1, { y, z }),
   ));
   return union(body, finish('steel', union(plate, ...screws)));
 }

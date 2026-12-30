@@ -29,7 +29,7 @@ export function portWay(kind: ValveKind, cylinder: number): Vector[] {
   function onStem(distance: number): Vector {
     return [x, VALVE_FACE[1] + STEM[1] * distance, VALVE_FACE[0] + STEM[0] * distance];
   }
-  const [turnY, turnZ] = kind === 'inlet' ? [HEAD_FACE + 38, -32] : [HEAD_FACE + 27, -30];
+  const [turnY, turnZ] = kind === 'inlet' ? [HEAD_FACE + 37, -32] : [HEAD_FACE + 27, -30];
   return [
     onStem(4),
     onStem(kind === 'inlet' ? 21 : 18),
@@ -38,7 +38,7 @@ export function portWay(kind: ValveKind, cylinder: number): Vector[] {
   ];
 }
 /** Inside a port, before it takes the shape of its opening. */
-export const PORT_RADIUS = { inlet: 13.5, exhaust: 11.5 };
+export const PORT_RADIUS = { inlet: 13, exhaust: 11.5 };
 
 /** The eight nuts of the manifold: along the engine, then up from the joint face of the head. */
 export const MANIFOLD_NUTS = [

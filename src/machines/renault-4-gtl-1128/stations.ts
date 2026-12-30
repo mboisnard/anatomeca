@@ -50,6 +50,8 @@ export const PLUG = { z: 25, up: 10 };
 
 /** The six screws of the water pump, across the end of the head then up from its joint face. */
 export const PUMP_SCREWS = [[-61, 55], [-20, 57], [-61, 10], [-18, 10], [28, 10], [66, 30]] as const;
+/** How far they go into the head. */
+export const PUMP_SCREW_DEPTH = 6;
 
 /** The passages of the coolant in the corners of the joint face of the head. */
 export const CORNER_PORT = { x: 154, halfLength: 18, from: -65, to: -51 };
@@ -58,11 +60,11 @@ export const CORNER_PORT = { x: 154, halfLength: 18, from: -65, to: -51 };
 export const RISERS = [-1, 0, 1].map((bay) => ({ x: bay * facts.cylinderSpacing.value, right: 28.4, left: -26 }));
 export const RISER_RADIUS = 3.6;
 /** In the head, what the coolant fills is reduced to one channel, and to the bores that lead to it. */
-export const COOLANT = { z: 20, up: 40, radius: 7.5, cross: 9 };
+export const COOLANT = { z: 20, up: 36, radius: 7, cross: 9 };
 /** Two windows in the end of the head face those of the water pump: from the joint face up, then across. */
 export const WINDOWS = {
-  fromPump: { up: [12, 26], z: [CORNER_PORT.from, CORNER_PORT.to] },
-  toPump: { up: [33, 47], z: [-32, 24] },
+  fromPump: { up: [16, 30], z: [CORNER_PORT.from, CORNER_PORT.to] },
+  toPump: { up: [29, 43], z: [-32, 24] },
 } as const;
 
 /** Where its wheel turns, then its two large pipes, for the hoses of the radiator: their inner ends and their lean. */

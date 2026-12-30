@@ -43,6 +43,7 @@ import {
   MANIFOLD_FACE,
   PLUG,
   PLUG_SIDE,
+  PUMP_SCREW_DEPTH,
   PUMP_SCREWS,
   RISER_RADIUS,
   RISERS,
@@ -157,17 +158,20 @@ function plugWell(cylinder: number): Solid {
     .translate([cylinderPosition(cylinder), up(PLUG.up), PLUG.z]);
 }
 
-/** A rod goes up through the head, from the tappet to its rocker. */
-function rodHole(x: number): Solid {
+/** A rod goes up through the head, from its tappet to its rocker: where its axis is at a height. */
+function rodAt(x: number, height: number): Point {
   const { foot, head } = linkageOf(0);
   const slope = (head[0] - foot[0]) / (head[1] - foot[1]);
-  function middle(y: number): number {
-    return foot[0] + slope * (y - foot[1]);
-  }
-  const [bottom, top] = [HEAD_FACE - 1, up(FLOOR + 6)];
+  return [x, up(height), foot[0] + slope * (up(height) - foot[1])];
+}
+const RODS = VALVES.map(({ kind, cylinder }) => tappetPosition(kind, cylinder));
+const ROD_HOLE = { bottom: 8.5, top: 7.5 };
+
+function rodHole(x: number): Solid {
+  const [low, high] = [rodAt(x, -1), rodAt(x, FLOOR + 6)];
   return hull(
-    cylinderY(9, bottom, bottom + 1, { x, z: middle(bottom) }),
-    cylinderY(8, top, top + 1, { x, z: middle(top) }),
+    cylinderY(ROD_HOLE.bottom, low[1], low[1] + 1, { x, z: low[2] }),
+    cylinderY(ROD_HOLE.top, high[1], high[1] + 1, { x, z: high[2] }),
   );
 }
 
@@ -196,6 +200,8 @@ function skin(): Skin {
     slab([48, 78], [MANIFOLD_FACE - ROUGH, RIM.to], 5),
     ...columns,
     ...wells,
+    // A wall all around each rod
+    ...RODS.map((x) => barSkin(rodAt(x, 4), rodAt(x, 50), ROD_HOLE.bottom + 3.5)),
   );
 }
 
@@ -218,7 +224,8 @@ export function cylinderHead(): Solid {
     )),
     ...MANIFOLD_NUTS.map(([x, height]) => (
       cylinderZ(3.7, MANIFOLD_FACE - 1, MANIFOLD_FACE + 15, { x, y: up(height) }))),
-    ...PUMP_SCREWS.map(([z, height]) => cylinderX(3.6, HEAD_END - 13, HEAD_END + 1, { y: up(height), z })),
+    ...PUMP_SCREWS.map(([z, height]) => (
+      cylinderX(3.6, HEAD_END - PUMP_SCREW_DEPTH, HEAD_END + 1, { y: up(height), z }))),
     ...ROCKER_STANDS.map((x) => union(
       boxBetween([x - 12.3, up(STAND_FOOT), -1.3], [x + 12.3, far, STAND_BOLT + 12.3]),
       cylinderY(4.3, up(STAND_FOOT - 15), far, { x, z: STAND_BOLT }),
@@ -227,7 +234,7 @@ export function cylinderHead(): Solid {
   const cast = union(
     tray(),
     ...VALVES.map(({ kind, cylinder }) => port(kind, cylinder)),
-    ...VALVES.map(({ kind, cylinder }) => rodHole(tappetPosition(kind, cylinder))),
+    ...RODS.map(rodHole),
     ...[-1, 1].map((side) => boxBetween(
       [Math.min(side * RELIEF.from, side * RELIEF.to), 0, -far],
       [Math.max(side * RELIEF.from, side * RELIEF.to), up(RELIEF.height), RELIEF.depth],
@@ -242,7 +249,7 @@ export function cylinderHead(): Solid {
 function tray(): Solid {
   const [end, far] = [HEAD_END - 7, 600];
   const inside = hull(...[-end + 8, end - 8].flatMap((x) => (
-    [RIM.from + 15, RIM.to - 15].map((z) => cylinderY(8, up(FLOOR), far, { x, z })))));
+    [RIM.from + 20, RIM.to - 15].map((z) => cylinderY(8, up(FLOOR), far, { x, z })))));
   const kept = union(
     ...HEAD_BOLTS.map(({ x, z }) => cylinderY(12, 0, up(BOLT_SEAT), { x, z })),
     ...ROCKER_STANDS.map((x) => boxBetween([x - 14, 0, -3], [x + 14, up(STAND_FOOT), STAND_BOLT + 14])),

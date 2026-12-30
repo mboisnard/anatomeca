@@ -211,8 +211,10 @@ function cast(): Solid {
     boxBetween([x - BAY, 40, 60], [x + BAY, 118, 84]),
   ));
   // Between its bearings, the camshaft turns in an open space
-  const chambers = ([[-158, -53], [-33, -14], [14, 33], [53, 160]] as const).map(([from, to]) => (
-    roundedBox([from, 105, 59], [to, 146, 102], 8)));
+  const chambers = ([[-158, -53], [-33, -14], [14, 33], [53, 160]] as const).map(([from, to]) => union(
+    cylinderX(20.5, from, to, { y: CAM_Y, z: CAM_Z }),
+    roundedBox([from, 105, 59], [to, 146, 86], 8),
+  ));
   const jacket = union(
     ...CYLINDERS.map((cylinder) => cylinderY(JACKET.radius, JACKET.floor, 300, { x: cylinderPosition(cylinder) })),
     ...[-1, 1].flatMap((side) => [
