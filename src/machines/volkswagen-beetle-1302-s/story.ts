@@ -2,7 +2,7 @@ import { toRadians } from '../../core/angle.ts';
 import type { Citation } from '../../core/source.ts';
 import type { Look, Story } from '../../core/story.ts';
 import { cite } from '../../sources.ts';
-import { overCylinders, overOil } from './air.ts';
+import { overCylinders, overHeads, overOil } from './air.ts';
 import { cylinderPosition, pushrodPosition } from './layout.ts';
 import { backToTheSump, throughCooler, throughPump, toBearings, upTheRods } from './oil.ts';
 import type { PartId } from './parts.ts';
@@ -35,7 +35,7 @@ function form(where: string): Citation {
 const BOTH_SIDES: Look = { center: [10, 0, 0], radius: 270, from: [0.75, 0.75, 0.35] };
 /** The way of one push, from the camshaft to a valve of cylinder 1. */
 const ONE_SIDE: Look = { center: [pushrodPosition('inlet', 1), -50, 185], radius: 185, from: [1, 0.15, 0.25] };
-const CUT_OPEN: Look = { center: [0, 90, 0], radius: 330, from: [1, 0.12, 0.2] };
+const CUT_OPEN: Look = { center: [0, 90, 0], radius: 385, from: [1, 0.12, 0.2] };
 
 function degrees(from: number, to: number): readonly [number, number] {
   return [toRadians(from), toRadians(to)];
@@ -97,7 +97,7 @@ export const story: Story<PartId> = [
     chapter: 'air',
     span: degrees(0, 720),
     parts: FAN_DRIVE,
-    flows: [...overCylinders, ...overOil],
+    flows: [...overCylinders, ...overHeads, ...overOil],
     look: { center: [-80, 140, 40], radius: 290, from: [-0.8, 0.35, 1] },
     citations: [form('p. 8 and 10'), manual('p. 87 and 88')],
   },
@@ -107,7 +107,7 @@ export const story: Story<PartId> = [
     span: degrees(0, 720),
     parts: ['cooling-fan', 'fan-housing', 'cylinder-jacket', 'cylinder', 'cylinder-head'],
     sawn: ['fan-housing', 'cylinder-jacket', 'cylinder-head'],
-    flows: overCylinders,
+    flows: [...overCylinders, ...overHeads],
     look: CUT_OPEN,
     citations: [manual('p. 87 and 88'), cite('us-army-tm-9-8000', 'p. 3-4 and 3-5')],
   },
@@ -116,7 +116,7 @@ export const story: Story<PartId> = [
     chapter: 'air',
     span: degrees(0, 720),
     parts: ['cooling-fan', 'oil-cooler'],
-    flows: overOil,
+    flows: [...overOil, ...throughCooler],
     look: { center: [50, 190, -30], radius: 185, from: [1, 0.3, -0.55] },
     citations: [manual('p. 78 and 88'), cite('us-army-tm-9-8000', 'p. 9-12')],
   },

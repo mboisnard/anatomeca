@@ -1,7 +1,7 @@
 import type { Flow } from '../../core/story.ts';
 import type { Vector } from '../../core/vector.ts';
 import { fanAxis } from './fan-drive.ts';
-import { bankOf, CYLINDERS, cylinderPosition, sideOf } from './layout.ts';
+import { bankMiddle, bankOf, BANKS, CYLINDERS, cylinderPosition, sideOf } from './layout.ts';
 import type { PartId } from './parts.ts';
 import { COOLER, FAN, FINS } from './stations.ts';
 
@@ -11,6 +11,9 @@ type AirFlow = Flow<PartId>;
 function blow(path: readonly Vector[], radius: number): AirFlow {
   return { tone: 'air', path, radius, amountAt: () => 1 };
 }
+
+/** How far the drops spread around their stream. */
+const WIDE = 8;
 
 /** From the front of the housing into the middle of the fan, which throws it out this way, from the top. */
 function throughFan(degrees: number, x: number): Vector[] {
@@ -64,12 +67,35 @@ export const overCylinders: readonly AirFlow[] = CYLINDERS.flatMap((cylinder) =>
       [x, 128, (z + side * 190) / 2],
       [x, 94, z],
       ...aroundCylinder(cylinder, along, fin),
-    ], 5);
+    ], WIDE);
   });
 });
 
+/** Between two fins of each head, past its two ends. */
+export const overHeads: readonly AirFlow[] = BANKS.flatMap((bank) => [1, -1].map((end) => {
+  const side = sideOf(bank);
+  const z = side * 217.1;
+  const x = bankMiddle(bank) + end * 121;
+  return blow([
+    ...throughFan(side > 0 ? 65 : 255, end * 11),
+    [end * 14, 172, side * 226],
+    [end * 24, 128, side * 222],
+    [end * 30, 104, z],
+    [bankMiddle(bank) + end * 74, 82, z],
+    [bankMiddle(bank) + end * 110, 66, z],
+    [x, 40, z],
+    [x, 0, z],
+    [x, -80, z],
+  ], WIDE);
+}));
+
 /** Two streams leave by the front of the housing, between the tubes of the oil cooler. */
-export const overOil: readonly AirFlow[] = [[1, -82, 262], [3, -70, 285]].map(([plate = 0, z = 0, degrees = 0]) => {
+export const overOil: readonly AirFlow[] = [
+  [1, -82, 262],
+  [3, -70, 285],
+  [-2, -106, 255],
+  [5, -118, 290],
+].map(([plate = 0, z = 0, degrees = 0]) => {
   const y = COOLER.foot + 26 + 11.5 * (plate + 5) + 6.2;
   return blow([
     ...throughFan(degrees, 0),
@@ -77,7 +103,5 @@ export const overOil: readonly AirFlow[] = [[1, -82, 262], [3, -70, 285]].map(([
     [COOLER.from - 6, y, z],
     [COOLER.to + 4, y, z],
     [170, y, z],
-  ], 5);
+  ], WIDE);
 });
-
-export const wholeWind: readonly AirFlow[] = [...overCylinders, ...overOil];
