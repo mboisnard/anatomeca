@@ -61,6 +61,28 @@ K is Audi's course, [eSelf-Study Program 920493](https://static.nhtsa.gov/odi/ts
 
 Under the bonnet, black covers hide nearly all of this (K p. 5 and 19). The model leaves them out.
 
+## Volkswagen Beetle 1302 S
+
+- **Forms.** The photos of the FIA forms [5364](https://historicdb.fia.com/sites/default/files/car_attachment/1601055601/homologation_form_number_5364_group_1.pdf), the car of this page, and 5363, its sister. They are black and white: they tell dark from light, not a colour.
+- **Photo 1.** [1970 Volkswagen Beetle, Blenheim Classics Auto Show, Blenheim, Ontario, 2025-06-21 03.jpg](https://commons.wikimedia.org/wiki/File:1970_Volkswagen_Beetle,_Blenheim_Classics_Auto_Show,_Blenheim,_Ontario,_2025-06-21_03.jpg), CC BY-SA 4.0: a Beetle of 1970.
+- **Photo 2.** [VW Boxer 1192cm3.jpg](https://commons.wikimedia.org/wiki/File:VW_Boxer_1192cm3.jpg), CC BY-SA 4.0: the 1.2 litre industrial engine of a portable water pump, whose ignition was replaced.
+- **Photos 3 and 4.** [An engine at the Volkswagen works of Hannover, 1973](https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F040740-0023,_Hannover,_VW_Autowerk.jpg) and [a second view](https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F040741-0005,_Hannover,_VW_Autowerk.jpg), CC BY-SA 3.0 de, black and white.
+
+| Part | Colour | Where |
+|---|---|---|
+| Fan housing, sheets around the cylinders | black paint | forms, photos 1, 2 and 3 |
+| Both pulleys, generator | black | forms, photos 1 and 2 |
+| Rocker covers | black | forms and photo 3 |
+| Oil cooler | dark | photos 3 and 4 |
+| Oil filler | black, with a bare lid | photo 2 |
+| Crankcase, stand of the generator | bare light alloy | forms, photos 1 and 2 |
+| Distributor | bare body, orange cap | photos 1 and 2. The cap is brown on another engine of 1.6 litres |
+| Ignition coil | black | forms and photo 2. It is blue on photo 1 |
+| Carburettor, fuel pump | bare metal | photos 1 and 2 |
+| Exhaust | bare metal | photo 3 |
+
+The leads are blue on photo 1 and red on photo 2, where they may have been changed since. They are dark on the forms: the model keeps them black. The intake pipe is bare on photo 1 and dark on photo 2: it keeps the finish of its steel.
+
 ## Not found
 
 No photo free to look at shows the gearbox JH1 of the Twingo out of its car, nor the shafts and joints of the universal joint page. Their parts keep the finish of their matter.

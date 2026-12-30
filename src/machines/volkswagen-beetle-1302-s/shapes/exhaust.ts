@@ -20,7 +20,7 @@ function portX(cylinder: number): number {
 function pipeFlange(cylinder: number): Solid {
   const [[x, y, z] = [0, 0, 0]] = port('exhaust', cylinder);
   const [away, side] = [Math.sign(x), Math.sign(z)];
-  const [from, to] = [Math.min(x + 0.02 * away, x + 7 * away), Math.max(x + 0.02 * away, x + 7 * away)];
+  const [from, to] = [Math.min(x + 0.04 * away, x + 7 * away), Math.max(x + 0.04 * away, x + 7 * away)];
   const studs = EXHAUST_STUDS.map(([up, out]) => ({ y: y + up, z: z + side * out }));
   const plate = hull(cylinderX(21, from, to, { y, z }), ...studs.map((at) => cylinderX(8, from, to, at)))
     .subtract(union(...studs.map((at) => cylinderX(4, from - 1, to + 1, at))));

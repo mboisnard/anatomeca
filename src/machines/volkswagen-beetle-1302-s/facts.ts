@@ -153,12 +153,12 @@ export type FactId = keyof typeof facts;
  * go out together and fire one turn apart, so its order, 1, 4, 3, 2, pairs 1 with 3 and 4 with 2.
  */
 export const facingCylinders = {
-  citations: [cite('bios-998', 'p. 14')],
+  citations: [cite('bios-998', 'p. 14'), cite('us-army-tm-e9-803', 'p. 66')],
   points: [[1, 3], [2, 4]],
 } as const satisfies FactTable;
 
 /** When each cylinder fires, in degrees after cylinder 1. An engine of 1941 has this order cast on its crankcase. */
 export const firing = {
-  citations: [cite('bios-998', 'p. 14')],
+  citations: [cite('bios-998', 'p. 14'), cite('us-army-tm-e9-803', 'p. 62')],
   points: [[1, 0], [4, 180], [3, 360], [2, 540]],
 } as const satisfies FactTable;
