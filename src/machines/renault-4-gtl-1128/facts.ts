@@ -32,8 +32,8 @@ function measured<Reason extends string>(value: number, tolerance: number, reaso
 }
 
 /** Counted on photos of an engine of the same type. */
-function teeth<Reason extends string>(value: number, reason: Reason) {
-  return { value, unit: 'teeth', basis: 'estimated', tolerance: 1, reason } as const satisfies Fact;
+function counted<Reason extends string>(value: number, reason: Reason, unit: 'teeth' | 'links' = 'teeth') {
+  return { value, unit, basis: 'estimated', tolerance: 1, reason } as const satisfies Fact;
 }
 
 /**
@@ -99,7 +99,7 @@ export const facts = {
   exhaustValveOffset: measured(17.5, 1, 'headOnTwoPhotos'),
   /** From the axis of the cylinder towards the manifolds: the stems are all parallel. */
   valveLean: measured(15, 2, 'headOnTwoPhotos', '°'),
-  /** From the joint face up to the end of the stem of an inlet valve. */
+  /** From the joint face up to the ends of the stems. They are level: the rockers are all alike. */
   stemEndHeight: measured(93.1, 1.5, 'headOnTwoPhotos'),
   /** From the axis of the cylinders, towards the manifolds. */
   stemEndOffset: measured(24.2, 1.5, 'headOnTwoPhotos'),
@@ -142,12 +142,41 @@ export const facts = {
   /** From the axis of the camshaft to the ball of the rod, when the valve is closed. */
   tappetSeat: measured(20, 5, 'insideOfTheTappet'),
 
-  crankshaftSprocketTeeth: teeth(17, 'pinsAndTeethCounted'),
-  camshaftSprocketTeeth: teeth(34, 'pinsAndTeethCounted'),
+  crankshaftSprocketTeeth: counted(17, 'pinsAndTeethCounted'),
+  camshaftSprocketTeeth: counted(34, 'pinsAndTeethCounted'),
   /** From one pin of the chain to the next. */
   chainPitch: measured(9.525, 0.3, 'nearestStandardChain'),
-  distributorGearTeeth: teeth(11, 'gearOfTheDistributor'),
-  camshaftGearTeeth: teeth(11, 'gearOfTheDistributor'),
+  chainLinks: counted(58, 'pinsAndTeethCounted', 'links'),
+  distributorGearTeeth: counted(11, 'gearOfTheDistributor'),
+  camshaftGearTeeth: counted(11, 'gearOfTheDistributor'),
+
+  /** Where the teeth of its gear touch those of the camshaft: it goes in through a hole of the block. */
+  distributorGearRadius: measured(11.2, 1, 'gearOfTheDistributor'),
+  /** The shaft that turns the distributor, then the oil pump: where it meets the level of the crankshaft. */
+  distributorOffset: measured(97.5, 3, 'holesOfTheBlock'),
+  /** From the bottom to the top, away from the cylinders. */
+  distributorLean: measured(5, 2, 'holesOfTheBlock', '°'),
+  /** Of the tower of cylinder 1, from the flywheel towards the right of the car. */
+  distributorFirstTower: measured(45, 45, 'towersOutOfSight', '°'),
+
+  pistonPinDiameter: measured(18, 1.5, 'rodOnThePhotos'),
+  /** With its starter ring. */
+  flywheelDiameter: measured(236, 12, 'flywheelFromTheFront'),
+  starterRingTeeth: {
+    value: 117,
+    unit: 'teeth',
+    basis: 'estimated',
+    tolerance: 2,
+    reason: 'flywheelFromTheFront',
+  },
+  linerDiameter: measured(79.4, 1, 'gasketFromAbove'),
+  plugLean: measured(25, 8, 'headOnTwoPhotos', '°'),
+
+  waterPumpHeight: measured(283, 12, 'pulleysFromTheFront'),
+  waterPumpOffset: measured(33, 10, 'pulleysFromTheFront'),
+  camshaftPulleyDiameter: measured(110, 10, 'pulleysFromTheFront'),
+  waterPumpPulleyDiameter: measured(88, 8, 'pulleysFromTheFront'),
+  beltTensionerDiameter: measured(62, 6, 'pulleysFromTheFront'),
 
   venturiDiameter: size(26, INLET),
   carburettorOutlet: size(32, INLET),
@@ -187,3 +216,5 @@ export const firing = {
   citations: [cite('club-r9-r11-valves', 'p. 3'), cite('la-4l-de-sylvie-ignition', 'Réglage de l’écartement des contacts')],
   points: [[1, 0], [3, 180], [4, 360], [2, 540]],
 } as const satisfies FactTable;
+
+export type FactId = keyof typeof facts;
