@@ -26,6 +26,22 @@ Checked on 29 December 2026. A part has the colour seen on a photo or named by a
 
 [General Motors Turbo-Hydramatic 400 Transmission](https://commons.wikimedia.org/wiki/File:General_Motors_Turbo-Hydramatic_400_Transmission_-_cadmanof50s.jpg), CC BY 2.0, shows a civil version. Its case is bare aluminium and the edge of its oil pan is bare metal, where the model had black paint. The colour of the lower cover of the bell was not found.
 
+## Nissan LEAF 2011-2012
+
+Read on the photos of Oak Ridge, 2012 ([slides](https://www.energy.gov/sites/default/files/2014/03/f10/ape006_burress_2012_p.pdf)), whose light is a little yellow, on NREL and McMaster where named.
+
+| Part | Colour | Where |
+|---|---|---|
+| Housing, plates, both halves of the reducer | bare aluminium | slides 21, 22 and 23 |
+| Cable from the box of the phases to the inverter | orange, with an aluminium clamp | slide 21. The guide of Nissan for first responders, p. 10: "All high voltage harnesses are coated in orange" |
+| Sleeves on the end of the winding | green, with two dark red lengths, laced in white | slide 22 |
+| Leads of the three phases | one red, one white, one black sleeve, white tape at the foot of the eyes | slides 21 and 22. NREL, p. 3, fig. I-1 shows the three sleeves side by side |
+| Wires of the coils | varnished copper, laced in cream at the reducer end (the lacing is not drawn there) | slide 22. McMaster, p. 64, fig. 3.12 |
+| Motor of the parking lock | black plastic | slide 23 |
+| Gears, shafts, bearings, pawl | bare steel | slide 23 |
+
+No clear photo was found of the magnets or of the resolver: they keep the finish of their matter. The yellow liners of the slots are not drawn.
+
 ## Not found
 
 No photo free to look at shows the gearbox JH1 of the Twingo out of its car, nor the shafts and joints of the universal joint page. Their parts keep the finish of their matter.
