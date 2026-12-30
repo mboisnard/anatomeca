@@ -290,7 +290,7 @@
     },
     "timing-belt": {
       "name": "Timing belt",
-      "role": "Its teeth tie the camshaft to the crankshaft so that the valves always open at the right moment. Glass fibres keep it from stretching.",
+      "role": "Its teeth tie the camshaft to the crankshaft so that the valves always open at the right moment. Fibres inside, often of glass, keep such a belt from stretching.",
       "failure": "When it breaks, the pistons can hit the valves. No document found says whether they do in this engine.",
       "simplification": "The profile of the teeth is that of the standard for this pitch. No document says that Volkswagen followed it."
     },
