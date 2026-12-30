@@ -41,9 +41,9 @@ function valve(headDiameter: number, length: number): Solid {
     [12.6, -springTop + 1.6],
     [6, -springTop + 3.4],
     [3, -springTop + 3.4],
-  ], 12);
+  ], 16);
   return union(
-    poppetValve({ headDiameter, stemDiameter: facts.valveStemDiameter.value, length, sides: 12 }),
+    poppetValve({ headDiameter, stemDiameter: facts.valveStemDiameter.value, length, sides: 20 }),
     plate,
   );
 }
@@ -58,7 +58,7 @@ export function exhaustValve(): Solid {
 
 /** Rests on y = 0. There are thirty-two of them: their wire has four sides. */
 export function valveSpring(): Solid {
-  return coilY({ height: facts.valveSpringLength.value, wire: 3.5, radius: 12.4, turns: 6.5, facets: [6, 3] });
+  return coilY({ height: facts.valveSpringLength.value, wire: 3.5, radius: 12.4, turns: 6.5, facets: [9, 4] });
 }
 
 /** A point drawn from the support, given from the tip of the valve. */
@@ -115,7 +115,7 @@ export function rockerSupport(): Solid {
   const { radius, foot } = SUPPORT;
   return turnedY(
     [[0, foot], [radius, foot], [radius, -8], [3.4, -5.5], [3.4, -3.6], [4.9, -1], [4.6, 2], [0, 5]],
-    10,
+    12,
   );
 }
 
