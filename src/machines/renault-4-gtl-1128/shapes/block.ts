@@ -46,6 +46,8 @@ import {
   OIL_FILTER,
   OIL_PUMP,
   PIT,
+  RISER_RADIUS,
+  RISERS,
   SUMP_SCREWS,
   TENSIONER,
 } from '../stations.ts';
@@ -118,8 +120,11 @@ export function block(): Solid {
     box([-46, -8, 80], [46, 40, 124], 14),
     barSkin(onDistributor([0, 20, 0]), onDistributor([0, 212, 0]), 21),
     barSkin([-38, 196, 100], [0, 196, 112], 12),
-    barSkin([OIL_FILTER.x, OIL_FILTER.y, 80], [OIL_FILTER.x, OIL_FILTER.y, OIL_FILTER.face + 6], 32),
-    barSkin([FUEL_PUMP.x, FUEL_PUMP.y, 84], [FUEL_PUMP.x, FUEL_PUMP.y, FUEL_PUMP.face + 4], 27),
+    barSkin([OIL_FILTER.x, OIL_FILTER.y, 80], [OIL_FILTER.x, OIL_FILTER.y, OIL_FILTER.face + 6], 38),
+    ...[-1, 1].map((side) => {
+      const y = FUEL_PUMP.y + side * 20;
+      return barSkin([FUEL_PUMP.x, y, 84], [FUEL_PUMP.x, y, FUEL_PUMP.face + 4], 22);
+    }),
     // Ribs on the left side, and the flange of the gearbox at the front
     ...[-85, 0, 85].map((x) => box([x - 3.5, 66, -62], [x + 3.5, 190, -46], 3)),
     box([FLYWHEEL_END - 14, -6, -104], [to, 128, 104], 8),
@@ -199,7 +204,9 @@ function cast(): Solid {
   const bays = CYLINDERS.map(cylinderPosition).map((x) => union(
     // Narrower at the top, where the liners come through
     plateX([[-88, -20], [88, -20], [88, 44], [50, LINER.foot + 6], [-46, LINER.foot + 6], [-84, 44]], x - BAY, x + BAY)
-      .intersect(insideTheSump(-30, 200)),
+      .intersect(insideTheSump(-30, 200))
+      // The oil pump is screwed beside the crankshaft
+      .subtract(union(...OIL_PUMP.screws.map(([along, z]) => cylinderY(11, 0, 24, { x: along, z })))),
     // The oil that falls from the camshaft goes back to the sump through these windows
     boxBetween([x - BAY, 40, 60], [x + BAY, 118, 84]),
   ));
@@ -212,6 +219,9 @@ function cast(): Solid {
       hull(...[-1, 1].map((end) => cornerPort(side * CORNER_PORT.x + end * (CORNER_PORT.halfLength - 7)))),
       boxBetween([side * 150 - 12, 182, -60], [side * 150 + 12, 196, -30]),
     ]),
+    // Between two liners, up to the holes of the gasket
+    ...RISERS.map(({ x, right, left }) => (
+      hull(...[right, left].map((z) => cylinderY(RISER_RADIUS, 150, 300, { x, z }))))),
   );
   // The rods need more room than the bolts of the head leave
   const pit = union(

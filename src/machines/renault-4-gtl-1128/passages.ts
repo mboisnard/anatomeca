@@ -1,7 +1,5 @@
 import { toRadians } from '../../core/angle.ts';
 import type { Vector } from '../../core/vector.ts';
-
-type Point = Vector;
 import { facts } from './facts.ts';
 import { HEAD_FACE, STEM, VALVE_FACE, valvePosition, type ValveKind } from './layout.ts';
 import { MANIFOLD_FACE, PLUG } from './stations.ts';
@@ -63,31 +61,34 @@ export const plugAxis: { position: Vector; angle: number } = {
 /** Where the carburettor stands on the manifold. Its seat and its two studs are read on photos I and J. */
 export const CARBURETTOR = { x: 0, z: -153, face: HEAD_FACE + 84, top: HEAD_FACE + 189, studs: 27.5 } as const;
 
+/** The can above it: its size, its sheet, and the opening where the air comes in, up from its bottom. */
+export const AIR_FILTER = { radius: 112, height: 72, sheet: 1.5, spout: 34, mouth: 36 };
+
 /** Inside the pipes of the manifold. */
 export const MANIFOLD_RADIUS = { inlet: 16, exhaust: 15 };
 const LEG = 84.3;
 const RUNNER_UP = HEAD_FACE + 62;
 
 /** One pipe for two cylinders, from the head towards the carburettor. */
-export const INLET_LEGS: readonly (readonly Point[])[] = [-1, 1].map((side): Point[] => [
+export const INLET_LEGS: readonly (readonly Vector[])[] = [-1, 1].map((side): Vector[] => [
   [side * LEG, HEAD_FACE + 49, MANIFOLD_FACE - 14],
   [side * LEG, HEAD_FACE + 50, MANIFOLD_FACE - 40],
   [side * (LEG - 8), HEAD_FACE + 57, MANIFOLD_FACE - 68],
   [side * (LEG - 28), RUNNER_UP, CARBURETTOR.z],
 ]);
-export const INLET_RUNNER: readonly Point[] = [
+export const INLET_RUNNER: readonly Vector[] = [
   [-LEG + 28, RUNNER_UP, CARBURETTOR.z],
   [LEG - 28, RUNNER_UP, CARBURETTOR.z],
 ];
 
 /** The flange of the exhaust pipe, and where the gases go from there. */
-export const EXHAUST_OUTLET: { at: Point; towards: Point } = {
+export const EXHAUST_OUTLET: { at: Vector; towards: Vector } = {
   at: [160, HEAD_FACE + 28, -142],
   towards: [0.87, 0, -0.49],
 };
 const LOG_Z = -108;
 /** From each opening of the head, under the inlet pipes, to the outlet above the flywheel. */
-export const EXHAUST_LOG: readonly (readonly Point[])[] = [
+export const EXHAUST_LOG: readonly (readonly Vector[])[] = [
   [
     [-142, HEAD_FACE + 25, MANIFOLD_FACE - 12],
     [-137, HEAD_FACE + 20, -92],
@@ -106,3 +107,25 @@ export const EXHAUST_LOG: readonly (readonly Point[])[] = [
     [142, HEAD_FACE + 27, -128],
   ],
 ];
+
+/** The pipe that starts in front of a port of the head. */
+function pipeAt(x: number, pipes: readonly (readonly Vector[])[]): readonly Vector[] {
+  function gap([start]: readonly Vector[]): number {
+    return Math.abs((start?.[0] ?? 0) - x);
+  }
+  const [nearest = []] = pipes.toSorted((one, other) => gap(one) - gap(other));
+  return nearest;
+}
+
+export function inletWay(x: number): readonly Vector[] {
+  return pipeAt(x, INLET_LEGS);
+}
+
+/** The two valves in the middle share one opening, whose pipe joins the long one halfway. */
+export function exhaustWay(x: number): readonly Vector[] {
+  const [long = []] = EXHAUST_LOG;
+  const way = pipeAt(x, EXHAUST_LOG);
+  const [end] = way.slice(-1);
+  const joint = long.findIndex((point) => point[0] === end?.[0]);
+  return joint < 0 ? way : [...way, ...long.slice(joint + 1)];
+}

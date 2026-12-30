@@ -66,7 +66,7 @@ function edge(from: number, to: number, radius: number): Solid {
 
 /** The two ends go round the last bearings, with a rubber seal in between. */
 const ENDS = [[CHAIN_END, CHAIN_END + END_CAP.depth], [SEAL.from, FLYWHEEL_END]] as const;
-const [FIRST, LAST] = [CHAIN_END + 1, FLYWHEEL_END - 1];
+const [FIRST, LAST] = [CHAIN_END, FLYWHEEL_END - 1];
 /** How deep it is: photos C and D show it deep from the chain to the middle, then rising towards the flywheel. */
 const DEPTH = { ends: 68, middle: 122 };
 /** The round corner at the bottom of the walls: how far in, then how high. */
