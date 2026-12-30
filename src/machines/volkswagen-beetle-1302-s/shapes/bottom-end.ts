@@ -21,7 +21,7 @@ const NOSE = -215.5;
 const CHEEK = { throwRadius: CRANK_RADIUS, nose: 33, hub: 31, counterweight: { radius: 51, halfWidth: 36 } };
 
 /** The journals of cylinders 1 and 4 point up when the crankshaft is drawn, the two others down. */
-export function journalSide(cylinder: number): 1 | -1 {
+function journalSide(cylinder: number): 1 | -1 {
   return cylinder === 1 || cylinder === 4 ? 1 : -1;
 }
 
@@ -103,7 +103,7 @@ export function crankshaftSeal(): Solid {
 
 /** Those of the engine of 1941, in the British report. */
 const STARTER_TEETH = 109;
-export const FLYWHEEL = { front: 163, back: 137, radius: 138, sealRadius: 35 };
+const FLYWHEEL = { front: 163, back: 137, radius: 138, sealRadius: 35 };
 
 /** Bolted by one large bolt in the middle, and kept from slipping by four pins. */
 export function flywheel(): Solid {
