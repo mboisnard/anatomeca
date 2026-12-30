@@ -123,7 +123,7 @@
     },
     "turbine": {
       "title": "L’échappement pousse l’air",
-      "text": "L’échappement fait tourner la turbine et sort par l’arrière. Au bout du même [axe](right-turbocharger-wheels), le compresseur tourne aussi : ce que le moteur rejette l’aide à respirer. Les deux axes tournent en sens contraires."
+      "text": "L’échappement fait tourner la turbine et sort par l’arrière. Le même [axe](right-turbocharger-wheels) entraîne le compresseur : ce que le moteur rejette l’aide à respirer. Les deux axes tournent en sens contraires."
     }
   },
   "parts": {
