@@ -658,22 +658,7 @@ Source K = Audi of America, eSelf-Study Program 920493, *The Audi 4.0l V8 TFSI e
 
 **Contradictions in the course.** The arrows of p. 74, seen from the rear, and those of p. 70, seen from the front, give opposite directions to the same turbocharger. The words of p. 74, anticlockwise for bank 1 and clockwise for bank 2, only fit its own figure when they are read from the front. The outlets of the compressors agree with p. 70: the drawing follows them. Page 18 lists an exhaust manifold integrated in the head, but p. 73, 75 and 76 show separate manifolds bolted to it: the drawing follows these. For the offset of the pistons, see above.
 
-**Colours.** The figures of K are pictures of the parts, some of them tinted to point at something. A tint is not a colour: the red manifolds of p. 73, the blue cams of p. 24 and the green sensors of p. 31 stay metal or are left out.
-
-| Part | Colour | Shown on |
-|---|---|---|
-| Block, heads, their covers, upper sump, front and timing covers | bare aluminium | K p. 8, 11, 17 and 20 |
-| Lower sump | black, although it is aluminium | K p. 11, 17 and 33 |
-| Ignition coils, actuators of the cams | black | K p. 20 |
-| Intake manifolds, air pipes, tanks of the coolers | black | K p. 69 to 71 |
-| Throttles | bare metal, with a black cover | K p. 72 |
-| Injectors | black, with a metal tip and a metal head | K p. 81 |
-| Rails of the chains | a black arm, a brown shoe where the chain slides. The arm of one guide rail is pale grey: the drawing keeps it black | K p. 26, 31, 32 and 48 |
-| Belt pulley | black | K p. 17 and 33 |
-| Exhaust manifolds, turbine housings | silver foil that insulates them. The drawing takes this cover off, so it shows bare cast iron | K p. 76 |
-| Head gaskets | copper on the figure, perhaps to make them stand out: they are three layers of metal | K p. 20, doubtful |
-
-Under the bonnet, black covers hide nearly all of this (K p. 5 and 19). The drawing leaves them out.
+**Colours.** See [colours.md](colours.md): they are read on the figures of K.
 
 **Left out.** The air cleaner, the oil cooler and its filter, the coolant pump, the pipes of the coolant and of the oil, the belts and what they drive, the valves that limit the turbochargers, the catalytic converters, the starter and the sensors: the course shows most of them, but too little to draw them to size.
 

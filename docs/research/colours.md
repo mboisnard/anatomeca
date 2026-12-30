@@ -42,6 +42,25 @@ Read on the photos of Oak Ridge, 2012 ([slides](https://www.energy.gov/sites/def
 
 No clear photo was found of the magnets or of the resolver: they keep the finish of their matter. The yellow liners of the slots are not drawn.
 
+## Audi 4.0 TFSI, engine CXYA
+
+K is Audi's course, [eSelf-Study Program 920493](https://static.nhtsa.gov/odi/tsbs/2020/MC-10172005-0001.pdf). Its figures are pictures of the parts, some of them tinted to point at something. A tint is not a colour: the red manifolds of p. 73, the blue cams of p. 24 and the green sensors of p. 31 stay metal or are left out. No photo of this engine out of its car, free to look at, was found.
+
+| Part | Colour | Where |
+|---|---|---|
+| Block, heads, their covers, upper sump, front and timing covers | bare aluminium | K p. 8, 11, 17 and 20 |
+| Lower sump | black, although it is aluminium | K p. 11, 17 and 33 |
+| Ignition coils, actuators of the cams | black | K p. 20 |
+| Intake manifolds, air pipes, tanks of the coolers | black | K p. 69 to 71 |
+| Throttles | bare metal, with a black cover | K p. 72 |
+| Injectors | black, with a metal tip and a metal head | K p. 81 |
+| Rails of the chains | a black arm, a brown shoe where the chain slides. The arm of one guide rail is pale grey: the model keeps it black | K p. 26, 31, 32 and 48 |
+| Belt pulley | black | K p. 17 and 33 |
+| Exhaust manifolds, turbine housings | silver foil that insulates them. The model takes this cover off, so it shows bare cast iron | K p. 76 |
+| Head gaskets | doubtful: copper on the figure, perhaps to make them stand out, although they are three layers of metal. The model keeps the brown of the other gaskets | K p. 20 |
+
+Under the bonnet, black covers hide nearly all of this (K p. 5 and 19). The model leaves them out.
+
 ## Not found
 
 No photo free to look at shows the gearbox JH1 of the Twingo out of its car, nor the shafts and joints of the universal joint page. Their parts keep the finish of their matter.
