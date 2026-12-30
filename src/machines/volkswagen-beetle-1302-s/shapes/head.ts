@@ -13,10 +13,10 @@ import { CLIP_HOLE, SUPPORTS, SUPPORT_STUD } from './rocker-gear.ts';
 /** Drawn for the right bank, with the middle of its two cylinders at x = 0. */
 const END = { at: 130.5, inner: 114 };
 const HALF_SPACING = facts.cylinderSpacing.value / 2;
-export const SIDES = [-1, 1] as const;
+const SIDES = [-1, 1] as const;
 const TILT = (Math.atan2(-STEM[1], STEM[0]) * 180) / Math.PI;
 /** Each valve seen from the middle of the head. */
-export const VALVE_AT = {
+const VALVE_AT = {
   inlet: HALF_SPACING - facts.inletValveOffset.value,
   exhaust: HALF_SPACING + facts.exhaustValveOffset.value,
 };
@@ -86,7 +86,7 @@ function rockerBox(): Solid {
 }
 
 /** @param inset how far inside the edge */
-export function boxOutline(inset: number, from: number, to: number): Solid {
+function boxOutline(inset: number, from: number, to: number): Solid {
   const { halfLength, top, foot } = ROCKER_BOX;
   const corner = 12 - inset;
   return hull(...[
@@ -163,7 +163,7 @@ function portStuds(): Solid[] {
 }
 
 /** What stands on +z, moved to the axis of a spark plug: z is then counted from its electrodes. */
-export function onPlug(side: number, solid: Solid): Solid {
+function onPlug(side: number, solid: Solid): Solid {
   return solid.rotate([(-PLUG.lean * 180) / Math.PI, 0, 0]).translate([side * PLUG.x, PLUG.y, PLUG.z]);
 }
 

@@ -82,7 +82,7 @@ export function lobePosition(kind: ValveKind, end: End): number {
 export const CRANK_RADIUS = facts.stroke.value / 2;
 
 /** How far from the crankshaft the piston stops, then the cylinder that ends against its head. */
-export const CROWN_AT_THE_TOP = CRANK_RADIUS + facts.rodLength.value + facts.pistonPinToCrown.value;
+const CROWN_AT_THE_TOP = CRANK_RADIUS + facts.rodLength.value + facts.pistonPinToCrown.value;
 export const CYLINDER_END = CROWN_AT_THE_TOP + facts.crownGap.value;
 
 const TILT = toRadians(facts.valveTilt.value);
