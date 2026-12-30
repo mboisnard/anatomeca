@@ -13,6 +13,7 @@ import { strokes } from './strokes.ts';
 export const renault4Gtl1128 = defineMachine({
   ...renault4Gtl1128Card,
   summaryCitations: [
+    cite('renault-4-booklet', 'p. 20 and 22'),
     cite('fia-5313', 'group A, p. 1 to 4'),
     cite('motor-sport-small-engines', 'p. 22'),
   ],
