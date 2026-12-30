@@ -244,6 +244,21 @@ The maintainer may also think of the Peugeot 205 GTI, the rival of the same year
 | Cylinder spacing, 2 to 3 | about 72 to 73 mm | 5026 p. 3, photo L | estimate: on the photo, the middle gap between chambers is 1 to 3 % wider than the others |
 | Gears from the engine down to the gearbox | | | NF |
 
+**Found while drawing it (December 2026).** Forms of sister engines, all from the same FIA database (English or Italian, free, **A**). They fill gaps that the forms of the 848 cc leave.
+
+| Value | Figure | Where | Confidence |
+|---|---|---|---|
+| Lift on the way up | three quarters of the lift 67.5° after the opening, all of it at 115° | 1047 p. 3 | C1. The fraction is hard to read there, form 1300 p. 3 has the same printed line |
+| Power, torque | 34 bhp at 5500 rpm, 44 lb ft at 2900 rpm | 5026 p. 10 | C1 |
+| Rod, centre to centre | 146.05 mm ± 0.1 | [form A-5079](https://historicdb.fia.com/sites/default/files/car_attachment/1601070301/homologation_form_number_5079_group_a.pdf), *MG Metro*, 1982, p. 3 | C1 for the 1275 cc. The form of 1994 rounds it to 146.1 |
+| Valves | length 90.6 mm ± 0.4, stem 7.1 mm, angle 0° | A-5079 p. 4 and 10 | C1 for the 1275 cc |
+| Ratio of the gears down to the gearbox | 1 to 1 | A-5079 p. 7, article 605 e | C1 for the MG Metro. The first document found that gives it |
+| Gasket of the head | 0.8 mm | [form 5673](https://historicdb.fia.com/sites/default/files/car_attachment/1601033401/homologation_form_number_5673_group_a.pdf), *Innocenti Mini 90 SL*, 998 cc, 1977, p. 9. Motor Sport also says 1/32 in for the 948 cc | C1 |
+| Place of the gears down to the gearbox | the end of the gearbox, open, with the gear of its input shaft and the bearing of the idler | 5673 p. 6, photo H | to measure |
+| Place of the clutch and of the primary gear | "between the rear main bearing and the flywheel" | Motor Sport, May 1964, p. 35 | C1 |
+
+**Searched without result for these gears.** A patent of Issigonis or of BMC, a paper on the car, an Australian army manual of the Moke. Sellers of parts give 24 teeth to the primary gear of the small engines from 1965: not a source for 1959.
+
 **Two traps.** Do not measure the spacing on the heads of the Cooper S (form 5028): Motor Sport says that this engine was the first of the family to change its cylinder centres. Form 5013 was corrected in July 1969: "The figures on Page 9 of the original Form of Recognition are incorrect." The right timing of the Cooper 998 is 5° / 45° / 51° / 21°. Forms 1300 and 5028 still differ on the inlet of the Cooper S (5° / 45° or 10° / 50°).
 
 **What it teaches.** The whole gearbox sits in the oil under the engine, so the car can be very short. Two cylinders share one inlet port. The SU carburettor opens its own throat with a piston.
