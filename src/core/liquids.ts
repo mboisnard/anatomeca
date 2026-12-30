@@ -1,6 +1,5 @@
-import type { Flow, Liquid } from '../../core/story.ts';
-import type { Vector } from '../../core/vector.ts';
-import type { PartId } from './parts.ts';
+import type { Flow, Liquid } from './story.ts';
+import type { Vector } from './vector.ts';
 
 /** A drilled passage. */
 export interface Bore {
@@ -9,9 +8,9 @@ export interface Bore {
   radius: number;
 }
 
-type Along = (path: readonly Vector[], radius: number) => Flow<PartId>;
+type Along = (path: readonly Vector[], radius: number) => Omit<Flow, 'carrier'>;
 
-/** A liquid that never stops while the engine turns: the V-belt or the distributor drives its pump. */
+/** A liquid that never stops while the machine turns. */
 export function flowOf(tone: Liquid): Along {
   return (path, radius) => ({ tone, path: path.flatMap(corner), radius, amountAt: () => 1 });
 }

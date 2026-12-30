@@ -1,6 +1,6 @@
+import { flowOf, type Bore } from '../../core/liquids.ts';
 import type { Flow } from '../../core/story.ts';
 import { oilFilter } from './layout.ts';
-import { flowOf, type Bore } from './liquids.ts';
 import {
   blockDrains,
   bracketInlet,
