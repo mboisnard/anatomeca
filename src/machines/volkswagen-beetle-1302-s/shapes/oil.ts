@@ -40,7 +40,7 @@ export function pumpGear(): Solid {
 /** A cone of wire mesh in the lowest oil, with the pipe that leads to the pump. */
 export function oilStrainer(): Solid {
   const { x, radius } = STRAINER;
-  const plate = cylinderY(radius, SUMP.bottom - 3, SUMP.bottom - 0.1, { x });
+  const plate = cylinderY(radius, SUMP.bottom - 3, SUMP.bottom - 0.02, { x });
   const nut = hexNut(6).rotate([180, 0, 0]).translate([radius - 7, SUMP.bottom - 3, 0]);
   const nuts = Array.from({ length: 6 }, (_, i) => nut.rotate([0, i * 60, 0]).translate([x, 0, 0]));
   const mesh = finish('steel', hoop([34, 16], SUMP.bottom - 1, -160).translate([x, 0, 0]));
@@ -59,7 +59,7 @@ function hoop([low, high]: readonly [number, number], from: number, to: number):
 /** Flat tubes that stand in the wind of the fan. The oil goes up on one side, and comes down on the other. */
 export function oilCooler(): Solid {
   const { from, to, outer, inner, foot, top } = COOLER;
-  const socket = boxBetween([from + 0.5, foot + 0.1, -98], [to - 0.5, foot + 10, -50]);
+  const socket = boxBetween([from + 0.5, foot + 0.02, -98], [to - 0.5, foot + 10, -50]);
   const low = boxBetween([from + 2, foot + 6, outer], [to - 2, foot + 16, inner]);
   const high = boxBetween([from + 2, top - 11, outer], [to - 2, top, inner]);
   const tubes = Array.from({ length: 8 }, (_, i) => {

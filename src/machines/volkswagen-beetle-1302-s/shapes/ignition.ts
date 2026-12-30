@@ -38,7 +38,7 @@ export function distributor(): Solid {
     [6.2, 66],
     [stemRadius, 66],
     [stemRadius, seat],
-    [20, seat + 0.2],
+    [20, seat + 0.02],
     [20, seat + 8],
     [33, seat + 18],
     [34, CAP.foot],
@@ -47,7 +47,7 @@ export function distributor(): Solid {
     [16, seat + 12],
     [6.2, seat + 12],
   ]);
-  const clamp = finish('steel', hull(cylinderY(23, seat + 0.1, seat + 4), cylinderY(8, seat + 0.1, seat + 4, { x: 30 }))
+  const clamp = finish('steel', hull(cylinderY(23, seat + 0.02, seat + 4), cylinderY(8, seat + 0.02, seat + 4, { x: 30 }))
     .subtract(cylinderY(19, seat - 1, seat + 5)));
   const cap = turnedY([
     [0, CAP.top],
@@ -161,7 +161,7 @@ export function ignitionCoil(): Solid {
   ));
   const clamp = finish('steel', union(
     cylinderY(21.4, 40, 66).subtract(cylinderY(20, 39, 67)),
-    boxBetween([17, 40, -34], [22.9, 66, 34]),
+    boxBetween([17, 40, -34], [22.98, 66, 34]),
   ));
   return onTheHousing(union(can, head, clamp));
 }

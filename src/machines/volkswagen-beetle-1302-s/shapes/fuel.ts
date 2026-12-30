@@ -13,7 +13,7 @@ const SIDES = [-1, 1] as const;
 /** Between the distributor and the stand of the generator. Only its outside is known. */
 export function fuelPump(): Solid {
   const { x, z, foot } = FUEL_PUMP;
-  const flange = hull(...[-22, 10].map((aside) => cylinderY(9, foot + 0.1, foot + 6, { x, z: z + aside })));
+  const flange = hull(...[-22, 10].map((aside) => cylinderY(9, foot + 0.02, foot + 6, { x, z: z + aside })));
   const neck = hull(
     cylinderY(13, foot, foot + 8, { x, z: z - 6 }),
     cylinderY(17, foot + 34, foot + 36, { x, z: z - 6 }),
@@ -50,13 +50,13 @@ function fuelHose(): Solid {
 /** A single one feeds the four cylinders. Its small passages are not drawn. */
 export function carburettor(): Solid {
   const { x, z, foot, mouth, bore } = CARBURETTOR;
-  const flange = hull(...[-24, 24].map((aside) => cylinderY(8, foot + 0.1, foot + 8, { x, z: z + aside })), cylinderY(
+  const flange = hull(...[-24, 24].map((aside) => cylinderY(8, foot + 0.02, foot + 8, { x, z: z + aside })), cylinderY(
     22,
-    foot + 0.1,
+    foot + 0.02,
     foot + 8,
     { x, z },
   ));
-  const barrel = turnedY([[0, 0.1], [21, 0.1], [21, 74], [26, 78], [26, mouth - foot], [0, mouth - foot]])
+  const barrel = turnedY([[0, 0.02], [21, 0.02], [21, 74], [26, 78], [26, mouth - foot], [0, mouth - foot]])
     .translate([x, foot, z]);
   const bowl = union(
     hull(
@@ -130,9 +130,9 @@ function stubFlange(cylinder: number): Solid {
   const middle = (x + neighbour) / 2;
   const stud = middle + Math.sign(x - middle) * INLET_STUD;
   const plate = hull(
-    cylinderY(17.5, y + 0.1, y + 8, { x, z }),
-    cylinderY(8, y + 0.1, y + 8, { x: stud, z }),
-    cylinderY(8, y + 0.1, y + 8, { x: middle, z }),
+    cylinderY(17.5, y + 0.02, y + 8, { x, z }),
+    cylinderY(8, y + 0.02, y + 8, { x: stud, z }),
+    cylinderY(8, y + 0.02, y + 8, { x: middle, z }),
   ).subtract(cylinderY(4, y - 1, y + 20, { x: stud, z }));
   return union(plate, hexNut(6).subtract(cylinderY(3.9, -2, 20)).translate([stud, y + 8.5, z]));
 }
@@ -154,8 +154,13 @@ export function intakeSleeves(): Solid {
   const { x, y, ends, outer } = INTAKE;
   return union(...SIDES.map((side) => {
     const [from, to] = [ends * side - 14, ends * side + 14];
-    const sleeve = cylinderZ(outer + 5, from, to, { x, y })
-      .subtract(cylinderZ(outer + 1.25, from - 1, to + 1, { x, y }));
+    // The cast end is a little wider than the pipe
+    const joint = ends * side;
+    function bore(radius: number, end: number): Solid {
+      return cylinderZ(radius, Math.min(joint, end), Math.max(joint, end), { x, y });
+    }
+    const holes = union(bore(outer + 0.05, joint - side * 15), bore(outer + 1.25, joint + side * 15));
+    const sleeve = cylinderZ(outer + 5, from, to, { x, y }).subtract(holes);
     const clamps = [from + 3, to - 6].map((z) => finish('steel', cylinderZ(outer + 6, z, z + 3, { x, y })
       .subtract(cylinderZ(outer + 4, z - 1, z + 4, { x, y }))));
     return union(sleeve, ...clamps);

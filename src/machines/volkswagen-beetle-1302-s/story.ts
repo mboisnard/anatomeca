@@ -32,9 +32,9 @@ function form(where: string): Citation {
 }
 
 /** From the front and a little above: both sides of the engine at once. */
-const BOTH_SIDES: Look = { center: [10, 0, 0], radius: 270, from: [0.75, 0.75, 0.35] };
+const BOTH_SIDES: Look = { center: [10, 0, 0], radius: 330, from: [0.75, 0.75, 0.35] };
 /** The way of one push, from the camshaft to a valve of cylinder 1. */
-const ONE_SIDE: Look = { center: [pushrodPosition('inlet', 1), -50, 185], radius: 185, from: [1, 0.15, 0.25] };
+const ONE_SIDE: Look = { center: [pushrodPosition('inlet', 1), -50, 185], radius: 235, from: [1, 0.15, 0.25] };
 const CUT_OPEN: Look = { center: [0, 90, 0], radius: 385, from: [1, 0.12, 0.2] };
 
 function degrees(from: number, to: number): readonly [number, number] {
@@ -68,14 +68,14 @@ export const story: Story<PartId> = [
     id: 'mixture',
     span: degrees(0, 720),
     parts: ['carburettor', 'piston', 'inlet-valve', 'intake-sleeves'],
-    look: { center: [-40, 160, 0], radius: 330, from: [-1, 0.4, 0.45] },
+    look: { center: [-40, 150, 0], radius: 370, from: [-1, 0.4, 0.45] },
     citations: [form('p. 9 and 10'), manual('p. 81')],
   },
   {
     id: 'camshaft',
     span: degrees(0, 720),
     parts: ['crankshaft', 'crankshaft-gears', 'camshaft', 'camshaft-gear', 'tappet'],
-    look: { center: [-15, -55, 0], radius: 185, from: [0.45, -0.35, 1] },
+    look: { center: [-15, -55, 0], radius: 215, from: [0.45, -0.35, 1] },
     citations: [cite('bios-998', 'p. 14'), form('p. 9')],
   },
   {
@@ -89,7 +89,7 @@ export const story: Story<PartId> = [
     id: 'distributor',
     span: degrees(0, 720),
     parts: ['crankshaft', 'crankshaft-gears', 'distributor-shaft', 'ignition-leads', 'spark-plug', 'ignition-coil'],
-    look: { center: [-90, 110, -90], radius: 260, from: [-1, 0.45, -0.7] },
+    look: { center: [-90, 100, -20], radius: 330, from: [-1, 0.45, -0.7] },
     citations: [cite('bios-998', 'p. 14'), manual('p. 88'), cite('us-army-tm-9-8000', 'p. 15-6')],
   },
   {
@@ -135,7 +135,7 @@ export const story: Story<PartId> = [
     span: degrees(0, 720),
     parts: ['oil-cooler', 'crankshaft', 'main-bearings', 'camshaft', 'connecting-rod'],
     flows: [...throughCooler, ...toBearings],
-    look: { center: [0, 20, 0], radius: 215, from: [0.35, 0.3, 1] },
+    look: { center: [0, 20, 0], radius: 235, from: [0.35, 0.3, 1] },
     citations: [manual('p. 77'), cite('us-army-tm-9-8000', 'p. 8-13')],
   },
   {
@@ -144,7 +144,7 @@ export const story: Story<PartId> = [
     span: degrees(0, 720),
     parts: ['camshaft', 'tappet', 'inlet-rocker', 'exhaust-rocker', 'rocker-shaft'],
     flows: [...upTheRods, ...backToTheSump],
-    look: { center: [cylinderPosition(1), -60, 190], radius: 190, from: [1, 0.12, 0.35] },
+    look: { center: [cylinderPosition(1), -60, 190], radius: 235, from: [1, 0.12, 0.35] },
     citations: [manual('p. 76 and 77'), cite('us-army-tm-9-8000', 'p. 3-32')],
   },
 ];

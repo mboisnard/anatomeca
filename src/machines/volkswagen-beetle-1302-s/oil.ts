@@ -73,7 +73,7 @@ function backPath(kind: ValveKind, cylinder: number): Vector[] {
   function under(outwards: number): Vector {
     return [x, low + ((outwards - near) / (far - near)) * (high - low) - UNDER, side * outwards];
   }
-  const sump = 85;
+  const { z: sump } = RETURN;
   return [
     ...[ROCKER_BOX.bottom + 6, 240, 200, 160, 125, 100, sump + 5].map(under),
     [x, CAMSHAFT_Y - 14, side * sump],
@@ -82,7 +82,7 @@ function backPath(kind: ValveKind, cylinder: number): Vector[] {
 }
 
 /** Around the rods, inside their tubes, then down to the sump. */
-export const backToTheSump = RODS.map(({ kind, cylinder }) => oilThrough(backPath(kind, cylinder), RETURN - 1));
+export const backToTheSump = RODS.map(({ kind, cylinder }) => oilThrough(backPath(kind, cylinder), RETURN.radius - 1));
 
 export const wholeLoop: readonly OilFlow[] = [
   ...throughPump,

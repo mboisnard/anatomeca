@@ -1,7 +1,7 @@
 import { Quaternion, Vector3 } from 'three';
-import type { Vector } from '../../../src/core/vector.ts';
-import type { Solid } from '../../../src/modelling/solid.ts';
-import { toMatrix } from '../../../src/viewer/placement.ts';
+import type { Vector } from '../../src/core/vector.ts';
+import type { Solid } from '../../src/modelling/solid.ts';
+import { toMatrix } from '../../src/viewer/placement.ts';
 
 /** Two faces this close touch each other. */
 const TOUCH = 0.05;

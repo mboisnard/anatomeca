@@ -69,7 +69,7 @@
     },
     "mixture": {
       "title": "Un carburateur pour quatre",
-      "text": "L’air descend par un seul [carburateur](carburettor) et y prend son essence. Le mélange suit ensuite un tube d’acier vers les deux côtés, passe deux [manchons](intake-sleeves) en caoutchouc, et descend aux [soupapes d’admission](inlet-valve)."
+      "text": "L’air descend par un seul [carburateur](carburettor), qui y mêle l’essence. Un tube d’acier et deux [manchons](intake-sleeves) en caoutchouc mènent le mélange des deux côtés, jusqu’aux [soupapes d’admission](inlet-valve)."
     },
     "camshaft": {
       "title": "Une came, deux soupapes",
@@ -82,7 +82,7 @@
     },
     "distributor": {
       "title": "Qui envoie l’étincelle",
-      "text": "Un pignon à denture oblique du vilebrequin fait tourner cet [arbre](distributor-shaft) dressé. À son sommet, un doigt passe devant quatre bornes, l’une après l’autre. La haute tension de la [bobine](ignition-coil) va ainsi à chaque [bougie](spark-plug)."
+      "text": "Un pignon oblique du vilebrequin fait tourner cet [arbre](distributor-shaft). À son sommet, un doigt passe devant quatre bornes, l’une après l’autre. La haute tension de la [bobine](ignition-coil) va ainsi à chaque [bougie](spark-plug)."
     },
     "fan": {
       "title": "Refroidi par une turbine",

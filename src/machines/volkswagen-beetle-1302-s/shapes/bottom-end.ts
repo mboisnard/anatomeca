@@ -96,8 +96,8 @@ export function crankshaftSeal(): Solid {
     [outer - 4, from + 7],
     [outer - 4, to],
     [outer - 0.05, to],
-    [outer - 0.05, from + 0.3],
-    [sealRadius + 3, from + 0.3],
+    [outer - 0.05, from + 0.02],
+    [sealRadius + 3, from + 0.02],
   ]);
 }
 

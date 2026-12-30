@@ -1,4 +1,4 @@
-import type { Solid } from '../../../src/modelling/solid.ts';
+import type { Solid } from '../../src/modelling/solid.ts';
 
 /** Thinner than the thinnest sheet of the engine, so that the air cannot step over a wall. */
 const STEP = 1.1;

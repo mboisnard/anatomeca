@@ -29,10 +29,14 @@ export const SUCTION_IN_THE_CASE = SUCTION.slice(4);
 export const TO_THE_COOLER: readonly Vector[] = [
   [PORT, PUMP.y, -22],
   [PORT, PUMP.y, -38],
-  [PORT, ALONG_LOW, -84],
-  [RISER, ALONG_LOW, -84],
-  [RISER, 48, -84],
-  [RISER + 6, 70, -72],
+  [PORT, ALONG_LOW + 5, -74],
+  [PORT + 24, ALONG_LOW, -80],
+  [RISER - 14, ALONG_LOW, -84],
+  // Between two cylinders, outside the circle of the cranks
+  [RISER, -50, -91],
+  [RISER, 38, -91],
+  [RISER + 6, 60, -80],
+  [RISER + 26, 68, COOLER_OIL.z],
   [COOLER_OIL.in, 84, COOLER_OIL.z],
   [COOLER_OIL.in, COOLER.foot - 0.5, COOLER_OIL.z],
 ];
@@ -59,9 +63,9 @@ export const TO_THE_CAMSHAFT: readonly (readonly Vector[])[] = MIDDLES.map((x) =
   [[x, -32.6, 0], [x, CAMSHAFT_Y + 12.6, 0]]));
 
 /** Behind each tappet, the oil that comes back from the head falls into the sump. */
-export const RETURN = 3.5;
+export const RETURN = { radius: 3.5, z: 80 };
 export const TO_THE_SUMP: readonly (readonly Vector[])[] = BANKS.flatMap((bank) => VALVE_KINDS.flatMap((kind) => (
   ENDS.map((end) => {
-    const [x, z] = [lobePosition(kind, end), 85 * sideOf(bank)];
+    const [x, z] = [lobePosition(kind, end), RETURN.z * sideOf(bank)];
     return [[x, CAMSHAFT_Y, z], [x, -128, z]] as const;
   }))));
