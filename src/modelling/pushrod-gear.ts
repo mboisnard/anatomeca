@@ -54,10 +54,12 @@ interface FlatTappet {
   /** From the face of the foot up to the centre of the round end of the rod, and the radius of this end. */
   seat: number;
   ballRadius: number;
+  /** Inside, at the top: wider for a rod that leans. */
+  bore?: number;
 }
 
 /** Upright, with the face of its foot at y = 0. The rod stands in it. */
-export function flatTappet({ foot, radius, height, seat, ballRadius }: FlatTappet): Solid {
+export function flatTappet({ foot, radius, height, seat, ballRadius, bore = ballRadius + 1.5 }: FlatTappet): Solid {
   const body = turnedY([
     [0, 0],
     [foot.radius - 0.5, 0],
@@ -68,7 +70,7 @@ export function flatTappet({ foot, radius, height, seat, ballRadius }: FlatTappe
     [0, height],
   ]);
   const cup = sphere(ballRadius + PLAY).translate([0, seat, 0]);
-  return body.subtract(hull(cup, cylinderY(ballRadius + 1.5, height, height + 1)));
+  return body.subtract(hull(cup, cylinderY(bore, height, height + 1)));
 }
 
 interface RockerArms {
