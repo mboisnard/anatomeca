@@ -119,7 +119,11 @@ export const story: Story<PartId> = [
     span: degrees(1080, 1800),
     parts: [...VALVE_GEAR, ...CHAIN_DRIVE, 'crankshaft'],
     look: { center: [-20, 200, 40], radius: 235, from: [-0.7, 0.25, 1] },
-    citations: [cite('fia-5313', 'group A, p. 4'), cite('us-army-tm-9-8000', 'p. 3-29 to 3-32')],
+    citations: [
+      cite('fia-5313', 'group A, p. 4'),
+      cite('us-army-tm-9-8000', 'p. 3-29 to 3-32'),
+      cite('fia-a-5096', 'p. 2, 4-5'),
+    ],
   },
   {
     id: 'pushrods',
@@ -166,6 +170,7 @@ export const story: Story<PartId> = [
       cite('us-army-tm-9-8000', 'p. 3-29 to 3-31'),
       cite('motor-sport-small-engines', 'p. 22'),
       cite('fia-5313', 'group A, p. 4'),
+      cite('ntn-snr-timing', 'p. 3'),
     ],
   },
   {

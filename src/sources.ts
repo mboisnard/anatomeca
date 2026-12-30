@@ -722,6 +722,15 @@ export const sources = {
     access: 'free',
     reliability: 'C',
   },
+  'renault-4-booklet': {
+    title: 'Les Cahiers Passion, Renault 4, Tome 1',
+    publisher: 'Renault',
+    year: null,
+    language: 'en',
+    url: 'https://cdn.group.renault.com/ren/master/renault-classic/tools-and-services/Renault4T1.pdf.asset.pdf/379ae4ac61.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
   'motor-sport-small-engines': {
     title: 'The Evolution of Modern Small-Car Engines, a summary of a paper by R. Bachex of Renault',
     publisher: 'Motor Sport',

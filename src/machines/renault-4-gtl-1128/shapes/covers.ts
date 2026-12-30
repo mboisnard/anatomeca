@@ -102,10 +102,10 @@ export function oilSump(): Solid {
   const drain = hexNut(10).rotate([180, 0, 0]).translate([10, -DEPTH.middle, 0]);
   const round = END_CAP.radius + 5;
   const seals = ENDS.map(([from, to]) => finish('rubber', turnedX([
-    [END_CAP.radius + 0.2, from + 1],
+    [END_CAP.radius + 0.5, from + 1],
     [round, from + 1],
     [round, to - 1],
-    [END_CAP.radius + 0.2, to - 1],
+    [END_CAP.radius + 0.5, to - 1],
   ]).intersect(boxBetween([from, -100, -100], [to, 0, 100]))));
   const shell = union(well(0, under), edge(under - SHEET, under, 11))
     .subtract(inside)

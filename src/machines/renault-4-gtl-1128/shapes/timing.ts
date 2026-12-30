@@ -63,9 +63,14 @@ export function camshaftPlate(): Solid {
   const [z, y] = CAMSHAFT;
   const [from, to] = [CHAIN_END + 1, CHAIN_END + 4];
   const ears = [-1, 1].map((side) => ({ y: y + side * 8, z: z + side * 29 }));
+  const screws = ears.map((at) => union(
+    hexNut(5).rotate([0, 0, 90]).translate([from, at.y, at.z]),
+    cylinderX(2.9, from - 1, to + 11, at),
+  ));
   return union(
     hull(cylinderX(22, from, to, { y, z }), ...ears.map((at) => cylinderX(7, from, to, at)))
       .subtract(cylinderX(CAM_CORE + 0.2, -300, 0, { y, z })),
+    ...screws,
   );
 }
 

@@ -1,0 +1,523 @@
+{
+  "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin\u00a0: il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
+  "limits": [
+    "L’alternateur et sa courroie, le démarreur, l’embrayage, le radiateur et son ventilateur, la bobine, la jauge, les supports du moteur et le tuyau d’échappement ne sont pas dessinés. Le papier des filtres et le clapet qui limite la pression d’huile non plus.",
+    "Les dimensions viennent du formulaire que Renault a déclaré à la FIA. Il fixe les limites d’une voiture de course\u00a0: certaines valeurs sont le minimum ou le maximum permis, et leur nom le dit.",
+    "Le contour de la plupart des pièces est lu sur des photos\u00a0: celles du formulaire, et celles d’un moteur de même cylindrée et de même famille, démonté par un site de passionnés. Une valeur marquée «\u00a0estimé\u00a0» n’est pas prouvée pour ce moteur\u00a0: sa raison est écrite à côté.",
+    "L’ordre d’allumage, 1-3-4-2, est une estimation. Aucun document officiel trouvé ne le donne. Deux fiches de passionnés l’indiquent, pour des moteurs de la même famille, et elles s’accordent.",
+    "Le trajet des gaz, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes.",
+    "Le trajet de l’eau est déduit des trous vus sur les photos de la culasse, du joint et de la pompe. Aucun document trouvé ne décrit le circuit entier. Le thermostat, les durites et le chauffage ne sont pas dessinés. Les passages de l’huile non plus."
+  ],
+  "drive": "Angle du vilebrequin",
+  "groups": {
+    "bottom-end": "Le bas moteur",
+    "valve-train": "De l’arbre à cames aux soupapes",
+    "timing": "La distribution",
+    "head": "La culasse",
+    "breathing": "Air, essence et échappement",
+    "ignition": "L’allumage",
+    "oil": "L’huile",
+    "cooling": "Le refroidissement"
+  },
+  "phases": {
+    "label": "Les quatre temps",
+    "note": "Les pistons 1 et 4 montent ensemble, comme les 2 et 3, mais ils ne s’allument jamais ensemble\u00a0: quand l’un brûle son mélange, l’autre aspire le sien. Une combustion démarre ainsi à chaque demi-tour. L’ordre 1-3-4-2 est estimé\u00a0: deux fiches de passionnés le donnent pour des moteurs de la même famille, et aucun document officiel n’a été trouvé. Le cylindre 1 est du côté du volant moteur. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
+    "kinds": {
+      "intake": {
+        "name": "Admission",
+        "text": "Le piston descend, soupape d’admission ouverte, et aspire le mélange d’air et d’essence."
+      },
+      "compression": {
+        "name": "Compression",
+        "text": "Les deux soupapes sont fermées. Le piston remonte et comprime le mélange."
+      },
+      "power": {
+        "name": "Combustion",
+        "text": "Le mélange brûle, se dilate et repousse le piston vers le bas. C’est le seul temps qui fournit un travail."
+      },
+      "exhaust": {
+        "name": "Échappement",
+        "text": "La soupape d’échappement est ouverte. Le piston remonte et chasse les gaz brûlés."
+      }
+    }
+  },
+  "chapters": {
+    "valves": {
+      "title": "Suivre une soupape",
+      "note": "La levée de chaque soupape suit la table des cames du formulaire FIA. La place des arbres et des culbuteurs est mesurée sur des photos."
+    },
+    "liners": {
+      "title": "Des cylindres qui se changent",
+      "note": "Le responsable de la conception des moteurs de Renault a expliqué ces choix en 1964, pour les premiers moteurs de cette famille. L’un d’eux avait déjà l’alésage et la course de celui-ci."
+    },
+    "coolant": {
+      "title": "Suivre l’eau",
+      "note": "Le trajet de l’eau est déduit des trous vus sur les photos. Aucun document trouvé ne décrit le circuit entier."
+    }
+  },
+  "story": {
+    "inside": {
+      "title": "Ce qui bouge à l’intérieur",
+      "text": "Sans les grandes pièces de fonderie, voici ce qui reste. Quatre [pistons](piston) montent et descendent, et des [bielles](connecting-rod) en font la rotation du [vilebrequin](crankshaft). Suivez le premier cylindre, près du volant moteur."
+    },
+    "air": {
+      "title": "L’air rencontre l’essence",
+      "text": "L’air est nettoyé dans le [filtre](air-filter), puis descend dans le [carburateur](carburettor). Un passage étroit l’y accélère, et il entraîne l’essence. Deux conduits mènent le mélange aux quatre cylindres."
+    },
+    "intake": {
+      "title": "1. Il aspire",
+      "text": "Le [piston](piston) descend et laisse un vide au-dessus de lui. La [soupape d’admission](inlet-valve) est ouverte, et le mélange d’air et d’essence s’engouffre."
+    },
+    "compression": {
+      "title": "2. Il comprime",
+      "question": "Les soupapes sont fermées et le piston remonte. Où va le mélange\u00a0?",
+      "text": "Nulle part\u00a0: il est enfermé. Il finit serré dans le petit creux de la [culasse](cylinder-head), et l’énergie de l’essence s’y concentre."
+    },
+    "spark": {
+      "title": "L’étincelle",
+      "text": "Le [piston](piston) arrive en haut. Une haute tension saute entre les deux électrodes de la [bougie](spark-plug), et cette étincelle enflamme le mélange."
+    },
+    "power": {
+      "title": "3. Il pousse",
+      "text": "Les gaz en feu chassent le [piston](piston) vers le bas, et sa [bielle](connecting-rod) fait tourner le [vilebrequin](crankshaft). Des quatre temps, c’est le seul qui fournit de la puissance."
+    },
+    "exhaust": {
+      "title": "4. Il expire",
+      "text": "La [soupape d’échappement](exhaust-valve) s’ouvre et le [piston](piston) remonte. Il chasse les gaz brûlés dans le [collecteur](manifold). La soupape d’admission s’ouvre ensuite, et tout recommence."
+    },
+    "turns": {
+      "title": "Chacun son tour",
+      "question": "Les pistons 1 et 4 montent ensemble. S’allument-ils ensemble\u00a0?",
+      "text": "Non. Quand l’un brûle son mélange, l’autre aspire le sien. L’ordre montré ici, 1, 3, 4 puis 2, est une estimation\u00a0: des fiches de passionnés le donnent, et nous n’avons trouvé aucun document officiel."
+    },
+    "distributor": {
+      "title": "Le chef d’orchestre",
+      "question": "Qui choisit le cylindre qui reçoit l’étincelle\u00a0?",
+      "text": "Le [rotor](distributor-rotor) de l’allumeur. En tournant, il donne la haute tension à un fil après l’autre, et chaque fil va à une seule [bougie](spark-plug). L’[arbre à cames](camshaft) l’entraîne, par deux petits pignons."
+    },
+    "oil-pump": {
+      "title": "L’huile part d’en bas",
+      "question": "La pompe à huile est tout en bas. Qu’est-ce qui la fait tourner\u00a0?",
+      "text": "Encore le [pignon](distributor-gear) de l’allumeur. Un long [arbre](oil-pump-drive) en descend jusqu’à la pompe, dans le carter. Là, deux pignons prennent l’huile entre leurs dents et la poussent dans le moteur."
+    },
+    "flywheel": {
+      "title": "Entre deux poussées",
+      "text": "Les poussées arrivent par à-coups. Le lourd [volant moteur](flywheel), au bout du [vilebrequin](crankshaft), absorbe une part de chacune puis la restitue\u00a0: la rotation devient régulière."
+    },
+    "low-camshaft": {
+      "title": "Un arbre à cames en bas",
+      "question": "L’arbre à cames est en bas, les soupapes en haut. Comment les atteint-il\u00a0?",
+      "text": "De longues [tiges](pushrod) montent jusqu’à elles. Les cames de l’[arbre à cames](camshaft) poussent par en dessous, et les tiges portent la poussée en haut du moteur. Dans une Golf GTI, il est dans la culasse, juste au-dessus des soupapes."
+    },
+    "pushrods": {
+      "title": "Pousser par en dessous",
+      "text": "La came soulève un petit godet, le [poussoir](tappet). La [tige](pushrod) est posée dans ce godet et monte avec lui. Quand la came est passée, le ressort de la soupape renvoie le tout vers le bas."
+    },
+    "rockers": {
+      "title": "Retourner la poussée",
+      "question": "La tige pousse vers le haut, mais la soupape doit descendre. Qui retourne la poussée\u00a0?",
+      "text": "Un [culbuteur](front-rocker). Il bascule autour de son [axe](rocker-shaft)\u00a0: la tige soulève un bout, l’autre appuie sur la soupape. Le bras de la soupape est plus long\u00a0: 4,7\u00a0mm de came en deviennent 7,1 à la soupape."
+    },
+    "clearance": {
+      "title": "Le jeu qui cliquette",
+      "question": "Le culbuteur ne touche pas tout à fait la soupape. Est-il usé\u00a0?",
+      "text": "Le métal s’allonge en chauffant. Sans ce petit jeu, une tige chaude garderait la [soupape](exhaust-valve) ouverte. La vis au bout du [culbuteur](front-rocker) le règle\u00a0: environ 0,15\u00a0mm à l’admission et 0,20\u00a0mm à l’échappement, à froid."
+    },
+    "why-low": {
+      "title": "Aussi haut que possible",
+      "text": "Une longue tige plie un peu et vibre. Renault a donc placé l’[arbre à cames](camshaft) le plus haut possible dans le bloc, pour des [tiges](pushrod) courtes. Le responsable de ses moteurs l’expliquait en 1964."
+    },
+    "chain": {
+      "title": "Une chaîne, pas une courroie",
+      "question": "Une courroie crantée fait tourner l’arbre à cames d’une Golf. Et ici\u00a0?",
+      "text": "Une [chaîne](timing-chain) en acier, cachée sous un carter. La [roue](camshaft-sprocket) du haut a deux fois plus de dents\u00a0: l’arbre à cames tourne deux fois moins vite. L’huile pousse un [tendeur](chain-tensioner) qui garde la chaîne tendue."
+    },
+    "liners": {
+      "title": "Des tubes posés dans le bloc",
+      "question": "Les cylindres sont-ils percés dans le bloc\u00a0?",
+      "text": "Non\u00a0: ce sont quatre tubes séparés, les [chemises](cylinder-liner). Elles sont posées sur un rebord du [bloc](block), et la culasse les serre. Les [pistons](piston) glissent dedans."
+    },
+    "coolant-around": {
+      "title": "Les pieds dans l’eau",
+      "text": "L’eau touche directement les [chemises](cylinder-liner). La chaleur de la combustion n’a que leur paroi à traverser. On les appelle pour cela des chemises humides. De minces joints séparent l’eau de l’huile."
+    },
+    "new-liners": {
+      "title": "Usées\u00a0? On les remplace",
+      "question": "Après des années, les cylindres sont usés. Que faire\u00a0?",
+      "text": "On sort les [chemises](cylinder-liner) usées et on en met des neuves. Le [bloc](block) reste. Renault donnait cette raison en 1964, avec une autre\u00a0: sans cylindres, le bloc est plus simple à couler."
+    },
+    "water-pump": {
+      "title": "L’arbre à cames entraîne la pompe",
+      "question": "Ici, le vilebrequin n’a pas de poulie. Qu’est-ce qui fait tourner la pompe à eau\u00a0?",
+      "text": "Encore l’[arbre à cames](camshaft). Il sort au-dessus du volant moteur avec une [poulie](camshaft-pulley), et une [courroie](water-pump-belt) fait tourner la pompe. Les pales chassent l’eau vers le bloc."
+    },
+    "coolant-head": {
+      "title": "Puis dans la culasse",
+      "text": "L’eau fait le tour des quatre [chemises](cylinder-liner), puis monte par des trous du [joint](head-gasket). Elle refroidit la [culasse](cylinder-head), près des soupapes d’échappement, et revient à la pompe."
+    },
+    "radiator": {
+      "title": "Dehors, pour refroidir",
+      "text": "Chaude, l’eau part par le tuyau du haut de la [pompe](water-pump) vers le radiateur, à l’avant de la voiture. Refroidie, elle revient par celui du bas. Le radiateur et ses durites ne sont pas dessinés."
+    }
+  },
+  "parts": {
+    "block": {
+      "name": "Bloc-cylindres",
+      "role": "C’est la fondation du moteur, en fonte. Il tient les chemises, porte le vilebrequin et l’arbre à cames, et garde l’eau autour des cylindres.",
+      "simplification": "La hauteur du bloc est publiée, comme ses paliers. L’extérieur est lu sur les photos du formulaire FIA et sur celles d’un moteur frère démonté. La distance entre les cylindres vient des conduits de la Renault 5 Alpine et de la Renault 5 GTL. Le creux autour des chemises, son entrée et ses sorties sont estimés. Les passages de l’huile ne sont pas dessinés."
+    },
+    "cylinder-liner": {
+      "name": "Chemises humides",
+      "role": "Chaque piston glisse dans l’un de ces quatre tubes. L’eau les touche à l’extérieur, et une chemise usée se remplace sans changer le bloc.",
+      "simplification": "L’alésage est publié. Le diamètre extérieur est lu sur une photo du joint. Le rebord qui les porte et la longueur du pied sont estimés. Les minces joints à leur pied ne sont pas dessinés."
+    },
+    "crankshaft": {
+      "name": "Vilebrequin",
+      "role": "Il transforme le va-et-vient des pistons en rotation. Cinq paliers le tiennent, un de chaque côté de chaque cylindre.",
+      "simplification": "Les tourillons, les manetons et la course sont publiés. La forme des flasques et des contrepoids est estimée, et donne une masse supérieure de 7\u00a0% au minimum du formulaire. Les perçages d’huile suivent le principe général."
+    },
+    "main-bearing-caps": {
+      "name": "Chapeaux de palier",
+      "role": "Ces cinq pièces boulonnées sous le bloc tiennent le vilebrequin.",
+      "simplification": "Leur nombre et leur alésage sont publiés. Leur forme est lue sur les photos d’un moteur frère. Les coussinets ne sont pas dessinés. La forme ronde des deux chapeaux des bouts, autour desquels le carter se ferme, est déduite des photos."
+    },
+    "crankshaft-seal": {
+      "name": "Joint de vilebrequin",
+      "role": "Une lèvre en caoutchouc frotte sur le vilebrequin là où il sort du moteur, et garde l’huile à l’intérieur.",
+      "simplification": "Il est vu sur les photos d’un moteur frère. Sa section est estimée."
+    },
+    "connecting-rod": {
+      "name": "Bielle",
+      "role": "Elle relie le piston au vilebrequin, et change le mouvement droit de l’un en rotation de l’autre.",
+      "simplification": "La longueur et la tête sont publiées. Le profil du corps et les vis sont estimés."
+    },
+    "piston": {
+      "name": "Piston",
+      "role": "Il reçoit la poussée de la combustion et la transmet à la bielle.",
+      "simplification": "La hauteur de l’axe au sommet est publiée. Le sommet est dessiné plat, au niveau du bloc quand le piston est en haut\u00a0: les hauteurs publiées donnent ce résultat. La jupe et l’intérieur sont estimés."
+    },
+    "piston-rings": {
+      "name": "Segments",
+      "role": "Les deux segments du haut retiennent la pression de la combustion. Le troisième racle l’huile sur la chemise.",
+      "simplification": "Il y en a trois, comme l’écrivait le concepteur de ces moteurs en 1964. Leurs hauteurs et les gorges sont estimées."
+    },
+    "piston-pin": {
+      "name": "Axe de piston",
+      "role": "C’est la charnière entre le piston et la bielle. Le pied de bielle le serre fortement\u00a0: il tourne donc dans le piston.",
+      "simplification": "Son diamètre est lu sur des photos. Sa longueur et son trou sont estimés."
+    },
+    "flywheel": {
+      "name": "Volant moteur",
+      "role": "Sa masse emmagasine l’énergie des temps moteurs et la restitue régulièrement. Il porte aussi l’embrayage, et les dents que le démarreur entraîne.",
+      "simplification": "Son diamètre, ses vis et les dents de sa couronne sont lus et comptés sur une photo d’un moteur frère. Sa section est estimée. L’embrayage n’est pas dessiné."
+    },
+    "oil-sump": {
+      "name": "Carter d’huile",
+      "role": "Ce bac ferme le bas du moteur et sert de réserve d’huile. Quatorze vis le tiennent.",
+      "simplification": "Son contour est lu sur des photos. La pente exacte du fond est estimée. La jauge n’est pas dessinée."
+    },
+    "camshaft": {
+      "name": "Arbre à cames",
+      "role": "Chacune de ses huit cames lève une soupape au bon moment, par un poussoir, une tige et un culbuteur. Il fait un tour quand le vilebrequin en fait deux. Il entraîne aussi l’allumeur, la pompe à huile, la pompe à essence et la pompe à eau.",
+      "simplification": "Les cames sont tracées à partir de la table de levée déclarée à la FIA, et les quatre paliers à partir de leurs diamètres publiés. Sa place dans le bloc est mesurée sur des photos. La largeur des cames et la taille du pignon du milieu sont estimées."
+    },
+    "tappet": {
+      "name": "Poussoirs",
+      "role": "De petits godets qui glissent dans le bloc. La came pousse leur fond plat, et ils poussent la tige qui s’y appuie.",
+      "simplification": "Leur diamètre et leur place sont lus sur des photos prises d’en haut. La profondeur à laquelle la tige s’y appuie est estimée."
+    },
+    "pushrod": {
+      "name": "Tiges de culbuteur",
+      "role": "Elles portent le mouvement des poussoirs jusqu’aux culbuteurs, à travers le bloc et la culasse.",
+      "simplification": "Leur inclinaison et leur longueur découlent de la place des poussoirs et des culbuteurs, mesurée sur des photos."
+    },
+    "front-rocker": {
+      "name": "Culbuteurs, déportés vers l’avant",
+      "role": "La tige soulève un bout, l’autre appuie sur la soupape. La vis au-dessus de la tige règle le jeu. Le bout qui touche la soupape est un peu plus vers l’avant de la voiture que la tige.",
+      "simplification": "Le rapport des deux bras est calculé à partir des levées publiées des cames et des soupapes. Le contour est lu sur des photos."
+    },
+    "rear-rocker": {
+      "name": "Culbuteurs, déportés vers l’arrière",
+      "role": "La tige soulève un bout, l’autre appuie sur la soupape. La vis au-dessus de la tige règle le jeu. Le bout qui touche la soupape est un peu plus vers l’arrière de la voiture que la tige.",
+      "simplification": "Le rapport des deux bras est calculé à partir des levées publiées des cames et des soupapes. Le contour est lu sur des photos."
+    },
+    "rocker-shaft": {
+      "name": "Rampe de culbuteurs",
+      "role": "Les huit culbuteurs tournent sur cet axe. Quatre supports le tiennent sur la culasse, et des ressorts gardent les culbuteurs à leur place.",
+      "simplification": "Sa hauteur et la place des supports sont lues sur deux photos. Il est dessiné juste au-dessus des cylindres, à 1\u00a0mm de l’endroit où les photos le montrent, pour que les soupapes s’ouvrent autant que le formulaire le déclare."
+    },
+    "inlet-valve": {
+      "name": "Soupapes d’admission",
+      "role": "Elles s’ouvrent pour laisser entrer le mélange dans les cylindres. Elles sont plus grandes que celles d’échappement.",
+      "simplification": "La tête, la queue et la longueur sont publiées, comme le moment où elles bougent. Leur inclinaison et leur place sont lues sur des photos. L’arrondi sous la tête est estimé."
+    },
+    "exhaust-valve": {
+      "name": "Soupapes d’échappement",
+      "role": "Elles s’ouvrent pour laisser sortir les gaz brûlés. Les huit soupapes sont parallèles, sur une seule rangée.",
+      "simplification": "La tête, la queue et la longueur sont publiées, comme le moment où elles bougent. Leur inclinaison et leur place sont lues sur des photos. L’arrondi sous la tête est estimé."
+    },
+    "valve-spring": {
+      "name": "Ressorts de soupape",
+      "role": "Ils referment les soupapes, et renvoient le culbuteur, la tige et le poussoir contre la came. Il y en a un par soupape.",
+      "simplification": "Le diamètre, le fil et la longueur libre sont publiés. Les spires sont dessinées à intervalles égaux\u00a0: en réalité, elles sont plus serrées du côté de la culasse."
+    },
+    "spring-retainer": {
+      "name": "Coupelles de ressort",
+      "role": "Elles retiennent le haut du ressort sur la queue de la soupape.",
+      "simplification": "Leur forme est lue sur des photos. Les deux petites demi-lunes qui les bloquent sur la queue ne sont pas dessinées à part."
+    },
+    "timing-chain": {
+      "name": "Chaîne de distribution",
+      "role": "Elle lie l’arbre à cames au vilebrequin, pour que les soupapes s’ouvrent toujours au bon moment.",
+      "simplification": "Ses maillons sont comptés sur une photo d’un moteur frère, et un catalogue de pièces donne le même nombre. La distance entre deux axes est mesurée sur cette photo, puis ramenée à la taille normalisée la plus proche. La forme des maillons est simplifiée, et leurs rouleaux ne sont pas dessinés."
+    },
+    "crankshaft-sprocket": {
+      "name": "Pignon de vilebrequin",
+      "role": "Il entraîne la chaîne. Il a deux fois moins de dents que celui de l’arbre à cames, qui tourne donc deux fois moins vite.",
+      "simplification": "Ses dents sont comptées sur une photo, et un catalogue de pièces donne le même nombre. Leur forme est estimée."
+    },
+    "camshaft-sprocket": {
+      "name": "Pignon d’arbre à cames",
+      "role": "La chaîne le fait tourner, et il fait tourner l’arbre à cames. Une vis le tient.",
+      "simplification": "Ses dents sont comptées sur une photo, et un catalogue de pièces donne le même nombre. Ses six trous sont vus sur cette photo, leur taille est estimée. Les repères qui règlent sa position ne sont pas dessinés."
+    },
+    "camshaft-plate": {
+      "name": "Bride d’arbre à cames",
+      "role": "Tenue par deux vis, elle empêche l’arbre à cames de glisser hors du bloc.",
+      "simplification": "Son contour et son épaisseur sont estimés d’après des photos."
+    },
+    "chain-tensioner": {
+      "name": "Tendeur de chaîne",
+      "role": "L’huile du moteur pousse son patin contre le brin mou de la chaîne, et la garde tendue.",
+      "simplification": "Son contour est lu sur une photo. L’intérieur n’est pas dessiné, et il ne bouge pas ici\u00a0: la chaîne ne s’use pas."
+    },
+    "timing-cover": {
+      "name": "Carter de distribution",
+      "role": "Il ferme le bout du bloc devant la chaîne, et garde l’huile à l’intérieur. Le vilebrequin s’arrête derrière lui.",
+      "simplification": "Son contour et ses dix fixations sont lus sur des photos. Sa profondeur est estimée, et son joint n’est pas dessiné."
+    },
+    "distributor-gear": {
+      "name": "Pignon d’allumeur",
+      "role": "L’arbre à cames le fait tourner. Il entraîne l’allumeur au-dessus, et la pompe à huile en dessous.",
+      "simplification": "Ses dents sont comptées sur une seule photo d’un moteur frère. Le nombre de dents de la roue de l’arbre à cames est pris égal, pour que l’allumeur fasse un tour en deux tours de vilebrequin. Sa taille est estimée."
+    },
+    "head-gasket": {
+      "name": "Joint de culasse",
+      "role": "Serré entre le bloc et la culasse, il retient la pression de la combustion. Ses trous laissent passer l’eau, les tiges et les vis.",
+      "simplification": "Son épaisseur est publiée. Son contour et ses trous sont lus sur une photo d’un moteur frère."
+    },
+    "cylinder-head": {
+      "name": "Culasse",
+      "role": "Elle ferme le haut des cylindres, en alliage léger. Elle porte les soupapes, les culbuteurs et les bougies, et conduit les gaz.",
+      "simplification": "Sa hauteur et la taille de ses conduits sont publiées. L’extérieur, ses dix vis et le contour des chambres sont lus sur des photos. L’intérieur des conduits suit la place de leurs extrémités. L’espace de l’eau est réduit à un canal et aux perçages qui y mènent."
+    },
+    "rocker-cover": {
+      "name": "Couvre-culasse",
+      "role": "Il couvre les culbuteurs et garde l’huile à l’intérieur. On verse l’huile par son bouchon.",
+      "simplification": "Son contour et ses deux écrous sont lus sur des photos. L’épaisseur de sa tôle et de son joint est estimée."
+    },
+    "spark-plug": {
+      "name": "Bougies",
+      "role": "Une étincelle saute entre leurs deux électrodes et enflamme le mélange, juste avant que le piston n’arrive en haut.",
+      "simplification": "Dimensions courantes d’une bougie. L’inclinaison est lue sur des photos."
+    },
+    "distributor": {
+      "name": "Allumeur",
+      "role": "Il reçoit la haute tension de la bobine et l’envoie à chaque bougie à son tour.",
+      "simplification": "Son contour est lu sur des photos. Aucune photo ne montre quel fil va à quelle borne de la tête\u00a0: la place de la première est une supposition. Les contacts, le mécanisme d’avance, la bobine et son fil ne sont pas dessinés."
+    },
+    "distributor-rotor": {
+      "name": "Rotor d’allumeur",
+      "role": "Il fait un tour en deux tours de vilebrequin. Quand un cylindre doit s’allumer, son bras est en face du fil de ce cylindre.",
+      "simplification": "Sa forme suit le modèle courant. Il tourne dans le sens des aiguilles d’une montre, vu de dessus, comme le dit une page de passionnés."
+    },
+    "ignition-leads": {
+      "name": "Fils de bougie",
+      "role": "Ils portent la haute tension de l’allumeur aux bougies.",
+      "simplification": "Leur trajet est estimé. Leur couleur change d’une voiture à l’autre sur les photos\u00a0: ils sont dessinés en noir."
+    },
+    "manifold": {
+      "name": "Collecteur",
+      "role": "Une seule pièce pour deux tâches. Ses conduits du haut mènent le mélange du carburateur aux cylindres. Ceux du bas rassemblent les gaz brûlés.",
+      "simplification": "Son contour et ses huit écrous sont lus sur des photos. Il est dessiné comme une seule pièce de fonderie. La taille des conduits et de la sortie est publiée. L’intérieur suit l’extérieur."
+    },
+    "carburettor": {
+      "name": "Carburateur",
+      "role": "L’air accélère dans son passage étroit, et entraîne l’essence. Le papillon placé dessous, commandé par l’accélérateur, laisse passer plus ou moins de mélange.",
+      "simplification": "Le passage étroit et la sortie sont publiés. L’extérieur est simplifié d’après deux photos. Les gicleurs, le flotteur et les passages de l’essence ne sont pas dessinés, et le papillon ne bouge pas."
+    },
+    "air-filter": {
+      "name": "Filtre à air",
+      "role": "Il arrête la poussière avant que l’air n’atteigne le carburateur. Il est posé directement dessus.",
+      "simplification": "Son contour est lu sur des photos. Le papier qui nettoie l’air n’est pas dessiné. Il est noir sur la plupart des photos, blanc sur une voiture."
+    },
+    "fuel-pump": {
+      "name": "Pompe à essence",
+      "role": "Elle amène l’essence du réservoir au carburateur. L’arbre à cames l’actionne.",
+      "simplification": "Son contour est lu sur des photos. Son levier, caché dans le bloc, son intérieur et les tuyaux d’essence ne sont pas dessinés."
+    },
+    "oil-pump": {
+      "name": "Pompe à huile",
+      "role": "Elle est suspendue dans le carter. Elle aspire l’huile par sa crépine et la pousse vers tout ce qui frotte.",
+      "simplification": "Dessinée d’après les photos d’une pompe démontée, de la même famille. Ses dimensions sont estimées. Le clapet qui limite la pression n’est pas dessiné."
+    },
+    "oil-pump-drive": {
+      "name": "Arbre de pompe à huile",
+      "role": "Le pignon de l’allumeur fait tourner ce long arbre, et l’arbre fait tourner le premier pignon de la pompe.",
+      "simplification": "Les dents du pignon sont comptées sur une photo. Sa longueur découle de la place des pièces qu’il relie."
+    },
+    "oil-pump-idler": {
+      "name": "Second pignon de la pompe à huile",
+      "role": "Il tourne contre le premier. L’huile voyage dans les creux entre leurs dents et la paroi de la pompe.",
+      "simplification": "Ses dents sont comptées sur une photo. Ses dimensions sont estimées."
+    },
+    "oil-filter": {
+      "name": "Filtre à huile",
+      "role": "Il retient les saletés de l’huile. Il est vissé sur le côté du bloc.",
+      "simplification": "Son contour et sa place sont lus sur les photos du formulaire FIA. Le papier à l’intérieur n’est pas dessiné."
+    },
+    "water-pump": {
+      "name": "Pompe à eau",
+      "role": "Elle fait circuler l’eau entre le moteur et le radiateur. Six vis la tiennent au bout de la culasse.",
+      "simplification": "Son contour et ses passages sont lus sur une photo d’une pompe ouverte. Deux de ses quatre tuyaux sont dessinés, ceux du radiateur. Sa profondeur est estimée."
+    },
+    "water-pump-impeller": {
+      "name": "Turbine de pompe à eau",
+      "role": "Ses pales chassent l’eau vers l’extérieur, et la poussent ainsi dans le moteur.",
+      "simplification": "Ses six pales sont vues sur une photo. Leur taille est estimée."
+    },
+    "water-pump-pulley": {
+      "name": "Poulie de pompe à eau",
+      "role": "La courroie de l’arbre à cames entraîne la petite gorge. La grande entraîne l’alternateur, par une seconde courroie.",
+      "simplification": "Ses diamètres sont lus sur des photos. L’alternateur et sa courroie ne sont pas dessinés."
+    },
+    "camshaft-pulley": {
+      "name": "Poulie d’arbre à cames",
+      "role": "Au bout de l’arbre à cames, qui sort au-dessus du volant moteur, elle entraîne la pompe à eau.",
+      "simplification": "Son diamètre est lu sur des photos. Sa section est estimée."
+    },
+    "belt-tensioner": {
+      "name": "Bras du tendeur de courroie",
+      "role": "Ce bras glisse le long de sa fente. Une vis règle la tension de la courroie, et un écrou le bloque.",
+      "simplification": "Sa place et son contour sont lus sur des photos."
+    },
+    "belt-roller": {
+      "name": "Galet du tendeur de courroie",
+      "role": "Il appuie sur la courroie de la pompe à eau, par l’intérieur de sa boucle, pour la garder tendue.",
+      "simplification": "Son diamètre est lu sur des photos. Son roulement n’est pas dessiné."
+    },
+    "water-pump-belt": {
+      "name": "Courroie de pompe à eau",
+      "role": "Elle transmet la rotation de l’arbre à cames à la pompe à eau. Elle entraîne par ses flancs, coincés dans les gorges.",
+      "simplification": "Sa largeur est estimée, et sa longueur découle de la place des poulies. Les rainures en travers de son dos sont ajoutées pour que son mouvement se voie."
+    }
+  },
+  "facts": {
+    "displacement": "Cylindrée",
+    "power": "Puissance",
+    "torque": "Couple",
+    "compressionRatio": "Rapport volumétrique, maximum permis",
+    "chamberVolume": "Volume minimal de la chambre de combustion entière",
+    "headVolume": "Volume minimal du creux de la culasse",
+    "coolantVolume": "Eau dans tout le circuit",
+    "oilVolume": "Huile dans le moteur",
+    "bore": "Alésage (diamètre d’un cylindre)",
+    "stroke": "Course (trajet du piston)",
+    "rodLength": "Longueur de bielle, d’axe en axe",
+    "bigEndDiameter": "Alésage de la tête de bielle, sans coussinets",
+    "mainJournalDiameter": "Diamètre des paliers",
+    "crankPinDiameter": "Diamètre maximal des manetons",
+    "pistonPinToCrown": "Hauteur entre l’axe et le sommet du piston",
+    "blockHeight": "De l’axe du vilebrequin au haut du bloc, au moins",
+    "headHeight": "Hauteur minimale de la culasse",
+    "gasketThickness": "Épaisseur du joint de culasse serré",
+    "crankshaftMass": "Masse minimale du vilebrequin nu",
+    "flywheelMass": "Masse minimale, avec la couronne de démarrage",
+    "rodMass": "Masse minimale d’une bielle",
+    "pistonMass": "Masse minimale d’un piston, avec ses segments et son axe",
+    "cylinderSpacing": "Entraxe des cylindres",
+    "inletDiameter": "Diamètre maximal de la tête",
+    "exhaustDiameter": "Diamètre maximal de la tête",
+    "stemDiameter": "Diamètre de la queue",
+    "inletLength": "Longueur",
+    "exhaustLength": "Longueur",
+    "valveLift": "Levée de la soupape, avec 0,30\u00a0mm de jeu",
+    "springDiameter": "Diamètre extérieur du ressort",
+    "springWire": "Diamètre de son fil",
+    "springFreeLength": "Longueur libre maximale",
+    "inletValveOffset": "Du centre du cylindre à la soupape d’admission",
+    "exhaustValveOffset": "Du centre du cylindre à la soupape d’échappement",
+    "valveLean": "Inclinaison des soupapes",
+    "stemEndHeight": "Hauteur du bout des queues au-dessus du plan de joint",
+    "stemEndOffset": "De l’axe des cylindres au bout des queues",
+    "camWidth": "Largeur d’une came, à sa base",
+    "camHeight": "Hauteur d’une came",
+    "camLift": "Levée d’une came",
+    "largeCamJournal": "Diamètre des trois grands paliers de l’arbre à cames",
+    "smallCamJournal": "Diamètre du petit palier de l’arbre à cames",
+    "timingClearance": "Jeu utilisé pour mesurer le calage",
+    "inletOpens": "Ouverture avant le point mort haut, avec 0,30\u00a0mm de jeu",
+    "inletCloses": "Fermeture après le point mort bas, avec 0,30\u00a0mm de jeu",
+    "exhaustOpens": "Ouverture avant le point mort bas, avec 0,30\u00a0mm de jeu",
+    "exhaustCloses": "Fermeture après le point mort haut, avec 0,30\u00a0mm de jeu",
+    "inletClearance": "Jeu à l’admission, à froid",
+    "exhaustClearance": "Jeu à l’échappement, à froid",
+    "rockerRatio": "Multiplication de la levée par le culbuteur",
+    "rockerShaftHeight": "Hauteur de l’axe au-dessus du plan de joint",
+    "rockerShaftOffset": "De l’axe des cylindres à cet axe",
+    "rodEndHeight": "Hauteur du haut de la tige au-dessus du plan de joint",
+    "rodEndOffset": "De l’axe des cylindres au haut de la tige",
+    "rockerTipRadius": "Rayon du bout qui appuie sur la soupape",
+    "camshaftHeight": "Hauteur de l’arbre à cames au-dessus du vilebrequin",
+    "camshaftOffset": "De l’axe des cylindres à l’arbre à cames",
+    "tappetLean": "Inclinaison des poussoirs",
+    "tappetDiameter": "Diamètre d’un poussoir",
+    "tappetSpread": "Du centre du cylindre au poussoir",
+    "tappetSeat": "De l’axe de l’arbre à cames au pied de la tige, soupape fermée",
+    "crankshaftSprocketTeeth": "Dents du pignon de vilebrequin",
+    "camshaftSprocketTeeth": "Dents du pignon d’arbre à cames",
+    "chainPitch": "Distance entre deux axes",
+    "chainLinks": "Maillons de la chaîne",
+    "distributorGearTeeth": "Dents du pignon d’allumeur",
+    "camshaftGearTeeth": "Dents de la roue de l’arbre à cames",
+    "distributorGearRadius": "Rayon du pignon d’allumeur, là où les dents se touchent",
+    "distributorOffset": "De l’axe des cylindres à son arbre, au niveau du vilebrequin",
+    "distributorLean": "Inclinaison de son arbre",
+    "distributorFirstTower": "Direction de la borne du cylindre 1",
+    "pistonPinDiameter": "Diamètre de l’axe de piston",
+    "flywheelDiameter": "Diamètre, avec la couronne de démarrage",
+    "starterRingTeeth": "Dents de la couronne de démarrage",
+    "linerDiameter": "Diamètre extérieur d’une chemise",
+    "plugLean": "Inclinaison des bougies",
+    "waterPumpHeight": "Hauteur de l’axe de la pompe au-dessus du vilebrequin",
+    "waterPumpOffset": "De l’axe des cylindres à l’axe de la pompe",
+    "camshaftPulleyDiameter": "Diamètre de la poulie, là où passe la courroie",
+    "waterPumpPulleyDiameter": "Diamètre de la poulie, là où passe la courroie",
+    "beltTensionerDiameter": "Diamètre du galet, là où passe la courroie",
+    "venturiDiameter": "Plus petit diamètre du passage",
+    "carburettorOutlet": "Diamètre de la sortie",
+    "inletPortDiameter": "Diamètre d’un conduit d’admission",
+    "exhaustOutletDiameter": "Diamètre de la sortie d’échappement"
+  },
+  "proofs": {
+    "enthusiastsOnly": "Lu dans la liste d’un site de passionnés seulement\u00a0: 34 chevaux et 7,6 mkg. Une autre source donne 72\u00a0Nm. Aucun document de Renault n’a été trouvé.",
+    "portsOfTheSisters": "Repris de deux moteurs frères. Les cinq conduits de la Renault 5 Alpine se répètent tous les 85\u00a0mm, et les paires de conduits d’admission de la Renault 5 GTL sont à 85\u00a0mm de chaque côté du milieu. Que la Renault 4 GTL partage cette distance est une déduction.",
+    "headOnTwoPhotos": "Aucun document ne donne cette dimension. Elle est mesurée sur deux photos de la culasse, dont les prises de vue sont retrouvées grâce à ses dix vis.",
+    "clubSheet": "Lu dans une fiche du club Renault 9 et 11 et sur le site La 4L de Sylvie, pour des moteurs de la même famille. Aucun document de Renault n’a été trouvé.",
+    "liftsCompared": "La levée de la soupape plus son jeu, divisée par la levée de la came\u00a0: (7,086 + 0,30) ÷ 4,72.",
+    "shaftSetByTheLift": "Les photos le montrent à 1\u00a0mm vers l’arbre à cames. Il est ramené au-dessus des cylindres pour que les soupapes s’ouvrent autant que le formulaire le déclare.",
+    "rockerOnThePhotos": "Lu sur des photos des culbuteurs d’un moteur frère.",
+    "pinsOfTheChain": "Calculé à partir des axes de la chaîne, sur une photo d’un moteur frère mise à l’échelle par la hauteur du bloc.",
+    "tappetsFromAbove": "Mesuré sur des photos du bloc d’un moteur frère, prises d’en haut.",
+    "insideOfTheTappet": "Aucun document ne montre l’intérieur du poussoir. La profondeur est choisie entre son fond et son bord.",
+    "pinsAndTeethCounted": "Compté sur une photo de la distribution ouverte d’un moteur frère. Un catalogue de pièces donne le même nombre.",
+    "nearestStandardChain": "Mesuré à 9,8\u00a0mm sur une photo. La taille normalisée la plus proche est 9,525\u00a0mm.",
+    "gearOfTheDistributor": "Compté et mesuré sur une seule photo prise d’en haut. La roue de l’arbre à cames a autant de dents, pour que l’allumeur fasse un tour en deux tours de vilebrequin.",
+    "holesOfTheBlock": "Mesuré entre le trou de l’allumeur et celui de la pompe, sur des photos du bloc d’un moteur frère.",
+    "towersOutOfSight": "Aucune photo ne montre quel fil va à quelle borne. Les bornes sont dessinées entre les axes du moteur, et la première est une supposition.",
+    "rodOnThePhotos": "Lu sur une photo des bielles d’un moteur frère.",
+    "flywheelFromTheFront": "Mesuré et compté sur une photo du volant moteur d’un moteur frère, vu de face.",
+    "gasketFromAbove": "Mesuré sur une photo du joint de culasse, vu d’en haut.",
+    "pulleysFromTheFront": "Mesuré sur une photo des poulies d’un moteur frère, vues de face."
+  }
+}

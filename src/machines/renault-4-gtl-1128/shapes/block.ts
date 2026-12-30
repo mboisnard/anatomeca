@@ -178,6 +178,7 @@ function milled(): Solid {
     // The gear of the camshaft turns through the wall of this bore
     ...OIL_PUMP.screws.map(([x, z]) => cylinderY(3.8, -1, 16, { x, z })),
     ...SUMP_SCREWS.map(([x, z]) => cylinderY(3.2, -1, 12, { x, z })),
+    ...PLATE_EARS.map((at) => cylinderX(3, CHAIN_END, CHAIN_END + 16, at)),
     ...COVER_SCREWS.map(([z, y]) => cylinderX(3.2, CHAIN_END - 1, CHAIN_END + 11, { y, z })),
     ...MAINS.flatMap((x) => [-CAP_BOLT, CAP_BOLT].map((z) => cylinderY(5.2, -1, 34, { x, z }))),
     boxBetween([OIL_FILTER.x - 48, OIL_FILTER.y - 45, OIL_FILTER.face], [OIL_FILTER.x + 40, OIL_FILTER.y + 45, 300]),

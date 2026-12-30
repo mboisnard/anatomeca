@@ -1,0 +1,523 @@
+{
+  "principle": "Each cylinder repeats four strokes over two turns of the crankshaft: it draws the mixture in, compresses it, burns it, then pushes the burnt gases out. Only the third one pushes the piston.",
+  "limits": [
+    "The alternator and its belt, the starter, the clutch, the radiator and its fan, the coil, the dipstick, the mounts of the engine and the exhaust pipe are not drawn. Nor are the papers of the filters and the valve that limits the pressure of the oil.",
+    "The sizes come from the form that Renault declared to the FIA. It limits what a racing car may have: some values are the least or the most allowed, and their label says so.",
+    "The outline of most parts is read on photos: those of the form, and those of an engine of the same size and family, taken apart by an enthusiast site. A value marked “estimated” is not proven for this engine: its reason is written beside it.",
+    "The firing order, 1-3-4-2, is an estimate. No official document found gives it. Two enthusiast sheets do, for engines of the same family, and they agree with each other.",
+    "The path of the gases, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves.",
+    "The way of the coolant is deduced from the holes seen on photos of the head, of the gasket and of the pump. No document found describes the whole circuit. The thermostat, the hoses and the heater are not drawn. The passages of the oil are not drawn either."
+  ],
+  "drive": "Crankshaft angle",
+  "groups": {
+    "bottom-end": "The bottom end",
+    "valve-train": "From the camshaft to the valves",
+    "timing": "The timing drive",
+    "head": "The head",
+    "breathing": "Air, petrol and exhaust",
+    "ignition": "The ignition",
+    "oil": "The oil",
+    "cooling": "The cooling"
+  },
+  "phases": {
+    "label": "The four strokes",
+    "note": "Pistons 1 and 4 rise together, and so do 2 and 3, but they never fire together: while one burns its mixture, the other draws its own in. So a combustion starts every half turn. The order 1-3-4-2 is estimated: two enthusiast sheets give it for engines of the same family, and no official document was found. Cylinder 1 is on the side of the flywheel. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.",
+    "kinds": {
+      "intake": {
+        "name": "Intake",
+        "text": "The piston goes down with the inlet valve open, and draws in the mixture of air and petrol."
+      },
+      "compression": {
+        "name": "Compression",
+        "text": "Both valves are closed. The piston goes back up and compresses the mixture."
+      },
+      "power": {
+        "name": "Power",
+        "text": "The mixture burns, expands and drives the piston down. It is the only stroke that delivers work."
+      },
+      "exhaust": {
+        "name": "Exhaust",
+        "text": "The exhaust valve is open. The piston goes back up and pushes the burnt gases out."
+      }
+    }
+  },
+  "chapters": {
+    "valves": {
+      "title": "Follow a valve",
+      "note": "The lift of each valve follows the table of the cams in the FIA form. The place of the shafts and of the rockers is measured on photos."
+    },
+    "liners": {
+      "title": "Cylinders that can be changed",
+      "note": "The chief engine designer of Renault explained these choices in 1964, for the first engines of this family. One of them already had the bore and the stroke of this one."
+    },
+    "coolant": {
+      "title": "Follow the coolant",
+      "note": "The way of the coolant is deduced from the holes seen on photos. No document found describes the whole circuit."
+    }
+  },
+  "story": {
+    "inside": {
+      "title": "What moves inside",
+      "text": "Take away the castings and this is what is left. Four [pistons](piston) go up and down, and [connecting rods](connecting-rod) turn that into the rotation of the [crankshaft](crankshaft). Follow the first cylinder, next to the flywheel."
+    },
+    "air": {
+      "title": "Air meets petrol",
+      "text": "The air is cleaned in the [filter](air-filter), then goes down through the [carburettor](carburettor). A narrow throat makes it go faster there, and it draws the petrol along. Two pipes lead the mixture to the four cylinders."
+    },
+    "intake": {
+      "title": "1. It breathes in",
+      "text": "The [piston](piston) goes down and leaves an empty space above it. The [inlet valve](inlet-valve) is open, so the mixture of air and petrol rushes in."
+    },
+    "compression": {
+      "title": "2. It squeezes",
+      "question": "The valves are shut and the piston comes back up. Where does the mixture go?",
+      "text": "Nowhere: it is trapped. It ends up squeezed into the small hollow of the [cylinder head](cylinder-head), and the energy of the petrol is concentrated there."
+    },
+    "spark": {
+      "title": "The spark",
+      "text": "The [piston](piston) reaches the top. A high voltage jumps between the two electrodes of the [spark plug](spark-plug), and this spark sets the mixture on fire."
+    },
+    "power": {
+      "title": "3. It pushes",
+      "text": "The burning gases drive the [piston](piston) down, and its [rod](connecting-rod) turns the [crankshaft](crankshaft). Of the four strokes, it is the only one that gives power."
+    },
+    "exhaust": {
+      "title": "4. It breathes out",
+      "text": "The [exhaust valve](exhaust-valve) opens and the [piston](piston) comes back up. It pushes the burnt gases out into the [manifold](manifold). The inlet valve then opens, and it all starts again."
+    },
+    "turns": {
+      "title": "Each cylinder in turn",
+      "question": "Pistons 1 and 4 rise together. Do they fire together?",
+      "text": "No. When one burns its mixture, the other breathes in. The order shown here, 1, 3, 4 then 2, is an estimate: enthusiast sheets give it, and we found no official document."
+    },
+    "distributor": {
+      "title": "Who sends the spark",
+      "question": "What chooses the cylinder that gets the spark?",
+      "text": "The [rotor](distributor-rotor) of the distributor. As it turns, it hands the high voltage to one lead after the other, and each lead goes to one [spark plug](spark-plug). The [camshaft](camshaft) turns it, through two small gears."
+    },
+    "oil-pump": {
+      "title": "The oil starts at the bottom",
+      "question": "The oil pump sits at the very bottom. What turns it?",
+      "text": "The [gear](distributor-gear) of the distributor again. A long [shaft](oil-pump-drive) goes down from it to the pump, in the sump. There, two gears catch the oil between their teeth and push it up through the engine."
+    },
+    "flywheel": {
+      "title": "Between two pushes",
+      "text": "The pushes come in jolts. The heavy [flywheel](flywheel) at the end of the [crankshaft](crankshaft) takes in part of each one, then gives it back: the rotation becomes smooth."
+    },
+    "low-camshaft": {
+      "title": "A camshaft at the bottom",
+      "question": "The camshaft is low in the block, the valves are at the top. How does it reach them?",
+      "text": "Long [rods](pushrod) go up to them. The lobes of the [camshaft](camshaft) push from below, and the rods carry the push to the top of the engine. In a Golf GTI, the camshaft is up in the head, right above the valves."
+    },
+    "pushrods": {
+      "title": "Push from below",
+      "text": "The lobe lifts a small cup, the [tappet](tappet). The [rod](pushrod) stands in this cup and goes up with it. When the lobe has passed, the spring of the valve sends everything back down."
+    },
+    "rockers": {
+      "title": "Turn the push around",
+      "question": "The rod pushes up, but the valve must go down. What turns the push around?",
+      "text": "A [rocker](front-rocker). It works like a seesaw around its [shaft](rocker-shaft): the rod lifts one end, the other end presses on the valve. The arm of the valve is longer, so 4.7 mm of cam become 7.1 mm at the valve."
+    },
+    "clearance": {
+      "title": "The gap that ticks",
+      "question": "The rocker does not quite touch the valve. Is it worn?",
+      "text": "Metal grows when it gets hot. Without this small gap, a hot rod would hold the [valve](exhaust-valve) open. The screw at the end of the [rocker](front-rocker) sets it: about 0.15 mm for the inlet and 0.20 mm for the exhaust, cold."
+    },
+    "why-low": {
+      "title": "As high as it can go",
+      "text": "Long rods bend a little and shake. So Renault put the [camshaft](camshaft) as high in the block as it could, and kept the [rods](pushrod) short. Its chief engine designer explained it in 1964."
+    },
+    "chain": {
+      "title": "A chain, not a belt",
+      "question": "A toothed belt turns the camshaft of a Golf. What does it here?",
+      "text": "A steel [chain](timing-chain), hidden under a cover. The upper [wheel](camshaft-sprocket) has twice the teeth of the lower one, so the camshaft turns half as fast. The oil pushes a [tensioner](chain-tensioner) that keeps the chain tight."
+    },
+    "liners": {
+      "title": "Tubes standing in the block",
+      "question": "Are the cylinders bored in the block?",
+      "text": "No: they are four separate tubes, the [liners](cylinder-liner). They stand on a ledge of the [block](block), and the head presses them down. The [pistons](piston) slide inside."
+    },
+    "coolant-around": {
+      "title": "Straight into the coolant",
+      "text": "The coolant touches the [liners](cylinder-liner) themselves. The heat of the combustion only has their thin wall to cross. This is why they are called wet liners. Thin gaskets keep the coolant out of the oil."
+    },
+    "new-liners": {
+      "title": "Worn? Put in new ones",
+      "question": "After many years, the cylinders are worn. What can be done?",
+      "text": "You take the worn [liners](cylinder-liner) out and put new ones in. The [block](block) stays. Renault gave this reason in 1964, with another one: without cylinders, the block is simpler to cast."
+    },
+    "water-pump": {
+      "title": "The camshaft drives the pump",
+      "question": "The crankshaft has no pulley here. What turns the water pump?",
+      "text": "The [camshaft](camshaft) once more. It comes out above the flywheel with a [pulley](camshaft-pulley), and a [belt](water-pump-belt) turns the pump. The blades throw the coolant out, towards the block."
+    },
+    "coolant-head": {
+      "title": "Up into the head",
+      "text": "The coolant goes around the four [liners](cylinder-liner), then climbs through holes in the [gasket](head-gasket). It cools the [head](cylinder-head), close to the exhaust valves, and comes back to the pump."
+    },
+    "radiator": {
+      "title": "Out to cool down",
+      "text": "Hot, the coolant leaves by the upper pipe of the [pump](water-pump) for the radiator, at the front of the car. Once cooled, it comes back by the lower pipe. The radiator and its hoses are not drawn."
+    }
+  },
+  "parts": {
+    "block": {
+      "name": "Cylinder block",
+      "role": "The foundation of the engine, in cast iron. It holds the liners, carries the crankshaft and the camshaft, and keeps the coolant around the cylinders.",
+      "simplification": "The height of the block is published, and so are the bearings. The outside is read on the photos of the FIA form and on those of a sister engine taken apart. The distance between the cylinders comes from the ports of the Renault 5 Alpine and of the Renault 5 GTL. The hollow around the liners, its way in and its ways out are estimated. The passages of the oil are not drawn."
+    },
+    "cylinder-liner": {
+      "name": "Wet liners",
+      "role": "Each piston slides in one of these four tubes. The coolant touches them on the outside, and a worn one can be changed without changing the block.",
+      "simplification": "The bore is published. The outside diameter is read on a photo of the gasket. The ledge that carries them and the length of the foot are estimated. The thin gaskets at their foot are not drawn."
+    },
+    "crankshaft": {
+      "name": "Crankshaft",
+      "role": "It turns the up-and-down motion of the pistons into rotation. Five bearings hold it, one on each side of every cylinder.",
+      "simplification": "The journals and the stroke are published. The shape of the cheeks and of the counterweights is estimated, and gives a weight 7% above the least that the form allows. The oil holes follow the general principle."
+    },
+    "main-bearing-caps": {
+      "name": "Main bearing caps",
+      "role": "These five pieces bolted under the block hold the crankshaft.",
+      "simplification": "Their number and their bore are published. Their shape is read on photos of a sister engine. The bearing shells are not drawn. That the two outer ones are round, so that the sump closes around them, is deduced from the photos."
+    },
+    "crankshaft-seal": {
+      "name": "Crankshaft seal",
+      "role": "A rubber lip rubs on the crankshaft where it leaves the engine, and keeps the oil inside.",
+      "simplification": "It is seen on photos of a sister engine. Its section is estimated."
+    },
+    "connecting-rod": {
+      "name": "Connecting rod",
+      "role": "It connects the piston to the crankshaft, and turns the straight motion of one into the rotation of the other.",
+      "simplification": "The length and the big end are published. The outline of the beam and the bolts are estimated."
+    },
+    "piston": {
+      "name": "Piston",
+      "role": "It takes the push of the combustion and passes it to the connecting rod.",
+      "simplification": "The height from the pin to the top is published. The top is drawn flat, level with the block when the piston is up: the published heights add up to that. The skirt and the inside are estimated."
+    },
+    "piston-rings": {
+      "name": "Piston rings",
+      "role": "The two upper rings hold the pressure of the combustion. The third one scrapes the oil off the liner.",
+      "simplification": "There are three, as the designer of these engines wrote in 1964. Their heights and the grooves are estimated."
+    },
+    "piston-pin": {
+      "name": "Piston pin",
+      "role": "The hinge between the piston and the connecting rod. The small end of the rod grips it tightly, so it turns in the piston.",
+      "simplification": "Its diameter is read on photos. Its length and its hole are estimated."
+    },
+    "flywheel": {
+      "name": "Flywheel",
+      "role": "Its mass stores the energy of the power strokes and gives it back smoothly. It also carries the clutch, and the teeth that the starter turns.",
+      "simplification": "Its diameter, its bolts and the teeth of its ring are read and counted on a photo of a sister engine. Its section is estimated. The clutch is not drawn."
+    },
+    "oil-sump": {
+      "name": "Oil sump",
+      "role": "This tray closes the bottom of the engine and stores its oil. Fourteen screws hold it.",
+      "simplification": "Its outline is read on photos. The exact slope of its bottom is estimated. The dipstick is not drawn."
+    },
+    "camshaft": {
+      "name": "Camshaft",
+      "role": "Each of its eight lobes lifts a valve at the right moment, through a tappet, a rod and a rocker. It turns once while the crankshaft turns twice. It also drives the distributor, the oil pump, the petrol pump and the water pump.",
+      "simplification": "The lobes are drawn from the lift table declared to the FIA, and the four bearings from their published diameters. Its place in the block is measured on photos. The width of the lobes and the size of the gear in the middle are estimated."
+    },
+    "tappet": {
+      "name": "Tappets",
+      "role": "Small cups that slide in the block. The lobe pushes their flat bottom, and they push the rod that stands in them.",
+      "simplification": "Their diameter and their place are read on photos taken from above. How deep the rod stands in them is estimated."
+    },
+    "pushrod": {
+      "name": "Pushrods",
+      "role": "They carry the motion of the tappets up to the rockers, through the block and the head.",
+      "simplification": "Their lean and their length follow from the places of the tappets and of the rockers, measured on photos."
+    },
+    "front-rocker": {
+      "name": "Rockers, leaning forward",
+      "role": "The rod lifts one end, the other end presses on the valve. The screw above the rod sets the clearance. The tip that meets the valve is a little nearer to the front of the car than the rod.",
+      "simplification": "The ratio of the two arms is computed from the published lifts of the cams and of the valves. The outline is read on photos."
+    },
+    "rear-rocker": {
+      "name": "Rockers, leaning backward",
+      "role": "The rod lifts one end, the other end presses on the valve. The screw above the rod sets the clearance. The tip that meets the valve is a little nearer to the back of the car than the rod.",
+      "simplification": "The ratio of the two arms is computed from the published lifts of the cams and of the valves. The outline is read on photos."
+    },
+    "rocker-shaft": {
+      "name": "Rocker shaft and its stands",
+      "role": "The eight rockers turn on this shaft. Four stands hold it on the head, and springs keep the rockers in their place.",
+      "simplification": "Its height and the place of the stands are read on two photos. It is drawn exactly above the cylinders, 1 mm from where the photos show it, so that the valves open as far as the form declares."
+    },
+    "inlet-valve": {
+      "name": "Inlet valves",
+      "role": "They open to let the mixture into the cylinders. They are larger than the exhaust valves.",
+      "simplification": "The head, the stem and the length are published, and so is the moment when they move. Their lean and their place are read on photos. The curve under the head is estimated."
+    },
+    "exhaust-valve": {
+      "name": "Exhaust valves",
+      "role": "They open to let the burnt gases out. All eight valves are parallel, in one row.",
+      "simplification": "The head, the stem and the length are published, and so is the moment when they move. Their lean and their place are read on photos. The curve under the head is estimated."
+    },
+    "valve-spring": {
+      "name": "Valve springs",
+      "role": "They close the valves, and press the rocker, the rod and the tappet back on the lobe. Each valve has one.",
+      "simplification": "The diameter, the wire and the free length are published. The coils are drawn evenly spaced: in reality they are closer together on the side of the head."
+    },
+    "spring-retainer": {
+      "name": "Spring retainers",
+      "role": "They hold the top of the spring on the stem of the valve.",
+      "simplification": "Their shape is read on photos. The two small halves that lock them on the stem are not drawn apart."
+    },
+    "timing-chain": {
+      "name": "Timing chain",
+      "role": "It ties the camshaft to the crankshaft, so that the valves always open at the right moment.",
+      "simplification": "Its links are counted on a photo of a sister engine, and a parts catalogue gives the same number. The distance between two pins is measured on this photo, then taken as the nearest standard size. The shape of the links is simplified, and their rollers are not drawn."
+    },
+    "crankshaft-sprocket": {
+      "name": "Crankshaft sprocket",
+      "role": "It drives the chain. It has half the teeth of the camshaft sprocket, which therefore turns at half its speed.",
+      "simplification": "Its teeth are counted on a photo, and a parts catalogue gives the same number. Their shape is estimated."
+    },
+    "camshaft-sprocket": {
+      "name": "Camshaft sprocket",
+      "role": "The chain turns it, and it turns the camshaft. One bolt holds it.",
+      "simplification": "Its teeth are counted on a photo, and a parts catalogue gives the same number. Its six holes are seen on this photo, their size is estimated. The marks that set its position are not drawn."
+    },
+    "camshaft-plate": {
+      "name": "Camshaft plate",
+      "role": "Held by two screws, it keeps the camshaft from sliding out of the block.",
+      "simplification": "Its outline and its thickness are estimated from photos."
+    },
+    "chain-tensioner": {
+      "name": "Chain tensioner",
+      "role": "The oil of the engine pushes its shoe against the loose side of the chain, and keeps it tight.",
+      "simplification": "Its outline is read on a photo. Its inside is not drawn, and it does not move here: the chain does not wear."
+    },
+    "timing-cover": {
+      "name": "Timing cover",
+      "role": "It closes the end of the block in front of the chain, and keeps the oil in. The crankshaft ends inside it.",
+      "simplification": "Its outline and its ten fixings are read on photos. Its depth is estimated, and its gasket is not drawn."
+    },
+    "distributor-gear": {
+      "name": "Distributor gear",
+      "role": "The camshaft turns it. It drives the distributor above, and the oil pump below.",
+      "simplification": "Its teeth are counted on one photo of a sister engine. The number of teeth of the wheel on the camshaft is chosen equal, so that the distributor turns once in two turns of the crankshaft. Its size is estimated."
+    },
+    "head-gasket": {
+      "name": "Head gasket",
+      "role": "Clamped between the block and the head, it holds the pressure of the combustion. Its holes let the coolant, the rods and the bolts through.",
+      "simplification": "Its thickness is published. Its outline and its holes are read on a photo of a sister engine."
+    },
+    "cylinder-head": {
+      "name": "Cylinder head",
+      "role": "It closes the top of the cylinders, in light alloy. It holds the valves, the rockers and the spark plugs, and leads the gases in and out.",
+      "simplification": "Its height and the size of its ports are published. Its outside, its ten bolts and the outline of the chambers are read on photos. The ports inside follow the place of their ends. The space of the coolant is reduced to one channel and the bores that lead to it."
+    },
+    "rocker-cover": {
+      "name": "Rocker cover",
+      "role": "It covers the rockers and keeps the oil in. The oil is poured in through its cap.",
+      "simplification": "Its outline and its two nuts are read on photos. The thickness of its sheet and of its gasket is estimated."
+    },
+    "spark-plug": {
+      "name": "Spark plugs",
+      "role": "A spark jumps between their two electrodes and lights the mixture, just before the piston reaches the top.",
+      "simplification": "Usual dimensions of a spark plug. The lean is read on photos."
+    },
+    "distributor": {
+      "name": "Distributor",
+      "role": "It receives the high voltage of the coil and sends it to each spark plug in turn.",
+      "simplification": "Its outline is read on photos. No photo shows which lead goes to which tower of the cap: the place of the first one is a guess. The contacts, the advance mechanism, the coil and its lead are not drawn."
+    },
+    "distributor-rotor": {
+      "name": "Distributor rotor",
+      "role": "It turns once in two turns of the crankshaft. When a cylinder has to fire, its arm points at the lead of that cylinder.",
+      "simplification": "Its shape follows the common design. It turns clockwise seen from above, as an enthusiast page says."
+    },
+    "ignition-leads": {
+      "name": "Spark plug leads",
+      "role": "They carry the high voltage from the distributor to the spark plugs.",
+      "simplification": "Their path is estimated. Their colour differs from one car to another on the photos: they are drawn black."
+    },
+    "manifold": {
+      "name": "Manifold",
+      "role": "One piece with two tasks. Its upper pipes lead the mixture from the carburettor to the cylinders. The lower ones collect the burnt gases.",
+      "simplification": "Its outline and its eight nuts are read on photos. It is drawn as one casting. The size of the ports and of the outlet is published. The pipes inside follow the outside."
+    },
+    "carburettor": {
+      "name": "Carburettor",
+      "role": "The air goes faster through its narrow throat, and draws the petrol along. The plate below, turned by the accelerator, lets more or less mixture through.",
+      "simplification": "The throat and the outlet are published. The outside is simplified from two photos. The jets, the float and the passages of the petrol are not drawn, and the plate does not move."
+    },
+    "air-filter": {
+      "name": "Air filter",
+      "role": "It stops the dust before the air reaches the carburettor. It stands directly on it.",
+      "simplification": "Its outline is read on photos. The paper that cleans the air is not drawn. Its colour is black on most of the photos, white on one car."
+    },
+    "fuel-pump": {
+      "name": "Petrol pump",
+      "role": "It brings the petrol from the tank to the carburettor. The camshaft works it.",
+      "simplification": "Its outline is read on photos. Its lever, hidden in the block, its inside and the petrol pipes are not drawn."
+    },
+    "oil-pump": {
+      "name": "Oil pump",
+      "role": "It hangs in the sump. It draws the oil through its strainer and pushes it to all that rubs.",
+      "simplification": "Drawn from the photos of one taken apart, of the same family. Its sizes are estimated. The valve that limits the pressure is not drawn."
+    },
+    "oil-pump-drive": {
+      "name": "Oil pump drive",
+      "role": "The gear of the distributor turns this long shaft, and the shaft turns the first gear of the pump.",
+      "simplification": "The teeth of the gear are counted on a photo. Its length follows from the place of the parts that it joins."
+    },
+    "oil-pump-idler": {
+      "name": "Second gear of the oil pump",
+      "role": "It turns against the first one. The oil travels in the gaps between their teeth and the wall of the pump.",
+      "simplification": "Its teeth are counted on a photo. Its sizes are estimated."
+    },
+    "oil-filter": {
+      "name": "Oil filter",
+      "role": "It holds back the dirt of the oil. It is screwed on the side of the block.",
+      "simplification": "Its outline and its place are read on the photos of the FIA form. The paper inside is not drawn."
+    },
+    "water-pump": {
+      "name": "Water pump",
+      "role": "It keeps the coolant moving between the engine and the radiator. Six screws hold it on the end of the head.",
+      "simplification": "Its outline and its passages are read on a photo of one lying open. Two of its four pipes are drawn, those of the radiator. Its depth is estimated."
+    },
+    "water-pump-impeller": {
+      "name": "Water pump impeller",
+      "role": "Its blades throw the coolant outward, and so push it into the engine.",
+      "simplification": "Its six blades are seen on a photo. Their size is estimated."
+    },
+    "water-pump-pulley": {
+      "name": "Water pump pulley",
+      "role": "The belt of the camshaft turns the small groove. The large one drives the alternator, through a second belt.",
+      "simplification": "Its diameters are read on photos. The alternator and its belt are not drawn."
+    },
+    "camshaft-pulley": {
+      "name": "Camshaft pulley",
+      "role": "On the end of the camshaft that comes out above the flywheel, it drives the water pump.",
+      "simplification": "Its diameter is read on photos. Its section is estimated."
+    },
+    "belt-tensioner": {
+      "name": "Belt tensioner arm",
+      "role": "This arm slides along its slot. One screw sets the tension of the belt, and a nut locks it.",
+      "simplification": "Its place and its outline are read on photos."
+    },
+    "belt-roller": {
+      "name": "Belt tensioner roller",
+      "role": "It presses on the belt of the water pump, from the inside of its loop, to keep it tight.",
+      "simplification": "Its diameter is read on photos. Its bearing is not drawn."
+    },
+    "water-pump-belt": {
+      "name": "Water pump belt",
+      "role": "It passes the rotation of the camshaft to the water pump. It drives by its sides, wedged in the grooves.",
+      "simplification": "Its width is estimated, and its length follows from the place of the pulleys. The grooves across its back are added so that its motion can be seen."
+    }
+  },
+  "facts": {
+    "displacement": "Displacement",
+    "power": "Power",
+    "torque": "Torque",
+    "compressionRatio": "Compression ratio, the most allowed",
+    "chamberVolume": "Least volume of the whole combustion chamber",
+    "headVolume": "Least volume of the hollow in the head",
+    "coolantVolume": "Coolant in the whole circuit",
+    "oilVolume": "Oil in the engine",
+    "bore": "Bore (diameter of a cylinder)",
+    "stroke": "Stroke (travel of the piston)",
+    "rodLength": "Rod length, centre to centre",
+    "bigEndDiameter": "Big-end bore, without shells",
+    "mainJournalDiameter": "Main bearing diameter",
+    "crankPinDiameter": "Largest rod journal diameter",
+    "pistonPinToCrown": "Height from the pin to the top of the piston",
+    "blockHeight": "From the crankshaft axis to the top of the block, at least",
+    "headHeight": "Least height of the cylinder head",
+    "gasketThickness": "Thickness of the tightened head gasket",
+    "crankshaftMass": "Least mass of the bare crankshaft",
+    "flywheelMass": "Least mass, with the starter ring",
+    "rodMass": "Least mass of a rod",
+    "pistonMass": "Least mass of a piston, with its rings and its pin",
+    "cylinderSpacing": "Distance between cylinders",
+    "inletDiameter": "Largest head diameter",
+    "exhaustDiameter": "Largest head diameter",
+    "stemDiameter": "Stem diameter",
+    "inletLength": "Length",
+    "exhaustLength": "Length",
+    "valveLift": "Lift of the valve, with 0.30 mm of clearance",
+    "springDiameter": "Outer diameter of the spring",
+    "springWire": "Diameter of its wire",
+    "springFreeLength": "Largest free length",
+    "inletValveOffset": "From the centre of the cylinder to the inlet valve",
+    "exhaustValveOffset": "From the centre of the cylinder to the exhaust valve",
+    "valveLean": "Lean of the valves",
+    "stemEndHeight": "Height of the ends of the stems above the block side of the head",
+    "stemEndOffset": "From the axis of the cylinders to the ends of the stems",
+    "camWidth": "Width of a cam lobe, across its base",
+    "camHeight": "Height of a cam lobe",
+    "camLift": "Lift of a cam lobe",
+    "largeCamJournal": "Diameter of the three large camshaft bearings",
+    "smallCamJournal": "Diameter of the small camshaft bearing",
+    "timingClearance": "Clearance used to measure the timing",
+    "inletOpens": "Opens before top dead centre, with 0.30 mm of clearance",
+    "inletCloses": "Closes after bottom dead centre, with 0.30 mm of clearance",
+    "exhaustOpens": "Opens before bottom dead centre, with 0.30 mm of clearance",
+    "exhaustCloses": "Closes after top dead centre, with 0.30 mm of clearance",
+    "inletClearance": "Inlet clearance, cold",
+    "exhaustClearance": "Exhaust clearance, cold",
+    "rockerRatio": "How much the rocker multiplies the lift",
+    "rockerShaftHeight": "Height of the shaft above the block side of the head",
+    "rockerShaftOffset": "From the axis of the cylinders to the shaft",
+    "rodEndHeight": "Height of the top of the rod above the block side of the head",
+    "rodEndOffset": "From the axis of the cylinders to the top of the rod",
+    "rockerTipRadius": "Radius of the tip that presses on the valve",
+    "camshaftHeight": "Height of the camshaft above the crankshaft",
+    "camshaftOffset": "From the axis of the cylinders to the camshaft",
+    "tappetLean": "Lean of the tappets",
+    "tappetDiameter": "Tappet diameter",
+    "tappetSpread": "From the centre of the cylinder to the tappet",
+    "tappetSeat": "From the camshaft axis to the foot of the rod, valve closed",
+    "crankshaftSprocketTeeth": "Teeth of the crankshaft sprocket",
+    "camshaftSprocketTeeth": "Teeth of the camshaft sprocket",
+    "chainPitch": "Distance between two pins",
+    "chainLinks": "Links of the chain",
+    "distributorGearTeeth": "Teeth of the distributor gear",
+    "camshaftGearTeeth": "Teeth of the wheel on the camshaft",
+    "distributorGearRadius": "Radius of the distributor gear, where the teeth touch",
+    "distributorOffset": "From the axis of the cylinders to its shaft, at the level of the crankshaft",
+    "distributorLean": "Lean of its shaft",
+    "distributorFirstTower": "Direction of the tower of cylinder 1",
+    "pistonPinDiameter": "Piston pin diameter",
+    "flywheelDiameter": "Diameter, with the starter ring",
+    "starterRingTeeth": "Teeth of the starter ring",
+    "linerDiameter": "Outer diameter of a liner",
+    "plugLean": "Lean of the spark plugs",
+    "waterPumpHeight": "Height of the pump axis above the crankshaft",
+    "waterPumpOffset": "From the axis of the cylinders to the pump axis",
+    "camshaftPulleyDiameter": "Pulley diameter, where the belt runs",
+    "waterPumpPulleyDiameter": "Pulley diameter, where the belt runs",
+    "beltTensionerDiameter": "Roller diameter, where the belt runs",
+    "venturiDiameter": "Narrowest diameter of the throat",
+    "carburettorOutlet": "Diameter of the outlet",
+    "inletPortDiameter": "Diameter of an inlet port",
+    "exhaustOutletDiameter": "Diameter of the exhaust outlet"
+  },
+  "proofs": {
+    "enthusiastsOnly": "Read in the list of an enthusiast site only: 34 metric horsepower and 7.6 mkg. Another source gives 72 Nm. No document of Renault was found.",
+    "portsOfTheSisters": "Taken from two sister engines. The five ports of the Renault 5 Alpine repeat every 85 mm, and the pairs of inlet ports of the Renault 5 GTL stand 85 mm on each side of the middle. That the Renault 4 GTL shares this distance is a deduction.",
+    "headOnTwoPhotos": "No document gives this dimension. It is measured on two photos of the head, whose cameras are found from its ten bolts.",
+    "clubSheet": "Read in a sheet of the Renault 9 and 11 club and on the site La 4L de Sylvie, for engines of the same family. No document of Renault was found.",
+    "liftsCompared": "The lift of the valve plus its clearance, divided by the lift of the cam: (7.086 + 0.30) ÷ 4.72.",
+    "shaftSetByTheLift": "The photos show it 1 mm towards the camshaft. It is moved above the cylinders so that the valves open as far as the form declares.",
+    "rockerOnThePhotos": "Read on photos of the rockers of a sister engine.",
+    "pinsOfTheChain": "Computed from the pins of the chain, on a photo of a sister engine scaled by the height of the block.",
+    "tappetsFromAbove": "Measured on photos of the block of a sister engine, taken from above.",
+    "insideOfTheTappet": "No document shows the inside of the tappet. The depth is chosen between its bottom and its edge.",
+    "pinsAndTeethCounted": "Counted on a photo of the open timing drive of a sister engine. A parts catalogue gives the same number.",
+    "nearestStandardChain": "Measured at 9.8 mm on a photo. The nearest standard size is 9.525 mm.",
+    "gearOfTheDistributor": "Counted and measured on one photo from above. The wheel of the camshaft has as many teeth, so that the distributor turns once in two turns of the crankshaft.",
+    "holesOfTheBlock": "Measured between the hole of the distributor and that of the pump, on photos of the block of a sister engine.",
+    "towersOutOfSight": "No photo shows which lead goes to which tower. The towers are drawn between the axes of the engine, and the first one is a guess.",
+    "rodOnThePhotos": "Read on a photo of the rods of a sister engine.",
+    "flywheelFromTheFront": "Measured and counted on a photo of the flywheel of a sister engine, seen from the front.",
+    "gasketFromAbove": "Measured on a photo of the head gasket, seen from above.",
+    "pulleysFromTheFront": "Measured on a photo of the pulleys of a sister engine, seen from the front."
+  }
+}
