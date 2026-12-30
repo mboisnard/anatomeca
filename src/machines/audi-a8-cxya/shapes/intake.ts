@@ -210,7 +210,7 @@ export function throttle(): Solid {
   return body
     .add(finish('black-plastic', roundedBox([-half + 5, radius + 30, -22], [half - 5, radius + 40, 26], 4)))
     .subtract(cylinderX(radius, -half - 1, half + 1))
-    .add(finish('brass', plate))
+    .add(finish('machined-aluminium', plate))
     .add(finish('steel', cylinderZ(4, -radius - 3, radius + 3)));
 }
 /** How far its plate is turned from shut, in degrees. */

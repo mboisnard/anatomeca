@@ -430,7 +430,7 @@
     },
     "injector": {
       "name": "Injector",
-      "role": "It sprays the fuel straight into the cylinder, in one to three sprays. It stands in the middle, right beside the spark plug.",
+      "role": "It sprays the fuel straight into the cylinder, in three goes at most. It stands in the middle, right beside the spark plug.",
       "simplification": "Its length is what the drawing needs. Its seven holes are too small to be drawn. The spray is not drawn either."
     },
     "fuel-rail": {
