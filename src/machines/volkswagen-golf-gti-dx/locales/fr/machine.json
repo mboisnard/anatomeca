@@ -290,7 +290,7 @@
     },
     "timing-belt": {
       "name": "Courroie de distribution",
-      "role": "Ses dents lient le vilebrequin à l’arbre à cames pour que les soupapes s’ouvrent toujours au bon moment. Des fibres de verre l’empêchent de s’étirer.",
+      "role": "Ses dents lient le vilebrequin à l’arbre à cames pour que les soupapes s’ouvrent toujours au bon moment. Des fibres, souvent de verre, empêchent ce type de courroie de s’étirer.",
       "failure": "Sa rupture peut conduire les pistons à heurter les soupapes. Aucun document trouvé ne dit si c’est le cas sur ce moteur.",
       "simplification": "Le profil des dents est celui de la norme pour ce pas. Aucun document ne dit que Volkswagen l’a suivie."
     },
