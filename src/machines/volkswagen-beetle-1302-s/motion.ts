@@ -16,7 +16,7 @@ import {
 } from './layout.ts';
 
 export const CYCLE = FOUR_STROKES;
-const CRANK = { crankRadius: CRANK_RADIUS, rodLength: facts.rodLength.value };
+export const CRANK = { crankRadius: CRANK_RADIUS, rodLength: facts.rodLength.value };
 const CAMSHAFT_RATIO = facts.crankshaftGearTeeth.value / facts.camshaftGearTeeth.value;
 const firingAngle = startAngles(firing.points);
 
@@ -66,7 +66,7 @@ function lobeOf(kind: ValveKind, noseRadius: number): Lobe {
   return { peak: peaks[kind], lift, clearance: 0 };
 }
 
-const LOBES: Readonly<Record<ValveKind, Lobe>> = {
+export const LOBES: Readonly<Record<ValveKind, Lobe>> = {
   inlet: lobeOf('inlet', facts.inletCamNose.value),
   exhaust: lobeOf('exhaust', facts.exhaustCamNose.value),
 };
@@ -87,6 +87,11 @@ export function valveTrain(kind: ValveKind, cylinder: number, driveAngle: number
 export function lobeAngle(kind: ValveKind, cylinder: number): number {
   const towardsTheTappet = bankLean(bankOf(cylinder));
   return towardsTheTappet - camshaftAngle(firingAngle(cylinder) + peaks[kind]);
+}
+
+/** The spiral gears turn the distributor half as fast as the crankshaft: one turn for the four sparks. */
+export function distributorAngle(driveAngle: number): number {
+  return -driveAngle / 2;
 }
 
 /** The fan and the generator share one shaft, which the belt turns the same way as the crankshaft. */

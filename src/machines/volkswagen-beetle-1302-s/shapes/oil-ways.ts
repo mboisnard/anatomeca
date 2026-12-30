@@ -1,0 +1,46 @@
+import type { Vector } from '../../../core/vector.ts';
+import { CAMSHAFT_Y, COOLER, COOLER_OIL, MAINS, PUMP, STRAINER } from '../stations.ts';
+
+/**
+ * The way of the oil, as the manual of 1944 draws it: strainer, pump, cooler, then the bearings. Where each drilling
+ * goes through the metal is not documented.
+ */
+export const DRILLING = 4;
+const PORT = -170;
+const [ALONG_LOW, ALONG_HIGH, RISER] = [-66, 86, 19];
+const MIDDLES = Object.values(MAINS).map(([from, to]) => (from + to) / 2);
+
+/** From the hollow of the strainer to the pump. */
+export const SUCTION: readonly Vector[] = [
+  [STRAINER.x, -158, 0],
+  [STRAINER.x - 14, -150, 0],
+  [-62, -146, 30],
+  [-100, -146, 82],
+  [-140, -146, 86],
+  [PORT, -140, 60],
+  [PORT, PUMP.y, 22],
+];
+/** The part of it that is drilled in the crankcase. */
+export const SUCTION_IN_THE_CASE = SUCTION.slice(4);
+
+export const TO_THE_COOLER: readonly Vector[] = [
+  [PORT, PUMP.y, -22],
+  [PORT, ALONG_LOW, -84],
+  [RISER, ALONG_LOW, -84],
+  [RISER, 48, -84],
+  [RISER + 6, 70, -72],
+  [COOLER_OIL.in, 84, COOLER_OIL.z],
+  [COOLER_OIL.in, COOLER.foot + 1, COOLER_OIL.z],
+];
+export const FROM_THE_COOLER: readonly Vector[] = [
+  [COOLER_OIL.out, COOLER.foot + 1, COOLER_OIL.z],
+  [COOLER_OIL.out, 91, -66],
+  [84, ALONG_HIGH, -42],
+];
+/** All along the engine, above the crankshaft. */
+export const GALLERY: readonly Vector[] = [[112, ALONG_HIGH, -42], [MIDDLES[0] ?? 0, ALONG_HIGH, -42]];
+/** From there to each main bearing, then to the bearing of the camshaft under it. */
+export const TO_THE_BEARINGS: readonly (readonly Vector[])[] = MIDDLES.map((x) => (
+  [[x, ALONG_HIGH, -42], [x, 29, -14]]));
+export const TO_THE_CAMSHAFT: readonly (readonly Vector[])[] = MIDDLES.map((x) => (
+  [[x, -30, 0], [x, CAMSHAFT_Y + 11, 0]]));
