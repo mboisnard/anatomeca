@@ -84,6 +84,28 @@ Under the bonnet, black covers hide nearly all of this (K p. 5 and 19). The mode
 
 The leads are blue on photo 1 and red on photo 2, where they may have been changed since. They look dark on the forms, whose scans are coarse: the model keeps them black. The intake pipe is bare on photo 1 and dark on photo 2: it keeps the finish of its steel.
 
+## Mini 848 cc, 1959
+
+Looked at on 31 December 2026. The cars of the museums may have been painted again, and they do not agree on every part.
+
+- **Photo 1.** The Morris Mini-Minor of 1959 cut in half, at the Science Museum, CC BY 4.0: [from the driver's seat](https://commons.wikimedia.org/wiki/File:Morris_Mini_Minor_(1959)_Science_Museum_London_2026-03-30.jpg) and [from the front](https://commons.wikimedia.org/wiki/File:Morris_Mini_Minor_(1959)_-_Science_Museum_London_2026-03-30.jpg). It is the engine of this page, with "850" cast on its block.
+- **Photo 2.** [1965 Austin Mini, sectioned](https://commons.wikimedia.org/wiki/File:1965_Austin_Mini,_Sectioned_Heritage_Motor_Centre,_Gaydon.jpg), Gaydon, CC BY-SA 2.0. The light is yellow.
+- **Photo 3.** [Morris Mini Mk II, sectioned](https://commons.wikimedia.org/wiki/File:Morris_Mini_Mk.II_(sectioned)_(28977538994).jpg), CC BY 2.0. A later car.
+- **Photo 4.** [A Series Engine.jpg](https://commons.wikimedia.org/wiki/File:A_Series_Engine.jpg), CC BY-SA 3.0: an 848 cc engine in an Austin Mini of 1963.
+
+| Part | Colour | Where |
+|---|---|---|
+| Block and cylinder head | grey-green paint with a metal sheen | photos 2 and 3. Dark green on photo 4, a worn grey on photo 1 |
+| Rocker cover | black paint, chromed nuts | photos 1, 2 and 3. Olive green on photo 4 |
+| Housing of the flywheel | bare aluminium | photo 2. Painted like the block on photo 3 |
+| Case of the gearbox | bare aluminium, with cooling fins | photo 1. Painted like the block on photo 3 |
+| Air filter | black paint | photo 2 |
+| Carburettor | bare aluminium | photos 2 and 3 |
+| Dynamo, radiator and its shroud | black paint | photo 1 |
+| Exhaust and intake manifold | bare metal, a little rusted | photo 1 |
+
+To draw: the grey-green of photos 2 and 3 for the block and the head, black for the rocker cover and the air filter, and bare aluminium for the two housings. A person who knows the car of 1959 should confirm the green.
+
 ## Not found
 
 No photo free to look at shows the gearbox JH1 of the Twingo out of its car, nor the shafts and joints of the universal joint page. Their parts keep the finish of their matter.
