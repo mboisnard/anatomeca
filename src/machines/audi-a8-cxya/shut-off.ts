@@ -20,7 +20,8 @@ import { cylinderAngle } from './motion.ts';
  * rest, at the end of the time when the valves are shut.
  */
 const TIMING = {
-  inletOpens: facts.inletOpens.value,
+  // The shared mechanism counts from before the top
+  inletOpens: -facts.inletOpens.value,
   inletCloses: facts.inletCloses.value,
   exhaustOpens: facts.exhaustOpens.value,
   exhaustCloses: facts.exhaustCloses.value,

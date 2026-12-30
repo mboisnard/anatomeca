@@ -116,39 +116,39 @@ export const facts = {
     unit: 'mm',
     basis: 'estimated',
     tolerance: 1.5,
-    reason: 'valvesOfAnotherAudi',
+    reason: 'liftOfAnotherAudi',
   },
   /**
    * With the adjusters at rest: the inlet as late as it goes, the exhaust as early as it goes (p. 30 of the course).
-   * Negative, since the inlet then only opens after the top.
+   * The inlet then only opens after the top.
    */
   inletOpens: {
-    value: -5,
+    value: 5,
     unit: '°',
     basis: 'estimated',
     tolerance: 20,
-    reason: 'valvesOfAnotherAudi',
+    reason: 'liftOfAnotherAudi',
   },
   inletCloses: {
     value: 67,
     unit: '°',
     basis: 'estimated',
     tolerance: 20,
-    reason: 'valvesOfAnotherAudi',
+    reason: 'liftOfAnotherAudi',
   },
   exhaustOpens: {
     value: 66,
     unit: '°',
     basis: 'estimated',
     tolerance: 20,
-    reason: 'valvesOfAnotherAudi',
+    reason: 'liftOfAnotherAudi',
   },
   exhaustCloses: {
     value: 1,
     unit: '°',
     basis: 'estimated',
     tolerance: 20,
-    reason: 'valvesOfAnotherAudi',
+    reason: 'liftOfAnotherAudi',
   },
   /** How far each camshaft can be turned while the engine runs, in degrees of the crankshaft. */
   camshaftAdjustment: {
@@ -270,7 +270,7 @@ export const facts = {
   compressorDiameter: estimated('mm', 'measuredOnTheTurbocharger', [59, 4]),
   turbineDiameter: estimated('mm', 'measuredOnTheTurbocharger', [51, 4]),
   /** The axes of the two turbochargers, from that of the crankshaft and from the middle of the engine. */
-  turbochargerHeight: estimated('mm', 'placeOfTheTurbochargers', [368, 15]),
+  turbochargerHeight: estimated('mm', 'heightOfTheTurbochargers', [368, 25]),
   turbochargerOffset: estimated('mm', 'placeOfTheTurbochargers', [64, 10]),
 } as const satisfies Record<string, Fact>;
 

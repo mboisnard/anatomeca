@@ -2,9 +2,9 @@
   "principle": "Eight cylinders repeat the same four strokes: intake, compression, power, exhaust. The exhaust gases drive two turbochargers, which push more air into the cylinders. At low load, four cylinders are shut off and the four others do the work.",
   "limits": [
     "This is the engine with the code CXYA, in the Audi A8. Almost everything comes from one document, a course that Audi of America wrote for its mechanics. It describes how the engine works and gives few sizes: most are measured on its figures, and marked “estimated”.",
-    "The lift of the valves, their size and the moment when they open are not published for this engine. They are those of an older Audi V8, or chosen to fit. The camshafts stay in the position they have when the engine is off, although each one can turn by 50° of crankshaft while it runs.",
+    "The size of the valves, their lift and the moment when they open are not published for this engine. Their size is that of an older Audi V8. Their lift and their timing come from an Audi engine with five cylinders. The camshafts stay in the position they have when the engine is off, although each one can turn by 50° of crankshaft while it runs.",
     "The turbochargers make three turns for one of the crankshaft here. It is a speed chosen for the eye: no document found gives the real one. The course says that they turn in opposite directions, but its figures do not agree on which way each one goes. The outlets of the compressors decided.",
-    "The pistons are really set 0.5 mm to one side. The course does not make clear which side that is, so the drawing leaves it out.",
+    "The pistons are really set 0.5 mm to one side. The side that the course shows does not agree with the way the engine turns, so the drawing leaves it out.",
     "Left out: the black covers over the engine, the air cleaner, the oil cooler and its filter, the coolant pump, the pipes of the coolant and of the oil, the belts and what they drive, the valves that limit the turbochargers, the catalytic converters, the starter and the sensors.",
     "The pipes of the air and the coolers are placed from views at an angle. They show what follows what, not exact places. The path of the gases, the size of their drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves.",
     "The cut view opens the parts as they are drawn here. The passages of the coolant are simplified, so their outline proves nothing."
@@ -28,11 +28,11 @@
   },
   "phases": {
     "label": "The four strokes",
-    "note": "Cylinders 1 to 4 are on the right bank, 5 to 8 on the left, both counted from the belts. With eight cylinders, one fires every quarter turn, in the order 1-3-7-2-6-5-4-8. With four, one fires every half turn: 1-7-6-4. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.",
+    "note": "Cylinders 1 to 4 are on the right bank, 5 to 8 on the left, both counted from the belts. With eight cylinders, one fires every quarter turn, in the order 1-3-7-2-6-5-4-8. With four, one fires every half turn: 1-7-6-4. The strokes change here when the piston is at the very top or bottom. The valves do not really open and close exactly there: their sheets show when.",
     "kinds": {
       "intake": {
         "name": "Intake",
-        "text": "The piston goes down with both inlet valves open. Only air comes in, pushed by a turbocharger."
+        "text": "The piston goes down with both inlet valves open. Air comes in without petrol, pushed by a turbocharger."
       },
       "compression": {
         "name": "Compression",
@@ -74,7 +74,7 @@
     },
     "direct-injection": {
       "title": "Fuel straight into the cylinder",
-      "question": "Only air passes the inlet valves. Where does the petrol come in?",
+      "question": "The petrol does not pass the inlet valves with the air. Where does it come in?",
       "text": "From the top. The [injector](injector) sprays it right into the cylinder, through seven holes of 0.19 mm, at up to 250 bar. The [spark plug](spark-plug) stands just beside it."
     },
     "rollers": {
@@ -165,7 +165,7 @@
     },
     "piston-pin": {
       "name": "Piston pin",
-      "role": "The hinge between the piston and the connecting rod. It goes through both. A hard coating covers its steel.",
+      "role": "The hinge between the piston and the connecting rod. It goes through both. Its steel is hardened and coated.",
       "simplification": "Its diameter is published. Its length and its bore are estimated. The clips that hold it are not drawn."
     },
     "vibration-damper": {
@@ -180,7 +180,7 @@
     },
     "timing-cover": {
       "name": "Timing chain cover",
-      "role": "It closes the back of the block over the gears and the chains, and holds the oil seal of the crankshaft. The gearbox is bolted to its round edge.",
+      "role": "It closes the back of the block over the gears and the chains, and holds the oil seal of the crankshaft. It stands on the side of the gearbox.",
       "simplification": "Its outline and its ribs are simplified. The number of its lugs is estimated. The speed sensor that it holds is not drawn."
     },
     "upper-sump": {
@@ -241,7 +241,7 @@
     "sliding-cams": {
       "name": "Sliding cams",
       "role": "A sleeve that can move along its shaft. In one position, its two lobes open the valves. In the other, two round tracks leave them closed, and the cylinder is shut off.",
-      "simplification": "The course shows one groove in the shape of a Y. Here the same sleeve is drawn on all four camshafts, so it carries a second Y for the other direction. The balls that hold it in place are not drawn, and how far it slides is estimated."
+      "simplification": "The course shows one groove in the shape of a Y. Here the same sleeve is drawn on all four camshafts, so it carries a second Y, for the shafts where it is turned round. The balls that hold it in place are not drawn, and how far it slides is estimated."
     },
     "cam-actuator": {
       "name": "Cam actuator",
@@ -430,7 +430,7 @@
     },
     "injector": {
       "name": "Injector",
-      "role": "It sprays the fuel straight into the cylinder, in up to three times. It stands in the middle, right beside the spark plug.",
+      "role": "It sprays the fuel straight into the cylinder, in one to three sprays. It stands in the middle, right beside the spark plug.",
       "simplification": "Its length is what the drawing needs. Its seven holes are too small to be drawn. The spray is not drawn either."
     },
     "fuel-rail": {
@@ -450,12 +450,12 @@
     },
     "right-fuel-line": {
       "name": "Right high-pressure line",
-      "role": "A steel tube that leads the fuel from the pump to the rail of its row.",
+      "role": "A metal tube that leads the fuel from the pump to the rail of its row.",
       "simplification": "Its way is estimated."
     },
     "left-fuel-line": {
       "name": "Left high-pressure line",
-      "role": "A steel tube that leads the fuel from the pump to the rail of its row.",
+      "role": "A metal tube that leads the fuel from the pump to the rail of its row.",
       "simplification": "Its way is estimated."
     },
     "spark-plug": {
@@ -486,7 +486,7 @@
     "pistonPinDiameter": "Piston pin diameter",
     "pistonOffset": "Offset of the piston, not drawn",
     "valveLift": "Highest lift of a valve",
-    "inletOpens": "Opens before top dead centre, camshaft at rest",
+    "inletOpens": "Opens after top dead centre, camshaft at rest",
     "inletCloses": "Closes after bottom dead centre, camshaft at rest",
     "exhaustOpens": "Opens before bottom dead centre, camshaft at rest",
     "exhaustCloses": "Closes after top dead centre, camshaft at rest",
@@ -540,6 +540,8 @@
   "proofs": {
     "spacingMeasuredOnTheBlock": "The data sheet of the course gives 82 mm, which is less than the bore: the cylinders would run into each other. This value is measured on its pictures of the block, at the scale of the bore.",
     "rodMeasuredOnTheSection": "Not published. It is measured on the section of p. 15 of the course, at the scale of the bore and of the stroke.",
+    "liftOfAnotherAudi": "No document found gives it for this engine. It is worked out from the lift curves that Audi publishes for an engine of 2.5 litres with five cylinders.",
+    "heightOfTheTurbochargers": "Not published, and no figure shows it beside the crankshaft. It is chosen so that the exhaust manifolds lead from the heads to the turbines as on the figures of p. 73 and 76 of the course.",
     "valvesOfAnotherAudi": "No document found gives it for this engine. It is that of an older Audi V8 of 4 litres with two turbochargers, or close to it.",
     "slideOfTheCams": "The course shows that the cams slide while the valves are shut, not how far the shaft turns meanwhile. The value is chosen within that time.",
     "gearOfTheCrankshaft": "Not published. It must turn the camshafts exactly half as fast as the crankshaft, with the teeth counted on the other wheels.",
@@ -549,7 +551,7 @@
     "fitted": "No document gives this dimension. It is chosen so that the parts around it fit without touching.",
     "measuredOnTheCrankshaft": "Not published. It is measured on the pictures of the crankshaft, p. 12 and 13 of the course, at the scale of the stroke and of the cylinders.",
     "measuredOnTheHead": "Not published. It is measured on the figures of p. 32 and 81 of the course, at the scale of the bore.",
-    "leanOfTheValves": "Not published. It is read on the section of p. 81 of the course, then set so that the valves, their levers and the cams fit.",
+    "leanOfTheValves": "Not published, and no figure shows it. It follows from the place of the camshafts on the section of p. 81 of the course, set so that the valves, their levers and the cams fit.",
     "measuredOnTheSlidingCams": "Not published. It is measured on the figures of p. 27 and 28 of the course, at the scale of the distance between two valves.",
     "linksOfTheChains": "Not published. It is the number that goes around the wheels once their places are measured.",
     "measuredOnTheOilPump": "Not published. It is measured on the figures of p. 48 and 49 of the course, at the scale of the two wheels of its chain.",

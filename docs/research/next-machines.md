@@ -649,14 +649,14 @@ Source K = Audi of America, eSelf-Study Program 920493, *The Audi 4.0l V8 TFSI e
 | Face of the block, compression height of the piston | 230 ± 4, 32 ± 3 mm | K p. 15 |
 | Journals of the crankshaft, main and rod | 65 ± 3, 54 ± 3 mm | K p. 12 and 13 |
 | Camshafts above the face of the head, then across the bank | 137 ± 4, then 54.6 ± 4 (inlet) and 64 ± 4 mm (exhaust) | K p. 32 and 81 |
-| Lean of the valves, inlet and exhaust | 20 ± 5, 23 ± 5° | K p. 81 |
+| Lean of the valves, inlet and exhaust | 20 ± 5, 23 ± 5° | the place of the camshafts on K p. 81; no figure shows a valve in the head |
 | Pitch and links of the timing chains | 8 ± 0.3 mm; 120 and 124 ± 4 | K p. 32; what closes the loop |
 | Axis of the intermediate gear | 113 ± 4 mm up, 12.6 ± 4 mm towards the right bank | K p. 15 |
 | Oil pump | 62 ± 15 mm down, 146 ± 20 mm to the left; the 7 mm chain is published | K p. 48 and 49 |
 | Wheels of the turbochargers, compressor and turbine | 59 ± 4, 51 ± 4 mm | K p. 75 |
-| Axes of the turbochargers | 368 ± 15 mm up, 64 ± 10 mm from the middle | K p. 74 |
+| Axes of the turbochargers | 368 ± 25 mm up, 64 ± 10 mm from the middle | what the manifolds need, as on K p. 73 and 76; K p. 74 |
 
-**Two contradictions in the course.** Page 74 says that the turbine of bank 1 turns anticlockwise and the one of bank 2 clockwise, but the arrows of its figure and the outlets of the compressors do not agree on the side it is seen from. The drawing follows the outlets. For the offset of the pistons, see above.
+**Contradictions in the course.** The arrows of p. 74, seen from the rear, and those of p. 70, seen from the front, give opposite directions to the same turbocharger. The words of p. 74, anticlockwise for bank 1 and clockwise for bank 2, only fit its own figure when they are read from the front. The outlets of the compressors agree with p. 70: the drawing follows them. Page 18 lists an exhaust manifold integrated in the head, but p. 73, 75 and 76 show separate manifolds bolted to it: the drawing follows these. For the offset of the pistons, see above.
 
 **Colours.** The figures of K are pictures of the parts, some of them tinted to point at something. A tint is not a colour: the red manifolds of p. 73, the blue cams of p. 24 and the green sensors of p. 31 stay metal or are left out.
 
@@ -668,7 +668,7 @@ Source K = Audi of America, eSelf-Study Program 920493, *The Audi 4.0l V8 TFSI e
 | Intake manifolds, air pipes, tanks of the coolers | black | K p. 69 to 71 |
 | Throttles | bare metal, with a black cover | K p. 72 |
 | Injectors | black, with a metal tip and a metal head | K p. 81 |
-| Rails of the chains | a black arm, a brown shoe where the chain slides | K p. 31, 32 and 48 |
+| Rails of the chains | a black arm, a brown shoe where the chain slides. The arm of one guide rail is pale grey: the drawing keeps it black | K p. 26, 31, 32 and 48 |
 | Belt pulley | black | K p. 17 and 33 |
 | Exhaust manifolds, turbine housings | silver foil that insulates them. The drawing takes this cover off, so it shows bare cast iron | K p. 76 |
 | Head gaskets | copper on the figure, perhaps to make them stand out: they are three layers of metal | K p. 20, doubtful |

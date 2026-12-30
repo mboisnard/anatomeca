@@ -1,6 +1,6 @@
 import type { MachineCard } from '../../core/machine.ts';
 
-/** The course says in which car the engine came first, not for how long it was made. */
+/** Bentley and Porsche had this family of engines first. At Audi, the A8 did: the course says so, p. 5. */
 export const audiA8CxyaCard: MachineCard = {
   id: 'audi-a8-cxya',
   photo: {

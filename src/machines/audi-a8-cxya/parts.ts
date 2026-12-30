@@ -66,7 +66,7 @@ export const parts = {
   },
   'main-bearing-shells': {
     group: 'bottom-end',
-    roleCitations: [course('p. 10 and 13')],
+    roleCitations: [course('p. 10, 13 and 14')],
     facts: ['mainJournalDiameter'],
     furtherReading: course('p. 13'),
     material: 'brass',
@@ -123,7 +123,7 @@ export const parts = {
   },
   'front-cover': {
     group: 'bottom-end',
-    roleCitations: [course('p. 11')],
+    roleCitations: [course('p. 11 and 48')],
     facts: [],
     furtherReading: course('p. 11'),
     material: 'aluminium',
@@ -132,7 +132,7 @@ export const parts = {
   },
   'timing-cover': {
     group: 'timing',
-    roleCitations: [course('p. 11')],
+    roleCitations: [course('p. 11 and 31')],
     facts: [],
     furtherReading: course('p. 11'),
     material: 'aluminium',
@@ -337,7 +337,7 @@ export const parts = {
   },
   'camshaft-adjuster': {
     group: 'timing',
-    roleCitations: [course('p. 29 and 30')],
+    roleCitations: [course('p. 29, 30 and 32')],
     facts: ['camshaftSprocketTeeth', 'camshaftAdjustment'],
     furtherReading: course('p. 29 and 30'),
     material: 'steel',
