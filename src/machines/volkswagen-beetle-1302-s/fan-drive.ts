@@ -17,4 +17,4 @@ const taut = tightenBelt({ pulleysAt, length: facts.beltLength.value, slack: 150
 export const fanBelt = taut.belt;
 export const fanAxis = { y: taut.offset, z: facts.generatorOffset.value };
 /** The belt has no teeth: it is cut into pieces about as long as it is wide. */
-export const BELT_WIDTH = 9.5;
+export const BELT_WIDTH = facts.beltWidth.value;

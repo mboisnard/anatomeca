@@ -10,7 +10,7 @@ import { ROCKER_ASIDE, ROCKER_BOX, SPRING } from '../stations.ts';
 
 /** Drawn for the right bank, with the middle of its two cylinders at x = 0. */
 const [SHAFT_OUT, SHAFT_Y] = ROCKER_SHAFT;
-const SHAFT = { radius: 9, from: -87.5, to: 106.5 };
+const SHAFT = { radius: 9, from: -87.5, to: facts.rockerShaftLength.value - 87.5 };
 /** The two pillars of the shaft, each on its stud. */
 export const SUPPORTS = [-45, 64.5] as const;
 export const SUPPORT_STUD = { y: SHAFT_Y, foot: ROCKER_BOX.bottom + 6 };
@@ -55,7 +55,8 @@ export function valveOf(kind: ValveKind): Solid {
 
 /** Upright on y = 0, once pressed in place. One for each valve, its turns closer at one end. */
 export function valveSpring(): Solid {
-  return coilY({ radius: 15.5, wire: 3.8, height: SPRING.length, turns: 5.5, facets: [14, 6] });
+  const radius = facts.springDiameter.value / 2;
+  return coilY({ radius, wire: 3.8, height: SPRING.length, turns: 5.5, facets: [14, 6] });
 }
 
 /** Held on the stem by two cones that enter its groove. Drawn under the tip of the valve, at the origin. */

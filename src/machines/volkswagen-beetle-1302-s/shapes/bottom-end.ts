@@ -117,8 +117,8 @@ export function flywheel(): Solid {
     [radius - 12, back + 11],
     [radius - 12, front],
     [102, front],
-    [96, back + 9.4],
-    [46, back + 9.4],
+    [96, back + 6.2],
+    [46, back + 6.2],
     [40, back + 14],
     [14.2, back + 14],
   ]);
@@ -189,5 +189,5 @@ export function pistonRings(): Solid {
 
 /** The parts catalogue gives 63 mm for the pin of the smaller engine. */
 export function pistonPin(): Solid {
-  return hollowPin(facts.pistonPinDiameter.value, 63);
+  return hollowPin(facts.pistonPinDiameter.value, facts.pistonPinLength.value);
 }

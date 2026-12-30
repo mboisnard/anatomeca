@@ -19,7 +19,7 @@ function kilograms(part: PartId, density: number): number {
 describe('each part weighs what Volkswagen declared, within a tenth', () => {
   test.each([
     ['crankshaft', kilograms('crankshaft', STEEL), facts.crankshaftMass],
-    ['flywheel', kilograms('flywheel', CAST_IRON), facts.flywheelMass],
+    ['flywheel', kilograms('flywheel', STEEL), facts.flywheelMass],
     ['rod', kilograms('connecting-rod', STEEL), facts.rodMass],
     [
       'piston, with its pin and its rings',
@@ -36,6 +36,12 @@ test('the hollow of a head holds what the form of the sister engine gives', () =
   const hollow = chamber(1).trimByPlane([0, 0, 1], CYLINDER_END).volume() / 1000;
 
   expect(hollow).toBeCloseTo(facts.headVolume.value, 0);
+});
+
+test('a pushrod is as long as the one of the parts catalogue', () => {
+  const [from, to] = [shapes.pushrod().boundingBox().min[1], shapes.pushrod().boundingBox().max[1]];
+
+  expect(Math.abs(to - from - facts.pushrodLength.value)).toBeLessThan(0.5);
 });
 
 const inPlace = new InPlace(shapes, pose);

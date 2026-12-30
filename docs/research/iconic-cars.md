@@ -69,7 +69,7 @@ The key source is the public database of the FIA, the international motor sport 
 | Inlet opens, closes | 7°30' before top, 37° after bottom | 5364 p. 9, at 1 mm clearance | C1 |
 | Exhaust opens, closes | 44°30' before bottom, 4° after top | same | C1 |
 | Valve lift | 8.8 and 8.5 mm, running clearance 0.10 mm cold | 5364 p. 9 | C1 |
-| Cams, centre to nose, centre to back, width | inlet 23.3, 15.5, 31 mm, exhaust 22.9, 15.5, 31 mm | 5364 p. 4 | C1 |
+| Cams, centre to nose, centre to back, diameter of the back | inlet 23.3, 15.5, 31 mm, exhaust 22.9, 15.5, 31 mm | 5364 p. 4 | C1 |
 | Rocker ratio | about 1.14 | (8.8 + 0.1) / (23.3 - 15.5) | DER |
 | Valves | 35.6 and 32.1 mm | 5364 p. 9 | C1 |
 | Camshaft | under the crankshaft, by gears, three bearings | 5364 p. 9, A-5333 p. 4 | C1 |

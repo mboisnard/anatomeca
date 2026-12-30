@@ -65,6 +65,7 @@ export const facts = {
   pistonPinToCrown: size(39.4, ENGINE),
   crankPinDiameter: size(55, ENGINE),
   rodLength: fromBrazil(137, cite('fia-a-5333', 'p. 3')),
+  /** The other Brazilian form gives 57.3 mm, p. 4. */
   bigEndDiameter: fromBrazil(57.8, cite('fia-a-5333', 'p. 3')),
   mainJournalDiameter: fromBrazil(54.99, cite('fia-5848', 'p. 4')),
   /** The fourth bearing, past the gears. The first form of the 1302 S does not count it. */
@@ -80,9 +81,11 @@ export const facts = {
   /** With its pin and its rings. */
   pistonMass: mass(0.65),
   flywheelMass: mass(7.04),
+  /** The part is described for a bore of 85.2 mm: only its height is taken. */
   topRingHeight: size(2, cite('vw-part-341107302', 'product description')),
   oilRingHeight: size(5, cite('vw-part-341107371', 'product description')),
   pistonPinDiameter: measured(22, 1, 'pinOnThePhoto'),
+  pistonPinLength: size(63, cite('vw-part-111107411', 'product details')),
   /** Between two cylinders on the same side. */
   cylinderSpacing: measured(112, 2, 'headOnThePhotos'),
   /** The left cylinders stand nearer to the flywheel by this much: two rods never share a journal. */
@@ -90,7 +93,7 @@ export const facts = {
 
   inletDiameter: size(35.6, VALVES),
   exhaustDiameter: size(32.1, VALVES),
-  stemDiameter: fromBrazil(7.9, cite('fia-a-5333', 'p. 4')),
+  stemDiameter: fromBrazil(7.9, cite('fia-a-5333', 'p. 4 and 5')),
   inletLength: fromBrazil(111.6, cite('fia-a-5333', 'p. 4')),
   /**
    * The Brazilian form declares 118.8 mm, but its exhaust valve opens further: it is another valve. This one is
@@ -124,13 +127,17 @@ export const facts = {
   rockerRatio: { value: 1.15, unit: 'ratio', basis: 'derived', method: 'liftsCompared', citations: [CAMS, VALVES] },
   /** Of the round end of the adjusting screw, which presses the valve. */
   screwTipRadius: measured(4, 1.5, 'screwOfTheSmallEngine'),
+  /** From one round end to the other. */
+  pushrodLength: size(271.5, cite('vw-part-113109301d', 'product description')),
   /** From the axis of the camshaft to the ball of the pushrod, when the valve is closed. */
-  tappetSeat: measured(46, 17, 'rodsOfTwoEngines'),
+  tappetSeat: measured(61.4, 5, 'rodToItsRocker'),
+  rockerShaftLength: size(194, cite('vw-part-113109407', 'product details')),
+  springDiameter: size(31, cite('vw-part-113109623a', 'product details')),
   camshaftDrop: measured(98, 5, 'wheelsOfTheGears'),
   /** From the axis of the cylinder down to the holes of the pushrods in the head. */
   pushrodDrop: measured(88, 7, 'headOnThePhotos'),
-  crankshaftGearTeeth: { value: 25, unit: 'teeth', basis: 'estimated', tolerance: 1, reason: 'teethCounted' },
-  camshaftGearTeeth: { value: 50, unit: 'teeth', basis: 'estimated', tolerance: 2, reason: 'twiceTheTeeth' },
+  crankshaftGearTeeth: { value: 25, unit: 'teeth', basis: 'estimated', tolerance: 2, reason: 'teethCounted' },
+  camshaftGearTeeth: { value: 50, unit: 'teeth', basis: 'estimated', tolerance: 4, reason: 'twiceTheTeeth' },
 
   fanBlades: { value: 28, unit: 'blades', basis: 'published', citations: [ENGINE] },
   fanDiameter: fromBrazil(232, cite('fia-5848', 'p. 9')),
@@ -140,6 +147,7 @@ export const facts = {
   fanRatio: { value: 1.55, unit: 'ratio', basis: 'estimated', tolerance: 0.1, reason: 'pulleysCompared' },
   /** The belt of the cars with a dynamo. Those with an alternator have another one, of 912 mm. */
   beltLength: size(905, cite('vw-part-111903137d', 'product description')),
+  beltWidth: size(9.7, cite('vw-part-111903137d', 'product description')),
   generatorPulleyDiameter: measured(106, 6, 'pulleysOnThePhotos'),
   /** From the axis of the crankshaft towards the right side of the car. */
   generatorOffset: measured(80, 10, 'pulleysOnThePhotos'),

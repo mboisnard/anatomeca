@@ -182,7 +182,7 @@ function valveHoles(): Solid[] {
   )));
 }
 
-/** Pressed or shrunk in the light alloy: the report of 1946 says that they are of bronze. */
+/** Pressed or shrunk in the light alloy: the British report on an engine of 1941 says that they are of bronze. */
 function guidesAndSeats(): Solid[] {
   return VALVES.map(({ side, kind }) => {
     const seat = DIAMETERS[kind] / 2;

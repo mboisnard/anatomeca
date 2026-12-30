@@ -718,7 +718,7 @@ Sources, all rank A and free: S = FIA form 5364 (1302 S), T = form 5363 (1302, i
 | Teeth of the crankshaft gear | 25 ± 1 | counted on the photo of P 113105209, then checked by calculating where 25, 26 and 27 teeth would fall: only 25 fall on the teeth all around |
 | Teeth of the camshaft gear | 50 ± 2 | twice as many, since it turns at half speed (R p. 14) |
 | Lobes, radius of the nose and of the flank | 7.2 and 8.4 ± 1 mm, 60 ± 30 mm | chosen so that the lobe of S p. 4 gives the timing of S p. 9. No document gives them |
-| Tappet, from the camshaft to the ball of the rod | 46 ± 17 mm | what a rod leaves between the rocker and the camshaft. The two rods found give the limits: 271.5 mm (P 113109301D, listed for the 1200 to the 1303) leaves 62 mm, 303.2 mm (M p. 63, engine of 1944) leaves 31 mm |
+| Tappet, from the camshaft to the ball of the rod | 61.4 ± 5 mm | what the rod leaves between the rocker and the camshaft. It is 271.5 mm long (P 113109301D, listed for the 1302). That of the engine of 1944 was longer, 303.2 mm (M p. 63) |
 | Tip of the adjusting screw | 4 ± 1.5 mm | a little less than half of the 9 mm screw of the 1200 and of the T3 (P 025109451, whose photo shows an end narrower than the thread) |
 | Piston pin | 22 ± 1 mm | photo M of T p. 3 (scale: the 77 mm bore) |
 | Pulleys | generator 106 ± 6 mm along the belt, crankshaft 1.55 ± 0.1 times as wide, axis of the generator shifted by 80 ± 10 mm to the right | photo O of T p. 3 (scale: the belt of 905 mm goes round both): 1.59, 103 mm, 79 mm. The same way, photo O of K p. 3 gives 1.58, 110 and 89, and a photo of the industrial engine 122 on Wikimedia Commons (File:VW Boxer 1192cm3.jpg) 1.51, 107 and 89. That photo also shows the firing order cast on the case: "Zündfolge 1-4-3-2" |
