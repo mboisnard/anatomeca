@@ -6,7 +6,7 @@ import { toothedWheel } from '../../../modelling/toothed-wheel.ts';
 import { facts } from '../facts.ts';
 import { CYLINDERS, bankOf, cylinderPosition, lobePosition, VALVE_KINDS } from '../layout.ts';
 import { lobeAngle, LOBES } from '../motion.ts';
-import { CAMSHAFT_JOURNAL_RADIUS, MAINS, TIMING_GEARS } from '../stations.ts';
+import { CAMSHAFT_JOURNAL_RADIUS, MAINS, PUMP, TIMING_GEARS } from '../stations.ts';
 
 /** Drawn on the main axis. Form 5364 gives a width of 31 mm for the lobes. */
 const HALF_LOBE = 15.5;
@@ -26,6 +26,8 @@ export function camshaft(): Solid {
     cylinderX(10, MAINS.rear[0], 111),
     ...journals,
     ...lobes,
+    // Through its gear, to the shaft of the oil pump
+    cylinderX(5.9, PUMP.to - 4.9, MAINS.rear[0]),
     cylinderX(24, TIMING_GEARS[1] + 0.1, MAINS.rear[0] - 1.2),
   );
 }

@@ -29,6 +29,10 @@ export const SPIGOT_RADIUS = { foot: 45, head: 47 };
 export const STUD = { along: 40.4, up: 38, radius: 4 };
 /** The sides of the fins are cut flat, or two neighbours would touch. */
 export const FIN = { radius: 62, flat: 55.5 };
+/** Along a cylinder, from the axis of the crankshaft. Their count comes from a photo of an engine of 1945. */
+export const FINS = { count: 14, first: 106.6, pitch: 6.6, thick: 2.2 };
+/** A pushrod: its round ends, and the hole where the oil goes up. */
+export const ROD = { radius: 4.5, bore: 2.2 };
 
 /** The ribbed bottom of the crankcase. */
 export const SUMP = { floor: -170, bottom: -177, halfWidth: 122 };

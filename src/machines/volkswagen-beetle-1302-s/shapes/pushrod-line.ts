@@ -2,13 +2,13 @@ import { flatTappet, pushrod } from '../../../modelling/pushrod-gear.ts';
 import { cylinderY, turnedY, union, type Solid } from '../../../modelling/solid.ts';
 import { facts } from '../facts.ts';
 import { linkageOf } from '../layout.ts';
-import { ROCKER_BOX } from '../stations.ts';
+import { ROCKER_BOX, ROD } from '../stations.ts';
 
 /** From a lobe to its rocker: the tappet in the crankcase, then the rod inside its tube. */
 const { foot, head } = linkageOf('inlet');
 const CLOSED = facts.camBaseRadius.value;
 const LEAN = Math.atan2(head[1] - foot[1], head[0] - foot[0]);
-export const ROD = { length: Math.hypot(head[0] - foot[0], head[1] - foot[1]), radius: 4.5, bore: 1.6 };
+const LENGTH = Math.hypot(head[0] - foot[0], head[1] - foot[1]);
 
 /** The manual of 1944 gives a length of 63.5 mm and a diameter of 15.9 mm. */
 export const TAPPET = { radius: 9.5, foot: { radius: 14, height: 3 }, length: 58, guide: { from: 32, to: 86 } };
@@ -27,7 +27,7 @@ export function tappet(): Solid {
 }
 
 export function valvePushrod(): Solid {
-  return pushrod({ length: ROD.length, radius: ROD.radius - 0.6, ballRadius: ROD.radius, boreRadius: ROD.bore });
+  return pushrod({ length: LENGTH, radius: ROD.radius - 0.6, ballRadius: ROD.radius, boreRadius: ROD.bore });
 }
 
 /** Folded at both ends, so that it presses its joints. The oil comes back to the crankcase inside it. */

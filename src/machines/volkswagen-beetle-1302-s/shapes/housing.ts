@@ -13,14 +13,14 @@ import {
   type SidePoint,
   type Solid,
 } from '../../../modelling/solid.ts';
+import { smoothLine } from '../../../modelling/tube.ts';
 import { fanAxis } from '../fan-drive.ts';
 import { bankMiddle } from '../layout.ts';
 import { COOLER, COOLER_BOX, FILLER, GENERATOR, HOUSING, JACKET, STAND } from '../stations.ts';
 
 /** The black sheet that leads the air of the fan to the cylinders of both sides. */
 const LEG = { inner: JACKET.inner, outer: 249, foot: 104 };
-const HALF: readonly SidePoint[] = [
-  [LEG.outer, LEG.foot],
+const HALF: readonly SidePoint[] = [[LEG.outer, LEG.foot], ...rounded([
   [254, 124],
   [266, 158],
   [274, 196],
@@ -32,7 +32,11 @@ const HALF: readonly SidePoint[] = [
   [116, 418],
   [60, 428],
   [0, 430],
-];
+])];
+
+function rounded(corners: readonly SidePoint[]): SidePoint[] {
+  return smoothLine(corners.map(([z, y]) => [0, y, z]), 30).map(([, y, z]) => [z, y]);
+}
 
 /** The outline moved inwards by the thickness of the sheet. */
 function outline(inset: number): SidePoint[] {
@@ -42,7 +46,7 @@ function outline(inset: number): SidePoint[] {
     const scale = (reach - inset) / reach;
     return y === LEG.foot ? [z - inset, y + inset] : [across * scale, 250 + up * scale];
   });
-  return [...right, ...right.toReversed().map(([z, y]): SidePoint => [-z, y])];
+  return [...right, ...right.slice(0, -1).toReversed().map(([z, y]): SidePoint => [-z, y])];
 }
 
 export function fanHousing(): Solid {

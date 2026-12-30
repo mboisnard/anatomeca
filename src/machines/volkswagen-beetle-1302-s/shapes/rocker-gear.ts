@@ -19,7 +19,7 @@ const HUB = { radius: 12.5, width: 26 };
 export function valveRocker(kind: ValveKind): Solid {
   return rocker(linkageOf(kind), {
     aside: ROCKER_ASIDE,
-    shaftRadius: SHAFT.radius,
+    shaftRadius: SHAFT.radius + 0.06,
     hub: HUB,
     rodBallRadius: 4.5,
     screwTipRadius: facts.screwTipRadius.value,

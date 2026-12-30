@@ -1,10 +1,10 @@
 import { hexNut } from '../../../modelling/fasteners.ts';
 import { finish } from '../../../modelling/finish.ts';
 import { gear } from '../../../modelling/gear.ts';
-import { boxBetween, coneX, cylinderX, cylinderY, cylinderZ, hull, union, type Solid } from '../../../modelling/solid.ts';
+import { boxBetween, coneX, cylinderX, cylinderY, hull, union, type Solid } from '../../../modelling/solid.ts';
 import { tube } from '../../../modelling/tube.ts';
+import { COOLING_LOOP, SUCTION } from '../oil-ways.ts';
 import { COOLER, COOLER_OIL, PUMP, STRAINER, SUMP } from '../stations.ts';
-import { SUCTION } from './oil-ways.ts';
 
 /** The two gears of the pump, along the engine. */
 const GEARS = { from: PUMP.from + 2.2, to: PUMP.from + 28 };
@@ -35,10 +35,6 @@ export function oilPump(): Solid {
 export function pumpGear(): Solid {
   const wheel = gear({ teeth: TEETH, radius: PUMP.gearRadius }, GEARS.from, GEARS.to);
   return union(wheel, cylinderX(6, GEARS.from, PUMP.to - 5));
-}
-
-export function pumpDrive(): Solid {
-  return cylinderX(6, PUMP.to - 5.1, -140);
 }
 
 /** A cone of wire mesh in the lowest oil, with the pipe that leads to the pump. */
@@ -74,15 +70,6 @@ export function oilCooler(): Solid {
     const y = foot + 26 + i * 11.5;
     return boxBetween([from + 5, y, outer + 2], [to - 5, y + 0.9, inner - 2]);
   });
-  const way = COOLING_LOOP.slice(1).map((to_, i) => hull(...[COOLING_LOOP[i] ?? to_, to_].map(([x, y]) => (
-    cylinderZ(2.3, COOLER_OIL.z - 2.3, COOLER_OIL.z + 2.3, { x, y })))));
-  return union(socket, low, high, ...tubes, ...plates).subtract(union(...way));
+  return union(socket, low, high, ...tubes, ...plates)
+    .subtract(tube(COOLING_LOOP, { radius: 2.4, steps: 40, sides: 12 }));
 }
-
-/** Seen from the side of the engine. */
-export const COOLING_LOOP = [
-  [COOLER_OIL.in, COOLER.foot - 1],
-  [COOLER_OIL.in, COOLER.top - 6],
-  [COOLER_OIL.out, COOLER.top - 6],
-  [COOLER_OIL.out, COOLER.foot - 1],
-] as const;

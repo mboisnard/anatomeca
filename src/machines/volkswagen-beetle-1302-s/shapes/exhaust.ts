@@ -46,7 +46,7 @@ export function muffler(): Solid {
     return tube(through, { radius: 13, steps: 6, sides: 20 });
   });
   const entries = FRONT.map((cylinder) => (
-    tube(exhaustPipe(cylinder), { radius: EXHAUST_PIPE.outer, steps: 48, sides: 20 })));
+    tube(exhaustPipe(cylinder), { radius: EXHAUST_PIPE.outer, steps: 34, sides: 20 })));
   return union(...pipes, ...REAR.map(pipeFlange), drum(0), ...tails)
     .subtract(union(drum(1.8), ...bores, ...tailBores, ...entries));
 }
@@ -62,11 +62,9 @@ function drum(wall: number): Solid {
 export function heatExchangers(): Solid {
   return union(...FRONT.map((cylinder) => {
     const path = exhaustPipe(cylinder);
-    const pipe = tube(path, { radius: EXHAUST_PIPE.outer - 0.2, steps: 48, sides: 20 })
-      .subtract(tube(opened(path), { radius: BORE, steps: 48, sides: 20 }));
-    return union(pipe, pipeFlange(cylinder), shellAround(path)).subtract(
-      tube([path.at(-2) ?? [0, 0, 0], path.at(-1) ?? [0, 0, 0]], { radius: BORE, steps: 2, sides: 20 }),
-    );
+    const pipe = tube(path, { radius: EXHAUST_PIPE.outer - 0.2, steps: 34, sides: 20 });
+    return union(pipe, pipeFlange(cylinder), shellAround(path))
+      .subtract(tube(opened(path), { radius: BORE, steps: 34, sides: 20 }));
   }));
 }
 
@@ -84,7 +82,7 @@ function shellAround(path: readonly Vector[]): Solid {
   return union(
     tube(along, { radius: 42, steps: 20, sides: 28 }),
     tube(collar, { radius: 27.4, steps: 2, sides: 24 }),
-  ).subtract(hollow).subtract(tube(path, { radius: EXHAUST_PIPE.outer - 0.3, steps: 48, sides: 20 }));
+  ).subtract(hollow).subtract(tube(path, { radius: EXHAUST_PIPE.outer - 0.3, steps: 34, sides: 20 }));
 }
 
 /** Its two ends moved inwards, which leaves a wall there. */
