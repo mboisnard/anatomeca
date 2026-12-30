@@ -1,7 +1,7 @@
+import type { Bore } from '../../../core/liquids.ts';
 import { barSkin, pipeSkin } from '../../../modelling/skin.ts';
 import { cylinderY, drilled, type Skin, type Solid } from '../../../modelling/solid.ts';
 import { deckHeight, headFace } from '../layout.ts';
-import type { Bore } from '../liquids.ts';
 import {
   blockDrains,
   camshaftBearingFeeds,

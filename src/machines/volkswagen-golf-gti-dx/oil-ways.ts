@@ -1,7 +1,7 @@
+import type { Bore } from '../../core/liquids.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facts } from './facts.ts';
 import { camshaftHeight, cylinderPosition, CYLINDERS, deckHeight, headFace, oilFilter } from './layout.ts';
-import type { Bore } from './liquids.ts';
 import { cylinderAngle } from './motion.ts';
 
 /**

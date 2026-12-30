@@ -1,7 +1,7 @@
+import type { Bore } from '../../core/liquids.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facts } from './facts.ts';
 import { coolantPump, cylinderPosition, CYLINDERS, deckHeight, headFace } from './layout.ts';
-import type { Bore } from './liquids.ts';
 
 /**
  * Where the coolant passes, for the shapes and for what flows inside them.

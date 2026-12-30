@@ -1,3 +1,4 @@
+import { flowOf } from '../../core/liquids.ts';
 import type { Vector } from '../../core/vector.ts';
 import {
   backRisers,
@@ -14,7 +15,6 @@ import {
   SLOTS,
 } from './coolant-ways.ts';
 import { cylinderPosition, CYLINDERS, deckHeight, headFace } from './layout.ts';
-import { flowOf } from './liquids.ts';
 
 /** The way of the coolant, stage by stage. */
 const coolantThrough = flowOf('coolant');
