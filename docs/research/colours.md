@@ -95,16 +95,17 @@ Looked at on 31 December 2026. The cars of the museums may have been painted aga
 
 | Part | Colour | Where |
 |---|---|---|
-| Block and cylinder head | grey-green paint with a metal sheen | photos 2 and 3. Dark green on photo 4, a worn grey on photo 1 |
+| Block | grey-green paint with a metal sheen | photos 2 and 3. Dark green on photo 4, a worn grey on photo 1 |
+| Cylinder head | grey-green, like the block | photo 2. Bare, dirty metal on photo 3, dark green on photo 4 |
 | Rocker cover | black paint, chromed nuts | photos 1, 2 and 3. Olive green on photo 4 |
 | Housing of the flywheel | bare aluminium | photo 2. Painted like the block on photo 3 |
 | Case of the gearbox | bare aluminium, with cooling fins | photo 1. Painted like the block on photo 3 |
 | Air filter | black paint | photo 2 |
-| Carburettor | bare aluminium | photos 2 and 3 |
+| Carburettor | bare aluminium | photo 2 |
 | Dynamo, radiator and its shroud | black paint | photo 1 |
 | Exhaust and intake manifold | bare metal, a little rusted | photo 1 |
 
-To draw: the grey-green of photos 2 and 3 for the block and the head, black for the rocker cover and the air filter, and bare aluminium for the two housings. A person who knows the car of 1959 should confirm the green.
+To draw: the grey-green of photo 2 for the block and the head, black for the rocker cover and the air filter, and bare aluminium for the two housings. A person who knows the car of 1959 should confirm the green.
 
 ## Not found
 

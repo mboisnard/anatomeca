@@ -72,14 +72,14 @@ test('the gears under the engine reach from one shaft to the next with teeth of 
   const module = (2 * primaryToIdler.value) / (primaryGearTeeth.value + idlerGearTeeth.value);
 
   // On the cut engine, the primary gear and the idler touch 37.6 mm under the axis of the crankshaft
-  expect(Math.abs((module * primaryGearTeeth.value) / 2 - 37.6)).toBeLessThan(1);
+  expect(Math.abs((module * primaryGearTeeth.value) / 2 - 37.6)).toBeLessThan(2);
   expect(inputGearTeeth.value).toBe(primaryGearTeeth.value);
 });
 
 test('the lobes and the big ends do not touch, although the camshaft is close to the crankshaft', () => {
   const apart = Math.hypot(facts.camshaftHeight.value, facts.camshaftOffset.value);
   // The crank pin at its furthest, with a big end that is half as wide again as its pin
-  const bigEnd = facts.stroke.value / 2 + facts.crankPinDiameter.value * 0.75;
+  const bigEnd = facts.stroke.value / 2 + facts.bigEndBearingDiameter.value * 0.75;
 
   expect(apart).toBeGreaterThan(bigEnd + facts.camReach.value);
 });

@@ -78,6 +78,6 @@ const IDLER_TO_INPUT = facts.primaryToIdler.value;
 export const IDLER_SHAFT: Vector2 = along([0, 0], DOWN, facts.primaryToIdler.value);
 export const INPUT_SHAFT: Vector2 = along(
   IDLER_SHAFT,
-  [-Math.cos(INPUT_GEAR_ANGLE), -Math.sin(INPUT_GEAR_ANGLE)],
+  [-Math.cos(INPUT_GEAR_ANGLE), Math.sin(INPUT_GEAR_ANGLE)],
   IDLER_TO_INPUT,
 );

@@ -7,7 +7,7 @@ const ENGINE = cite('fia-1047', 'p. 3');
 const MANIFOLDS = cite('fia-1047', 'p. 4');
 const TRANSMISSION = cite('fia-1047', 'p. 5');
 const FLUIDS = cite('fia-1047', 'p. 6');
-/** The form of 1966, for the same engine. */
+/** The form of 1966, for the same engine. It declares other masses, and less lift by 0.1 mm. */
 const LATER_VALVES = cite('fia-5026', 'p. 9');
 const LATER_CAMS = cite('fia-5026', 'p. 10');
 
@@ -60,14 +60,15 @@ export const facts = {
   pistonPinToCrown: size(38, ENGINE),
   /** From the axis of the crankshaft to the joint face of the head. */
   blockHeight: size(218.4, ENGINE),
-  mainJournalDiameter: size(44.5, ENGINE),
-  crankPinDiameter: size(41.33, ENGINE),
-  /** Of a sister engine of 998 cm³. */
-  gasketThickness: measured(0.8, 0.2, 'gasketOfTheSister'),
+  /** Of the bearings, a little wider than the shaft that turns in them. */
+  mainBearingDiameter: size(44.5, ENGINE),
+  bigEndBearingDiameter: size(41.33, ENGINE),
+  /** Of two sister engines, of 948 and 998 cm³. */
+  gasketThickness: measured(0.8, 0.2, 'gasketOfTheSisters'),
   flywheelMass: mass(7030),
   crankshaftMass: mass(8500),
   rodMass: mass(820),
-  /** With its rings, without its pin. */
+  /** With its rings. The form weighs the pin on a line of its own. */
   pistonMass: mass(271),
   pistonPinMass: mass(122),
 
@@ -144,17 +145,18 @@ export const facts = {
   chainPitch: measured(9.525, 0.3, 'rollersOfTheChain'),
 
   /** On the crankshaft, but turned by the clutch only: it carries the drive to the gears under it. */
-  primaryGearTeeth: teeth(24, 3, 'teethSeenOnTheInputGear'),
+  primaryGearTeeth: teeth(24, 1, 'partsSellerOnly'),
   /** Between the two others, so that the gearbox turns the same way as the engine. */
-  idlerGearTeeth: teeth(28, 3, 'idlerMeasured'),
+  idlerGearTeeth: teeth(31, 1, 'partsSellerOnly'),
   /** As many as the primary gear: the form of the MG Metro says 1 to 1. */
-  inputGearTeeth: teeth(24, 3, 'teethSeenOnTheInputGear'),
-  primaryToIdler: measured(82, 5, 'cutEngine'),
-  /** Of the input shaft around the idler, from the bottom towards the front of the car. */
+  inputGearTeeth: teeth(24, 1, 'partsSellerOnly'),
+  primaryToIdler: measured(83, 5, 'cutEngine'),
+  /** Of the input shaft around the idler, from the bottom towards the differential, at the rear of the car. */
   inputGearAngle: measured(37, 10, 'openGearbox', '°'),
 
   clutchDiameter: size(181, TRANSMISSION),
-  venturiDiameter: size(31.75, ENGINE),
+  /** At its flange. A piston narrows its throat. */
+  carburettorOutlet: size(31.75, ENGINE),
   inletPortDiameter: size(26.98, MANIFOLDS),
   exhaustOutletDiameter: size(28.57, MANIFOLDS),
 } as const satisfies Record<string, Fact>;
