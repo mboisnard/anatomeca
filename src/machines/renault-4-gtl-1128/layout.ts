@@ -1,6 +1,6 @@
 import { toRadians } from '../../core/angle.ts';
 import type { Vector2 } from '../../core/mechanisms/belt.ts';
-import type { PushrodLinkage } from '../../core/mechanisms/pushrod.ts';
+import { along, type PushrodLinkage } from '../../core/mechanisms/pushrod.ts';
 import { facts } from './facts.ts';
 
 /**
@@ -70,8 +70,4 @@ export function linkageOf(kind: ValveKind, clearance: number): PushrodLinkage {
     give: [-STEM[0], -STEM[1]],
     clearance,
   };
-}
-
-function along([y, z]: Vector2, [dy, dz]: Vector2, distance: number): Vector2 {
-  return [y + dy * distance, z + dz * distance];
 }
