@@ -1,11 +1,11 @@
 import type { Placement, Pose } from '../../core/machine.ts';
 import { beltLinks, type Vector2 } from '../../core/mechanisms/belt.ts';
 import { chainLinks } from '../../core/mechanisms/chain.ts';
+import { along } from '../../core/mechanisms/pushrod.ts';
 import type { MachineState } from '../../core/state.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facts } from './facts.ts';
 import {
-  along,
   CAMSHAFT,
   cylinderPosition,
   CYLINDERS,

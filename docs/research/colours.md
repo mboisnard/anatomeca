@@ -106,6 +106,7 @@ Looked at on 31 December 2026. The cars of the museums may have been painted aga
 | Exhaust and intake manifold | bare metal, a little rusted | photo 1 |
 
 To draw: the grey-green of photo 2 for the block and the head, black for the rocker cover and the air filter, and bare aluminium for the two housings. A person who knows the car of 1959 should confirm the green.
+
 ## Renault 4 GTL
 
 The photos of FIA form 5313 (group A, p. 11) come from Renault but are in black and white: they only tell dark from light. The colours come from cars that agree with each other.
