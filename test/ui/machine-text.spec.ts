@@ -54,6 +54,7 @@ test('an estimated value says so at first sight', async ({ page }) => {
   await openText(page, `${MACHINE}#distributor-rotor`);
 
   await expect(sheet(page, 'distributor-rotor').getByText('estimated', { exact: true }).first()).toBeVisible();
+  await expect(sheet(page, 'distributor-rotor').locator('dd').filter({ hasText: /± [\d.]+ estimated$/ })).not.toHaveCount(0);
 });
 
 test('a value read in an unofficial copy says that it must be confirmed', async ({ page }) => {
