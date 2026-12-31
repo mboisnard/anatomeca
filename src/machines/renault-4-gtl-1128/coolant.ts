@@ -55,11 +55,11 @@ function inJacket(cylinder: number, side: number, degrees: number, y: number): V
 }
 
 /** Against the four liners, on both sides of them, from the flywheel to the chain. */
-export const aroundLiners: readonly Flow<PartId>[] = [-1, 1].flatMap((side) => [180, 150, 122].map((y) => (
+export const aroundLiners: readonly Flow<PartId>[] = [-1, 1].flatMap((side) => [184, 168, 152, 136, 121].map((y) => (
   coolantThrough(
     CYLINDERS.flatMap((cylinder) => (
       [-82, -65, -50, -35, -20, 0, 20, 35, 50, 65, 82].map((degrees) => inJacket(cylinder, side, degrees, y)))),
-    1.8,
+    2.2,
   ))));
 
 /** Up between two liners, into the head, then along it to the pump and the radiator. */

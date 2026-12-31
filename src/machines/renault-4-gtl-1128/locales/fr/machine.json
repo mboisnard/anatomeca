@@ -107,7 +107,7 @@
     "low-camshaft": {
       "title": "Un arbre à cames en bas",
       "question": "L’arbre à cames est en bas, les soupapes en haut. Comment les atteint-il\u00a0?",
-      "text": "De longues [tiges](pushrod) montent jusqu’à elles. Les cames de l’[arbre à cames](camshaft) poussent par en dessous, et les tiges portent la poussée en haut. Dans une Golf GTI, il est dans la culasse, au-dessus des soupapes."
+      "text": "De longues [tiges](pushrod) montent jusqu’à elles. L’[arbre à cames](camshaft) les pousse par en dessous. Dans une Golf GTI, il est dans la culasse, au-dessus des soupapes."
     },
     "pushrods": {
       "title": "Pousser par en dessous",
