@@ -47,7 +47,7 @@
       "note": "La levée de chaque soupape suit la table des cames du formulaire FIA. La place des arbres et des culbuteurs est mesurée sur des photos."
     },
     "liners": {
-      "title": "Des cylindres qui se changent",
+      "title": "Changer un cylindre",
       "note": "Le responsable de la conception des moteurs de Renault a expliqué ces choix en 1964, pour les premiers moteurs de cette famille. L’un d’eux avait déjà l’alésage et la course de celui-ci."
     },
     "coolant": {
@@ -128,12 +128,12 @@
       "text": "Une longue tige plie un peu et vibre. Renault a donc placé l’[arbre à cames](camshaft) le plus haut possible dans le bloc, pour des [tiges](pushrod) courtes. Le responsable de ses moteurs l’expliquait en 1964."
     },
     "chain": {
-      "title": "Une chaîne, pas une courroie",
+      "title": "Un tour pour deux",
       "question": "Une courroie crantée fait tourner l’arbre à cames d’une Golf. Et ici\u00a0?",
       "text": "Une [chaîne](timing-chain) en acier, cachée sous un carter. La [roue](camshaft-sprocket) du haut a deux fois plus de dents\u00a0: l’arbre à cames tourne deux fois moins vite. L’huile pousse un [tendeur](chain-tensioner) qui garde la chaîne tendue."
     },
     "liners": {
-      "title": "Des tubes posés dans le bloc",
+      "title": "Là où glissent les pistons",
       "question": "Les cylindres sont-ils percés dans le bloc\u00a0?",
       "text": "Non\u00a0: ce sont quatre tubes séparés, les [chemises](cylinder-liner). Elles sont posées sur un rebord du [bloc](block), et la culasse les serre. Les [pistons](piston) glissent dedans."
     },
@@ -147,7 +147,7 @@
       "text": "On sort les [chemises](cylinder-liner) usées et on en met des neuves. Le [bloc](block) reste. Renault donnait cette raison en 1964, avec une autre\u00a0: sans cylindres, le bloc est plus simple à couler."
     },
     "water-pump": {
-      "title": "L’arbre à cames entraîne la pompe",
+      "title": "Mettre l’eau en mouvement",
       "question": "Ici, le vilebrequin n’a pas de poulie. Qu’est-ce qui fait tourner la pompe à eau\u00a0?",
       "text": "Encore l’[arbre à cames](camshaft). Il sort au-dessus du volant moteur avec une [poulie](camshaft-pulley), et une [courroie](water-pump-belt) fait tourner la pompe. Les pales chassent l’eau vers le bloc."
     },

@@ -47,7 +47,7 @@
       "note": "The lift of each valve follows the table of the cams in the FIA form. The place of the shafts and of the rockers is measured on photos."
     },
     "liners": {
-      "title": "Cylinders that can be changed",
+      "title": "Change a cylinder",
       "note": "The chief engine designer of Renault explained these choices in 1964, for the first engines of this family. One of them already had the bore and the stroke of this one."
     },
     "coolant": {
@@ -128,12 +128,12 @@
       "text": "Long rods bend a little and shake. So Renault put the [camshaft](camshaft) as high in the block as it could, and kept the [rods](pushrod) short. Its chief engine designer explained it in 1964."
     },
     "chain": {
-      "title": "A chain, not a belt",
+      "title": "One turn for two",
       "question": "A toothed belt turns the camshaft of a Golf. What does it here?",
       "text": "A steel [chain](timing-chain), hidden under a cover. The upper [wheel](camshaft-sprocket) has twice the teeth of the lower one, so the camshaft turns half as fast. The oil pushes a [tensioner](chain-tensioner) that keeps the chain tight."
     },
     "liners": {
-      "title": "Tubes standing in the block",
+      "title": "Where the pistons slide",
       "question": "Are the cylinders bored in the block?",
       "text": "No: they are four separate tubes, the [liners](cylinder-liner). They stand on a ledge of the [block](block), and the head presses them down. The [pistons](piston) slide inside."
     },
@@ -147,7 +147,7 @@
       "text": "You take the worn [liners](cylinder-liner) out and put new ones in. The [block](block) stays. Renault gave this reason in 1964, with another one: without cylinders, the block is simpler to cast."
     },
     "water-pump": {
-      "title": "The camshaft drives the pump",
+      "title": "Moving the coolant",
       "question": "The crankshaft has no pulley here. What turns the water pump?",
       "text": "The [camshaft](camshaft) once more. It comes out above the flywheel with a [pulley](camshaft-pulley), and a [belt](water-pump-belt) turns the pump. The blades throw the coolant out, towards the block."
     },
