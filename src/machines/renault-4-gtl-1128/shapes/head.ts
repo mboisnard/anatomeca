@@ -94,7 +94,7 @@ function onStem(kind: ValveKind, cylinder: number, solid: Solid): Solid {
 }
 
 /** Its roof is square to the stems of the valves: deep at the plug, and close to the piston on the other side. */
-export function chamber(cylinder: number): Solid {
+function chamber(cylinder: number): Solid {
   const x = cylinderPosition(cylinder);
   const towardsExhaust = sideOf('exhaust', cylinder);
   const outline = CHAMBER.map(([across, z]) => (
@@ -127,7 +127,7 @@ function valvePlace(kind: ValveKind, cylinder: number): Solid {
 }
 
 /** The opening on the milled side: round for the inlet, oval for the exhaust. */
-export function portOpening(kind: ValveKind, cylinder: number, from: number, to: number): Solid {
+function portOpening(kind: ValveKind, cylinder: number, from: number, to: number): Solid {
   const { x, y } = portCenter(kind, cylinder);
   if (kind === 'inlet') return cylinderZ(facts.inletPortDiameter.value / 2, from, to, { x, y });
   return hull(...[-EXHAUST_PORT.straight, EXHAUST_PORT.straight].map((across) => (

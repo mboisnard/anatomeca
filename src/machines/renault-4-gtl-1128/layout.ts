@@ -14,7 +14,7 @@ export type ValveKind = 'inlet' | 'exhaust';
 
 const [FIRST, SECOND, LAST] = [1, 2, 2 * 2];
 export const CYLINDERS = [FIRST, SECOND, FIRST + SECOND, LAST] as const;
-export const VALVE_KINDS = ['inlet', 'exhaust'] as const;
+const VALVE_KINDS = ['inlet', 'exhaust'] as const;
 export const VALVES = CYLINDERS.flatMap((cylinder) => VALVE_KINDS.map((kind) => ({ kind, cylinder })));
 
 /** Cylinder 1 is next to the flywheel. */
@@ -59,7 +59,7 @@ export const STEM_END: Vector2 = [-facts.stemEndOffset.value, HEAD_FACE + facts.
 export const VALVE_FACE = along(STEM_END, STEM, -facts.inletLength.value);
 
 /** The centres of the balls of a rod, at rest: in the tappet, then under the screw of the rocker. */
-export const ROD_FOOT = along(CAMSHAFT, TAPPET, facts.tappetSeat.value);
+const ROD_FOOT = along(CAMSHAFT, TAPPET, facts.tappetSeat.value);
 const ROD_END: Vector2 = [facts.rodEndOffset.value, HEAD_FACE + facts.rodEndHeight.value];
 /** The shaft on which every rocker turns, over the axis of the cylinders. */
 export const ROCKER_SHAFT: Vector2 = [facts.rockerShaftOffset.value, HEAD_FACE + facts.rockerShaftHeight.value];
