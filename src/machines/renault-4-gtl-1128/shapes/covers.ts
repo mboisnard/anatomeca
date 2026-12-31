@@ -64,7 +64,7 @@ function edge(from: number, to: number, radius: number): Solid {
   }));
 }
 
-/** The two ends go round the last bearings, with a rubber seal in between. */
+/** The two ends go round the last bearings, with a rubber seal in between, clear of the bolts of the caps. */
 const ENDS = [[CHAIN_END, CHAIN_END + END_CAP.depth], [SEAL.from, FLYWHEEL_END]] as const;
 const [FIRST, LAST] = [CHAIN_END, FLYWHEEL_END - 1];
 /** How deep it is: photos C and D show it deep from the chain to the middle, then rising towards the flywheel. */
@@ -104,8 +104,8 @@ export function oilSump(): Solid {
   const seals = ENDS.map(([from, to]) => finish('rubber', turnedX([
     [END_CAP.radius + 0.5, from + 1],
     [round, from + 1],
-    [round, to - 1],
-    [END_CAP.radius + 0.5, to - 1],
+    [round, to - 2.5],
+    [END_CAP.radius + 0.5, to - 2.5],
   ]).intersect(boxBetween([from, -100, -100], [to, 0, 100]))));
   const shell = union(well(0, under), edge(under - SHEET, under, 11))
     .subtract(inside)

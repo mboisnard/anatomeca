@@ -106,6 +106,24 @@ Looked at on 31 December 2026. The cars of the museums may have been painted aga
 | Exhaust and intake manifold | bare metal, a little rusted | photo 1 |
 
 To draw: the grey-green of photo 2 for the block and the head, black for the rocker cover and the air filter, and bare aluminium for the two housings. A person who knows the car of 1959 should confirm the green.
+## Renault 4 GTL
+
+The photos of FIA form 5313 (group A, p. 11) come from Renault but are in black and white: they only tell dark from light. The colours come from cars that agree with each other.
+
+- **Photo 1.** [Mecar4.jpg](https://commons.wikimedia.org/wiki/File:Mecar4.jpg): a rebuilt GTL chassis.
+- **Photos 2 and 3.** Two engine bays, [one](https://commons.wikimedia.org/wiki/File:Renault_4_012.jpg) and [the other](https://commons.wikimedia.org/wiki/File:Renault_4_engine_(4).jpg).
+- **Photo 4.** The engine taken apart by [La 4L de Sylvie](https://www.la4ldesylvie.fr/), type 688.
+
+| Part | Colour | Where |
+|---|---|---|
+| Rocker cover | black paint | all four, dark on the form |
+| Block, sump, timing cover | black paint | photo 4, before it was taken apart, dark on the form. The block of photo 1 is green, and so is its gearbox: taken as a repaint |
+| Head, water pump | bare aluminium | photo 4, light on the form |
+| Air filter | black | photos 1 and 3, dark on the form. White on photo 4, over cracked paint |
+| Cap of the distributor | brown plastic | photos 1, 3 and 4 |
+| Spark plug leads | black, but the cars differ | black on two cars, red on the two others |
+
+The fan is black plastic on photo 2, but it stands at the radiator: it is not drawn.
 
 ## Not found
 
