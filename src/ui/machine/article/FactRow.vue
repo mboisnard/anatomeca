@@ -17,7 +17,8 @@ const format = computed(() => new Intl.NumberFormat(language.value, { maximumFra
     <dd class="value">
       {{ format.format(fact.value) }}&nbsp;{{ site.units[fact.unit] }}
       <!-- A published value goes without saying, the others do not -->
-      <span v-if="fact.basis === 'estimated'">± {{ format.format(fact.tolerance) }}</span>
+      <!-- The template drops a line break between two elements: the space is written -->
+      <span v-if="fact.basis === 'estimated'">± {{ format.format(fact.tolerance) }}{{ ' ' }}</span>
       <span v-if="fact.basis !== 'published'" :class="fact.basis">{{ site.bases[fact.basis] }}</span>
     </dd>
   </div>
