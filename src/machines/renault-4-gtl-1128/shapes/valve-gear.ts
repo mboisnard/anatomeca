@@ -42,7 +42,7 @@ const LOBE_HALF = 6;
 export const CAM_CORE = 11;
 export const CAM_SNOUT = 10;
 /** The camshaft also works the fuel pump, with a round lobe that turns off its centre. */
-export const FUEL_LOBE = { x: 125, radius: 15.5, offset: 2.5 };
+const FUEL_LOBE = { x: 125, radius: 15.5, offset: 2.5 };
 const BALL = 4;
 
 /** Around its own axis. The lobes follow the lift table of the FIA form, at the angles of the declared timing. */
