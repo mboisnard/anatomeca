@@ -154,7 +154,7 @@
       "name": "Axe de piston",
       "role": "C’est la charnière entre le piston et la bielle. Il traverse les deux.",
       "failure": "Il casse par fatigue quand il est surchargé.",
-      "simplification": "Sa longueur vient du catalogue de pièces, son diamètre est mesuré sur une photo. Son diamètre intérieur est estimé, et les joncs qui le retiennent ne sont pas dessinés."
+      "simplification": "Sa longueur vient du catalogue de pièces, qui arrondit ses cotes. Son diamètre est mesuré sur une photo. Son diamètre intérieur est estimé, et les joncs qui le retiennent ne sont pas dessinés."
     },
     "crankshaft-seal": {
       "name": "Joint de vilebrequin",
@@ -239,7 +239,7 @@
     "rocker-shaft": {
       "name": "Axe des culbuteurs",
       "role": "Les quatre culbuteurs d’une culasse basculent dessus. Un ressort, au milieu, les écarte, et deux écrous le fixent à la culasse.",
-      "simplification": "Sa longueur vient du catalogue de pièces, son diamètre est estimé. Le ressort, les agrafes et les deux écrous sont ceux du moteur de 1944. La place des deux supports est estimée."
+      "simplification": "Sa longueur vient du catalogue de pièces, qui arrondit ses cotes. Son diamètre est estimé. Le ressort, les agrafes et les deux écrous sont ceux du moteur de 1944. La place des deux supports est estimée."
     },
     "inlet-valve": {
       "name": "Soupape d’admission",
@@ -254,7 +254,7 @@
     "valve-spring": {
       "name": "Ressort de soupape",
       "role": "Il referme la soupape et la garde fermée. Il y en a un par soupape.",
-      "simplification": "Son diamètre vient du catalogue de pièces. Sa longueur et son nombre de spires sont estimés."
+      "simplification": "Son diamètre vient du catalogue de pièces, qui arrondit ses cotes. Sa longueur et son nombre de spires sont estimés."
     },
     "spring-retainer": {
       "name": "Coupelle de ressort",
@@ -264,7 +264,7 @@
     "cooling-fan": {
       "name": "Turbine de refroidissement",
       "role": "Elle aspire l’air par son centre et le chasse tout autour, vers les cylindres. La courroie l’entraîne avec la dynamo, plus vite que le vilebrequin.",
-      "simplification": "Ses 28 pales, courbées vers l’avant, sont publiées. Ses deux diamètres viennent d’un moteur frère. La courbe des pales est estimée."
+      "simplification": "Ses 28 pales, courbées vers l’avant, sont publiées. Ses deux diamètres et son acier viennent d’un moteur frère, fabriqué au Brésil. La courbe des pales est estimée."
     },
     "fan-housing": {
       "name": "Carter de turbine",

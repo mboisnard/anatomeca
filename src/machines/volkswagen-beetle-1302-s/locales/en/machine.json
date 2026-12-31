@@ -154,7 +154,7 @@
       "name": "Piston pin",
       "role": "The hinge between the piston and the connecting rod. It goes through both.",
       "failure": "It breaks by fatigue when it is overloaded.",
-      "simplification": "Its length comes from the parts catalogue, its diameter is measured on a photo. Its inner diameter is estimated, and the rings that hold it are not drawn."
+      "simplification": "Its length comes from the parts catalogue, which rounds its dimensions. Its diameter is measured on a photo. Its inner diameter is estimated, and the rings that hold it are not drawn."
     },
     "crankshaft-seal": {
       "name": "Crankshaft oil seal",
@@ -239,7 +239,7 @@
     "rocker-shaft": {
       "name": "Rocker shaft",
       "role": "The four rockers of a head turn on it. A spring in the middle keeps them apart, and two nuts hold it to the head.",
-      "simplification": "Its length comes from the parts catalogue, its diameter is estimated. The spring, the clips and the two nuts are those of the engine of 1944. The place of the two supports is estimated."
+      "simplification": "Its length comes from the parts catalogue, which rounds its dimensions. Its diameter is estimated. The spring, the clips and the two nuts are those of the engine of 1944. The place of the two supports is estimated."
     },
     "inlet-valve": {
       "name": "Inlet valve",
@@ -254,7 +254,7 @@
     "valve-spring": {
       "name": "Valve spring",
       "role": "It closes the valve and keeps it closed. Each valve has one.",
-      "simplification": "Its diameter comes from the parts catalogue. Its length and its number of coils are estimated."
+      "simplification": "Its diameter comes from the parts catalogue, which rounds its dimensions. Its length and its number of coils are estimated."
     },
     "spring-retainer": {
       "name": "Spring retainer",
@@ -264,7 +264,7 @@
     "cooling-fan": {
       "name": "Cooling fan",
       "role": "It draws the air in through its middle and throws it out all around, towards the cylinders. The belt turns it with the generator, faster than the crankshaft.",
-      "simplification": "Its 28 blades, bent forwards, are published. Its two diameters come from a sister engine. The curve of the blades is estimated."
+      "simplification": "Its 28 blades, bent forwards, are published. Its two diameters and its steel come from a sister engine, made in Brazil. The curve of the blades is estimated."
     },
     "fan-housing": {
       "name": "Fan housing",
