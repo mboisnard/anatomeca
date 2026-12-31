@@ -6,7 +6,7 @@ Checked on 28 December 2026. "Opened" means that the document itself was opened 
 
 - **Two engines can be drawn now: the Volkswagen Beetle 1302 S and the Renault 4 GTL.** Every value that drives their motion is published or derived, except the cylinder spacing of the Beetle. The firing order of the Renault, 1-3-4-2, rests on a club sheet only, not on an official document.
 - **The Renault 5 GT Turbo comes almost free after the Renault 4 GTL.** It has the same connecting rod length and, by all signs, the same block. The sizes of the wheels of its turbocharger are published too.
-- **The Mini is ready too, as an engine.** Its rod length is published on the form of the last Mini Cooper, and its chief designer said that the rods of the family share one length. The gears that go down to the gearbox are measured on photos: no document gives their teeth for 1959.
+- **The Mini is ready too, as an engine.** Its rod length is published on the form of the last Mini Cooper, and its chief designer said that the rods of the family share one length. The gears that go down to the gearbox are measured on photos, and only a seller of parts gives their teeth.
 - **The 2CV and the Jaguar E-Type lack a rod length.** Drawing them now means an estimate, clearly marked.
 - **No "Renault 5 GTI" was found.** The maintainer must say which car they mean (section 3.3).
 
@@ -230,7 +230,7 @@ The maintainer may also think of the Peugeot 205 GTI, the rival of the same year
 | Pin to piston crown | 38.05 mm | 5027 p. 8 | C1 |
 | Crankshaft centre to top of block | 218.4 mm | 1047 p. 3 | C1 |
 | Firing order | 1-3-4-2 | 1047 p. 3 | C1 |
-| Main bearings, crankpins | three of 44.46 mm, 40.88 mm | 5027 p. 8 | C1 |
+| Main bearings, crankpins | three of 44.46 mm, 41.29 mm | 5027 p. 8 | C1. The form gives 1.6254 in for the crankpins and converts it wrongly to 40.88 mm |
 | Inlet opens, closes | 5° before top, 45° after bottom | 1047 p. 3, 5027 p. 9 | C1 |
 | Exhaust opens, closes | 40° before bottom, 10° after top | same | C1 |
 | Valve lift | 7.14 mm (5027), 7.24 mm (1047) | same | C1, two values |
@@ -242,7 +242,7 @@ The maintainer may also think of the Peugeot 205 GTI, the rival of the same year
 | Gearbox | 28/19 with 32/13, 28/19 and 23/24, final drive 64/17 | 1047 p. 5 | C1. The 5027 form gives a later set |
 | Cylinder spacing, 1 to 2 and 3 to 4 | about 71.1 mm | Motor Sport | DER: the 1098 cc kept the cylinder centres of the 948 cc, with a bore of 64.58 mm and 6.5 mm of metal between the bores |
 | Cylinder spacing, 2 to 3 | about 81 mm | the cut engine of Birmingham, below | estimate. The first reading, 72 to 73 mm, came from the chambers on the photo of the head. They are spaced almost evenly, but they do not stand over the middle of their bores |
-| Gears from the engine down to the gearbox | see below | | NF for 1959 |
+| Gears from the engine down to the gearbox | see below | | NF in an official document |
 
 **Found while drawing it (December 2026).** Forms of sister engines, all from the same FIA database (English or Italian, free, **A**). They fill gaps that the forms of the 848 cc leave.
 
@@ -261,21 +261,21 @@ The maintainer may also think of the Peugeot 205 GTI, the rival of the same year
 
 - **The cut engine.** [Photo of an engine of the family cut along its cylinders](https://commons.wikimedia.org/wiki/File:BMC_cutaway_engine_at_Birmingham_Museum_Collection_May_2015_(3).jpg), Birmingham, CC BY-SA 3.0. It has an automatic gearbox, so only its engine and the row of its three gears serve here. The place of the camera was computed from the height of the block (218.4 mm) and from the spacing of a pair (71.08 mm). The error left is under 1.3 mm.
 - **The heads.** Form 5027 p. 3 and form 5026 p. 3, photos L, with the published diameters of the valves as the scale.
-- **The front of the engine.** [Photo of a sister engine of 803 cc](https://commons.wikimedia.org/wiki/File:Austin_A35_van_engines,_original_948cc_left,_replacement_803cc_right,_Swindon,_March_1985_Scans636_(10466635873).jpg): the round cover of the camshaft sprocket next to the pulley of the crankshaft.
+- **The front of the engine.** [Photo of a sister engine of 803 cc](https://commons.wikimedia.org/wiki/File:Austin_A35_van_engines,_original_948cc_left,_replacement_803cc_right,_Swindon,_March_1985_Scans636_(10466635873).jpg), CC BY 2.0: the round cover of the camshaft sprocket next to the pulley of the crankshaft.
 
 | Value | Figure | How |
 |---|---|---|
 | Spacing, 2 to 3 | 80.8 mm ± 1.5 | cut engine |
 | Valves from the middle of the engine | exhaust 22 and 131 mm, inlet 55.5 and 97 mm, ± 2 | cut engine and both heads agree within 2 mm |
 | Row of valves | 5.2 mm from the axis of the cylinders, towards the manifolds | form 5027. The axis is supposed halfway between the two rows of studs |
-| Rods | 64 mm from the axis of the cylinders, on the side of the manifolds, opposite the valves | both heads |
+| Rods | 64 mm from the axis of the cylinders, beyond the rocker shaft on the side of the manifolds. Each one stands level with its valve along the engine | both heads |
 | Rocker shaft | 95 mm above the block, 35.3 mm towards the manifolds | height on the cut engine. The offset gives the declared lift, and falls near the studs of the shaft (39 mm) |
 | Camshaft | 94 mm above the crankshaft, 68 mm towards the manifolds, ± 8 | the rollers of the chain on the cut engine, and the angle of 39° from the upright on the sister engine |
 | Chain | rollers every 9.5 mm | cut engine |
 | Sprockets | 18 and 36 teeth, ± 2 and 4 | the larger one must fit its cover. The ratio, 1 to 2, is certain |
-| Idler | 82 mm under the crankshaft | cut engine |
-| Input gear | 82 mm further, about 37° towards the front of the car | photo H of form 5673 |
-| Teeth of the three gears | 24, 28 and 24, ± 3 | teeth seen on photo H, sizes of the cut engine |
+| Idler | 83 mm under the crankshaft, ± 5 | cut engine |
+| Input gear | 83 mm further, about 37° towards the rear of the car | photo H of form 5673. The gear is on the side of the differential, whose joints for the drive shafts show on photos H and J |
+| Teeth of the three gears | 24, 31 and 24 | a [seller of parts](https://www.somerfordmini.co.uk/manual-gearbox-primary-idler-and-1st-motion-shaft-drive-gears), rank C, lists them for 1959 with their BMC numbers: 22A79, 22A304 and 2A3545. The ratio of the MG Metro, the teeth seen on photo H and the sizes on the cut engine agree with it |
 
 **Clearance of the valves.** Form 1047 measures the timing with 0.48 mm, form 5026 with 0.3 mm on a cold engine, and both give the same angles. With a rocker ratio of 1.25 and 0.3 mm, the lobes of form 5026 open the valves by 7.24 mm, as form 1047 says. With 0.48 mm they would open by 7.07 mm.
 
@@ -283,7 +283,7 @@ The maintainer may also think of the Peugeot 205 GTI, the rival of the same year
 
 **What to draw of the gearbox.** Its case, which is also the sump, and the three gears that lead down to it. The gears inside stay hidden: their teeth are published, but no document gives the place of their shafts. The page must say so.
 
-**Searched without result for these gears.** A patent of Issigonis or of BMC, a paper on the car, an Australian army manual of the Moke. Sellers of parts give 24 teeth to the primary gear of the small engines from 1965: not a source for 1959.
+**Searched without result for these gears.** A patent of Issigonis or of BMC, a paper on the car, an Australian army manual of the Moke. Only a seller of parts gives their teeth.
 
 **Two traps.** Do not measure the spacing on the heads of the Cooper S (form 5028): Motor Sport says that this engine was the first of the family to change its cylinder centres. Form 5013 was corrected in July 1969: "The figures on Page 9 of the original Form of Recognition are incorrect." The right timing of the Cooper 998 is 5° / 45° / 51° / 21°. Forms 1300 and 5028 still differ on the inlet of the Cooper S (5° / 45° or 10° / 50°).
 

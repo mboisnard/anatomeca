@@ -98,10 +98,10 @@ describe('the gears that lead down to the gearbox', () => {
     expect(Math.sin(wheels)).toBeLessThan(0);
   });
 
-  test('stand one under the other, clear of the crankshaft', () => {
-    expect(IDLER_SHAFT).toEqual([-82, 0]);
-    // By hand: 82 mm further, 37° from straight down: 65.5 mm lower and 49.3 mm to the front
-    expect(INPUT_SHAFT).toEqual([expect.closeTo(-147.5, 1), expect.closeTo(-49.3, 1)]);
+  test('go down, then towards the differential at the rear', () => {
+    expect(IDLER_SHAFT).toEqual([-83, 0]);
+    // By hand: 83 mm further, 37° from straight down: 66.3 mm lower and 50 mm to the rear
+    expect(INPUT_SHAFT).toEqual([expect.closeTo(-149.3, 1), expect.closeTo(50, 1)]);
   });
 });
 
