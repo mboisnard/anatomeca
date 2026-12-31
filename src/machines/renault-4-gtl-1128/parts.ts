@@ -70,9 +70,9 @@ export const parts = {
   },
   'crankshaft-seal': {
     group: 'bottom-end',
-    roleCitations: [cite('la-4l-de-sylvie-teardown', 'photos')],
+    roleCitations: [cite('la-4l-de-sylvie-teardown', 'photo of the main bearings')],
     facts: [],
-    furtherReading: cite('la-4l-de-sylvie-teardown', 'photos'),
+    furtherReading: cite('la-4l-de-sylvie-teardown', 'photo of the main bearings'),
     material: 'rubber',
     explode: [70, -60, 0],
   },
@@ -127,7 +127,13 @@ export const parts = {
   },
   'camshaft': {
     group: 'valve-train',
-    roleCitations: [manual('p. 3-29'), form('group A, p. 4'), form('group N, p. 3'), report('p. 22')],
+    roleCitations: [
+      manual('p. 3-29 and 3-31'),
+      form('group A, p. 4'),
+      form('group N, p. 3'),
+      report('p. 22'),
+      cite('la-4l-de-sylvie-belts', 'Courroie de pompe à eau'),
+    ],
     facts: ['camHeight', 'camWidth', 'camLift', 'largeCamJournal', 'smallCamJournal', 'camshaftHeight'],
     furtherReading: report('p. 22'),
     material: 'machined-iron',
@@ -290,7 +296,7 @@ export const parts = {
   },
   'spark-plug': {
     group: 'ignition',
-    roleCitations: [manual('p. 2-4 and 15-6'), form('group A, p. 5')],
+    roleCitations: [manual('p. 2-4, 15-6 and 15-15'), form('group A, p. 5')],
     facts: ['plugLean'],
     furtherReading: manual('p. 15-6'),
     material: 'ceramic',
@@ -307,7 +313,7 @@ export const parts = {
   },
   'distributor-rotor': {
     group: 'ignition',
-    roleCitations: [manual('p. 15-6')],
+    roleCitations: [manual('p. 15-6'), cite('la-4l-de-sylvie-ignition', 'Réglage de l’écartement des contacts')],
     facts: ['distributorGearTeeth'],
     furtherReading: manual('p. 15-6'),
     material: 'steel',
@@ -331,7 +337,7 @@ export const parts = {
   },
   'carburettor': {
     group: 'breathing',
-    roleCitations: [manual('p. 4-11'), form('group A, p. 4')],
+    roleCitations: [manual('p. 4-11 and 4-13 to 4-15'), form('group A, p. 4')],
     facts: ['venturiDiameter', 'carburettorOutlet'],
     furtherReading: manual('p. 4-13 to 4-18'),
     material: 'aluminium',

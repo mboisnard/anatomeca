@@ -4,8 +4,8 @@
     "The alternator and its belt, the starter, the clutch, the radiator and its fan, the coil, the dipstick, the mounts of the engine and the exhaust pipe are not drawn. Nor are the papers of the filters and the valve that limits the pressure of the oil.",
     "The sizes come from the form that Renault declared to the FIA. It limits what a racing car may have: some values are the least or the most allowed, and their label says so.",
     "The outline of most parts is read on photos: those of the form, and those of an engine of the same size and family, taken apart by an enthusiast site. A value marked “estimated” is not proven for this engine: its reason is written beside it.",
-    "The firing order, 1-3-4-2, is an estimate. No official document found gives it. Two enthusiast sheets do, for engines of the same family, and they agree with each other.",
-    "The path of the gases, the size of the drops and the glow of the spark are drawn by eye. When they move is not: they follow the lift of the valves.",
+    "The firing order, 1-3-4-2, is an estimate. No official document found gives it. An enthusiast page does, for an engine of the same family, and the table that a club gives for setting the valves agrees with it.",
+    "The path of the gases, the size of the drops and the glow of the spark are drawn by eye. When the gases move is not: they follow the lift of the valves. The spark is shown when the piston is at the very top: the real one comes slightly before.",
     "The way of the coolant is deduced from the holes seen on photos of the head, of the gasket and of the pump. No document found describes the whole circuit. The thermostat, the hoses and the heater are not drawn. The passages of the oil are not drawn either."
   ],
   "drive": "Crankshaft angle",
@@ -21,7 +21,7 @@
   },
   "phases": {
     "label": "The four strokes",
-    "note": "Pistons 1 and 4 rise together, and so do 2 and 3, but they never fire together: while one burns its mixture, the other draws its own in. So a combustion starts every half turn. The order 1-3-4-2 is estimated: two enthusiast sheets give it for engines of the same family, and no official document was found. Cylinder 1 is on the side of the flywheel. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.",
+    "note": "Pistons 1 and 4 rise together, and so do 2 and 3, but they never fire together: while one burns its mixture, the other draws its own in. So a combustion starts every half turn. The order 1-3-4-2 is estimated: an enthusiast page gives it for an engine of the same family, the table of a club for setting the valves agrees with it, and no official document was found. Cylinder 1 is on the side of the flywheel. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.",
     "kinds": {
       "intake": {
         "name": "Intake",
@@ -48,7 +48,7 @@
     },
     "liners": {
       "title": "Change a cylinder",
-      "note": "The chief engine designer of Renault explained these choices in 1964, for the first engines of this family. One of them already had the bore and the stroke of this one."
+      "note": "The chief engine designer of Renault explained these choices in the 1960s, for the first engines of this family. One of them already had the bore and the stroke of this one."
     },
     "coolant": {
       "title": "Follow the coolant",
@@ -88,7 +88,7 @@
     "turns": {
       "title": "Each cylinder in turn",
       "question": "Pistons 1 and 4 rise together. Do they fire together?",
-      "text": "No. When one burns its mixture, the other breathes in. The order shown here, 1, 3, 4 then 2, is an estimate: enthusiast sheets give it, and we found no official document."
+      "text": "No. When one burns its mixture, the other breathes in. The order shown here, 1, 3, 4 then 2, is an estimate: an enthusiast page gives it, and we found no official document."
     },
     "distributor": {
       "title": "Who sends the spark",
@@ -121,11 +121,11 @@
     "clearance": {
       "title": "The gap that ticks",
       "question": "The rocker does not quite touch the valve. Is it worn?",
-      "text": "Metal grows when it gets hot. Without this small gap, a hot rod would hold the [valve](exhaust-valve) open. The screw at the end of the [rocker](front-rocker) sets it: about 0.15 mm for the inlet and 0.20 mm for the exhaust, cold."
+      "text": "No, this gap is wanted: it leaves the [valve](exhaust-valve) free to close. The screw at the end of the [rocker](front-rocker) sets it: about 0.15 mm for the inlet and 0.20 mm for the exhaust, cold. It is a little more when hot."
     },
     "why-low": {
       "title": "As high as it can go",
-      "text": "Long rods bend a little and shake. So Renault put the [camshaft](camshaft) as high in the block as it could, and kept the [rods](pushrod) short. Its chief engine designer explained it in 1964."
+      "text": "Long rods bend a little and shake. So Renault put the [camshaft](camshaft) as high in the block as it could, to make the [rods](pushrod) shorter. Its chief engine designer explained it in the 1960s."
     },
     "chain": {
       "title": "One turn for two",
@@ -139,12 +139,12 @@
     },
     "coolant-around": {
       "title": "Straight into the coolant",
-      "text": "The coolant touches the [liners](cylinder-liner) themselves. The heat of the combustion only has their thin wall to cross. This is why they are called wet liners. Thin gaskets keep the coolant out of the oil."
+      "text": "The coolant touches the [liners](cylinder-liner) themselves. The heat of the combustion only has their wall to cross. This is why they are called wet liners. Thin gaskets keep the coolant out of the oil."
     },
     "new-liners": {
       "title": "Worn? Put in new ones",
       "question": "After many years, the cylinders are worn. What can be done?",
-      "text": "You take the worn [liners](cylinder-liner) out and put new ones in. The [block](block) stays. Renault gave this reason in 1964, with another one: without cylinders, the block is simpler to cast."
+      "text": "You take the worn [liners](cylinder-liner) out and put new ones in. The [block](block) stays. Renault gave this reason in the 1960s, with another one: without cylinders, the block is simpler to cast."
     },
     "water-pump": {
       "title": "Moving the coolant",
@@ -179,12 +179,12 @@
     "main-bearing-caps": {
       "name": "Main bearing caps",
       "role": "These five pieces bolted under the block hold the crankshaft.",
-      "simplification": "Their number and their bore are published. Their shape is read on photos of a sister engine. The bearing shells are not drawn. That the two outer ones are round, so that the sump closes around them, is deduced from the photos."
+      "simplification": "Their number and the diameter of the bearings are published. Their shape is read on photos of a sister engine. The bearing shells are not drawn. That the two outer ones are round, so that the sump closes around them, is deduced from the photos."
     },
     "crankshaft-seal": {
       "name": "Crankshaft seal",
       "role": "A rubber lip rubs on the crankshaft where it leaves the engine, and keeps the oil inside.",
-      "simplification": "It is seen on photos of a sister engine. Its section is estimated."
+      "simplification": "A dark ring shows at this place on a photo of the bearings of a sister engine. That it is a rubber lip is a deduction, and its section is estimated."
     },
     "connecting-rod": {
       "name": "Connecting rod",
@@ -199,7 +199,7 @@
     "piston-rings": {
       "name": "Piston rings",
       "role": "The two upper rings hold the pressure of the combustion. The third one scrapes the oil off the liner.",
-      "simplification": "The form counts three. What each one does was explained in 1964 by the designer of these engines. Their heights and the grooves are estimated."
+      "simplification": "The form counts three. The designer of these engines explained in the 1960s what each one does. Their heights and the grooves are estimated."
     },
     "piston-pin": {
       "name": "Piston pin",
@@ -219,12 +219,12 @@
     "camshaft": {
       "name": "Camshaft",
       "role": "Each of its eight lobes lifts a valve at the right moment, through a tappet, a rod and a rocker. It turns once while the crankshaft turns twice. It also drives the distributor, the oil pump, the petrol pump and the water pump.",
-      "simplification": "The lobes are drawn from the lift table declared to the FIA, and the four bearings from their published diameters. Its place in the block is measured on photos. The width of the lobes and the size of the gear in the middle are estimated."
+      "simplification": "The lobes are drawn from the lift table declared to the FIA, and the four bearings from their published diameters. Its place in the block is measured on photos. The form gives two diameters for four bearings: that three are large and one is small is a deduction. The thickness of the lobes along the shaft and the size of the gear in the middle are estimated."
     },
     "tappet": {
       "name": "Tappets",
-      "role": "Small cups that slide in the block. The lobe pushes their flat bottom, and they push the rod that stands in them.",
-      "simplification": "Their diameter and their place are read on photos taken from above. How deep the rod stands in them is estimated."
+      "role": "Small cups that slide in the block. The lobe pushes their bottom, and they push the rod that stands in them.",
+      "simplification": "Their diameter and their place are read on photos taken from above. No photo shows their bottom: it is drawn flat. How deep the rod stands in them is estimated."
     },
     "pushrod": {
       "name": "Pushrods",
@@ -384,7 +384,7 @@
     "water-pump-impeller": {
       "name": "Water pump impeller",
       "role": "Its blades throw the coolant outward, and so push it into the engine.",
-      "simplification": "Its six blades are seen on a photo. Their size is estimated."
+      "simplification": "Its five blades are counted on a photo, where the wheel is golden. Its matter is not named: it is drawn in brass. The size of the blades is estimated."
     },
     "water-pump-pulley": {
       "name": "Water pump pulley",
@@ -398,7 +398,7 @@
     },
     "belt-tensioner": {
       "name": "Belt tensioner arm",
-      "role": "This arm slides along its slot. One screw sets the tension of the belt, and a nut locks it.",
+      "role": "This arm slides along its slot. One screw sets the tension of the belt, another one locks the arm.",
       "simplification": "Its place and its outline are read on photos."
     },
     "belt-roller": {
@@ -453,7 +453,7 @@
     "camWidth": "Width of a cam lobe, across its base",
     "camHeight": "Height of a cam lobe",
     "camLift": "Lift of a cam lobe",
-    "largeCamJournal": "Diameter of the three large camshaft bearings",
+    "largeCamJournal": "Diameter of the large camshaft bearings",
     "smallCamJournal": "Diameter of the small camshaft bearing",
     "timingClearance": "Clearance used to measure the timing",
     "inletOpens": "Opens before top dead centre, with 0.30 mm of clearance",
@@ -495,13 +495,13 @@
     "waterPumpPulleyDiameter": "Pulley diameter, where the belt runs",
     "beltTensionerDiameter": "Roller diameter, where the belt runs",
     "venturiDiameter": "Narrowest diameter of the throat",
-    "carburettorOutlet": "Diameter of the outlet",
-    "inletPortDiameter": "Diameter of an inlet port",
+    "carburettorOutlet": "Largest diameter of the outlet",
+    "inletPortDiameter": "Diameter of an inlet port of the head",
     "exhaustOutletDiameter": "Diameter of the exhaust outlet"
   },
   "proofs": {
-    "enthusiastsOnly": "Read in the list of an enthusiast site only: 34 metric horsepower and 7.6 mkg. Another source gives 72 Nm. No document of Renault was found.",
-    "portsOfTheSisters": "Taken from two sister engines. The five ports of the Renault 5 Alpine repeat every 85 mm, and the pairs of inlet ports of the Renault 5 GTL stand 85 mm on each side of the middle. That the Renault 4 GTL shares this distance is a deduction.",
+    "enthusiastsOnly": "Read in the list of an enthusiast site only: 34 metric horsepower and 7.6 mkg. No document of Renault was found.",
+    "portsOfTheSisters": "Taken from two sister engines. The four ports of the Renault 5 Alpine repeat every 85 mm, and the pairs of inlet ports of the Renault 5 GTL stand 85 mm on each side of the middle. That the Renault 4 GTL shares this distance is a deduction.",
     "headOnTwoPhotos": "No document gives this dimension. It is measured on two photos of the head, whose cameras are found from its ten bolts.",
     "clubSheet": "Read in a sheet of the Renault 9 and 11 club and on the site La 4L de Sylvie, for engines of the same family. No document of Renault was found.",
     "liftsCompared": "The lift of the valve plus its clearance, divided by the lift of the cam: (7.086 + 0.30) ÷ 4.72.",

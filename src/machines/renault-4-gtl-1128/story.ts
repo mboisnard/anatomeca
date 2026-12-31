@@ -47,7 +47,7 @@ export const story: Story<PartId> = [
     parts: ['carburettor', 'air-filter', 'inlet-valve', 'piston'],
     look: { center: [0, HEAD_FACE + 105, CARBURETTOR.z / 2], radius: 215, from: [-0.45, 0.35, -1] },
     citations: [
-      cite('us-army-tm-9-8000', 'p. 4-9 and 4-11'),
+      cite('us-army-tm-9-8000', 'p. 4-9, 4-11, 4-13 and 4-14'),
       cite('motor-sport-small-engines', 'p. 22'),
       cite('fia-5313', 'group A, p. 4 and 12'),
     ],
@@ -92,7 +92,7 @@ export const story: Story<PartId> = [
     span: degrees(360, 1080),
     parts: INSIDE,
     citations: [
-      cite('us-army-tm-9-8000', 'p. 2-18'),
+      cite('us-army-tm-9-8000', 'p. 2-18 and 3-18'),
       cite('club-r9-r11-valves', 'p. 3'),
       cite('la-4l-de-sylvie-ignition', 'Réglage de l’écartement des contacts'),
     ],
@@ -199,6 +199,7 @@ export const story: Story<PartId> = [
     look: { center: [40, 145, 0], radius: 125, from: [-0.45, 0.35, 1] },
     citations: [
       cite('us-army-tm-9-8000', 'p. 3-2 and 9-1'),
+      cite('motor-sport-small-engines', 'p. 22'),
       cite('la-4l-de-sylvie-teardown', 'Blocage des chemises'),
     ],
   },

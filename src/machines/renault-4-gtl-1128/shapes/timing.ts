@@ -68,7 +68,7 @@ export function camshaftPlate(): Solid {
     cylinderX(2.9, from - 1, to + 11, at),
   ));
   return union(
-    hull(cylinderX(22, from, to, { y, z }), ...ears.map((at) => cylinderX(7, from, to, at)))
+    hull(cylinderX(22, from, to, { y, z }), ...ears.map((at) => cylinderX(9, from, to, at)))
       .subtract(cylinderX(CAM_CORE + 0.2, -300, 0, { y, z })),
     ...screws,
   );

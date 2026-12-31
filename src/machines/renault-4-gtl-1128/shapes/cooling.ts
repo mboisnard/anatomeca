@@ -135,15 +135,17 @@ export function waterPumpBody(): Solid {
   return union(body, finish('steel', union(plate, ...screws)));
 }
 
-/** Six blades on a disc, seen on the same photo. The hub of the pulley is on the other end of its shaft. */
+const BLADES = 5;
+
+/** Five blades on a golden disc, seen on the same photo. The hub of the pulley is on the other end of its shaft. */
 export function waterPumpImpeller(): Solid {
   const [from, to] = [PLATE.to + 2, BODY.to - BODY.wall - 3];
-  const blades = around(6, 1).map((_, i) => (
-    boxBetween([from, 6, -2], [to - 4, CHAMBER - 5, 2]).rotate([i * 60, 0, 0])));
+  const blades = around(BLADES, 1).map((_, i) => (
+    boxBetween([from, 6, -2], [to - 4, CHAMBER - 5, 2]).rotate([((i + 0.5) * 360) / BLADES, 0, 0])));
   const wheel = union(cylinderX(CHAMBER - 5, to - 5, to), cylinderX(13, from, to), ...blades);
-  const slots = around(6, 23).map(([y, z]) => cylinderX(5, to - 6, to + 1, { y, z }));
+  const slots = around(BLADES, 23).map(([y, z]) => cylinderX(5, to - 6, to + 1, { y, z }));
   return union(
-    finish('cast-iron', wheel.rotate([30, 0, 0]).subtract(union(...slots))),
+    finish('brass', wheel.subtract(union(...slots))),
     cylinderX(PIVOT.radius, from + 2, HUB.to),
     cylinderX(HUB.radius, HUB.from, HUB.to),
     cylinderX(9, HUB.to - 1, HUB.to + 9),
