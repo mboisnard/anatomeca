@@ -174,7 +174,7 @@
     "crankshaft": {
       "name": "Crankshaft",
       "role": "It turns the up-and-down motion of the pistons into rotation. Five bearings hold it, one on each side of every cylinder.",
-      "simplification": "The journals and the stroke are published. The shape of the cheeks and of the counterweights is estimated, and gives a weight 7% above the least that the form allows. The oil holes follow the general principle."
+      "simplification": "The journals and the stroke are published. The shape of the cheeks and of the counterweights is estimated, and checked against the least weight of the form. The oil holes follow the general principle."
     },
     "main-bearing-caps": {
       "name": "Main bearing caps",
@@ -189,7 +189,7 @@
     "connecting-rod": {
       "name": "Connecting rod",
       "role": "It connects the piston to the crankshaft, and turns the straight motion of one into the rotation of the other.",
-      "simplification": "The length and the big end are published. The outline of the beam and the bolts are estimated."
+      "simplification": "The length and the big end are published. The outline of the beam and the bolts are estimated, and checked against the least weight of the form."
     },
     "piston": {
       "name": "Piston",
@@ -199,7 +199,7 @@
     "piston-rings": {
       "name": "Piston rings",
       "role": "The two upper rings hold the pressure of the combustion. The third one scrapes the oil off the liner.",
-      "simplification": "There are three, as the designer of these engines wrote in 1964. Their heights and the grooves are estimated."
+      "simplification": "The form counts three. What each one does was explained in 1964 by the designer of these engines. Their heights and the grooves are estimated."
     },
     "piston-pin": {
       "name": "Piston pin",
@@ -209,7 +209,7 @@
     "flywheel": {
       "name": "Flywheel",
       "role": "Its mass stores the energy of the power strokes and gives it back smoothly. It also carries the clutch, and the teeth that the starter turns.",
-      "simplification": "Its diameter, its bolts and the teeth of its ring are read and counted on a photo of a sister engine. Its section is estimated. The clutch is not drawn."
+      "simplification": "Its diameter, its bolts and the teeth of its ring are read and counted on a photo of a sister engine. Its section is estimated, and checked against the least weight of the form. The clutch is not drawn."
     },
     "oil-sump": {
       "name": "Oil sump",
@@ -434,7 +434,7 @@
     "crankshaftMass": "Least mass of the bare crankshaft",
     "flywheelMass": "Least mass, with the starter ring",
     "rodMass": "Least mass of a rod",
-    "pistonMass": "Least mass of a piston, with its rings and its pin",
+    "pistonMass": "Least mass of a piston",
     "cylinderSpacing": "Distance between cylinders",
     "inletDiameter": "Largest head diameter",
     "exhaustDiameter": "Largest head diameter",

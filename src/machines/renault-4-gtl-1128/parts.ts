@@ -41,7 +41,12 @@ export const parts = {
   },
   'cylinder-liner': {
     group: 'bottom-end',
-    roleCitations: [manual('p. 3-2'), report('p. 22'), cite('la-4l-de-sylvie-teardown', 'Blocage des chemises')],
+    roleCitations: [
+      manual('p. 3-2'),
+      form('group A, p. 3'),
+      report('p. 22'),
+      cite('la-4l-de-sylvie-teardown', 'Blocage des chemises'),
+    ],
     facts: ['bore', 'linerDiameter', 'cylinderSpacing'],
     furtherReading: report('p. 22'),
     material: 'machined-iron',
@@ -89,7 +94,7 @@ export const parts = {
   },
   'piston-rings': {
     group: 'bottom-end',
-    roleCitations: [manual('p. 3-11'), report('p. 22')],
+    roleCitations: [manual('p. 3-11'), form('group N, p. 2'), report('p. 22')],
     facts: ['bore'],
     furtherReading: manual('p. 3-11 to 3-15'),
     material: 'polished-steel',
@@ -108,7 +113,7 @@ export const parts = {
     roleCitations: [manual('p. 3-22'), form('group A, p. 3')],
     facts: ['flywheelDiameter', 'starterRingTeeth', 'flywheelMass'],
     furtherReading: manual('p. 3-22'),
-    material: 'steel',
+    material: 'machined-iron',
     explode: [190, -60, 0],
   },
   'oil-sump': {

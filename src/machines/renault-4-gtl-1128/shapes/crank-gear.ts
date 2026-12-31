@@ -121,7 +121,7 @@ export function flywheel(): Solid {
     hexNut(8).rotate([0, 0, -90]).translate([from + 11, y, z])));
   const threads = CLUTCH_THREADS.map((degrees) => polar(99, degrees)).map(([y, z]) => (
     cylinderX(3.4, to - 14, to + 1, { y, z })));
-  return union(disc.subtract(union(...threads)), finish('steel', ring), ...bolts);
+  return union(disc.subtract(union(...threads)), finish('steel', union(ring, ...bolts)));
 }
 
 /** From the top, clockwise for who looks at the flywheel. */

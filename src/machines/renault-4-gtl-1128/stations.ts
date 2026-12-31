@@ -17,7 +17,7 @@ export const MAINS = [-2, -1, 0, 1, 2].map((bay) => bay * facts.cylinderSpacing.
 export const CHAIN_PLANE = -196;
 export const COVER_INSIDE = -212;
 
-export const FLYWHEEL: Span = [203, 229];
+export const FLYWHEEL: Span = [203, 230.5];
 
 /** The camshaft: four bearings, a wheel in the middle, and a pulley past the flywheel. */
 export const CAM_JOURNALS = [

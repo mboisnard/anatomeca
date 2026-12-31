@@ -174,7 +174,7 @@
     "crankshaft": {
       "name": "Vilebrequin",
       "role": "Il transforme le va-et-vient des pistons en rotation. Cinq paliers le tiennent, un de chaque côté de chaque cylindre.",
-      "simplification": "Les tourillons, les manetons et la course sont publiés. La forme des flasques et des contrepoids est estimée, et donne une masse supérieure de 7\u00a0% au minimum du formulaire. Les perçages d’huile suivent le principe général."
+      "simplification": "Les tourillons, les manetons et la course sont publiés. La forme des flasques et des contrepoids est estimée, et vérifiée avec la masse minimale du formulaire. Les perçages d’huile suivent le principe général."
     },
     "main-bearing-caps": {
       "name": "Chapeaux de palier",
@@ -189,7 +189,7 @@
     "connecting-rod": {
       "name": "Bielle",
       "role": "Elle relie le piston au vilebrequin, et change le mouvement droit de l’un en rotation de l’autre.",
-      "simplification": "La longueur et la tête sont publiées. Le profil du corps et les vis sont estimés."
+      "simplification": "La longueur et la tête sont publiées. Le profil du corps et les vis sont estimés, et vérifiés avec la masse minimale du formulaire."
     },
     "piston": {
       "name": "Piston",
@@ -199,7 +199,7 @@
     "piston-rings": {
       "name": "Segments",
       "role": "Les deux segments du haut retiennent la pression de la combustion. Le troisième racle l’huile sur la chemise.",
-      "simplification": "Il y en a trois, comme l’écrivait le concepteur de ces moteurs en 1964. Leurs hauteurs et les gorges sont estimées."
+      "simplification": "Le formulaire en compte trois. Le concepteur de ces moteurs expliquait en 1964 ce que fait chacun. Leurs hauteurs et les gorges sont estimées."
     },
     "piston-pin": {
       "name": "Axe de piston",
@@ -209,7 +209,7 @@
     "flywheel": {
       "name": "Volant moteur",
       "role": "Sa masse emmagasine l’énergie des temps moteurs et la restitue régulièrement. Il porte aussi l’embrayage, et les dents que le démarreur entraîne.",
-      "simplification": "Son diamètre, ses vis et les dents de sa couronne sont lus et comptés sur une photo d’un moteur frère. Sa section est estimée. L’embrayage n’est pas dessiné."
+      "simplification": "Son diamètre, ses vis et les dents de sa couronne sont lus et comptés sur une photo d’un moteur frère. Sa section est estimée, et vérifiée avec la masse minimale du formulaire. L’embrayage n’est pas dessiné."
     },
     "oil-sump": {
       "name": "Carter d’huile",
@@ -434,7 +434,7 @@
     "crankshaftMass": "Masse minimale du vilebrequin nu",
     "flywheelMass": "Masse minimale, avec la couronne de démarrage",
     "rodMass": "Masse minimale d’une bielle",
-    "pistonMass": "Masse minimale d’un piston, avec ses segments et son axe",
+    "pistonMass": "Masse minimale d’un piston",
     "cylinderSpacing": "Entraxe des cylindres",
     "inletDiameter": "Diamètre maximal de la tête",
     "exhaustDiameter": "Diamètre maximal de la tête",
