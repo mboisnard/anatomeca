@@ -22,8 +22,8 @@ function alongPipe({ x, y, z, lean }: { x: number; y: number; z: number; lean: n
 }
 
 /** Between the blades, which throw it outwards: drawn in the pump, so that it turns with them. */
-const thrown = [0, 1, 2, 3, 4, 5].map((gap) => {
-  const angle = (gap * Math.PI) / 3;
+const thrown = [0, 1, 2, 3, 4].map((gap) => {
+  const angle = (gap * 2 * Math.PI) / 5;
   const path = [18, 26, 34].map((radius): Vector => [PUMP.wheel, radius * Math.cos(angle), radius * Math.sin(angle)]);
   return { ...coolantThrough(path, 3), carrier: 'water-pump-impeller' as const };
 });

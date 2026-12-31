@@ -257,9 +257,11 @@ function timingRecess(): Solid {
   );
   const [left] = TENSIONER.z;
   const kept = union(
-    // The bearings, the seat of the tensioner and the foot of the screws of the plate
-    cylinderX(25, CHAIN_END, deep, { y: CAM_Y, z: CAM_Z }),
-    ...PLATE_EARS.map((at) => cylinderX(8, CHAIN_END + 4, deep, at)),
+    // The bearings, the seat of the tensioner and that of the plate, which has its outline
+    hull(
+      cylinderX(25, CHAIN_END, deep, { y: CAM_Y, z: CAM_Z }),
+      ...PLATE_EARS.map((at) => cylinderX(9.5, CHAIN_END, deep, at)),
+    ),
     cylinderX(34, CHAIN_END, deep),
     boxBetween([CHAIN_END, 20, left - 20], [deep, TENSIONER.y[1] + 5, TENSIONER.z[1] + 5]),
   ).subtract(cylinderX(40, CHAIN_END - 1, CHAIN_END + 4, { y: CAM_Y, z: CAM_Z }));

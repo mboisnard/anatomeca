@@ -4,8 +4,8 @@
     "L’alternateur et sa courroie, le démarreur, l’embrayage, le radiateur et son ventilateur, la bobine, la jauge, les supports du moteur et le tuyau d’échappement ne sont pas dessinés. Le papier des filtres et le clapet qui limite la pression d’huile non plus.",
     "Les dimensions viennent du formulaire que Renault a déclaré à la FIA. Il fixe les limites d’une voiture de course\u00a0: certaines valeurs sont le minimum ou le maximum permis, et leur nom le dit.",
     "Le contour de la plupart des pièces est lu sur des photos\u00a0: celles du formulaire, et celles d’un moteur de même cylindrée et de même famille, démonté par un site de passionnés. Une valeur marquée «\u00a0estimé\u00a0» n’est pas prouvée pour ce moteur\u00a0: sa raison est écrite à côté.",
-    "L’ordre d’allumage, 1-3-4-2, est une estimation. Aucun document officiel trouvé ne le donne. Deux fiches de passionnés l’indiquent, pour des moteurs de la même famille, et elles s’accordent.",
-    "Le trajet des gaz, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes.",
+    "L’ordre d’allumage, 1-3-4-2, est une estimation. Aucun document officiel trouvé ne le donne. Une page de passionnés l’indique, pour un moteur de la même famille, et le tableau d’un club pour régler les soupapes s’accorde avec elle.",
+    "Le trajet des gaz, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Le moment où les gaz passent ne l’est pas\u00a0: il suit la levée des soupapes. L’étincelle est montrée quand le piston est tout en haut\u00a0: la vraie vient un peu avant.",
     "Le trajet de l’eau est déduit des trous vus sur les photos de la culasse, du joint et de la pompe. Aucun document trouvé ne décrit le circuit entier. Le thermostat, les durites et le chauffage ne sont pas dessinés. Les passages de l’huile non plus."
   ],
   "drive": "Angle du vilebrequin",
@@ -21,7 +21,7 @@
   },
   "phases": {
     "label": "Les quatre temps",
-    "note": "Les pistons 1 et 4 montent ensemble, comme les 2 et 3, mais ils ne s’allument jamais ensemble\u00a0: quand l’un brûle son mélange, l’autre aspire le sien. Une combustion démarre ainsi à chaque demi-tour. L’ordre 1-3-4-2 est estimé\u00a0: deux fiches de passionnés le donnent pour des moteurs de la même famille, et aucun document officiel n’a été trouvé. Le cylindre 1 est du côté du volant moteur. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
+    "note": "Les pistons 1 et 4 montent ensemble, comme les 2 et 3, mais ils ne s’allument jamais ensemble\u00a0: quand l’un brûle son mélange, l’autre aspire le sien. Une combustion démarre ainsi à chaque demi-tour. L’ordre 1-3-4-2 est estimé\u00a0: une page de passionnés le donne pour un moteur de la même famille, le tableau d’un club pour régler les soupapes s’accorde avec elle, et aucun document officiel n’a été trouvé. Le cylindre 1 est du côté du volant moteur. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
     "kinds": {
       "intake": {
         "name": "Admission",
@@ -48,7 +48,7 @@
     },
     "liners": {
       "title": "Changer un cylindre",
-      "note": "Le responsable de la conception des moteurs de Renault a expliqué ces choix en 1964, pour les premiers moteurs de cette famille. L’un d’eux avait déjà l’alésage et la course de celui-ci."
+      "note": "Le responsable de la conception des moteurs de Renault a expliqué ces choix dans les années 1960, pour les premiers moteurs de cette famille. L’un d’eux avait déjà l’alésage et la course de celui-ci."
     },
     "coolant": {
       "title": "Suivre l’eau",
@@ -88,7 +88,7 @@
     "turns": {
       "title": "Chacun son tour",
       "question": "Les pistons 1 et 4 montent ensemble. S’allument-ils ensemble\u00a0?",
-      "text": "Non. Quand l’un brûle son mélange, l’autre aspire le sien. L’ordre montré ici, 1, 3, 4 puis 2, est une estimation\u00a0: des fiches de passionnés le donnent, et nous n’avons trouvé aucun document officiel."
+      "text": "Non. Quand l’un brûle son mélange, l’autre aspire le sien. L’ordre montré ici, 1, 3, 4 puis 2, est une estimation\u00a0: une page de passionnés le donne, et nous n’avons trouvé aucun document officiel."
     },
     "distributor": {
       "title": "Le chef d’orchestre",
@@ -121,11 +121,11 @@
     "clearance": {
       "title": "Le jeu qui cliquette",
       "question": "Le culbuteur ne touche pas tout à fait la soupape. Est-il usé\u00a0?",
-      "text": "Le métal s’allonge en chauffant. Sans ce petit jeu, une tige chaude garderait la [soupape](exhaust-valve) ouverte. La vis au bout du [culbuteur](front-rocker) le règle\u00a0: environ 0,15\u00a0mm à l’admission et 0,20\u00a0mm à l’échappement, à froid."
+      "text": "Non, ce jeu est voulu\u00a0: il laisse la [soupape](exhaust-valve) libre de se fermer. La vis du [culbuteur](front-rocker) le règle\u00a0: environ 0,15\u00a0mm à l’admission et 0,20 à l’échappement, à froid. À chaud, un peu plus."
     },
     "why-low": {
       "title": "Aussi haut que possible",
-      "text": "Une longue tige plie un peu et vibre. Renault a donc placé l’[arbre à cames](camshaft) le plus haut possible dans le bloc, pour des [tiges](pushrod) courtes. Le responsable de ses moteurs l’expliquait en 1964."
+      "text": "Une longue tige plie un peu et vibre. Renault a donc placé l’[arbre à cames](camshaft) le plus haut possible dans le bloc, pour des [tiges](pushrod) plus courtes. C’est ce qu’expliquait le responsable de ses moteurs."
     },
     "chain": {
       "title": "Un tour pour deux",
@@ -144,7 +144,7 @@
     "new-liners": {
       "title": "Usées\u00a0? On les remplace",
       "question": "Après des années, les cylindres sont usés. Que faire\u00a0?",
-      "text": "On sort les [chemises](cylinder-liner) usées et on en met des neuves. Le [bloc](block) reste. Renault donnait cette raison en 1964, avec une autre\u00a0: sans cylindres, le bloc est plus simple à couler."
+      "text": "On sort les [chemises](cylinder-liner) usées et on en met des neuves. Le [bloc](block) reste. Renault donnait cette raison dans les années 1960, avec une autre\u00a0: sans cylindres, le bloc est plus simple à couler."
     },
     "water-pump": {
       "title": "Mettre l’eau en mouvement",
@@ -179,12 +179,12 @@
     "main-bearing-caps": {
       "name": "Chapeaux de palier",
       "role": "Ces cinq pièces boulonnées sous le bloc tiennent le vilebrequin.",
-      "simplification": "Leur nombre et leur alésage sont publiés. Leur forme est lue sur les photos d’un moteur frère. Les coussinets ne sont pas dessinés. La forme ronde des deux chapeaux des bouts, autour desquels le carter se ferme, est déduite des photos."
+      "simplification": "Leur nombre et le diamètre des paliers sont publiés. Leur forme est lue sur les photos d’un moteur frère. Les coussinets ne sont pas dessinés. La forme ronde des deux chapeaux des bouts, autour desquels le carter se ferme, est déduite des photos."
     },
     "crankshaft-seal": {
       "name": "Joint de vilebrequin",
       "role": "Une lèvre en caoutchouc frotte sur le vilebrequin là où il sort du moteur, et garde l’huile à l’intérieur.",
-      "simplification": "Il est vu sur les photos d’un moteur frère. Sa section est estimée."
+      "simplification": "Un anneau sombre se voit à cet endroit sur une photo des paliers d’un moteur frère. Que ce soit une lèvre en caoutchouc est une déduction, et sa section est estimée."
     },
     "connecting-rod": {
       "name": "Bielle",
@@ -199,7 +199,7 @@
     "piston-rings": {
       "name": "Segments",
       "role": "Les deux segments du haut retiennent la pression de la combustion. Le troisième racle l’huile sur la chemise.",
-      "simplification": "Le formulaire en compte trois. Le concepteur de ces moteurs expliquait en 1964 ce que fait chacun. Leurs hauteurs et les gorges sont estimées."
+      "simplification": "Le formulaire en compte trois. Le concepteur de ces moteurs expliquait dans les années 1960 ce que fait chacun. Leurs hauteurs et les gorges sont estimées."
     },
     "piston-pin": {
       "name": "Axe de piston",
@@ -219,12 +219,12 @@
     "camshaft": {
       "name": "Arbre à cames",
       "role": "Chacune de ses huit cames lève une soupape au bon moment, par un poussoir, une tige et un culbuteur. Il fait un tour quand le vilebrequin en fait deux. Il entraîne aussi l’allumeur, la pompe à huile, la pompe à essence et la pompe à eau.",
-      "simplification": "Les cames sont tracées à partir de la table de levée déclarée à la FIA, et les quatre paliers à partir de leurs diamètres publiés. Sa place dans le bloc est mesurée sur des photos. La largeur des cames et la taille du pignon du milieu sont estimées."
+      "simplification": "Les cames sont tracées à partir de la table de levée déclarée à la FIA, et les quatre paliers à partir de leurs diamètres publiés. Sa place dans le bloc est mesurée sur des photos. Le formulaire donne deux diamètres pour quatre paliers\u00a0: que trois soient grands et un petit est une déduction. L’épaisseur des cames le long de l’arbre et la taille du pignon du milieu sont estimées."
     },
     "tappet": {
       "name": "Poussoirs",
-      "role": "De petits godets qui glissent dans le bloc. La came pousse leur fond plat, et ils poussent la tige qui s’y appuie.",
-      "simplification": "Leur diamètre et leur place sont lus sur des photos prises d’en haut. La profondeur à laquelle la tige s’y appuie est estimée."
+      "role": "De petits godets qui glissent dans le bloc. La came pousse leur fond, et ils poussent la tige qui s’y appuie.",
+      "simplification": "Leur diamètre et leur place sont lus sur des photos prises d’en haut. Aucune photo ne montre leur fond\u00a0: il est dessiné plat. La profondeur à laquelle la tige s’y appuie est estimée."
     },
     "pushrod": {
       "name": "Tiges de culbuteur",
@@ -384,7 +384,7 @@
     "water-pump-impeller": {
       "name": "Turbine de pompe à eau",
       "role": "Ses pales chassent l’eau vers l’extérieur, et la poussent ainsi dans le moteur.",
-      "simplification": "Ses six pales sont vues sur une photo. Leur taille est estimée."
+      "simplification": "Ses cinq pales sont comptées sur une photo, où la roue est dorée. Sa matière n’est pas nommée\u00a0: elle est dessinée en laiton. La taille des pales est estimée."
     },
     "water-pump-pulley": {
       "name": "Poulie de pompe à eau",
@@ -398,7 +398,7 @@
     },
     "belt-tensioner": {
       "name": "Bras du tendeur de courroie",
-      "role": "Ce bras glisse le long de sa fente. Une vis règle la tension de la courroie, et un écrou le bloque.",
+      "role": "Ce bras glisse le long de sa fente. Une vis règle la tension de la courroie, une autre bloque le bras.",
       "simplification": "Sa place et son contour sont lus sur des photos."
     },
     "belt-roller": {
@@ -453,7 +453,7 @@
     "camWidth": "Largeur d’une came, à sa base",
     "camHeight": "Hauteur d’une came",
     "camLift": "Levée d’une came",
-    "largeCamJournal": "Diamètre des trois grands paliers de l’arbre à cames",
+    "largeCamJournal": "Diamètre des grands paliers de l’arbre à cames",
     "smallCamJournal": "Diamètre du petit palier de l’arbre à cames",
     "timingClearance": "Jeu utilisé pour mesurer le calage",
     "inletOpens": "Ouverture avant le point mort haut, avec 0,30\u00a0mm de jeu",
@@ -495,13 +495,13 @@
     "waterPumpPulleyDiameter": "Diamètre de la poulie, là où passe la courroie",
     "beltTensionerDiameter": "Diamètre du galet, là où passe la courroie",
     "venturiDiameter": "Plus petit diamètre du passage",
-    "carburettorOutlet": "Diamètre de la sortie",
-    "inletPortDiameter": "Diamètre d’un conduit d’admission",
+    "carburettorOutlet": "Diamètre maximal de la sortie",
+    "inletPortDiameter": "Diamètre d’un conduit d’admission de la culasse",
     "exhaustOutletDiameter": "Diamètre de la sortie d’échappement"
   },
   "proofs": {
-    "enthusiastsOnly": "Lu dans la liste d’un site de passionnés seulement\u00a0: 34 chevaux et 7,6 mkg. Une autre source donne 72\u00a0Nm. Aucun document de Renault n’a été trouvé.",
-    "portsOfTheSisters": "Repris de deux moteurs frères. Les cinq conduits de la Renault 5 Alpine se répètent tous les 85\u00a0mm, et les paires de conduits d’admission de la Renault 5 GTL sont à 85\u00a0mm de chaque côté du milieu. Que la Renault 4 GTL partage cette distance est une déduction.",
+    "enthusiastsOnly": "Lu dans la liste d’un site de passionnés seulement\u00a0: 34 chevaux et 7,6 mkg. Aucun document de Renault n’a été trouvé.",
+    "portsOfTheSisters": "Repris de deux moteurs frères. Les quatre conduits de la Renault 5 Alpine se répètent tous les 85\u00a0mm, et les paires de conduits d’admission de la Renault 5 GTL sont à 85\u00a0mm de chaque côté du milieu. Que la Renault 4 GTL partage cette distance est une déduction.",
     "headOnTwoPhotos": "Aucun document ne donne cette dimension. Elle est mesurée sur deux photos de la culasse, dont les prises de vue sont retrouvées grâce à ses dix vis.",
     "clubSheet": "Lu dans une fiche du club Renault 9 et 11 et sur le site La 4L de Sylvie, pour des moteurs de la même famille. Aucun document de Renault n’a été trouvé.",
     "liftsCompared": "La levée de la soupape plus son jeu, divisée par la levée de la came\u00a0: (7,086 + 0,30) ÷ 4,72.",
