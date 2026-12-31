@@ -632,6 +632,42 @@ export const sources = {
     access: 'free',
     reliability: 'A',
   },
+  'fia-1047': {
+    title: 'Homologation form 1047, Austin 7 (Mini 850) and Morris Mini-Minor, Group T',
+    publisher: 'FIA, declared by Austin',
+    year: 1959,
+    language: 'en',
+    url: 'https://historicdb.fia.com/sites/default/files/car_attachment/1601035201/homologation_form_number_1047_group_t.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
+  'fia-5026': {
+    title: 'Homologation form 5026, Morris Mini Minor, Group 1',
+    publisher: 'FIA, declared by Morris',
+    year: 1966,
+    language: 'en',
+    url: 'https://historicdb.fia.com/sites/default/files/car_attachment/1601034301/homologation_form_number_5026_group_1.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
+  'fia-5079': {
+    title: 'Homologation form A-5079, MG Metro, Group A',
+    publisher: 'FISA / FIA, declared by BL Cars',
+    year: 1982,
+    language: 'en',
+    url: 'https://historicdb.fia.com/sites/default/files/car_attachment/1601070301/homologation_form_number_5079_group_a.pdf',
+    access: 'free',
+    reliability: 'A',
+  },
+  'motor-sport-1964-05': {
+    title: 'The Evolution of Modern Small Car Engines',
+    publisher: 'Motor Sport',
+    year: 1964,
+    language: 'en',
+    url: 'https://www.motorsportmagazine.com/archive/article/may-1964/35/the-evolution-of-modern-small-car-engines/',
+    access: 'free',
+    reliability: 'B',
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;
