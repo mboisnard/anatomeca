@@ -13,7 +13,15 @@ const ROCKERS = ['front-rocker', 'rear-rocker', 'rocker-shaft'] as const;
 const VALVE_GEAR = ['camshaft', 'tappet', 'pushrod', ...ROCKERS, ...VALVES] as const;
 const CRANK_GEAR = ['crankshaft', 'connecting-rod', 'piston', 'piston-rings', 'piston-pin'] as const;
 const CHAIN_DRIVE = ['timing-chain', 'crankshaft-sprocket', 'camshaft-sprocket', 'chain-tensioner'] as const;
-const PUMP_DRIVE = ['camshaft', 'camshaft-pulley', 'water-pump-belt', 'water-pump-pulley', 'water-pump-impeller'] as const;
+const PUMP_DRIVE = [
+  'camshaft',
+  'camshaft-pulley',
+  'water-pump-belt',
+  'belt-roller',
+  'belt-tensioner',
+  'water-pump-pulley',
+  'water-pump-impeller',
+] as const;
 const INSIDE: readonly PartId[] = [...CRANK_GEAR, ...VALVE_GEAR, 'spark-plug'];
 
 /** Cylinder 1 from the rockers to the crankshaft, a little from the side so that the rods show beside it. */
@@ -149,7 +157,7 @@ export const story: Story<PartId> = [
     chapter: 'valves',
     span: degrees(1080, 1440),
     parts: [...ROCKERS, ...VALVES, 'pushrod'],
-    look: { center: [CYLINDER_1, HEAD_FACE + 96, -8], radius: 42, from: [-1, 0.25, 0.25] },
+    look: { center: [CYLINDER_1, HEAD_FACE + 92, -35], radius: 42, from: [0.35, 0.35, -1] },
     citations: [cite('us-army-tm-9-8000', 'p. 3-33 and 3-34'), cite('club-r9-r11-valves', 'whole sheet')],
   },
   {
@@ -186,10 +194,9 @@ export const story: Story<PartId> = [
     id: 'coolant-around',
     chapter: 'liners',
     span: degrees(0, 720),
-    parts: ['block', 'cylinder-liner', 'piston'],
-    sawn: ['block'],
+    parts: ['cylinder-liner', 'piston'],
     flows: aroundLiners,
-    look: { center: [40, 150, 0], radius: 135, from: [-0.45, 0.45, 1] },
+    look: { center: [40, 145, 0], radius: 125, from: [-0.45, 0.35, 1] },
     citations: [
       cite('us-army-tm-9-8000', 'p. 3-2 and 9-1'),
       cite('la-4l-de-sylvie-teardown', 'Blocage des chemises'),
@@ -226,9 +233,9 @@ export const story: Story<PartId> = [
     id: 'radiator',
     chapter: 'coolant',
     span: degrees(0, 720),
-    parts: ['water-pump-impeller', 'water-pump-pulley', 'cylinder-liner'],
+    parts: ['water-pump', 'water-pump-pulley', 'cylinder-liner'],
     flows: [...throughHead, ...throughPump],
-    look: { center: [HEAD_END - 20, HEAD_FACE + 40, 0], radius: 190, from: [1, 0.35, 0.55] },
+    look: { center: [HEAD_END - 20, HEAD_FACE + 45, 0], radius: 150, from: [-0.7, 0.7, 0.3] },
     citations: [cite('us-army-tm-9-8000', 'p. 9-1 and 9-2'), cite('la-4l-de-sylvie-water-pump', 'whole page')],
   },
 ];

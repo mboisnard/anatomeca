@@ -15,8 +15,7 @@ export interface Placement {
 export type Material = 'cast-iron' | 'machined-iron' | 'steel' | 'polished-steel' | 'aluminium' | 'machined-aluminium'
   | 'brass' | 'copper' | 'rubber' | 'black-plastic' | 'blue-plastic' | 'brown-plastic' | 'green-plastic'
   | 'orange-plastic' | 'red-plastic' | 'white-plastic' | 'ceramic' | 'gasket' | 'painted-steel' | 'red-paint'
-  | 'red-rubber'
-  | 'dark-brown-plastic';
+  | 'red-rubber' | 'red-brown-plastic';
 
 export interface Part<FactId extends string = string, GroupId extends string = string> {
   group: GroupId;

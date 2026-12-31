@@ -392,7 +392,7 @@ export const parts = {
     facts: ['waterPumpHeight', 'waterPumpOffset'],
     furtherReading: cite('la-4l-de-sylvie-water-pump', 'whole page'),
     material: 'aluminium',
-    explode: [150, 370, 0],
+    explode: [240, 370, 0],
   },
   'water-pump-impeller': {
     group: 'cooling',
@@ -400,7 +400,7 @@ export const parts = {
     facts: ['waterPumpHeight'],
     furtherReading: manual('p. 9-4'),
     material: 'steel',
-    explode: [230, 370, 0],
+    explode: [310, 370, 0],
   },
   'water-pump-pulley': {
     group: 'cooling',
@@ -408,7 +408,7 @@ export const parts = {
     facts: ['waterPumpPulleyDiameter'],
     furtherReading: cite('la-4l-de-sylvie-belts', 'whole page'),
     material: 'steel',
-    explode: [340, 370, 0],
+    explode: [420, 370, 0],
   },
   'camshaft-pulley': {
     group: 'cooling',
@@ -424,7 +424,7 @@ export const parts = {
     facts: [],
     furtherReading: cite('la-4l-de-sylvie-belts', 'Courroie de pompe à eau'),
     material: 'steel',
-    explode: [250, 370, -90],
+    explode: [330, 370, -90],
   },
   'belt-roller': {
     group: 'cooling',
@@ -432,7 +432,7 @@ export const parts = {
     facts: ['beltTensionerDiameter'],
     furtherReading: cite('la-4l-de-sylvie-belts', 'Courroie de pompe à eau'),
     material: 'painted-steel',
-    explode: [300, 370, -90],
+    explode: [380, 370, -90],
   },
   'water-pump-belt': {
     group: 'cooling',
