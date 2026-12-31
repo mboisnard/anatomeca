@@ -120,7 +120,7 @@ The photos of FIA form 5313 (group A, p. 11) come from Renault but are in black 
 | Block, sump, timing cover | black paint | photo 4, before it was taken apart, dark on the form. The block of photo 1 is green, and so is its gearbox: taken as a repaint |
 | Head, water pump | bare aluminium | photo 4, light on the form |
 | Air filter | black | photos 1 and 3, dark on the form. White on photo 4, over cracked paint |
-| Cap of the distributor | brown plastic | photos 1, 3 and 4 |
+| Cap of the distributor | dark brown plastic | photos 1, 3 and 4 |
 | Spark plug leads | black, but the cars differ | black on two cars, red on the two others |
 
 The fan is black plastic on photo 2, but it stands at the radiator: it is not drawn.

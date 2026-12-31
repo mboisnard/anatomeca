@@ -45,7 +45,7 @@ export function distributor(): Solid {
     [25.5, SEAT + 26],
     [SHAFT + 0.1, SEAT + 22],
   ]);
-  const cap = finish('brown-plastic', union(
+  const cap = finish('dark-brown-plastic', union(
     turnedY([
       [25.5, CAP],
       [29, CAP],
