@@ -4,7 +4,7 @@
     "L’alternateur et sa courroie, le démarreur, l’embrayage, le radiateur et son ventilateur, la bobine, la jauge, les supports du moteur et le tuyau d’échappement ne sont pas dessinés. Le papier des filtres et le clapet qui limite la pression d’huile non plus.",
     "Les dimensions viennent du formulaire que Renault a déclaré à la FIA. Il fixe les limites d’une voiture de course\u00a0: certaines valeurs sont le minimum ou le maximum permis, et leur nom le dit.",
     "Le contour de la plupart des pièces est lu sur des photos\u00a0: celles du formulaire, et celles d’un moteur de même cylindrée et de même famille, démonté par un site de passionnés. Une valeur marquée «\u00a0estimé\u00a0» n’est pas prouvée pour ce moteur\u00a0: sa raison est écrite à côté.",
-    "L’ordre d’allumage, 1-3-4-2, est une estimation. Aucun document officiel trouvé ne le donne. Une page de passionnés l’indique, pour un moteur de la même famille, et le tableau d’un club pour régler les soupapes s’accorde avec elle.",
+    "L’ordre d’allumage, 1-3-4-2, est une estimation. Aucun document officiel trouvé ne le donne. Un site de passionnés l’indique, pour cette famille de moteurs, et son tableau pour régler les soupapes de toutes les Renault 4 s’accorde avec lui.",
     "Le trajet des gaz, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Le moment où les gaz passent ne l’est pas\u00a0: il suit la levée des soupapes. L’étincelle est montrée quand le piston est tout en haut\u00a0: la vraie vient un peu avant.",
     "Le trajet de l’eau est déduit des trous vus sur les photos de la culasse, du joint et de la pompe. Aucun document trouvé ne décrit le circuit entier. Le thermostat, les durites et le chauffage ne sont pas dessinés. Les passages de l’huile non plus."
   ],
@@ -21,7 +21,7 @@
   },
   "phases": {
     "label": "Les quatre temps",
-    "note": "Les pistons 1 et 4 montent ensemble, comme les 2 et 3, mais ils ne s’allument jamais ensemble\u00a0: quand l’un brûle son mélange, l’autre aspire le sien. Une combustion démarre ainsi à chaque demi-tour. L’ordre 1-3-4-2 est estimé\u00a0: une page de passionnés le donne pour un moteur de la même famille, le tableau d’un club pour régler les soupapes s’accorde avec elle, et aucun document officiel n’a été trouvé. Le cylindre 1 est du côté du volant moteur. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
+    "note": "Les pistons 1 et 4 montent ensemble, comme les 2 et 3, mais ils ne s’allument jamais ensemble\u00a0: quand l’un brûle son mélange, l’autre aspire le sien. Une combustion démarre ainsi à chaque demi-tour. L’ordre 1-3-4-2 est estimé\u00a0: un site de passionnés le donne pour cette famille de moteurs, son tableau pour régler les soupapes de toutes les Renault 4 s’accorde avec lui, et aucun document officiel n’a été trouvé. Le cylindre 1 est du côté du volant moteur. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
     "kinds": {
       "intake": {
         "name": "Admission",
@@ -88,7 +88,7 @@
     "turns": {
       "title": "Chacun son tour",
       "question": "Les pistons 1 et 4 montent ensemble. S’allument-ils ensemble\u00a0?",
-      "text": "Non. Quand l’un brûle son mélange, l’autre aspire le sien. L’ordre montré ici, 1, 3, 4 puis 2, est une estimation\u00a0: une page de passionnés le donne, et nous n’avons trouvé aucun document officiel."
+      "text": "Non. Quand l’un brûle son mélange, l’autre aspire le sien. L’ordre montré ici, 1, 3, 4 puis 2, est une estimation\u00a0: un site de passionnés le donne, et nous n’avons trouvé aucun document officiel."
     },
     "distributor": {
       "title": "Le chef d’orchestre",
@@ -130,7 +130,7 @@
     "chain": {
       "title": "Un tour pour deux",
       "question": "Une courroie crantée fait tourner l’arbre à cames d’une Golf. Et ici\u00a0?",
-      "text": "Une [chaîne](timing-chain) en acier, cachée sous un carter. La [roue](camshaft-sprocket) du haut a deux fois plus de dents\u00a0: l’arbre à cames tourne deux fois moins vite. L’huile pousse un [tendeur](chain-tensioner) qui garde la chaîne tendue."
+      "text": "Une [chaîne](timing-chain), cachée sous un carter. La [roue](camshaft-sprocket) du haut a deux fois plus de dents\u00a0: l’arbre à cames tourne deux fois moins vite. L’huile pousse un [tendeur](chain-tensioner) qui garde la chaîne tendue."
     },
     "liners": {
       "title": "Là où glissent les pistons",
@@ -503,7 +503,7 @@
     "enthusiastsOnly": "Lu dans la liste d’un site de passionnés seulement\u00a0: 34 chevaux et 7,6 mkg. Aucun document de Renault n’a été trouvé.",
     "portsOfTheSisters": "Repris de deux moteurs frères. Les quatre conduits de la Renault 5 Alpine se répètent tous les 85\u00a0mm, et les paires de conduits d’admission de la Renault 5 GTL sont à 85\u00a0mm de chaque côté du milieu. Que la Renault 4 GTL partage cette distance est une déduction.",
     "headOnTwoPhotos": "Aucun document ne donne cette dimension. Elle est mesurée sur deux photos de la culasse, dont les prises de vue sont retrouvées grâce à ses dix vis.",
-    "clubSheet": "Lu dans une fiche du club Renault 9 et 11 et sur le site La 4L de Sylvie, pour des moteurs de la même famille. Aucun document de Renault n’a été trouvé.",
+    "clubSheet": "Lu sur le site La 4L de Sylvie, pour tous les moteurs de la Renault 4, et dans une fiche du club Renault 9 et 11, pour des moteurs de la même famille. Aucun document de Renault n’a été trouvé.",
     "liftsCompared": "La levée de la soupape plus son jeu, divisée par la levée de la came\u00a0: (7,086 + 0,30) ÷ 4,72.",
     "shaftSetByTheLift": "Les photos le montrent à 1\u00a0mm vers l’arbre à cames. Il est ramené au-dessus des cylindres pour que les soupapes s’ouvrent autant que le formulaire le déclare.",
     "rockerOnThePhotos": "Lu sur des photos des culbuteurs d’un moteur frère.",

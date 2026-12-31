@@ -49,7 +49,7 @@ export const story: Story<PartId> = [
     citations: [
       cite('us-army-tm-9-8000', 'p. 4-9, 4-11, 4-13 and 4-14'),
       cite('motor-sport-small-engines', 'p. 22'),
-      cite('fia-5313', 'group A, p. 4 and 12'),
+      cite('fia-5313', 'group A, p. 3, 4 and 12'),
     ],
   },
   {
@@ -93,6 +93,7 @@ export const story: Story<PartId> = [
     parts: INSIDE,
     citations: [
       cite('us-army-tm-9-8000', 'p. 2-18 and 3-18'),
+      cite('la-4l-de-sylvie-valves', 'whole page'),
       cite('club-r9-r11-valves', 'p. 3'),
       cite('la-4l-de-sylvie-ignition', 'Réglage de l’écartement des contacts'),
     ],
@@ -158,7 +159,11 @@ export const story: Story<PartId> = [
     span: degrees(1080, 1440),
     parts: [...ROCKERS, ...VALVES, 'pushrod'],
     look: { center: [CYLINDER_1, HEAD_FACE + 92, -35], radius: 42, from: [0.35, 0.35, -1] },
-    citations: [cite('us-army-tm-9-8000', 'p. 3-33 and 3-34'), cite('club-r9-r11-valves', 'whole sheet')],
+    citations: [
+      cite('us-army-tm-9-8000', 'p. 3-33 and 3-34'),
+      cite('la-4l-de-sylvie-valves', 'whole page'),
+      cite('club-r9-r11-valves', 'whole sheet'),
+    ],
   },
   {
     id: 'why-low',
@@ -178,6 +183,7 @@ export const story: Story<PartId> = [
       cite('us-army-tm-9-8000', 'p. 3-29 to 3-31'),
       cite('motor-sport-small-engines', 'p. 22'),
       cite('fia-5313', 'group A, p. 4'),
+      cite('fia-a-5096', 'p. 4'),
       cite('ntn-snr-timing', 'p. 3'),
     ],
   },
@@ -188,7 +194,11 @@ export const story: Story<PartId> = [
     parts: ['block', 'cylinder-liner', 'piston', 'connecting-rod', 'crankshaft'],
     sawn: ['block'],
     look: { center: [0, 130, 0], radius: 205, from: [-0.45, 0.4, 1] },
-    citations: [cite('us-army-tm-9-8000', 'p. 3-2'), cite('motor-sport-small-engines', 'p. 22')],
+    citations: [
+      cite('us-army-tm-9-8000', 'p. 3-2'),
+      cite('motor-sport-small-engines', 'p. 22'),
+      cite('la-4l-de-sylvie-teardown', 'Dépose des pistons et chemises'),
+    ],
   },
   {
     id: 'coolant-around',
@@ -219,7 +229,11 @@ export const story: Story<PartId> = [
     parts: PUMP_DRIVE,
     flows: throughPump,
     look: { center: [BELT_PLANE - 40, HEAD_FACE + 10, 20], radius: 165, from: [1, 0.25, 0.8] },
-    citations: [cite('us-army-tm-9-8000', 'p. 9-4'), cite('la-4l-de-sylvie-belts', 'Courroie de pompe à eau')],
+    citations: [
+      cite('us-army-tm-9-8000', 'p. 9-4'),
+      cite('fia-5313', 'group A, p. 11'),
+      cite('la-4l-de-sylvie-belts', 'Courroie de pompe à eau'),
+    ],
   },
   {
     id: 'coolant-head',

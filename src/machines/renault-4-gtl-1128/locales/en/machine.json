@@ -4,7 +4,7 @@
     "The alternator and its belt, the starter, the clutch, the radiator and its fan, the coil, the dipstick, the mounts of the engine and the exhaust pipe are not drawn. Nor are the papers of the filters and the valve that limits the pressure of the oil.",
     "The sizes come from the form that Renault declared to the FIA. It limits what a racing car may have: some values are the least or the most allowed, and their label says so.",
     "The outline of most parts is read on photos: those of the form, and those of an engine of the same size and family, taken apart by an enthusiast site. A value marked “estimated” is not proven for this engine: its reason is written beside it.",
-    "The firing order, 1-3-4-2, is an estimate. No official document found gives it. An enthusiast page does, for an engine of the same family, and the table that a club gives for setting the valves agrees with it.",
+    "The firing order, 1-3-4-2, is an estimate. No official document found gives it. An enthusiast site does, for this family of engines, and its table for setting the valves of every Renault 4 agrees with it.",
     "The path of the gases, the size of the drops and the glow of the spark are drawn by eye. When the gases move is not: they follow the lift of the valves. The spark is shown when the piston is at the very top: the real one comes slightly before.",
     "The way of the coolant is deduced from the holes seen on photos of the head, of the gasket and of the pump. No document found describes the whole circuit. The thermostat, the hoses and the heater are not drawn. The passages of the oil are not drawn either."
   ],
@@ -21,7 +21,7 @@
   },
   "phases": {
     "label": "The four strokes",
-    "note": "Pistons 1 and 4 rise together, and so do 2 and 3, but they never fire together: while one burns its mixture, the other draws its own in. So a combustion starts every half turn. The order 1-3-4-2 is estimated: an enthusiast page gives it for an engine of the same family, the table of a club for setting the valves agrees with it, and no official document was found. Cylinder 1 is on the side of the flywheel. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.",
+    "note": "Pistons 1 and 4 rise together, and so do 2 and 3, but they never fire together: while one burns its mixture, the other draws its own in. So a combustion starts every half turn. The order 1-3-4-2 is estimated: an enthusiast site gives it for this family of engines, its table for setting the valves of every Renault 4 agrees with it, and no official document was found. Cylinder 1 is on the side of the flywheel. The strokes change here when the piston is at the very top or bottom. The valves really open before and close after, as their sheets show.",
     "kinds": {
       "intake": {
         "name": "Intake",
@@ -88,7 +88,7 @@
     "turns": {
       "title": "Each cylinder in turn",
       "question": "Pistons 1 and 4 rise together. Do they fire together?",
-      "text": "No. When one burns its mixture, the other breathes in. The order shown here, 1, 3, 4 then 2, is an estimate: an enthusiast page gives it, and we found no official document."
+      "text": "No. When one burns its mixture, the other breathes in. The order shown here, 1, 3, 4 then 2, is an estimate: an enthusiast site gives it, and we found no official document."
     },
     "distributor": {
       "title": "Who sends the spark",
@@ -130,7 +130,7 @@
     "chain": {
       "title": "One turn for two",
       "question": "A toothed belt turns the camshaft of a Golf. What does it here?",
-      "text": "A steel [chain](timing-chain), hidden under a cover. The upper [wheel](camshaft-sprocket) has twice the teeth of the lower one, so the camshaft turns half as fast. The oil pushes a [tensioner](chain-tensioner) that keeps the chain tight."
+      "text": "A [chain](timing-chain), hidden under a cover. The upper [wheel](camshaft-sprocket) has twice the teeth of the lower one, so the camshaft turns half as fast. The oil pushes a [tensioner](chain-tensioner) that keeps the chain tight."
     },
     "liners": {
       "title": "Where the pistons slide",
@@ -503,7 +503,7 @@
     "enthusiastsOnly": "Read in the list of an enthusiast site only: 34 metric horsepower and 7.6 mkg. No document of Renault was found.",
     "portsOfTheSisters": "Taken from two sister engines. The four ports of the Renault 5 Alpine repeat every 85 mm, and the pairs of inlet ports of the Renault 5 GTL stand 85 mm on each side of the middle. That the Renault 4 GTL shares this distance is a deduction.",
     "headOnTwoPhotos": "No document gives this dimension. It is measured on two photos of the head, whose cameras are found from its ten bolts.",
-    "clubSheet": "Read in a sheet of the Renault 9 and 11 club and on the site La 4L de Sylvie, for engines of the same family. No document of Renault was found.",
+    "clubSheet": "Read on the site La 4L de Sylvie, for all the engines of the Renault 4, and in a sheet of the Renault 9 and 11 club, for engines of the same family. No document of Renault was found.",
     "liftsCompared": "The lift of the valve plus its clearance, divided by the lift of the cam: (7.086 + 0.30) ÷ 4.72.",
     "shaftSetByTheLift": "The photos show it 1 mm towards the camshaft. It is moved above the cylinders so that the valves open as far as the form declares.",
     "rockerOnThePhotos": "Read on photos of the rockers of a sister engine.",

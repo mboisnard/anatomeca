@@ -129,7 +129,7 @@ export const parts = {
     group: 'valve-train',
     roleCitations: [
       manual('p. 3-29 and 3-31'),
-      form('group A, p. 4'),
+      form('group A, p. 4 and 11'),
       form('group N, p. 3'),
       report('p. 22'),
       cite('la-4l-de-sylvie-belts', 'Courroie de pompe à eau'),
