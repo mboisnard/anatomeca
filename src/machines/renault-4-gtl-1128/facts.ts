@@ -213,7 +213,11 @@ export const lobeLift = {
  * this order: it is estimated.
  */
 export const firing = {
-  citations: [cite('club-r9-r11-valves', 'p. 3'), cite('la-4l-de-sylvie-ignition', 'Réglage de l’écartement des contacts')],
+  citations: [
+    cite('la-4l-de-sylvie-ignition', 'Réglage de l’écartement des contacts'),
+    cite('la-4l-de-sylvie-valves', 'whole page'),
+    cite('club-r9-r11-valves', 'p. 3'),
+  ],
   points: [[1, 0], [3, 180], [4, 360], [2, 540]],
 } as const satisfies FactTable;
 

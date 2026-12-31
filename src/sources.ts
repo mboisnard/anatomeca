@@ -713,6 +713,15 @@ export const sources = {
     access: 'free',
     reliability: 'C',
   },
+  'la-4l-de-sylvie-valves': {
+    title: 'Contrôle et réglage du jeu des culbuteurs',
+    publisher: 'La 4L de Sylvie',
+    year: null,
+    language: 'fr',
+    url: 'https://www.la4ldesylvie.fr/controle-et-reglage-du-jeu-des-culbuteurs',
+    access: 'free',
+    reliability: 'C',
+  },
   'la-4l-de-sylvie-manifold': {
     title: 'Changement du joint de collecteur, moteur Cléon',
     publisher: 'La 4L de Sylvie',

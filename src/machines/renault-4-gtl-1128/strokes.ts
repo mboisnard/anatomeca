@@ -19,6 +19,7 @@ export const strokes: Phases<Stroke> = {
   kinds: strokeKinds,
   citations: [
     cite('us-army-tm-9-8000', 'p. 2-4, 2-7, 2-18 and 3-18'),
+    cite('la-4l-de-sylvie-valves', 'whole page'),
     cite('club-r9-r11-valves', 'p. 3'),
     cite('la-4l-de-sylvie-ignition', 'Réglage de l’écartement des contacts'),
   ],
