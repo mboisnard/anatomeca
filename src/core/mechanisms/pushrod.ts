@@ -29,7 +29,7 @@ interface PushrodPose {
 
 export function pushrodPose(linkage: PushrodLinkage, travel: number): PushrodPose {
   const { foot: rest, head, pivot, tip, push, give, clearance } = linkage;
-  const foot = plus(rest, times(push, travel));
+  const foot = along(rest, push, travel);
   const rod = { center: foot, radius: distance(rest, head) };
   const reached = crossing(rod, { center: pivot, radius: distance(pivot, head) }, head);
   const rockerTurn = angleBetween(minus(head, pivot), minus(reached, pivot));
@@ -42,6 +42,11 @@ export function pushrodPose(linkage: PushrodLinkage, travel: number): PushrodPos
   };
 }
 
+/** A point further in a direction, whose length is 1. */
+export function along(point: Vector2, direction: Vector2, distance: number): Vector2 {
+  return plus(point, times(direction, distance));
+}
+
 interface Circle {
   center: Vector2;
   radius: number;
@@ -50,11 +55,11 @@ interface Circle {
 /** Where two circles cross, on the side of a given point. */
 function crossing(a: Circle, b: Circle, near: Vector2): Vector2 {
   const apart = distance(a.center, b.center);
-  const along = (a.radius ** 2 - b.radius ** 2 + apart ** 2) / (2 * apart);
-  const across = Math.sqrt(a.radius ** 2 - along ** 2);
+  const reach = (a.radius ** 2 - b.radius ** 2 + apart ** 2) / (2 * apart);
+  const across = Math.sqrt(a.radius ** 2 - reach ** 2);
   const axis = times(minus(b.center, a.center), 1 / apart);
   const side = Math.sign(crossed(axis, minus(near, a.center)));
-  return plus(a.center, plus(times(axis, along), times([-axis[1], axis[0]], side * across)));
+  return along(along(a.center, axis, reach), [-axis[1], axis[0]], side * across);
 }
 
 function angleBetween(from: Vector2, to: Vector2): number {

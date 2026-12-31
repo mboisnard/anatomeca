@@ -1,6 +1,6 @@
 import { toRadians } from '../../core/angle.ts';
 import type { Vector2 } from '../../core/mechanisms/belt.ts';
-import type { PushrodLinkage } from '../../core/mechanisms/pushrod.ts';
+import { along, type PushrodLinkage } from '../../core/mechanisms/pushrod.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facingCylinders, facts } from './facts.ts';
 
@@ -150,8 +150,4 @@ export function inPlane(bank: Bank, x: number, [outwards, up]: Vector2): Vector 
 /** How far what stood upright leans to point this way in the plane of its bank. */
 export function leanTowards(bank: Bank, [outwards, up]: Vector2): number {
   return Math.atan2(sideOf(bank) * outwards, up);
-}
-
-function along([x, y]: Vector2, [dx, dy]: Vector2, distance: number): Vector2 {
-  return [x + dx * distance, y + dy * distance];
 }
