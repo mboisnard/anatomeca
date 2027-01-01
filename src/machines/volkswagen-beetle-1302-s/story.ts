@@ -1,4 +1,4 @@
-import { toRadians } from '../../core/angle.ts';
+import { degrees } from '../../core/angle.ts';
 import type { Citation } from '../../core/source.ts';
 import type { Look, Story } from '../../core/story.ts';
 import { cite } from '../../sources.ts';
@@ -36,10 +36,6 @@ const BOTH_SIDES: Look = { center: [10, 0, 0], radius: 330, from: [0.75, 0.75, 0
 /** The way of one push, from the camshaft to a valve of cylinder 1. */
 const ONE_SIDE: Look = { center: [pushrodPosition('inlet', 1), -50, 185], radius: 235, from: [1, 0.15, 0.25] };
 const CUT_OPEN: Look = { center: [0, 90, 0], radius: 385, from: [1, 0.12, 0.2] };
-
-function degrees(from: number, to: number): readonly [number, number] {
-  return [toRadians(from), toRadians(to)];
-}
 
 /** Cylinder 1 fires at 0° and at 720°. */
 export const story: Story<PartId> = [

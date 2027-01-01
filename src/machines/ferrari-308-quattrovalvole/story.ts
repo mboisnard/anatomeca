@@ -1,4 +1,4 @@
-import { toRadians } from '../../core/angle.ts';
+import { degrees } from '../../core/angle.ts';
 import type { Look, Story } from '../../core/story.ts';
 import { cite } from '../../sources.ts';
 import { camshaftHeight, deckHeight, distributorFace, inBank, journalPositions } from './layout.ts';
@@ -15,10 +15,6 @@ const INSIDE: readonly PartId[] = [...CRANK_GEAR, ...VALVE_GEAR, 'spark-plug'];
 
 /** Straight along the crankshaft, as on a drawing: the two banks and their angle. */
 const FROM_THE_BELTS: Look = { center: [0, 150, 0], radius: 300, from: [-1, 0.12, 0.12] };
-
-function degrees(from: number, to: number): readonly [number, number] {
-  return [toRadians(from), toRadians(to)];
-}
 
 /** From the crankshaft up to the camshafts, then the air and the sparks. The Golf tells the four strokes already. */
 export const story: Story<PartId> = [

@@ -43,6 +43,20 @@ describe.each(TRANSLATIONS)('%s', (language) => {
   });
 });
 
+/** What a language never writes. Without its no-break space, a French sign can start the next line alone. */
+const MISPRINTS: Readonly<Record<string, RegExp>> = {
+  fr: /[^\u00a0\u202f][;?!»]|[^\u00a0\u202f]:(?!\d)|«[^\u00a0\u202f]|'/,
+};
+
+test.each(Object.entries(MISPRINTS))('%s follows its own typography', (language, misprint) => {
+  const misprinted = Object.entries(filesOf(language)).flatMap(([name, path]) => {
+    const texts = read(path);
+    return keysOf(texts).filter((key) => misprint.test(textAt(texts, key.split('.')))).map((key) => `${name} ${key}`);
+  });
+
+  expect(misprinted).toEqual([]);
+});
+
 test.each(LANGUAGES)('%s has its picture for shared links', (language) => {
   expect(existsSync(`public/preview-${language}.png`)).toBe(true);
 });

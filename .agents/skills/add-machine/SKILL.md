@@ -35,7 +35,7 @@ address of the page, so it never changes afterwards.
 **Never copy a function of another machine.** When both need it, move it and use it from both: a motion to
 `src/core/mechanisms`, a solid to `src/modelling`. Prove that the first machine did not change: same bytes in `models`.
 For a piston engine, the strokes, the lobes, the rod, the belts, the piston, the valves and the spark plug are there
-already.
+already. `test/harness/copies.test.ts` refuses a new copy, even renamed: its list of old ones only gets shorter.
 
 ## A good scenario
 

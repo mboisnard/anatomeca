@@ -11,6 +11,7 @@ const { texts } = useLanguage();
 <template>
   <img
     class="vehicle-photo"
+    loading="lazy"
     :src="`${PHOTOS}${id}.webp`"
     :alt="texts.cards[id]?.vehicle"
     :title="texts.cards[id]?.vehicle"

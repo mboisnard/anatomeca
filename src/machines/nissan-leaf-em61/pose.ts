@@ -1,4 +1,5 @@
 import type { Placement, Pose } from '../../core/machine.ts';
+import { turned } from '../../core/mechanisms/main-axis.ts';
 import type { MachineState } from '../../core/state.ts';
 import { add, cross, rotationTo, scale, type Vector } from '../../core/vector.ts';
 import { axes } from './layout.ts';
@@ -8,7 +9,10 @@ import { along, middleOf } from './section.ts';
 
 const { motor: MOTOR, intermediate: INTERMEDIATE, axle: AXLE } = axes;
 
-/** Where each moving part is. The parts that are not here never move. */
+/**
+ * Where each moving part is. The parts that are not here never move. The car goes forwards when the shafts turn from
+ * the top towards the front.
+ */
 export function pose(state: MachineState): Pose<PartId> {
   const rotor = turned(state.driveAngle, MOTOR);
   const intermediate = turned(intermediateAngle(state.driveAngle), INTERMEDIATE);
@@ -44,11 +48,6 @@ export function pose(state: MachineState): Pose<PartId> {
     ],
     'axle-bearing': [still(AXLE, middleOf(along.axleBearing)), still(AXLE, middleOf(along.farAxleBearing))],
   };
-}
-
-/** The car goes forwards when the shafts turn this way: from the top towards the front. */
-function turned(angle: number, position: Vector): Placement {
-  return { position, rotation: { axis: [1, 0, 0], angle } };
 }
 
 function still([x, y, z]: Vector, by: number): Placement {

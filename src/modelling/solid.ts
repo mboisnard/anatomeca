@@ -147,6 +147,11 @@ export function lighter(solid: Solid, tolerance: number): Solid {
   return solid.simplify(tolerance);
 }
 
+/** The same, for a shape that is not drawn yet. */
+export function light(shape: () => Solid, tolerance: number): () => Solid {
+  return () => lighter(shape(), tolerance);
+}
+
 function widest(profile: readonly ProfilePoint[]): number {
   return Math.max(...profile.map(([radius]) => radius));
 }

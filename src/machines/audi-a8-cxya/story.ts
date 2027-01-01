@@ -1,4 +1,4 @@
-import { toRadians } from '../../core/angle.ts';
+import { degrees } from '../../core/angle.ts';
 import type { Look, Story } from '../../core/story.ts';
 import { cite } from '../../sources.ts';
 import { COOLER, PLENUM, THROTTLE } from './air.ts';
@@ -35,10 +35,6 @@ const SLIDING_CAMS: Look = {
   radius: 88,
   from: [-0.55, 1, 0.25],
 };
-
-function degrees(from: number, to: number): readonly [number, number] {
-  return [toRadians(from), toRadians(to)];
-}
 
 /** What a modern engine adds to the four strokes, that the Golf tells already. Then the air has its own chapter. */
 export const story: Story<PartId> = [

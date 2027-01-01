@@ -21,9 +21,15 @@ usePageHead({ title: () => texts.value.tagline, description: () => texts.value.i
       <h1>{{ texts.tagline }}</h1>
       <p class="intro">{{ texts.intro }}</p>
       <ul>
-        <li v-for="{ card } in catalogue" :key="card.id">
+        <li v-for="({ card }, i) in catalogue" :key="card.id">
           <RouterLink :to="machinePath(card.id, language)">
-            <img :src="`${IMAGES}${card.id}.webp`" alt="" width="1200" height="800">
+            <img
+              :loading="i === 0 ? 'eager' : 'lazy'"
+              :src="`${IMAGES}${card.id}.webp`"
+              alt=""
+              width="1200"
+              height="800"
+            >
             <div class="words">
               <header>
                 <div>
