@@ -25,5 +25,6 @@ The code holds no text that a visitor reads. Each language has the same files:
   a mechanic of that country uses, checked in a technical document in that language.
 - Every language says the same thing. A sentence that changes in one of them changes in all of them.
 - Follow the typography of the language. In French, a no-break space goes before `:`, `;`, `?` and `!`, written `\u00a0`
-  so that it can be seen in the file.
+  so that it can be seen in the file. Add what a new language never writes to `MISPRINTS` in
+  `test/unit/translations.test.ts`.
 - A `proof` can explain several values: read each fact that names it before changing it.

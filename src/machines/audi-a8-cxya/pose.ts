@@ -1,8 +1,8 @@
 import type { Placement, Pose } from '../../core/machine.ts';
 import { facing } from '../../core/mechanisms/bank.ts';
 import { chainLinks } from '../../core/mechanisms/chain.ts';
+import { turned } from '../../core/mechanisms/main-axis.ts';
 import type { MachineState } from '../../core/state.ts';
-import type { Vector } from '../../core/vector.ts';
 import { COOLER, PLENUM, THROTTLE } from './air.ts';
 import {
   chainPlanes,
@@ -137,8 +137,4 @@ function chains(driveAngle: number): Pose<PartId> {
 function camshaftPlacement(kind: ValveKind, bank: Bank, driveAngle: number): Placement {
   const [, y, z] = camshaft(kind, bank);
   return turned(bankLean(bank) + camshaftAngle(driveAngle), [bankMiddle(bank), y, z]);
-}
-
-function turned(angle: number, position: Vector = [0, 0, 0]): Placement {
-  return { position, rotation: { axis: [1, 0, 0], angle } };
 }

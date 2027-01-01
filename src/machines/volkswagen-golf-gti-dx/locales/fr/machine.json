@@ -1,12 +1,12 @@
 {
-  "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin : il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
+  "principle": "Chaque cylindre répète quatre temps en deux tours de vilebrequin\u00a0: il aspire le mélange, le comprime, l’enflamme, puis chasse les gaz brûlés. Seul le troisième pousse le piston.",
   "limits": [
     "Les injecteurs, le tuyau d’échappement et le démarreur ne sont pas encore dessinés. La pompe à huile est laissée de côté\u00a0: aucun document de Volkswagen que nous avons trouvé ne dit laquelle équipe ce moteur, ni sa taille. Le radiateur d’huile, devant le moteur, n’est pas dessiné non plus, et aucun document trouvé ne dit où il rejoint le circuit.",
-    "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur sans mention est publiée. Une valeur marquée « estimé » n’est pas prouvée pour ce moteur : les sources de sa pièce disent pourquoi.",
+    "Le contour des grandes pièces extérieures est lu sur des photos. Celui de beaucoup d’autres pièces est estimé. Une valeur sans mention est publiée. Une valeur marquée «\u00a0estimé\u00a0» n’est pas prouvée pour ce moteur\u00a0: les sources de sa pièce disent pourquoi.",
     "Le trajet de l’air et des gaz dans les conduits, la taille des gouttes et la lueur de l’étincelle sont dessinés à l’œil. Leur moment ne l’est pas\u00a0: il suit la levée des soupapes.",
     "Le trajet de l’huile est celui que Volkswagen décrit pour le diesel 1.5 de la même famille. Son ordre est documenté. La place de la plupart des passages, la taille, l’écart et la vitesse des gouttes sont estimés.",
     "Le trajet de l’eau est lui aussi celui que Volkswagen décrit pour ce diesel. Le thermostat, le radiateur, ses durites, le chauffage et le vase d’expansion ne sont pas dessinés. Dans la voiture, le thermostat s’ouvre peu à peu\u00a0: ici, un circuit remplace l’autre d’un coup.",
-    "La vue en coupe ouvre les pièces telles qu’elles sont dessinées ici. Les passages de l’eau et de l’huile sont simplifiés : leur contour ne prouve rien."
+    "La vue en coupe ouvre les pièces telles qu’elles sont dessinées ici. Les passages de l’eau et de l’huile sont simplifiés\u00a0: leur contour ne prouve rien."
   ],
   "drive": "Angle du vilebrequin",
   "groups": {
@@ -20,7 +20,7 @@
   },
   "phases": {
     "label": "Les quatre temps",
-    "note": "Les pistons 1 et 4 montent ensemble, comme les 2 et 3, mais ils ne s’allument jamais ensemble : quand l’un brûle son mélange, l’autre aspire le sien. Une combustion démarre ainsi à chaque demi-tour, dans l’ordre 1-3-4-2. Le cylindre 1 est du côté de la courroie. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
+    "note": "Les pistons 1 et 4 montent ensemble, comme les 2 et 3, mais ils ne s’allument jamais ensemble\u00a0: quand l’un brûle son mélange, l’autre aspire le sien. Une combustion démarre ainsi à chaque demi-tour, dans l’ordre 1-3-4-2. Le cylindre 1 est du côté de la courroie. Les temps changent ici quand le piston est tout en haut ou tout en bas. En réalité, les soupapes s’ouvrent avant et se ferment après, comme le montre leur fiche.",
     "kinds": {
       "intake": {
         "name": "Admission",
@@ -261,7 +261,7 @@
     "exhaust-manifold": {
       "name": "Collecteur d’échappement",
       "role": "Il rassemble les gaz brûlés des quatre cylindres et les mène au tuyau d’échappement. Des parois lisses et des coudes doux aident les pistons à chasser les gaz.",
-      "simplification": "Son contour est mesuré sur deux photos de la fiche FIA, ses ouvertures et le diamètre de ses deux sorties sont publiés. La façon dont les quatre passages se rejoignent à l’intérieur n’est pas visible : une chambre commune au-dessus des deux sorties est une estimation. La forme de ses écrous est estimée. L’écran thermique, la jambe de force et le tuyau d’échappement ne sont pas dessinés."
+      "simplification": "Son contour est mesuré sur deux photos de la fiche FIA, ses ouvertures et le diamètre de ses deux sorties sont publiés. La façon dont les quatre passages se rejoignent à l’intérieur n’est pas visible\u00a0: une chambre commune au-dessus des deux sorties est une estimation. La forme de ses écrous est estimée. L’écran thermique, la jambe de force et le tuyau d’échappement ne sont pas dessinés."
     },
     "throttle-body": {
       "name": "Boîtier de papillons",
@@ -358,7 +358,7 @@
     },
     "oil-filter": {
       "name": "Filtre à huile",
-      "role": "Il retient la plupart des impuretés que l’huile a ramassées dans le moteur. C’est une boîte scellée : on la dévisse pour la remplacer.",
+      "role": "Il retient la plupart des impuretés que l’huile a ramassées dans le moteur. C’est une boîte scellée\u00a0: on la dévisse pour la remplacer.",
       "simplification": "Son contour et celui de son support sont lus sur des photos. L’intérieur suit le modèle courant que décrit le manuel\u00a0: le nombre de plis est estimé."
     }
   },

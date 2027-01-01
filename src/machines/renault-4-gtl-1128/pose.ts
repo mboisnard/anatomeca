@@ -1,6 +1,7 @@
 import type { Placement, Pose } from '../../core/machine.ts';
 import { beltLinks, type Vector2 } from '../../core/mechanisms/belt.ts';
 import { chainLinks } from '../../core/mechanisms/chain.ts';
+import { MAIN_AXIS, turned } from '../../core/mechanisms/main-axis.ts';
 import { along } from '../../core/mechanisms/pushrod.ts';
 import type { MachineState } from '../../core/state.ts';
 import type { Vector } from '../../core/vector.ts';
@@ -37,7 +38,6 @@ import { BELT_PLANE, CHAIN_PLANE, OIL_PUMP, SPRING } from './stations.ts';
 import { sprocketRadius, timingChain } from './timing-drive.ts';
 import { BELT_PIECES, beltRadius, beltTensioner, waterPump, waterPumpBelt } from './water-pump-drive.ts';
 
-const MAIN_AXIS: Vector = [1, 0, 0];
 /** The shaft of the distributor and of the oil pump, upwards. */
 const [origin, above] = [onDistributor([0, 0, 0]), onDistributor([0, 1, 0])];
 const DISTRIBUTOR_AXIS: Vector = [above[0] - origin[0], above[1] - origin[1], above[2] - origin[2]];
@@ -106,10 +106,6 @@ export function pose({ driveAngle }: MachineState): Pose<PartId> {
 /** A part drawn upright turns around the shaft of the distributor, or beside it. */
 function onItsShaft(angle: number, aside = 0): Placement {
   return { position: onDistributor([0, 0, aside]), rotation: { axis: DISTRIBUTOR_AXIS, angle } };
-}
-
-function turned(angle: number, position: Vector = [0, 0, 0]): Placement {
-  return { position, rotation: { axis: MAIN_AXIS, angle } };
 }
 
 /** A point of a plane across the crankshaft. */

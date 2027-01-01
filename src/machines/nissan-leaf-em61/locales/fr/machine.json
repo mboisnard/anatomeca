@@ -2,7 +2,7 @@
   "principle": "Trois courants se relaient dans des bobines immobiles. Le champ magnétique qu’ils créent tourne, et le rotor, rempli d’aimants, le suit à la même vitesse. Deux paires d’engrenages ralentissent cette rotation pour les roues.",
   "limits": [
     "L’onduleur, qui fabrique les trois courants à partir de la batterie, et les arbres de roue ne sont pas dessinés. Les documents ne montrent pas assez bien l’onduleur. Seul le début de son câble orange est dessiné.",
-    "Des laboratoires ont mesuré le stator, le rotor et les aimants, et compté les dents. Ils n’ont publié aucun plan des carters : les autres formes sont lues sur leurs photos.",
+    "Des laboratoires ont mesuré le stator, le rotor et les aimants, et compté les dents. Ils n’ont publié aucun plan des carters\u00a0: les autres formes sont lues sur leurs photos.",
     "Les couleurs montrent le champ que les courants créent dans chaque dent, calculé pour des ondes parfaites. Le vrai champ est moins régulier. Son angle avec le rotor est celui du couple maximal. Il change avec le couple et la vitesse. Quand la voiture ralentit, nous le montrons aussi loin derrière le rotor qu’il était devant.",
     "Les perles montrent le sens du courant et sa force, pas sa vitesse réelle.",
     "Chaque bobine est faite de nombreux fils fins. Ils sont dessinés comme deux gros cordons, et les têtes des trois phases comme trois couronnes l’une dans l’autre. Le papier qui isole les encoches n’est pas dessiné.",
@@ -47,26 +47,26 @@
     },
     "currents": {
       "title": "Trois courants se relaient",
-      "question": "Trois groupes de bobines, trois courants. Sont-ils forts au même moment ?",
-      "text": "Non, ils se relaient. Suivez les perles : dans chaque groupe, le courant monte, faiblit, puis repart dans l’autre sens. Les trois groupes font de même, l’un après l’autre."
+      "question": "Trois groupes de bobines, trois courants. Sont-ils forts au même moment\u00a0?",
+      "text": "Non, ils se relaient. Suivez les perles\u00a0: dans chaque groupe, le courant monte, faiblit, puis repart dans l’autre sens. Les trois groupes font de même, l’un après l’autre."
     },
     "field": {
       "title": "Un champ qui tourne",
-      "question": "Les bobines et le stator sont immobiles. Qu’est-ce qui tourne, alors ?",
-      "text": "Le champ magnétique. Chaque dent du [stator](stator-core) devient un pôle nord, en rouge, puis un pôle sud, en bleu. Comme une ola au stade : personne ne se déplace, sauf la vague."
+      "question": "Les bobines et le stator sont immobiles. Qu’est-ce qui tourne, alors\u00a0?",
+      "text": "Le champ magnétique. Chaque dent du [stator](stator-core) devient un pôle nord, en rouge, puis un pôle sud, en bleu. Comme une ola au stade\u00a0: personne ne se déplace, sauf la vague."
     },
     "follow": {
       "title": "Le rotor suit",
-      "question": "Le rotor contient des aimants. Que fait chaque couleur du stator à ses pôles bleus ?",
+      "question": "Le rotor contient des aimants. Que fait chaque couleur du stator à ses pôles bleus\u00a0?",
       "text": "Le rouge, devant, les tire. Le bleu, juste derrière, les pousse. La vague ne s’arrête pas, alors le [rotor](rotor-core) et ses [aimants](large-magnets) la suivent, exactement à la même vitesse."
     },
     "resolver": {
-      "title": "Où est le rotor ?",
+      "title": "Où est le rotor\u00a0?",
       "text": "Pour tirer devant les aimants, l’onduleur doit savoir où ils sont. Un [disque à quatre lobes](resolver-rotor) tourne avec le rotor, et dix petites [bobines](resolver-stator) lisent son angle à chaque instant."
     },
     "one-ratio": {
       "title": "Un seul rapport suffit",
-      "question": "Ni embrayage, ni vitesses à passer. Comment ce moteur s’en passe-t-il ?",
+      "question": "Ni embrayage, ni vitesses à passer. Comment ce moteur s’en passe-t-il\u00a0?",
       "text": "Il donne tout son couple, 280 Nm, dès l’arrêt, et il peut tourner à 10 390 tr/min. Les mêmes [engrenages](ring-gear) servent du démarrage à environ 150 km/h."
     },
     "reduction": {
@@ -75,13 +75,13 @@
     },
     "bend": {
       "title": "Deux roues, deux vitesses",
-      "question": "En virage, la roue extérieure va plus loin. Qu’est-ce qui la laisse tourner plus vite ?",
-      "text": "Les [satellites](planet). En ligne droite, ils ne font que pousser. En virage, ils tournent aussi sur leur [axe](cross-pin) : ce qu’un [planétaire](left-side-gear) gagne, l’autre le perd."
+      "question": "En virage, la roue extérieure va plus loin. Qu’est-ce qui la laisse tourner plus vite\u00a0?",
+      "text": "Les [satellites](planet). En ligne droite, ils ne font que pousser. En virage, ils tournent aussi sur leur [axe](cross-pin)\u00a0: ce qu’un [planétaire](left-side-gear) gagne, l’autre le perd."
     },
     "braking": {
       "title": "Freiner produit du courant",
-      "question": "La voiture ralentit, et ce sont les roues qui font tourner le moteur. Que devient le champ ?",
-      "text": "Il faiblit, puis revient de l’autre côté : le rouge est maintenant derrière les pôles bleus et retient le [rotor](rotor-core). Le moteur produit du courant, et la batterie le stocke."
+      "question": "La voiture ralentit, et ce sont les roues qui font tourner le moteur. Que devient le champ\u00a0?",
+      "text": "Il faiblit, puis revient de l’autre côté\u00a0: le rouge est maintenant derrière les pôles bleus et retient le [rotor](rotor-core). Le moteur produit du courant, et la batterie le stocke."
     },
     "cooling": {
       "title": "De l’eau autour du moteur",
@@ -116,7 +116,7 @@
     },
     "rotor-core": {
       "name": "Rotor",
-      "role": "Des tôles d’acier fines qui tiennent les aimants. Le champ tire aussi sur cet acier : avec ses trous, il donne environ deux tiers du couple maximal.",
+      "role": "Des tôles d’acier fines qui tiennent les aimants. Le champ tire aussi sur cet acier\u00a0: avec ses trous, il donne environ deux tiers du couple maximal.",
       "simplification": "Ses deux moitiés sont décalées de 3,75°, comme mesuré. La forme des trous est lue sur une photo."
     },
     "large-magnets": {

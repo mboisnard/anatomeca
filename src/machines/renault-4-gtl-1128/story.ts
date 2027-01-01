@@ -1,4 +1,4 @@
-import { toRadians } from '../../core/angle.ts';
+import { degrees } from '../../core/angle.ts';
 import type { Look, Story } from '../../core/story.ts';
 import { cite } from '../../sources.ts';
 import { aroundLiners, throughHead, throughPump, wholeCircuit } from './coolant.ts';
@@ -28,10 +28,6 @@ const INSIDE: readonly PartId[] = [...CRANK_GEAR, ...VALVE_GEAR, 'spark-plug'];
 const FIRST_CYLINDER: Look = { center: [CYLINDER_1 - 10, 170, 20], radius: 205, from: [-0.8, 0.25, 1] };
 /** The same cylinder, from the chain: the camshaft on the right, the valve at the top left. */
 const ACROSS: Look = { center: [CYLINDER_1, 225, 20], radius: 130, from: [-1, 0.12, 0.42] };
-
-function degrees(from: number, to: number): readonly [number, number] {
-  return [toRadians(from), toRadians(to)];
-}
 
 /** Follows cylinder 1, which fires at 0° and at 720°. */
 export const story: Story<PartId> = [

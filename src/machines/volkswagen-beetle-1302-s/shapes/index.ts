@@ -1,4 +1,4 @@
-import { lighter, type Solid } from '../../../modelling/solid.ts';
+import { light, type Solid } from '../../../modelling/solid.ts';
 import { sparkPlug } from '../../../modelling/spark-plug.ts';
 import type { PartId } from '../parts.ts';
 import * as bottomEnd from './bottom-end.ts';
@@ -17,10 +17,6 @@ import * as rockers from './rocker-gear.ts';
 
 /** Fins cost many faces. How far one may move, in millimetres: for thin parts, for the others, for hidden ones. */
 const [FINE, LIGHT, COARSE] = [0.05, 0.15, 0.3];
-
-function light(shape: () => Solid, tolerance: number): () => Solid {
-  return () => lighter(shape(), tolerance);
-}
 
 /** How each part is made. A part without a shape, or a shape without a part, does not compile. */
 export const shapes: Readonly<Record<PartId, () => Solid>> = {

@@ -1,5 +1,6 @@
 import type { Placement, Pose } from '../../core/machine.ts';
 import { beltLinks } from '../../core/mechanisms/belt.ts';
+import { turned } from '../../core/mechanisms/main-axis.ts';
 import type { MachineState } from '../../core/state.ts';
 import type { Vector } from '../../core/vector.ts';
 import { alternator, coolantPump, vBelt, vBeltPlane } from './accessory-drive.ts';
@@ -40,7 +41,6 @@ import {
 import type { PartId } from './parts.ts';
 import { beltPlane, drives, timingShaft } from './timing-drive.ts';
 
-const MAIN_AXIS: Vector = [1, 0, 0];
 const CAMSHAFTS = BANKS.flatMap((bank) => VALVE_KINDS.map((kind) => ({ bank, kind })));
 const VALVES = VALVE_KINDS.flatMap(valvesOf);
 /** The V-belt has no teeth: it is cut into pieces about as long as it is wide. */
@@ -104,10 +104,6 @@ function timingDrive(driveAngle: number): Pose<PartId> {
     }),
     'tensioner': BANKS.map((bank) => turned(-travel / facts.tensionerRadius.value, drives[bank].tensioner)),
   };
-}
-
-function turned(angle: number, position: Vector = [0, 0, 0]): Placement {
-  return { position, rotation: { axis: MAIN_AXIS, angle } };
 }
 
 function leaned(bank: Bank, upright: Vector): Placement {

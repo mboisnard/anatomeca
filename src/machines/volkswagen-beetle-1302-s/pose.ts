@@ -1,5 +1,6 @@
 import type { Placement, Pose } from '../../core/machine.ts';
 import { beltLinks, type Vector2 } from '../../core/mechanisms/belt.ts';
+import { MAIN_AXIS, turned } from '../../core/mechanisms/main-axis.ts';
 import type { MachineState } from '../../core/state.ts';
 import type { Vector } from '../../core/vector.ts';
 import { facts } from './facts.ts';
@@ -37,7 +38,6 @@ import {
 import type { PartId } from './parts.ts';
 import { BELT_PLANE, CAMSHAFT_Y, DISTRIBUTOR, PLUG, PUMP, SPRING } from './stations.ts';
 
-const MAIN_AXIS: Vector = [1, 0, 0];
 const VALVES = VALVE_KINDS.flatMap((kind) => CYLINDERS.map((cylinder) => ({ kind, cylinder })));
 const BELT = { path: fanBelt, plane: BELT_PLANE, links: Math.round(fanBelt.length / BELT_WIDTH) };
 const fanShaft: Vector = [0, fanAxis.y, fanAxis.z];
@@ -110,10 +110,6 @@ export function pose({ driveAngle }: MachineState): Pose<PartId> {
     'v-belt': beltLinks(BELT, beltTravel(driveAngle)),
     'distributor-shaft': distributorShaft(driveAngle),
   };
-}
-
-function turned(angle: number, position: Vector = [0, 0, 0]): Placement {
-  return { position, rotation: { axis: MAIN_AXIS, angle } };
 }
 
 function valveMiddle(cylinder: number): number {
